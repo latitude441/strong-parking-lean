@@ -9,8 +9,8 @@ import StrongParking.Statements
 
 Place: the paper "The Strong Parking Conjecture for reflection groups".
 
-=== PRINTED TEXT (Section 1, after Theorem 1.2)
-"Statement (2) can be made more precise. Let $v$ be a fixed point of a system $T$, and let $G_v$ be its stabilizer in $W \times C_{kh}$. The multiplicities of $v$ in the fixed spaces of the subgroups of $G_v$ determine the set of the parking functions over $v$, with the action of $G_v$, up to isomorphism (Corollary 8.9). They do not determine which parking functions these are."
+=== PRINTED TEXT (Section 1.6, after Theorem 1.7)
+"For $H = 1$ this is the statement on the multiplicities in Theorem 1.2(2). The theorem determines the set over $v$ up to isomorphism. For $v \ne 0$ it does not determine which parking functions these are: another choice of the isomorphism gives a different set over the same point, as the text after Corollary 8.9 shows."
 
 === HAND PROOF
 not_determined. Let Phi be a map as in Theorem 1.2(2) for T. g is a bijection of Park_c(k) onto itself that commutes with W and with g. So Phi' = Phi g is again onto V^T, commutes with W and carries g to the multiplication by omega. The elements of Park_c(k) over v for Phi' are the g^(-1) a, where a is over v for Phi. So g is a bijection between the two sets over v; it commutes with W and g, and so for each set H of pairs (w, j) the two sets have equally many elements that all w g^j with (w, j) in H fix. In particular Phi' has the right numbers of elements over the points. Let v be not 0. If a is over v for both maps, then v = Phi(g a) = omega Phi(a) = omega v, so omega = 1 and kh = 1. But h > 1, because a Coxeter element is not 1. So the two sets over v have no common element, and none of them is empty, because both maps are onto. The multiplicities depend only on T, v and the subgroup, and T and v are the same for both maps. A reduced system has (kh+1)^n > 1 fixed points, so points v not 0 exist.
@@ -22,7 +22,7 @@ W is a finite irreducible real reflection group, c a Coxeter element, h its orde
 Differences. (1) The sentence is a negative statement without an object. It is read so: the same T and v, and so the same multiplicities, belong to two maps as in Theorem 1.2(2) whose sets over v are different. (2) This is stronger than one example: it holds for all (W, k), all systems T, all points v not 0, and the two sets are even disjoint. For v = 0 nothing is stated. (3) The multiplicities in the fixed spaces are not named in the statement. They are functions of T, v and the subgroup only.
 
 No published theorem is a hypothesis. There is no `sorry`, and the axioms are `propext`, `Classical.choice` and `Quot.sound`.
-Fidelity. The reader saw the Lean statements without their comments and without the paper; the words SAME, STRONGER, WEAKER and DIFFERENT are the result of a comparison of that reading with the printed sentence.
+Fidelity. The reader saw the Lean statements without their comments and without the paper; the words SAME, STRONGER, WEAKER and DIFFERENT are the result of a comparison of that reading with the printed sentence, in an earlier wording: "They do not determine which parking functions these are."
 * not_determined : SAME, for the sentence read as "in general they do not determine". It is not true for each v: v = 0 is a fixed point of multiplicity 1, W fixes the one parking function over it, and this one has v_0 = c and all other v_i = 1. The theorem has the claim for each v other than 0. It uses the set of the tuples whose lengths have the sum l(c); the paper has the sum n, and l(c) = n by Theorem 3.1.
 -/
 
@@ -58,7 +58,7 @@ theorem rot_bij (hW : NCCount.IsFinIrrRefl W) (hc : NCCount.IsCoxeterElt W c) (m
   have hf : (C86.RPark W c (m + 1)).Finite := Set.toFinite _
   exact (hf.injOn_iff_bijOn_of_mapsTo hm).mp (rot c).injective.injOn
 
-/-- **Section 1, after Theorem 1.2**: the multiplicities do not determine which parking functions lie over a point `v ≠ 0`. -/
+/-- **Section 1.6, after Theorem 1.7**: the multiplicities do not determine which parking functions lie over a point `v ≠ 0`. -/
 theorem not_determined (hW : NCCount.IsFinIrrRefl W) (hc : NCCount.IsCoxeterElt W c) (m : ℕ) :
     (∀ T, PaperP.IsSys W ((m + 1) * orderOf c + 1) T → ∃ Φ, IsMap c m T Φ) ∧
     (∀ T Φ, IsMap c m T Φ → IsMap c m T (Φ ∘ rot c) ∧ ∀ v ∈ VT T,

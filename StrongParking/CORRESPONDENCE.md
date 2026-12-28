@@ -1,9 +1,9 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: *The Strong Parking Conjecture for reflection groups*, by W. J. Cahill. The numbers are the printed ones, and the printed text is that of the version of the paper that belongs to the release `strong-parking-v1`. Formulas can have another layout there.
+Paper: *The Strong Parking Conjecture for reflection groups*, by W. J. Cahill. The numbers are the printed ones, and the printed text is that of the version of the paper that belongs to the release `strong-parking-v1.1`. Formulas can have another layout there.
 
 For each numbered statement: the printed text, the Lean statement, and every difference between them. The full files are `Statements.lean` and `Separate.lean`
-(the numbered statements), the files `Example*.lean` (Examples 2.1, 4.7, 4.10, 5.10, 6.7, 8.2, 10.8, 11.5 and 12.7), the folder `Remarks/` (the remarks, and the claims in the text without a number) and `Challenge.lean` (the theorems of the introduction, stated from Mathlib definitions only). `CLAIMS.tsv` is the same list as a table.
+(the numbered statements), the files `Example*.lean` (Examples 2.1, 4.7, 4.10, 5.10, 6.7, 8.2, 10.8, 11.5 and 12.7), the folder `Remarks/` (the remarks, and the claims in the text without a number) and `Challenge.lean` (Theorems 1.1 to 1.5, stated from Mathlib definitions only). `CLAIMS.tsv` is the same list as a table.
 "Proved" means that the theorem compiles without `sorry` and uses the axioms `propext`, `Classical.choice` and `Quot.sound` only; see `AXIOMS.txt`.
 
 All theorems, propositions, lemmas, corollaries and examples of the paper have a Lean proof, and so have all remarks with a mathematical claim. `CLAIMS.tsv` gives the seven entries that use one of the published theorems below the status "proved relative to a cited hypothesis".
@@ -247,6 +247,7 @@ Differences and notes:
 - `IsoU c m u T` is the bijection for the system `T` and `ω = e^(2πiu/(kh))`, `k = m + 1`. The number `u` is prime to `kh`, as in Theorem 1.4.
 - "The dihedral group of order 10" is every finite irreducible real reflection group of rank 2 with 10 elements; one exists. `dihedral_ten_matrices` is the same for the matrix group of Section 13.
 - That all reduced systems have isomorphic fixed point sets is Theorem 1.3; it is not a part of `some_or_all`.
+- The print gives a reason for the example: `cg` fixes 6 parking functions, and `c` with the multiplication by `ζ^2` fixes only the point 0. The number 6 is a case of Theorem 1.3; these two sentences have no theorem of their own here.
 
 ## Theorem 1.5
 
@@ -306,6 +307,19 @@ Differences and notes:
 
 - Reader, statement against the print: SAME. The Lean statement (that of Proposition 7.3) also has the existence and the uniqueness of each `ρ_s`, and it does not ask that `Z` is not empty; for `Z` empty both sets are empty.
 - The paper proves this theorem as Proposition 7.3. The formal text and the notes are in the entry on that proposition.
+
+## Theorem 1.7
+
+Printed text:
+
+> Let $T$ be a system of degree $kh+1$, and let $\Phi$ be a map constructed in the proof of Theorem 8.8. Let $v \in V^T$, and let $G_v$ be the stabilizer of $v$ in $W \times C_{kh}$. Then for every subgroup $H$ of $G_v$ exactly $\operatorname{mult}_{V^H}(v)$ elements of $\Phi^{-1}(v)$ are fixed by $H$. So, up to isomorphism, the $G_v$-set $\Phi^{-1}(v)$ does not depend on $T_1$, on $a$ or on the isomorphism $V^{T_a} \to \mathrm{Park}_c(k)$.
+
+Status: proved. Lean: `StrongParking.collision_printed`, with `StrongParking.ConstructedMaps.constructed_deform` and `StrongParking.ConstructedMaps.constructed_marks` (file `Remarks/ConstructedMaps.lean`).
+
+Differences and notes:
+
+- The paper proves this theorem as Corollary 8.9, and it prints the same words there. The Lean theorems are the same. The formal text and the notes are in the entry on that corollary.
+- The text before the theorem, on the maps `Φ`, is in the entry on the proof of Theorem 8.8.
 
 ## Example 2.1
 
@@ -1967,6 +1981,9 @@ theorem constructed_marks (hW : IsFinIrr W) (hh : 1 ≤ h) (hD : IsDuality W h) 
 ```
 
 - Reader: `constructed_marks` WEAKER, because the last sentence of the corollary is not in it. The last clause of `collision_printed` has this sentence, and by `constructed_deform` it holds for two constructed maps.
+- The introduction prints this corollary as Theorem 1.7.
+- The end of Section 2 uses the corollary for the stabilizer `H` of a fixed point on a line. This case has no theorem of its own here.
+
 
 ## Remark 8.10
 
@@ -2876,7 +2893,8 @@ Differences and notes:
 
 - One Lean theorem for each of the four parts.
 - `Sieve.IsCat` is the equation of `Cat^(k)(q)` without denominators.
-- Second proof: `ShortProofs.S11_1.csp_one_short`, `ShortProofs.S11_1.csp_two_short`, `ShortProofs.S11_1.csp_three_short`, `ShortProofs.S11_1.csp_four_short` in `ShortProofs/S11_1.lean`, with the same statements. They follow the printed proof, except that the points in the fixed space are counted on the whole space, with the added equations `s_i = 0`.
+- The paper prints two proofs of (3) and (4). The first one uses Proposition 11.7; its Lean theorems are `counts_all` (file `Remarks/CountsForAllRoots.lean`) and `counts_again` (file `Remarks/HilbertSeriesCounts.lean`), in the entry on Section 11.4 in the last part of this file. The next proof uses Bézout's theorem; its Lean theorems are `csp_three_short` and `csp_four_short`, and `csp_three` and `csp_four` also count in this way.
+- Second proof: `ShortProofs.S11_1.csp_one_short`, `ShortProofs.S11_1.csp_two_short`, `ShortProofs.S11_1.csp_three_short`, `ShortProofs.S11_1.csp_four_short` in `ShortProofs/S11_1.lean`, with the same statements. They follow the printed proof, for (3) and (4) the one with Bézout's theorem, except that the points in the fixed space are counted on the whole space, with the added equations `s_i = 0`.
 
 ## Proposition 11.2
 
@@ -3029,7 +3047,7 @@ Printed text:
 >
 > $$\mathcal P_K(q) \coloneqq \frac1{|K|} \sum_{w \in K} \frac{\det(1 - q^{kh+1}w)}{\det(1 - qw)} ;$$
 >
-> if $c$ has a regular eigenvector of eigenvalue $\omega^{-k}$, this follows from Theorem 3.1(3) by the argument of [Armstrong, Reiner and Rhoades 2015, Section 3.2] and [Rhoades 2014, Theorem 3.7]. The general case reduces to this one, because the value does not depend on the choice of the primitive root of unity. We show this now. Let $\theta_1, \ldots, \theta_n$ be the coordinates of a system of degree $kh+1$. The summand of $w$ is the graded trace of $w^{-1}$ on $\mathbb C[V]/(\theta_1, \ldots, \theta_n)$, and this space has finite dimension, so $\mathcal P_K$ is a polynomial. For $u$ prime to $|W|$ the map $w \mapsto w^u$ is a bijection of $K$. Hence the coefficients of $\mathcal P_K$ are rational, and the integer $\mathcal P_K(\omega^j)$ is the same for every primitive $\omega$. For $K = W$ we have $\mathcal P_W(q) = \mathrm{Cat}^{(k)}(q)$ by a formula of Solomon [Solomon 1963, (5)], and this gives a second proof of Theorem 11.1(3).
+> if $c$ has a regular eigenvector of eigenvalue $\omega^{-k}$, this follows from Theorem 3.1(3) by the argument of [Armstrong, Reiner and Rhoades 2015, Section 3.2] and [Rhoades 2014, Theorem 3.7]. The general case reduces to this one, because the value does not depend on the choice of the primitive root of unity. We show this now. Let $\theta_1, \ldots, \theta_n$ be the coordinates of a system of degree $kh+1$. The summand of $w$ is the graded trace of $w^{-1}$ on $\mathbb C[V]/(\theta_1, \ldots, \theta_n)$, and this space has finite dimension, so $\mathcal P_K$ is a polynomial. For $u$ prime to $|W|$ the map $w \mapsto w^u$ is a bijection of $K$. Hence the coefficients of $\mathcal P_K$ are rational, and the integer $\mathcal P_K(\omega^j)$ is the same for every primitive $\omega$. For $K = W$ we have $\mathcal P_W(q) = \mathrm{Cat}^{(k)}(q)$ by a formula of Solomon [Solomon 1963, (5)], and this gives another proof of Theorem 11.1(3).
 
 Status: proved relative to a cited hypothesis. Lean: `StrongParking.Remark115.remark_11_5`, `StrongParking.Remark115.remark_11_5_finite`, `StrongParking.Remark115.remark_11_5_solomon` (files `Remarks/S11_5.lean` and `Remarks/S11_5b.lean`). Assumption: Solomon 1963 (Nagoya Math. J. 22), formula (5), is the named hypothesis SolomonFormula of remark_11_5_solomon only (the case K = W).
 
@@ -3126,7 +3144,7 @@ Differences and notes:
 - Reader: `deformations` SAME: one list of monomials for all Q, and the same count.
 - The weights `b_i` are `d i`, the `F_i` are `T i`, `λ` is `ω`, and `wt d m` is the weight of the monomial with the exponents `m`. The list `u` does not depend on `Q`.
 - The hypothesis on the number of the zeros is written without a quotient: `|{Q = 0}| · ∏ d_i = ∏ D_i`. An infinite set counts as 0 in Lean, and this is excluded because the right side is not 0.
-- The text after the proposition has its own entry in the last part of this file.
+- The first proof of Theorem 11.1 (3) and (4) uses this proposition. It has its own entries (Section 11.4) in the last part of this file.
 - Reader: `deformations_all` STRONGER. It adds that `N ∏ b_i = ∏ D_i` and that the scaling by `λ` preserves the set of the common zeros; the paper has both in the proof.
 
 ## Remark 11.8 (Narayana and Kirkman numbers)
@@ -3598,7 +3616,7 @@ Printed text of Section B.7, on the four systems:
 >
 > **(4)** $G_{27}$, $h = 30$, generated by the reflections that fix $f_1 = 10x^3y^3 + 9(x^5+y^5)z - 45x^2y^2z^2 - 135xyz^4 + 27z^6$. We define $f_2$, $f_3$, $\xi_1$, $\xi_2$ in the same way as for $G_{24}$. The system is $T = f_1\xi_1 + \bigl(f_2 - \frac1{15}f_1^2\bigr)\xi_2 + (f_3 + f_1^5)\operatorname{id}$. At a nonzero fixed point on the line of $(0,0,1)$ the differential has the eigenvalue $1$ on the plane $z = 0$.
 >
-> The eigenvalue in each item, and the equivariance for the first two groups, follow by substitution. The computation shows that $0$ is the only zero. For this let $D = h+1$ be the degree of $T$. If the products of $T_1$, $T_2$, $T_3$ with the monomials of degree $2D-2$ span all forms of degree $3D-2$, then $T$ has no nonzero zero. In the computation the matrix of these products has full rank, that is, its rank is the number of monomials of degree $3D-2$. It has this rank already modulo a prime ideal that contains $107$, in the ring of integers of the field of coefficients, so also in characteristic $0$. The last column of the table gives the number $\lambda$ with $T(v) = \lambda v$ at the stated vector $v$. \begin{center} \small \begin{tabular}{@{}lrrrr@{}} \toprule $W$ & $D$ & $3D-2$ & rank & $\lambda$ \\ \midrule $G_{25}$ & $13$ & $37$ & $741$ & $12$ \\ $G_{26}$ & $19$ & $55$ & $1596$ & $-763$ \\ $G_{24}$ & $15$ & $43$ & $990$ & $361 + 180\alpha$ \\ $G_{27}$ & $31$ & $91$ & $4278$ & $3907685673$ \\ \bottomrule \end{tabular} \end{center}
+> The eigenvalue in each item, and the equivariance for the first two groups, follow by substitution. The computation shows that $0$ is the only zero. For this let $D = h+1$ be the degree of $T$. If the products of $T_1$, $T_2$, $T_3$ with the monomials of degree $2D-2$ span all forms of degree $3D-2$, then $T$ has no nonzero zero. In the computation we first multiply $T$ by $36$ for $G_{24}$ and by $3$ for $G_{27}$. These numbers are common denominators of the coefficients, and the multiplication does not change the zeros of $T$. The matrix of the products then has full rank, that is, its rank is the number of monomials of degree $3D-2$. It has this rank already modulo a prime ideal that contains $107$, in the ring of integers of the field of coefficients, so also in characteristic $0$. The last column of the table gives the number $\lambda$ with $T(v) = \lambda v$ at the stated vector $v$, for $T$ as printed above, before this multiplication. \begin{center} \small \begin{tabular}{@{}lrrrr@{}} \toprule $W$ & $D$ & $3D-2$ & rank & $\lambda$ \\ \midrule $G_{25}$ & $13$ & $37$ & $741$ & $12$ \\ $G_{26}$ & $19$ & $55$ & $1596$ & $-763$ \\ $G_{24}$ & $15$ & $43$ & $990$ & $361 + 180\alpha$ \\ $G_{27}$ & $31$ & $91$ & $4278$ & $3907685673$ \\ \bottomrule \end{tabular} \end{center}
 
 Status: proved relative to a cited hypothesis. Lean: `StrongParking.Remark127.remark_12_7_table`, `StrongParking.Remark127.remark_12_7_converse`, `StrongParking.Remark127.remark_12_7_systems`, `StrongParking.Remark127.rank_three_of_table`, `StrongParking.Remark127.remark_12_7_higher`, `StrongParking.Remark127.remark_12_7_printed_maps`, `StrongParking.Remark127.remark_12_7_covariants`, `StrongParking.Remark127.duality_Gmp3`, `StrongParking.Remark127.Gmp3_not_duality`, `StrongParking.Remark127.remark_12_7_determinants` (files `Remarks/S12_7.lean`, `S12_7b.lean`, `S12_7_Table.lean`, `S12_7_Converse.lean` and `S12_7_Determinants.lean`). Assumption: The list of the irreducible reflection groups of rank 3 with the degrees of G_24 to G_27 is the named hypothesis ShephardTodd1954_table_VII_rank_three: Shephard and Todd, Canad. J. Math. 6 (1954), Sections 2 and 3 and Table VII.
 
@@ -4164,7 +4182,7 @@ Each entry has the printed passage, the Lean statements, the verdict of the read
 
 Printed text:
 
-> [...] The correspondence exists exactly when all fixed points are simple; [...]
+> [...] We prove, without the classification, that a map has this match exactly when each fixed point has multiplicity one, which Rhoades proved generic.
 >
 > if there is a bijection $V^T \to \mathrm{Park}_c(k)$, then $T$ has $(kh+1)^n$ fixed points, so $T$ is reduced; the converse is Theorem 1.1(2).
 
@@ -4191,7 +4209,7 @@ theorem one_system_duality {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d ds : Fin
 
 Differences and notes:
 
-- The sentence on a generic map is Theorem 1.2(1). The passages that are left out are in the entries on Theorem 1.2 and Example 2.1.
+- That a generic map has this property is Theorem 1.2(1). That Rhoades proved it is a credit, and that the proof does not use the classification is a remark on the proof; no Lean theorem states these two. The passages that are left out are in the entries on Theorem 1.2 and Example 2.1.
 - Reader: `one_system` SAME. `one_system_duality` STRONGER: all complex W with (D), all such c and all primitive omega. The number of the fixed points is only in one_system.
 - `one_system` has the four conditions for one system of a real group: there is a bijection, all multiplicities are 1, the system is reduced, there are `(kh+1)^n` fixed points. The bijection of the theorem commutes with `W` and with the rotation.
 
@@ -4259,11 +4277,53 @@ Differences and notes:
 - The other three theorems have parts of the sentence.
 - `ExampleS4.example_rank_three` (the example with 77 fixed points) has its statement in the entry of Example 2.1.
 
-## Text after Theorem 1.2: which parking functions lie over a point
+## Section 1.3: a group with (D) is generated by n reflections
 
 Printed text:
 
-> Let $v$ be a fixed point of a system $T$, and let $G_v$ be its stabilizer in $W \times C_{kh}$. For a subgroup $H$ of $G_v$ take the multiplicity of $v$ as a fixed point of the restriction of $T$ to $V^H$. These numbers determine, up to isomorphism, the set of parking functions over $v$ with the action of $G_v$, for the maps that we construct in the proof of (2) (Corollary 8.9). For $v \ne 0$ they do not determine which parking functions these are: another choice in our construction gives a different set over the same point, as the text after that corollary shows.
+> Bessis calls the groups with (D) *duality groups*. An irreducible reflection group of rank $n$ is *well-generated* if it is generated by $n$ reflections. Every duality group is well-generated, and the proof of Lemma A.2 shows this without the classification.
+
+Status: proved. Lean: `StrongParking.GapGenerated.n_reflections` (file `Remarks/GeneratedByNReflections.lean`).
+
+Formal text:
+
+```lean
+variable {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)}
+theorem n_reflections (hW : IsCRG W) {h : ℕ} (hD : IsDuality W h) :
+    ∃ t : Fin n → W, (∀ i, IsRefl (t i)) ∧ Subgroup.closure (Set.range t) = ⊤
+```
+
+Differences and notes:
+
+- Reader: SAME, for the statement that a group with (D) is generated by `n` reflections. The first two sentences of the print are definitions.
+- The next sentence of the print, the converse, is a citation and is not stated.
+
+## Text after Theorem 1.5: the two rotations
+
+Printed text:
+
+> The second rotation on $\mathrm{NC}^{(k)}$ is the first rotation on the tuples of $\mathrm{NC}^{(k+1)}$ with $v_0 = 1$.
+
+Status: proved. Lean: `StrongParking.TextPassages.chains_one` (file `Remarks/TextPassages.lean`).
+
+Formal text:
+
+```lean
+theorem chains_one {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : W) (k : ℕ) :
+    (∀ v : Fin (k + 1) → W, v ∈ Sieve.NC c k ↔ (Fin.cons 1 v : Fin (k + 2) → W) ∈ Sieve.NC c (k + 1)) ∧
+    Set.BijOn (fun v : Fin (k + 1) → W => (Fin.cons 1 v : Fin (k + 2) → W)) (Sieve.NC c k) {u | u ∈ Sieve.NC c (k + 1) ∧ u 0 = 1} ∧
+    ∀ v : Fin (k + 1) → W, Sieve.rotG c (Fin.cons 1 v : Fin (k + 2) → W) = Fin.cons 1 (Sieve.rotH c v)
+```
+
+Differences and notes:
+
+- Reader: `chains_one` STRONGER: any subgroup W and any c in W.
+
+## Text after Theorem 1.7: which parking functions lie over a point
+
+Printed text:
+
+> For $H = 1$ this is the statement on the multiplicities in Theorem 1.2(2). The theorem determines the set over $v$ up to isomorphism. For $v \ne 0$ it does not determine which parking functions these are: another choice of the isomorphism gives a different set over the same point, as the text after Corollary 8.9 shows.
 
 Status: proved. Lean: `StrongParking.TextWhichParking.not_determined` (file `Remarks/TextWhichParking.lean`).
 
@@ -4291,30 +4351,10 @@ Differences and notes:
 
 - Reader: `not_determined` SAME, for the sentence read as "in general they do not determine". It is not true for each v: v = 0 is a fixed point of multiplicity 1, W fixes the one parking function over it, and this one has v_0 = c and all other v_i = 1. The theorem has the claim for each v other than 0. It uses the set of the tuples whose lengths have the sum l(c); the paper has the sum n, and l(c) = n by Theorem 3.1.
 - `IsMap c m T Φ` is: `Φ` sends the parking functions onto the fixed points, commutes with both actions, and has as many parking functions over a point as its multiplicity. For each such `Φ` the map `Φ ∘ rot` has the same properties, the sets over a point have the same numbers of fixed elements for all subsets of `W × ℤ`, and the two sets have no common element if `v ≠ 0`.
-- The sentence before it is Corollary 8.9. The next sentence of the print, on the four parking functions over a multiple fixed point, is in the entry on Example 2.1.
+- The reader made the comparison with an earlier wording of the same sentence: "They do not determine which parking functions these are."
+- The first two printed sentences are parts of Theorem 1.2(2) and of Theorem 1.7. The next sentence of the print, on the four parking functions over a multiple fixed point, is in the entry on Example 2.1.
 
-## Section 1.2: a group with (D) is generated by n reflections
-
-Printed text:
-
-> A group with (D) is generated by $n$ reflections (see the proof of Lemma A.2)
-
-Status: proved. Lean: `StrongParking.GapGenerated.n_reflections` (file `Remarks/GeneratedByNReflections.lean`).
-
-Formal text:
-
-```lean
-variable {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)}
-theorem n_reflections (hW : IsCRG W) {h : ℕ} (hD : IsDuality W h) :
-    ∃ t : Fin n → W, (∀ i, IsRefl (t i)) ∧ Subgroup.closure (Set.range t) = ⊤
-```
-
-Differences and notes:
-
-- Reader: SAME.
-- The second half of the printed sentence, the converse, is a citation and is not stated.
-
-## Section 1.6: the vector of an end node
+## Section 1.7: the vector of an end node
 
 Printed text:
 
@@ -4417,27 +4457,6 @@ Differences and notes:
 - Reader: `scalars_exist` SAME. `scalars_linear` SAME. `end_node_exists` SAME. The clause "the diagram is a tree" is not in it; it is `diagram_tree`, in the entry on Section B.2. `record_exists` DIFFERENT: it has no printed counterpart. It says that the data that other theorems on the end node assume exist for each W. `end_node_every` WEAKER. Missing: any end node; it gives the two linear forms for some end node. TextEndNode.scalars_linear has any end node. `end_node_fixed` STRONGER: no group is needed, and the degree is any N >= 2.
 - The vector `v` has the length 1, as in Appendix B; the print has any `v` other than 0. `T` need not be homogeneous.
 - `NCL.Dat` is a record of data of `W` (basic invariants, a Coxeter element, a regular eigenvector) that some library theorems assume. `record_exists` says that it exists for each `W`, so these theorems have no hidden hypothesis.
-
-## Text after Theorem 1.5: the two rotations
-
-Printed text:
-
-> The second rotation on $\mathrm{NC}^{(k)}$ is the first rotation on the tuples of $\mathrm{NC}^{(k+1)}$ with $v_0 = 1$.
-
-Status: proved. Lean: `StrongParking.TextPassages.chains_one` (file `Remarks/TextPassages.lean`).
-
-Formal text:
-
-```lean
-theorem chains_one {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : W) (k : ℕ) :
-    (∀ v : Fin (k + 1) → W, v ∈ Sieve.NC c k ↔ (Fin.cons 1 v : Fin (k + 2) → W) ∈ Sieve.NC c (k + 1)) ∧
-    Set.BijOn (fun v : Fin (k + 1) → W => (Fin.cons 1 v : Fin (k + 2) → W)) (Sieve.NC c k) {u | u ∈ Sieve.NC c (k + 1) ∧ u 0 = 1} ∧
-    ∀ v : Fin (k + 1) → W, Sieve.rotG c (Fin.cons 1 v : Fin (k + 2) → W) = Fin.cons 1 (Sieve.rotH c v)
-```
-
-Differences and notes:
-
-- Reader: `chains_one` STRONGER: any subgroup W and any c in W.
 
 ## Text after Example 2.1: the second system
 
@@ -5016,11 +5035,11 @@ Differences and notes:
 - Reader: SAME: the inclusion of the sets of fixed points, and the entry 1 at each `l`-th root of unity that is not a `k`-th root of unity.
 - The number `l` is `m + 1`. The pencil and the covering data that define the label are hypotheses, as in the definition of the label. `deck` is the group of the deck transformations in Mathlib.
 
-## Text after Lemma 7.2
+## Text before Lemma 7.2
 
 Printed text:
 
-> For real $W$ this lemma needs no bundle. The eigenvalues of a real matrix of finite order are $1$, $-1$ and pairs $\{\lambda, \overline\lambda\}$. So $\alpha(w) = \frac12\operatorname{rk}(1-w)$ for such a matrix $w$, and both sides are $n/2$.
+> For real $W$ the next lemma needs no bundle. The eigenvalues of a real matrix of finite order are $1$, $-1$ and pairs $\{\lambda, \overline\lambda\}$. So $\alpha(w) = \frac12\operatorname{rk}(1-w)$ for such a matrix $w$, and both sides of the equation are $n/2$.
 
 Status: proved. Lean: `StrongParking.TextClaims.alpha_real`, `StrongParking.TextClaims.angles_real` (file `Remarks/TextAngles.lean`).
 
@@ -5356,33 +5375,11 @@ Differences and notes:
 - Reader: `not_faithful` STRONGER: an example, W = I_2(4), with all hypotheses of Section 11, for every k; the paper says only "need not be faithful".
 - The example is the dihedral group of order 8 with `h = 4`: `g^{2k}` and `ĝ^{2(k+1)}` are the identity, and the groups have the orders `4k` and `4(k+1)`.
 
-## Section 11.6: the group of a flat
+## Section 11.4, the first proof of Theorem 11.1 (3) and (4): the Hilbert series
 
 Printed text:
 
-> The group $\Gamma_X := \{w \in W : wX = X\}/W_X$ acts faithfully on $X$.
-
-Status: proved. Lean: `StrongParking.TextFlats.gamma_faithful` (file `Remarks/TextFlats.lean`).
-
-Formal text:
-
-```lean
-variable {n : ℕ} (W : Subgroup (GL (Fin n) ℂ))
-theorem gamma_faithful (X : Submodule ℂ (Fin n → ℂ)) :
-    (∀ (w : setStab W X) (x : X), ((gamRep W X (QuotientGroup.mk w) x : X) : Fin n → ℂ) = mat w.1 *ᵥ x.1) ∧
-    (∀ ν : Gam W X, (∀ x : X, gamRep W X ν x = x) → ν = 1) ∧ Function.Injective (gamRep W X)
-```
-
-Differences and notes:
-
-- Reader: `gamma_faithful` STRONGER: every subgroup W and every subspace X, not only a flat.
-- `Gam W X` is `Γ_X`, and `gamRep W X` is its action on `X`.
-
-## Text after Proposition 11.7: the Hilbert series
-
-Printed text:
-
-> By Proposition 11.2 these zeros correspond to the tuples, and $\sum_j q^{e_j}$ is the Hilbert series $\mathrm{Cat}^{(k)}(q)$ in the proof of (2).
+> By the proof of (2) the sum $\sum_jq^{e_j}$ is the Hilbert series $\mathrm{Cat}^{(k)}(q)$.
 
 Status: proved. Lean: `StrongParking.GapHilbert.hilbert` (file `Remarks/HilbertSeriesCounts.lean`).
 
@@ -5403,11 +5400,11 @@ Differences and notes:
 - Reader: STRONGER. It holds for all weighted homogeneous `F_i` with the only common zero 0; the printed case is `D_i = kh + d_i`.
 - The formula is written as a product: `(∑ q^(e_j)) ∏ (1 - q^(d_i)) = ∏ (1 - q^(D_i))`.
 
-## Text after Proposition 11.7: the counts of Theorem 11.1 (3) and (4) again
+## Section 11.4, the first proof of Theorem 11.1 (3) and (4): the counts from Proposition 11.7
 
 Printed text:
 
-> This gives Theorem 11.1(3) and (4) again. [...] We take for $F_i$ the coordinates of $A_{k+1}$. For $Q_i$ we take the coordinates of $A[t^{k+1}-t]$ or of $A[t^{k+1}-1]$, with the $N_k$ simple zeros of Section 11.2. By Proposition 11.2 these zeros correspond to the tuples, and $\sum_j q^{e_j}$ is the Hilbert series $\mathrm{Cat}^{(k)}(q)$ in the proof of (2).
+> (3) and (4). Take $\lambda = \omega^j$ in (3) and $\lambda = \eta^j$ in (4). It generates the same group as $\omega_0^j$ or $\eta_0^j$, respectively. So by Proposition 11.2 the tuples in question correspond to the zeros $s$ of $A[t^{k+1}-t]$ or of $A[t^{k+1}-1]$ with $\lambda * s = s$. We apply Proposition 11.7, which we prove below from Lemma 5.5 alone, with these fields as $(Q_1, \ldots, Q_n)$. They have the $N_k$ simple zeros of Section 11.2. The weights of the monomials of $Q_i$ are $kh+d_i$ and, respectively, $d_i$ or $d_i-h$, and $\lambda$ has the same power for both weights, because $\lambda^{kh} = 1$ or $\lambda^{(k+1)h} = 1$. So by that proposition the number of these zeros is $\sum_j\lambda^{e_j}$, where the exponents are the weights of certain monomials. By the proof of (2) the sum $\sum_jq^{e_j}$ is the Hilbert series $\mathrm{Cat}^{(k)}(q)$. In (3) the factors of (11.1) with $\lambda^{d_i} \ne 1$ have the value $1$ at $q = \lambda$, because $\lambda^{kh} = 1$, and the others have the value $(kh+d_i)/d_i$. This gives the product.
 
 Status: proved. Lean: `StrongParking.GapSieve.counts_all` (file `Remarks/CountsForAllRoots.lean`), with the step `StrongParking.GapHilbert.counts_again` (file `Remarks/HilbertSeriesCounts.lean`).
 
@@ -5445,7 +5442,31 @@ Differences and notes:
 
 - Reader: `counts_all` SAME, for Theorem 11.1 (3) and (4): every primitive root of unity, every integer `j`, every `c` of the theorem, and the product formula. The polynomial `P` is `Cat^(k)`; that it exists is Theorem 11.1 (2).
 - `counts_again` alone is WEAKER: it has both counts for one primitive root of unity and for the elements `c` with the eigenvalue `e^(-2πi/h)` that belong to it, from Proposition 11.7. `counts_all` takes its other cases from this one, with an automorphism of the complex numbers and Remark 8.5. It does not use `csp_three` and `csp_four`, the theorems for Theorem 11.1.
-- The reason in the last words, that the sum is the Hilbert series, is in the entry before this one.
+- The proof in Lean has the printed steps for one root of unity: the bijection of Proposition 11.2, Proposition 11.7 for the two fields, and the Hilbert series. For another root the print uses that `λ` generates the same group as the power of the first root; Lean uses an automorphism of the complex numbers there.
+- That the sum is the Hilbert series is in the entry before this one.
+- The proof with Bézout's theorem, which the paper prints after this one, is in the entry on Theorem 11.1.
+
+## Section 11.6: the group of a flat
+
+Printed text:
+
+> The group $\Gamma_X := \{w \in W : wX = X\}/W_X$ acts faithfully on $X$.
+
+Status: proved. Lean: `StrongParking.TextFlats.gamma_faithful` (file `Remarks/TextFlats.lean`).
+
+Formal text:
+
+```lean
+variable {n : ℕ} (W : Subgroup (GL (Fin n) ℂ))
+theorem gamma_faithful (X : Submodule ℂ (Fin n → ℂ)) :
+    (∀ (w : setStab W X) (x : X), ((gamRep W X (QuotientGroup.mk w) x : X) : Fin n → ℂ) = mat w.1 *ᵥ x.1) ∧
+    (∀ ν : Gam W X, (∀ x : X, gamRep W X ν x = x) → ν = 1) ∧ Function.Injective (gamRep W X)
+```
+
+Differences and notes:
+
+- Reader: `gamma_faithful` STRONGER: every subgroup W and every subspace X, not only a flat.
+- `Gam W X` is `Γ_X`, and `gamRep W X` is its action on `X`.
 
 ## Section 13.1: the mirrors and the reduced factorizations
 
@@ -6362,7 +6383,7 @@ theorem without_end (hW : NCCount.IsFinIrrRefl W) (h : NCL.Sys W α s) {a : Fin 
 Differences and notes:
 
 - Reader: `perp_irreducible` SAME. `ups_exists` STRONGER: one linear form for the equivariant maps of all degrees. `product_rules` SAME. `end_node_exists` SAME for the end node and the vector `v`. `diagram_tree` WEAKER for this section: the tree is there; the end node is in `end_node_exists`; that the diagram without the end node is connected is in `without_end`. `scalars_exist` SAME. `without_end` STRONGER: any node with exactly one neighbour, in every rank. That an end node exists for n >= 3 is TextEndNode.end_node_exists.
-- `end_node_exists` and `scalars_exist` have their statements in the entry on Section 1.6. `diagram_tree` has its statement in the entry on Section B.2.
+- `end_node_exists` and `scalars_exist` have their statements in the entry on Section 1.7. `diagram_tree` has its statement in the entry on Section B.2.
 - The diagram without the end node is the graph on the other nodes with the same edges.
 
 ## Section B.4: harmonic invariants and invariants of degree three

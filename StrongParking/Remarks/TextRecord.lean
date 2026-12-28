@@ -16,8 +16,8 @@ record_exists. Let Phi be the set of the unit normal vectors of the mirrors of W
 end_node_every. For n >= 2 an irreducible group is not trivial, because a line is stable under the trivial group. So W has a simple system, and TextEndNode gives the end node, v and the two linear forms.
 
 === PRINTED TEXT
-(a) Section 1.4: "Let $v \ne 0$ be a real vector that is orthogonal to all simple roots except the one of an end node of the Coxeter diagram. For every equivariant map $T$ the vector $T(v)$ is a multiple $\lambda v$ of $v$, and $dT(v)$ is a scalar $\mu$ on the orthogonal complement of $v$."
-(b) Section 1.4: "The numbers $\lambda$ and $\mu$ depend linearly on $T$."
+(a) Section 1.7: "Let $v \ne 0$ be a real vector that is orthogonal to all simple roots except the one of an end node of the Coxeter diagram. For every equivariant map $T$ the vector $T(v)$ is a multiple $\lambda v$ of $v$, and $dT(v)$ is a scalar $\mu$ on the orthogonal complement of $v$."
+(b) Section 1.7: "The numbers $\lambda$ and $\mu$ depend linearly on $T$."
 
 === STATEMENTS
 * record_exists : W is a finite irreducible real reflection group, not trivial. (1) W has a simple system. (2) W has a Coxeter element. (3) For each Coxeter element c there is a data record D (NCL.Dat) of the matrix group of W with the Coxeter element c and h = orderOf c. So the theorems on the end node that take the record as a hypothesis hold for each W.
@@ -349,7 +349,7 @@ theorem record_exists (hW : NCCount.IsFinIrrRefl W) (h1W : W ≠ ⊥) [Fintype W
   obtain ⟨c, hc, -⟩ := TextEndNode.sys_cox hs
   exact ⟨⟨α, s, hs⟩, ⟨c, hc⟩, fun c hc => PARKRANGE.get_dat hW hc⟩
 
-/-! ## Section 1.4: the vector of an end node, for each group of rank at least three -/
+/-! ## Section 1.7: the vector of an end node, for each group of rank at least three -/
 theorem end_node_every (hW : NCCount.IsFinIrrRefl W) (hn : 3 ≤ n) :
     ∃ α s a t v, TextEndNode.EndNode W α s a t v ∧ ∃ L M : (Fin n → MvPolynomial (Fin n) ℂ) →ₗ[ℂ] ℂ, ∀ T, TextEndNode.Equivar W T →
       TextEndNode.Scalars (TextEndNode.cv v) T (L T) (M T) := by

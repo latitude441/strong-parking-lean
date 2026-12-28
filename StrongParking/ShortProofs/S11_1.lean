@@ -7,7 +7,7 @@ import StrongParking.Statements
 /-!
 # Theorem 11.1
 
-This file proves Theorem 11.1 by the proof that the paper prints, except for the steps named under THE LEAN PROOF. The statement is the one of `Statements.lean`. The file does not use the other proof of
+This file proves Theorem 11.1 by the proof that the paper prints, except for the steps named under THE LEAN PROOF. The paper prints two proofs of (3) and (4); here is the one with the theorem of Bezout, and the first one, with Proposition 11.7, is `GapSieve.counts_all` in `Remarks/CountsForAllRoots.lean`. The statement is the one of `Statements.lean`. The file does not use the other proof of
 Theorem 11.1 in the library; it uses library theorems for other statements.
 
 === NOTATION

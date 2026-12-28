@@ -8,7 +8,7 @@ import Mathlib
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: this file states Theorems 1.1, 1.2, 1.3, 1.4 and 1.5 of "The Strong Parking Conjecture for reflection groups" as propositions. It does not prove them. Theorem 1.6 is not in this file: `StrongParking.proposition_triv` in `Statements.lean` states and proves it.
+Printed: this file states Theorems 1.1, 1.2, 1.3, 1.4 and 1.5 of "The Strong Parking Conjecture for reflection groups" as propositions. It does not prove them. Theorem 1.6 is not in this file: `StrongParking.proposition_triv` in `Statements.lean` states and proves it. Theorem 1.7 is not in this file: it is Corollary 8.9, `StrongParking.collision_printed` in `Statements.lean`.
 
 The file defines the objects of the theorems from the library Mathlib only: the parking functions as pairs of a coset and a tuple, the rotation, the action of W, the fixed points of a polynomial map, reduced maps, the multiplicity, real and complex reflection groups, Coxeter elements, degrees and codegrees, systems, and the bijections. The number k of the paper is m + 1 with a natural number m.
 

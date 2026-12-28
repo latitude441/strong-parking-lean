@@ -17,8 +17,8 @@ scalars_exist. The reflections of the other nodes fix v and generate a group P. 
 scalars_linear. Let u be the simple root of the neighbour of a, so (v,u) = 0 and (u,u) = 1. As (v,v) = 1, lambda = (v, T(v)) and mu = (u, dT(v)u). Both are linear in T.
 
 === PRINTED TEXT
-(a) Section 1.4: "Let $v \ne 0$ be a real vector that is orthogonal to all simple roots except the one of an end node of the Coxeter diagram. For every equivariant map $T$ the vector $T(v)$ is a multiple $\lambda v$ of $v$, and $dT(v)$ is a scalar $\mu$ on the orthogonal complement of $v$."
-(b) Section 1.4: "The numbers $\lambda$ and $\mu$ depend linearly on $T$."
+(a) Section 1.7: "Let $v \ne 0$ be a real vector that is orthogonal to all simple roots except the one of an end node of the Coxeter diagram. For every equivariant map $T$ the vector $T(v)$ is a multiple $\lambda v$ of $v$, and $dT(v)$ is a scalar $\mu$ on the orthogonal complement of $v$."
+(b) Section 1.7: "The numbers $\lambda$ and $\mu$ depend linearly on $T$."
 (c) Section B.4: "The Coxeter diagram is a tree with $n \ge 3$ nodes, so it has an end node, that is, a node with only one neighbour. We fix an end node and a vector $v \in V_\R$ with $(v,v) = 1$ that is orthogonal to the simple roots of the other nodes. These simple roots are a basis of the orthogonal complement $v^\perp \subset V$."
 (d) Section B.4: "Let $T \colon V \to V$ be homogeneous and equivariant, of any degree. Then $T(v)$ is fixed by $P$, so $T(v) = \lambda v$. The endomorphism $dT(v)$ commutes with $P$, and $v^\perp$ is irreducible and not trivial. So $dT(v)$ maps $v^\perp$ to itself, and it is a scalar $\mu$ there by Schur's lemma."
 
@@ -28,7 +28,7 @@ scalars_linear. Let u be the simple root of the neighbour of a, so (v,u) = 0 and
 * scalars_linear : (b). There are two linear forms L and M on the space of the polynomial maps such that, for each equivariant T, L(T) and M(T) are such numbers, and they are the only ones.
 * end_node_exists : (c). For n >= 3 and each simple system there are an end node a and such a vector v.
 
-Differences. (1) T need not be homogeneous. (2) v has the length 1, as in Appendix B; the text of Section 1.4 has any v not 0. (3) No data record is assumed: the proofs take it from PARKRANGE.get_dat.
+Differences. (1) T need not be homogeneous. (2) v has the length 1, as in Appendix B; the text of Section 1.7 has any v not 0. (3) No data record is assumed: the proofs take it from PARKRANGE.get_dat.
 Fidelity. The reader saw the Lean statements without their comments and without the paper; the words SAME, STRONGER and WEAKER are the result of a comparison of that reading with the printed sentence.
 * scalars_exist : SAME.
 * scalars_linear : SAME.

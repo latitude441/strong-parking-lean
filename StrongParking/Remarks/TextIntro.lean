@@ -19,9 +19,9 @@ smallest_failure. By the theorem on the range (strong_range), for k = 1 the stro
 end_node_fixed. Let N >= 2 be the degree. As T has the only zero 0, lambda is not 0. Choose a with a^(N-1) = 1/lambda. Then T(av) = a^N lambda v = av, and dT(av) = a^(N-1) dT(v) is 1 on the orthogonal space of v. This space is not 0, because n >= 2.
 
 === PRINTED TEXT
-(a) Abstract: "The correspondence exists exactly when all fixed points are simple."
+(a) Abstract: "We prove, without the classification, that a map has this match exactly when each fixed point has multiplicity one, which Rhoades proved generic."
 (b) After Theorem 1.2: "if there is a bijection $V^T \to \Park_c(k)$, then $T$ has $(kh+1)^n$ fixed points, so $T$ is reduced; the converse is Theorem 1.1(2). For $k = 1$ the group of smallest rank and order for which it fails is $W = S_4$."
-(c) Section 1.4: "If $T$ is a system of degree $kh+1$ with $\mu = \lambda$, then a multiple of $v$ is a fixed point of $T$ at which $1$ is an eigenvalue of the differential."
+(c) Section 1.7: "If $T$ is a system of degree $kh+1$ with $\mu = \lambda$, then a multiple of $v$ is a fixed point of $T$ at which $1$ is an eigenvalue of the differential."
 
 === STATEMENTS
 * one_system : (a), (b). W is a finite irreducible real reflection group, c a Coxeter element, h its order, k = m+1, T a system of degree kh+1. An equivariant bijection V^T -> Park_c(k) (IsoR) exists if and only if each fixed point has multiplicity 1; if and only if T is reduced; if and only if V^T has exactly (kh+1)^n points.

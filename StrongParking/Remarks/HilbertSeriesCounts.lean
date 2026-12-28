@@ -7,10 +7,10 @@ import StrongParking.Remarks.FilteredDeformationsNumber
 /-!
 # Hand proof and fidelity statement
 
-Place: Section 11.7, the text after the proof of Proposition 11.7.
+Place: Section 11.4, the first proof of Theorem 11.1(3) and (4).
 
 === PRINTED TEXT
-"For the coordinates F_i of A_{k+1}, and for the coordinates Q_i of A[t^{k+1}-t] or of A[t^{k+1}-1], with the N_k simple zeros of Section 3.3, this and Proposition 11.2 give Theorem 11.1(3) and (4) again, because sum_j q^{e_j} is the Hilbert series Cat^(k)(q) in the proof of (2)."
+"(3) and (4). Take $\lambda = \omega^j$ in (3) and $\lambda = \eta^j$ in (4). It generates the same group as $\omega_0^j$ or $\eta_0^j$, respectively. So by Proposition 11.2 the tuples in question correspond to the zeros $s$ of $A[t^{k+1}-t]$ or of $A[t^{k+1}-1]$ with $\lambda * s = s$. We apply Proposition 11.7, which we prove below from Lemma 5.5 alone, with these fields as $(Q_1, \ldots, Q_n)$. They have the $N_k$ simple zeros of Section 11.2. The weights of the monomials of $Q_i$ are $kh+d_i$ and, respectively, $d_i$ or $d_i-h$, and $\lambda$ has the same power for both weights, because $\lambda^{kh} = 1$ or $\lambda^{(k+1)h} = 1$. So by that proposition the number of these zeros is $\sum_j\lambda^{e_j}$, where the exponents are the weights of certain monomials. By the proof of (2) the sum $\sum_jq^{e_j}$ is the Hilbert series $\mathrm{Cat}^{(k)}(q)$. In (3) the factors of (11.1) with $\lambda^{d_i} \ne 1$ have the value $1$ at $q = \lambda$, because $\lambda^{kh} = 1$, and the others have the value $(kh+d_i)/d_i$. This gives the product."
 
 === HAND PROOF
 The coordinate F_i of A_{k+1} is homogeneous of weight kh+d_i for the weights d_1, ..., d_n, and 0 is the only common zero. Let u_1, ..., u_N be monomials whose classes are a basis of C[s]/(F).
@@ -290,7 +290,7 @@ theorem transfer {X : Type*} {Z : Set (Fin n → ℂ)} {V : Set X} {lab : (Fin n
       exact ⟨s, ⟨hs, hl.2.1 (h1 s hs).1 hs (by rw [(h1 s hs).2, h3])⟩, rfl⟩
   rw [← h2, Set.InjOn.ncard_image (hl.2.1.mono (fun s (hs : s ∈ {s | s ∈ Z ∧ wsc d (ω ^ j) s = s}) => hs.1))]
 
-/-- **Proposition 11.7 gives the sieving counts of Theorem 11.1 (3) and (4) again.** -/
+/-- **The sieving counts of Theorem 11.1 (3) and (4) from Proposition 11.7**, a step of the first printed proof. -/
 theorem counts_again (S : Setting W f d θ ds last h) (hM : IsPencil f θ last M0 M1) {c : W} {v : Fin n → ℂ}
     (hcv : mat c *ᵥ v = (Complex.exp (2 * Real.pi * Complex.I / h))⁻¹ • v) (hv : Pm f v = en last) (k : ℕ)
     {F : Fin n → MvPolynomial (Fin n) ℂ} (hF : IsPoly F (Am last M0 M1 (k + 1))) :

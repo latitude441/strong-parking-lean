@@ -119,7 +119,7 @@ theorem StrongParking.Remarks.dihedral_ten_matrices :
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`P6R95.cx`](#def-p6r95-cx), [`PaperP.IsSys`](#def-paperp-issys), [`StrongParking.Remarks.IsoU`](#def-strongparking-remarks-isou), [`PaperP.Reduced`](#def-paperp-reduced), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.Printed.Dih`](#def-complexparking-printed-dih), [`PaperP.DualData`](#def-paperp-dualdata), [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps), [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`ComplexParking.Galois.IsEig`](#def-complexparking-galois-iseig), [`PaperP.Iso`](#def-paperp-iso).
+**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`P6R95.cx`](#def-p6r95-cx), [`PaperP.IsSys`](#def-paperp-issys), [`StrongParking.Remarks.IsoU`](#def-strongparking-remarks-isou), [`PaperP.Reduced`](#def-paperp-reduced), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.Printed.Dih`](#def-complexparking-printed-dih), [`PaperP.DualData`](#def-paperp-dualdata), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`ComplexParking.Galois.IsEig`](#def-complexparking-galois-iseig), [`PaperP.Iso`](#def-paperp-iso).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -127,6 +127,7 @@ theorem StrongParking.Remarks.dihedral_ten_matrices :
 - `IsoU c m u T` is the bijection for the system `T` and `ω = e^(2πiu/(kh))`, `k = m + 1`. The number `u` is prime to `kh`, as in Theorem 1.4.
 - "The dihedral group of order 10" is every finite irreducible real reflection group of rank 2 with 10 elements; one exists. `dihedral_ten_matrices` is the same for the matrix group of Section 13.
 - That all reduced systems have isomorphic fixed point sets is Theorem 1.3; it is not a part of `some_or_all`.
+- The print gives a reason for the example: `cg` fixes 6 parking functions, and `c` with the multiplication by `ζ^2` fixes only the point 0. The number 6 is a case of Theorem 1.3; these two sentences have no theorem of their own here.
 
 ### 2.1, example, the sentences on the point (s,s,s)
 
@@ -294,7 +295,7 @@ theorem StrongParking.example_triple {c : ↥PARKSTRONG.W4} (hc : NCCount.IsCoxe
   - `ComplexParking.IsGoodMap (P6R95.cx PARKSTRONG.W4) 5 T'` (named `hT'`)
   - `PLF1.IsDeformMap ((HXP6R95Aux.e PARKSTRONG.W4) c) 0 (ComplexParking.om 1 4) PLF1.Tex T' Φ` (named `hΦ`)
 
-**Definitions of the project:** [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`P6R95.cx`](#def-p6r95-cx), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`PLF1.Tex`](#def-plf1-tex), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`NCL.EV`](#def-ncl-ev), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`ComplexParking.IsGoodMap`](#def-complexparking-isgoodmap), [`PLF1.IsDeformMap`](#def-plf1-isdeformmap), [`HXP6R95Aux.e`](#def-hxp6r95aux-e), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.LPark`](#def-complexparking-lpark), [`PLF1.pmat`](#def-plf1-pmat), [`PLF1.S3`](#def-plf1-s3), [`ComplexParking.Ract`](#def-complexparking-ract), [`PARKSTRONG.s`](#def-parkstrong-s).
+**Definitions of the project:** [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`P6R95.cx`](#def-p6r95-cx), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`PLF1.Tex`](#def-plf1-tex), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult), [`NCL.EV`](#def-ncl-ev), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`ComplexParking.IsGoodMap`](VERIFY.md#def-complexparking-isgoodmap), [`PLF1.IsDeformMap`](VERIFY.md#def-plf1-isdeformmap), [`HXP6R95Aux.e`](#def-hxp6r95aux-e), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`PLF1.pmat`](VERIFY.md#def-plf1-pmat), [`PLF1.S3`](#def-plf1-s3), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`PARKSTRONG.s`](#def-parkstrong-s).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -587,7 +588,7 @@ theorem StrongParking.ExampleS4.example_coefficient (a s : ℂ) (hs : s ≠ 0) :
 - Conditions of the statement itself:
   - `s ≠ 0` (named `hs`)
 
-**Definitions of the project:** [`NCL.EV`](#def-ncl-ev), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`C86.cM`](#def-c86-cm), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PLF1.Tex`](#def-plf1-tex), [`ComplexParking.VT`](#def-complexparking-vt), [`P6R95.cx`](#def-p6r95-cx), [`ComplexParking.LPark`](#def-complexparking-lpark), [`HXP6R95Aux.e`](#def-hxp6r95aux-e), [`StrongParking.ExampleS4.J`](#def-strongparking-examples4-j), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`PaperP.IsSys`](#def-paperp-issys), [`PaperP.Reduced`](#def-paperp-reduced), [`StrongParking.ExampleS4.curve`](#def-strongparking-examples4-curve), [`PLF1.resT`](#def-plf1-rest), [`PLF1.B2`](#def-plf1-b2), [`PLF1.A2`](#def-plf1-a2), [`PLF1.B1`](#def-plf1-b1), [`PLF1.A1`](#def-plf1-a1), [`PLF1.S3`](#def-plf1-s3), [`ComplexParking.IsGoodMap`](#def-complexparking-isgoodmap), [`PLF1.IsDeformMap`](#def-plf1-isdeformmap), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.Ract`](#def-complexparking-ract).
+**Definitions of the project:** [`NCL.EV`](#def-ncl-ev), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`C86.cM`](#def-c86-cm), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PLF1.Tex`](#def-plf1-tex), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`P6R95.cx`](#def-p6r95-cx), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`HXP6R95Aux.e`](#def-hxp6r95aux-e), [`StrongParking.ExampleS4.J`](#def-strongparking-examples4-j), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`PaperP.IsSys`](#def-paperp-issys), [`PaperP.Reduced`](#def-paperp-reduced), [`StrongParking.ExampleS4.curve`](#def-strongparking-examples4-curve), [`PLF1.resT`](VERIFY.md#def-plf1-rest), [`PLF1.B2`](#def-plf1-b2), [`PLF1.A2`](#def-plf1-a2), [`PLF1.B1`](#def-plf1-b1), [`PLF1.A1`](#def-plf1-a1), [`PLF1.S3`](#def-plf1-s3), [`ComplexParking.IsGoodMap`](VERIFY.md#def-complexparking-isgoodmap), [`PLF1.IsDeformMap`](VERIFY.md#def-plf1-isdeformmap), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -666,7 +667,7 @@ theorem StrongParking.theorem_main {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (hW
   - `IsPrimitiveRoot ω ((m + 1) * h)` (named `hω`)
   - `ComplexParking.Printed.HasReg W (ω ^ (m + 1))⁻¹ c` (named `hc`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`ComplexParking.rlen`](#def-complexparking-rlen), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.IsSys`](#def-complexparking-printed-issys), [`ComplexParking.Printed.IsRed`](#def-complexparking-printed-isred), [`ComplexParking.Printed.FixT`](#def-complexparking-printed-fixt), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Ract`](#def-complexparking-ract), [`ComplexParking.Printed.rotG`](#def-complexparking-printed-rotg), [`ComplexParking.Printed.VL`](#def-complexparking-printed-vl).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`ComplexParking.rlen`](VERIFY.md#def-complexparking-rlen), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.IsSys`](#def-complexparking-printed-issys), [`ComplexParking.Printed.IsRed`](#def-complexparking-printed-isred), [`ComplexParking.Printed.FixT`](#def-complexparking-printed-fixt), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`ComplexParking.Printed.rotG`](#def-complexparking-printed-rotg), [`ComplexParking.Printed.VL`](#def-complexparking-printed-vl).
 
 **Second proof** `ShortProofs.S3_1.theorem_main_short` (file `StrongParking/ShortProofs/S3_1.lean`):
 
@@ -1192,7 +1193,7 @@ theorem StrongParking.lemma_monodromy_four {n : ℕ} {W : Subgroup (GL (Fin n) �
   - `ComplexParking.Printed.Setting W f d θ ds last h` (named `S`)
   - `ComplexParking.Printed.HasReg W (Complex.exp (2 * ↑Real.pi * Complex.I / ↑h))⁻¹ c` (named `hc`)
 
-**Definitions of the project:** [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.VW`](#def-complexparking-printed-vw), [`ComplexParking.Printed.Rm`](#def-complexparking-printed-rm), [`ComplexParking.Printed.SmallR`](#def-complexparking-printed-smallr), [`ComplexParking.Printed.IsCirc`](#def-complexparking-printed-iscirc), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.rlen`](#def-complexparking-rlen), [`ComplexParking.Printed.Ug`](#def-complexparking-printed-ug), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg).
+**Definitions of the project:** [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.VW`](#def-complexparking-printed-vw), [`ComplexParking.Printed.Rm`](#def-complexparking-printed-rm), [`ComplexParking.Printed.SmallR`](#def-complexparking-printed-smallr), [`ComplexParking.Printed.IsCirc`](#def-complexparking-printed-iscirc), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.rlen`](VERIFY.md#def-complexparking-rlen), [`ComplexParking.Printed.Ug`](#def-complexparking-printed-ug), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg).
 
 **Second proof** `ShortProofs.S4_8.lemma_monodromy_one_short` (file `StrongParking/ShortProofs/S4_8.lean`):
 
@@ -2204,7 +2205,7 @@ theorem StrongParking.xs_rho {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {f : Fin 
   - `ComplexParking.Printed.IsEnd p j` (named `hj`)
   - `ComplexParking.Printed.RtsIn W f last Z s` (named `hs`)
 
-**Definitions of the project:** [`ComplexParking.Printed.Bs`](VERIFY.md#def-complexparking-printed-bs), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.IsUCov`](VERIFY.md#def-complexparking-printed-isucov), [`ComplexParking.Printed.IsEnd`](VERIFY.md#def-complexparking-printed-isend), [`ComplexParking.Printed.IsDinf`](VERIFY.md#def-complexparking-printed-isdinf), [`ComplexParking.Printed.IsLoop`](VERIFY.md#def-complexparking-printed-isloop), [`ComplexParking.Printed.RtsIn`](VERIFY.md#def-complexparking-printed-rtsin), [`ComplexParking.Printed.IsRho`](VERIFY.md#def-complexparking-printed-isrho), [`ComplexParking.rlen`](#def-complexparking-rlen), [`ComplexParking.Printed.Rm`](#def-complexparking-printed-rm), [`ComplexParking.Printed.IsRt`](VERIFY.md#def-complexparking-printed-isrt), [`ComplexParking.Printed.IsXs`](VERIFY.md#def-complexparking-printed-isxs), [`ComplexParking.Printed.HolAt`](#def-complexparking-printed-holat).
+**Definitions of the project:** [`ComplexParking.Printed.Bs`](VERIFY.md#def-complexparking-printed-bs), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.IsUCov`](VERIFY.md#def-complexparking-printed-isucov), [`ComplexParking.Printed.IsEnd`](VERIFY.md#def-complexparking-printed-isend), [`ComplexParking.Printed.IsDinf`](VERIFY.md#def-complexparking-printed-isdinf), [`ComplexParking.Printed.IsLoop`](VERIFY.md#def-complexparking-printed-isloop), [`ComplexParking.Printed.RtsIn`](VERIFY.md#def-complexparking-printed-rtsin), [`ComplexParking.Printed.IsRho`](VERIFY.md#def-complexparking-printed-isrho), [`ComplexParking.rlen`](VERIFY.md#def-complexparking-rlen), [`ComplexParking.Printed.Rm`](#def-complexparking-printed-rm), [`ComplexParking.Printed.IsRt`](VERIFY.md#def-complexparking-printed-isrt), [`ComplexParking.Printed.IsXs`](VERIFY.md#def-complexparking-printed-isxs), [`ComplexParking.Printed.HolAt`](#def-complexparking-printed-holat).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -2405,7 +2406,7 @@ theorem StrongParking.lemma_limit_cov {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} 
   - `ComplexParking.Printed.IsXs f last h v p j s x` (named `hx`)
   - `∀ (δ : ↥(deck p)) (y : Y), x (δ • y) = (ComplexParking.mat (ρ δ)).mulVec (x y)` (named `hρ`)
 
-**Definitions of the project:** [`ComplexParking.Printed.Bs`](VERIFY.md#def-complexparking-printed-bs), [`ComplexParking.Printed.Sig`](#def-complexparking-printed-sig), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.IsUCov`](VERIFY.md#def-complexparking-printed-isucov), [`ComplexParking.Printed.IsEnd`](VERIFY.md#def-complexparking-printed-isend), [`ComplexParking.Printed.IsDel`](#def-complexparking-printed-isdel), [`ComplexParking.Printed.IsNu`](#def-complexparking-printed-isnu), [`ComplexParking.Printed.LabelCov.IsN0`](#def-complexparking-printed-labelcov-isn0), [`ComplexParking.Printed.RtsIn`](VERIFY.md#def-complexparking-printed-rtsin), [`ComplexParking.Printed.IsXs`](VERIFY.md#def-complexparking-printed-isxs), [`ComplexParking.rlen`](#def-complexparking-rlen), [`ComplexParking.Printed.LabelCov.labR`](#def-complexparking-printed-labelcov-labr), [`ComplexParking.Printed.sgp`](#def-complexparking-printed-sgp), [`ComplexParking.Printed.Rm`](#def-complexparking-printed-rm), [`ComplexParking.Printed.IsRt`](VERIFY.md#def-complexparking-printed-isrt), [`ComplexParking.Printed.LabelCov.LimAt0`](#def-complexparking-printed-labelcov-limat0).
+**Definitions of the project:** [`ComplexParking.Printed.Bs`](VERIFY.md#def-complexparking-printed-bs), [`ComplexParking.Printed.Sig`](#def-complexparking-printed-sig), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.IsUCov`](VERIFY.md#def-complexparking-printed-isucov), [`ComplexParking.Printed.IsEnd`](VERIFY.md#def-complexparking-printed-isend), [`ComplexParking.Printed.IsDel`](#def-complexparking-printed-isdel), [`ComplexParking.Printed.IsNu`](#def-complexparking-printed-isnu), [`ComplexParking.Printed.LabelCov.IsN0`](#def-complexparking-printed-labelcov-isn0), [`ComplexParking.Printed.RtsIn`](VERIFY.md#def-complexparking-printed-rtsin), [`ComplexParking.Printed.IsXs`](VERIFY.md#def-complexparking-printed-isxs), [`ComplexParking.rlen`](VERIFY.md#def-complexparking-rlen), [`ComplexParking.Printed.LabelCov.labR`](#def-complexparking-printed-labelcov-labr), [`ComplexParking.Printed.sgp`](#def-complexparking-printed-sgp), [`ComplexParking.Printed.Rm`](#def-complexparking-printed-rm), [`ComplexParking.Printed.IsRt`](VERIFY.md#def-complexparking-printed-isrt), [`ComplexParking.Printed.LabelCov.LimAt0`](#def-complexparking-printed-labelcov-limat0).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -2871,7 +2872,7 @@ theorem StrongParking.proposition_surj_cov {n : ℕ} {W : Subgroup (GL (Fin n) �
   - `(List.ofFn V).prod = c` (named `h1`)
   - `∑ i : Fin (m + 2), (1 - ComplexParking.mat (V i)).rank = n` (named `h2`)
 
-**Definitions of the project:** [`ComplexParking.Printed.Bs`](VERIFY.md#def-complexparking-printed-bs), [`ComplexParking.Printed.Sig`](#def-complexparking-printed-sig), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.IsUCov`](VERIFY.md#def-complexparking-printed-isucov), [`ComplexParking.Printed.IsEnd`](VERIFY.md#def-complexparking-printed-isend), [`ComplexParking.Printed.IsDel`](#def-complexparking-printed-isdel), [`ComplexParking.Printed.IsNu`](#def-complexparking-printed-isnu), [`ComplexParking.Printed.RtsIn`](VERIFY.md#def-complexparking-printed-rtsin), [`ComplexParking.Printed.IsRho`](VERIFY.md#def-complexparking-printed-isrho), [`ComplexParking.Printed.LabelCov.labR`](#def-complexparking-printed-labelcov-labr), [`ComplexParking.rlen`](#def-complexparking-rlen).
+**Definitions of the project:** [`ComplexParking.Printed.Bs`](VERIFY.md#def-complexparking-printed-bs), [`ComplexParking.Printed.Sig`](#def-complexparking-printed-sig), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.IsUCov`](VERIFY.md#def-complexparking-printed-isucov), [`ComplexParking.Printed.IsEnd`](VERIFY.md#def-complexparking-printed-isend), [`ComplexParking.Printed.IsDel`](#def-complexparking-printed-isdel), [`ComplexParking.Printed.IsNu`](#def-complexparking-printed-isnu), [`ComplexParking.Printed.RtsIn`](VERIFY.md#def-complexparking-printed-rtsin), [`ComplexParking.Printed.IsRho`](VERIFY.md#def-complexparking-printed-isrho), [`ComplexParking.Printed.LabelCov.labR`](#def-complexparking-printed-labelcov-labr), [`ComplexParking.rlen`](VERIFY.md#def-complexparking-rlen).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -3001,7 +3002,7 @@ theorem StrongParking.proposition_Psi_cov {n : ℕ} {W : Subgroup (GL (Fin n) �
   - `∀ (i : ℤ), ComplexParking.Printed.IsNu p L i (ν i)` (named `hν`)
   - `ComplexParking.Printed.LabelCov.IsN0 p L N` (named `hN`)
 
-**Definitions of the project:** [`ComplexParking.Printed.Bs`](VERIFY.md#def-complexparking-printed-bs), [`ComplexParking.Printed.Sig`](#def-complexparking-printed-sig), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.IsUCov`](VERIFY.md#def-complexparking-printed-isucov), [`ComplexParking.Printed.IsEnd`](VERIFY.md#def-complexparking-printed-isend), [`ComplexParking.Printed.IsDel`](#def-complexparking-printed-isdel), [`ComplexParking.Printed.IsNu`](#def-complexparking-printed-isnu), [`ComplexParking.Printed.LabelCov.IsN0`](#def-complexparking-printed-labelcov-isn0), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Printed.LabelCov.LabP`](#def-complexparking-printed-labelcov-labp), [`ComplexParking.cosetFix`](#def-complexparking-cosetfix), [`ComplexParking.Printed.Theta`](#def-complexparking-printed-theta), [`ComplexParking.Ract`](#def-complexparking-ract), [`ComplexParking.Rgen`](#def-complexparking-rgen).
+**Definitions of the project:** [`ComplexParking.Printed.Bs`](VERIFY.md#def-complexparking-printed-bs), [`ComplexParking.Printed.Sig`](#def-complexparking-printed-sig), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.IsUCov`](VERIFY.md#def-complexparking-printed-isucov), [`ComplexParking.Printed.IsEnd`](VERIFY.md#def-complexparking-printed-isend), [`ComplexParking.Printed.IsDel`](#def-complexparking-printed-isdel), [`ComplexParking.Printed.IsNu`](#def-complexparking-printed-isnu), [`ComplexParking.Printed.LabelCov.IsN0`](#def-complexparking-printed-labelcov-isn0), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Printed.LabelCov.LabP`](#def-complexparking-printed-labelcov-labp), [`ComplexParking.cosetFix`](VERIFY.md#def-complexparking-cosetfix), [`ComplexParking.Printed.Theta`](#def-complexparking-printed-theta), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`ComplexParking.Rgen`](VERIFY.md#def-complexparking-rgen).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -3271,7 +3272,7 @@ theorem StrongParking.Remark85.enough {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} 
   - `IsPrimitiveRoot ω ((m + 1) * h)` (named `hω`)
   - `ComplexParking.Printed.HasReg W (ω ^ (m + 1))⁻¹ c` (named `hc`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`ComplexParking.rlen`](#def-complexparking-rlen), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Sieve.rotH`](#def-complexparking-sieve-roth), [`StrongParking.Remark85.Rule`](#def-strongparking-remark85-rule), [`StrongParking.Remark85.ruleMap`](#def-strongparking-remark85-rulemap), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`ComplexParking.rlen`](VERIFY.md#def-complexparking-rlen), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Sieve.rotH`](#def-complexparking-sieve-roth), [`StrongParking.Remark85.Rule`](#def-strongparking-remark85-rule), [`StrongParking.Remark85.ruleMap`](#def-strongparking-remark85-rulemap), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -3313,7 +3314,7 @@ theorem StrongParking.GapMultiplicity.kernel_system {n D : ℕ} (hD : 2 ≤ D) {
   - `∀ (x : Fin n → ℂ), (∀ (i : Fin n), (MvPolynomial.eval x) (T i) = 0) → x = 0` (named `h0`)
   - `v ∈ ComplexParking.VT T` (named `hv`)
 
-**Definitions of the project:** [`ComplexParking.VT`](#def-complexparking-vt), [`PARKSTRONG.pideal`](#def-parkstrong-pideal), [`PARKDEGEN.mult`](#def-parkdegen-mult).
+**Definitions of the project:** [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`PARKSTRONG.pideal`](VERIFY.md#def-parkstrong-pideal), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -3350,7 +3351,7 @@ theorem StrongParking.theorem_generic {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} 
   - `ComplexParking.IsCodegrees W ds` (named `hds`)
   - `∃ (σ : Equiv.Perm (Fin n)), ∀ (i : Fin n), d i + ds (σ i) = h` (named `hD`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`GSTRONG.ZOpen`](#def-gstrong-zopen), [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`GSTRONG.ZOpen`](#def-gstrong-zopen), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -3403,7 +3404,7 @@ theorem StrongParking.theorem_every {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (h
   - `∃ (v : Fin n → ℂ), (∀ (r : ↥W), ComplexParking.IsRefl r → (ComplexParking.mat r).mulVec v ≠ v) ∧ (ComplexParking.mat c).mulVec v = (ω ^ (m + 1))⁻¹ • v` (named `hc`)
   - `PARKDEGEN.IsSystem W ((m + 1) * h + 1) T` (named `hT`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.VT`](#def-complexparking-vt), [`ComplexParking.Ract`](#def-complexparking-ract), [`ComplexParking.Rgen`](#def-complexparking-rgen), [`PARKDEGEN.mult`](#def-parkdegen-mult).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`ComplexParking.Rgen`](VERIFY.md#def-complexparking-rgen), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult).
 
 **Second proof** `ShortProofs.S8_7.theorem_every_short` (file `StrongParking/ShortProofs/S8_7.lean`):
 
@@ -3569,7 +3570,7 @@ theorem StrongParking.ConstructedMaps.constructed_marks {n : ℕ} {W : Subgroup 
   - `∀ g ∈ S, (PLF1.pmat ω g).mulVec v = v` (named `hS`)
   - `PLF1.IsCoord (PLF1.FixS S ω) B A` (named `hBA`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`ComplexParking.IsGoodMap`](#def-complexparking-isgoodmap), [`PLF1.IsDeformMap`](#def-plf1-isdeformmap), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.VT`](#def-complexparking-vt), [`ComplexParking.Ract`](#def-complexparking-ract), [`ComplexParking.Rgen`](#def-complexparking-rgen), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`PLF1.pmat`](#def-plf1-pmat), [`PLF1.IsCoord`](#def-plf1-iscoord), [`PLF1.FixS`](#def-plf1-fixs), [`PLF1.pact`](#def-plf1-pact), [`PLF1.resT`](#def-plf1-rest), [`ComplexParking.IsFinIrr`](VERIFY.md#def-complexparking-isfinirr), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsRegFor`](#def-complexparking-isregfor), [`StrongParking.ConstructedMaps.IsConstructed`](#def-strongparking-constructedmaps-isconstructed), [`StrongParking.ConstructedMaps.IsProofMap`](#def-strongparking-constructedmaps-isproofmap).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`ComplexParking.IsGoodMap`](VERIFY.md#def-complexparking-isgoodmap), [`PLF1.IsDeformMap`](VERIFY.md#def-plf1-isdeformmap), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`ComplexParking.Rgen`](VERIFY.md#def-complexparking-rgen), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult), [`PLF1.pmat`](VERIFY.md#def-plf1-pmat), [`PLF1.IsCoord`](VERIFY.md#def-plf1-iscoord), [`PLF1.FixS`](VERIFY.md#def-plf1-fixs), [`PLF1.pact`](VERIFY.md#def-plf1-pact), [`PLF1.resT`](VERIFY.md#def-plf1-rest), [`ComplexParking.IsFinIrr`](VERIFY.md#def-complexparking-isfinirr), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsRegFor`](#def-complexparking-isregfor), [`StrongParking.ConstructedMaps.IsConstructed`](#def-strongparking-constructedmaps-isconstructed), [`StrongParking.ConstructedMaps.IsProofMap`](#def-strongparking-constructedmaps-isproofmap).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -3589,6 +3590,8 @@ theorem constructed_marks (hW : IsFinIrr W) (hh : 1 ≤ h) (hD : IsDuality W h) 
 ```
 
 - Reader: `constructed_marks` WEAKER, because the last sentence of the corollary is not in it. The last clause of `collision_printed` has this sentence, and by `constructed_deform` it holds for two constructed maps.
+- The introduction prints this corollary as Theorem 1.7.
+- The end of Section 2 uses the corollary for the stabilizer `H` of a fixed point on a line. This case has no theorem of its own here.
 
 ### 8.10, remark
 
@@ -3660,7 +3663,7 @@ theorem StrongParking.NewRemarks.loop {n N : ℕ} (hN : 2 ≤ N) {T : Fin n → 
   - `∀ (i : Fin n), (MvPolynomial.eval y) (T i) = y i` (named `hy`)
   - `y ≠ 0` (named `y0`)
 
-**Definitions of the project:** [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps), [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`ComplexParking.VT`](#def-complexparking-vt), [`StrongParking.GapCovering.coefTop`](#def-strongparking-gapcovering-coeftop).
+**Definitions of the project:** [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`StrongParking.GapCovering.coefTop`](#def-strongparking-gapcovering-coeftop).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -4110,7 +4113,7 @@ theorem StrongParking.LocalMultiplicity.local_multiplicity {n : ℕ} {W : Subgro
   - `PLF1.IsDeformMap c m ω T T' Φ` (named `hΦ`)
   - `v ∈ ComplexParking.Printed.FixT T` (named `hv`)
 
-**Definitions of the project:** [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.XX`](#def-complexparking-printed-xx), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.TX`](#def-complexparking-printed-tx), [`ComplexParking.Printed.IsPoly`](#def-complexparking-printed-ispoly), [`ComplexParking.Printed.GX`](#def-complexparking-printed-gx), [`ComplexParking.Printed.IsSys`](#def-complexparking-printed-issys), [`ComplexParking.IsRegFor`](#def-complexparking-isregfor), [`StrongParking.ConstructedMaps.IsProofMap`](#def-strongparking-constructedmaps-isproofmap), [`ComplexParking.Printed.FixT`](#def-complexparking-printed-fixt), [`ComplexParking.Printed.mlt`](#def-complexparking-printed-mlt), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Ract`](#def-complexparking-ract), [`PLF1.IsCoord`](#def-plf1-iscoord), [`ComplexParking.Printed.FixW`](#def-complexparking-printed-fixw), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`PLF1.resT`](#def-plf1-rest), [`ComplexParking.IsGoodMap`](#def-complexparking-isgoodmap), [`PLF1.IsDeformMap`](#def-plf1-isdeformmap).
+**Definitions of the project:** [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.XX`](#def-complexparking-printed-xx), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.TX`](#def-complexparking-printed-tx), [`ComplexParking.Printed.IsPoly`](#def-complexparking-printed-ispoly), [`ComplexParking.Printed.GX`](#def-complexparking-printed-gx), [`ComplexParking.Printed.IsSys`](#def-complexparking-printed-issys), [`ComplexParking.IsRegFor`](#def-complexparking-isregfor), [`StrongParking.ConstructedMaps.IsProofMap`](#def-strongparking-constructedmaps-isproofmap), [`ComplexParking.Printed.FixT`](#def-complexparking-printed-fixt), [`ComplexParking.Printed.mlt`](#def-complexparking-printed-mlt), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`PLF1.IsCoord`](VERIFY.md#def-plf1-iscoord), [`ComplexParking.Printed.FixW`](#def-complexparking-printed-fixw), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult), [`PLF1.resT`](VERIFY.md#def-plf1-rest), [`ComplexParking.IsGoodMap`](VERIFY.md#def-complexparking-isgoodmap), [`PLF1.IsDeformMap`](VERIFY.md#def-plf1-isdeformmap).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -4200,7 +4203,7 @@ theorem StrongParking.Remark93.average {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)}
   - `IsPrimitiveRoot ω ((m + 1) * h)` (named `hω`)
   - `ComplexParking.Printed.HasReg W (ω ^ (m + 1))⁻¹ c` (named `hc`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`StrongParking.Remark93.dimFix`](#def-strongparking-remark93-dimfix), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`StrongParking.Remark93.Orbits`](#def-strongparking-remark93-orbits).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`StrongParking.Remark93.dimFix`](#def-strongparking-remark93-dimfix), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`StrongParking.Remark93.Orbits`](#def-strongparking-remark93-orbits).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -4374,7 +4377,7 @@ theorem StrongParking.corollary_cherednik_coxeter {n : ℕ} {W : Subgroup (GL (F
   - `ComplexParking.Printed.IsCoxEl W c` (named `hc`)
   - `ω = Complex.exp (2 * ↑Real.pi * Complex.I / (↑(m + 1) * ↑h))` (named `hω`)
 
-**Definitions of the project:** [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.RealW`](#def-complexparking-printed-realw), [`ComplexParking.Printed.IsRoots`](#def-complexparking-printed-isroots), [`ComplexParking.Printed.IsVt`](#def-complexparking-printed-isvt), [`ComplexParking.Printed.IsSys`](#def-complexparking-printed-issys), [`ComplexParking.Printed.Tv`](#def-complexparking-printed-tv), [`ComplexParking.Printed.IsRed`](#def-complexparking-printed-isred), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`ComplexParking.Printed.FixT`](#def-complexparking-printed-fixt), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Ract`](#def-complexparking-ract), [`ComplexParking.Rgen`](#def-complexparking-rgen), [`ComplexParking.Printed.IsCoxEl`](#def-complexparking-printed-iscoxel).
+**Definitions of the project:** [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.RealW`](#def-complexparking-printed-realw), [`ComplexParking.Printed.IsRoots`](#def-complexparking-printed-isroots), [`ComplexParking.Printed.IsVt`](#def-complexparking-printed-isvt), [`ComplexParking.Printed.IsSys`](#def-complexparking-printed-issys), [`ComplexParking.Printed.Tv`](#def-complexparking-printed-tv), [`ComplexParking.Printed.IsRed`](#def-complexparking-printed-isred), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`ComplexParking.Printed.FixT`](#def-complexparking-printed-fixt), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`ComplexParking.Rgen`](VERIFY.md#def-complexparking-rgen), [`ComplexParking.Printed.IsCoxEl`](#def-complexparking-printed-iscoxel).
 
 **Second proof** `ShortProofs.S9_5.corollary_cherednik_short` (file `StrongParking/ShortProofs/S9_5.lean`):
 
@@ -4630,7 +4633,7 @@ theorem StrongParking.real_exponents {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (
   - `ComplexParking.IsCodegrees W ds` (named `hds`)
   - `ComplexParking.Galois.IsRealGroup W` (named `hR`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.Galois.ze`](#def-complexparking-galois-ze), [`ComplexParking.Galois.BijAll`](#def-complexparking-galois-bijall), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.Galois.InjSome`](#def-complexparking-galois-injsome), [`ComplexParking.Galois.IsEig`](#def-complexparking-galois-iseig), [`ComplexParking.Galois.FixesQW`](#def-complexparking-galois-fixesqw), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.Galois.IsRealGroup`](#def-complexparking-galois-isrealgroup).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.Galois.ze`](#def-complexparking-galois-ze), [`ComplexParking.Galois.BijAll`](#def-complexparking-galois-bijall), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.Galois.InjSome`](#def-complexparking-galois-injsome), [`ComplexParking.Galois.IsEig`](#def-complexparking-galois-iseig), [`ComplexParking.Galois.FixesQW`](#def-complexparking-galois-fixesqw), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.Galois.IsRealGroup`](#def-complexparking-galois-isrealgroup).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -4679,7 +4682,7 @@ theorem StrongParking.roots_free {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (hW :
   - `∀ (w : ↥W), ∀ p ∈ ComplexParking.LPark c' (m + 1), F (ComplexParking.Ract w p) = (ComplexParking.mat w).mulVec (F p)` (named `hFW`)
   - `∀ p ∈ ComplexParking.LPark c' (m + 1), F (ComplexParking.Rgen c' p) = ω • F p` (named `hFg`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.Galois.IsSystem`](#def-complexparking-galois-issystem), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.VT`](#def-complexparking-vt), [`ComplexParking.Ract`](#def-complexparking-ract), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Rgen`](#def-complexparking-rgen).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.Galois.IsSystem`](#def-complexparking-galois-issystem), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Rgen`](VERIFY.md#def-complexparking-rgen).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -4766,7 +4769,7 @@ theorem StrongParking.Remark104.remark_10_4 {n : ℕ} {W : Subgroup (GL (Fin n) 
   - `ComplexParking.Printed.Setting W f d θ ds last h` (named `S`)
   - `ComplexParking.Printed.HasReg W (ComplexParking.Galois.ze h)⁻¹ c` (named `hc`)
 
-**Definitions of the project:** [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`ComplexParking.Galois.ze`](#def-complexparking-galois-ze), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Ract`](#def-complexparking-ract), [`ComplexParking.Printed.rotG`](#def-complexparking-printed-rotg), [`ComplexParking.Galois.IsEig`](#def-complexparking-galois-iseig), [`ComplexParking.Printed.IsSys`](#def-complexparking-printed-issys), [`ComplexParking.Printed.FixT`](#def-complexparking-printed-fixt), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
+**Definitions of the project:** [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`ComplexParking.Galois.ze`](#def-complexparking-galois-ze), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`ComplexParking.Printed.rotG`](#def-complexparking-printed-rotg), [`ComplexParking.Galois.IsEig`](#def-complexparking-galois-iseig), [`ComplexParking.Printed.IsSys`](#def-complexparking-printed-issys), [`ComplexParking.Printed.FixT`](#def-complexparking-printed-fixt), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -4911,7 +4914,7 @@ theorem StrongParking.galois_four {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (hW 
   - `ComplexParking.IsDuality W h` (named `hD`)
   - `ComplexParking.WellGen.IsRegEl c (ComplexParking.Galois.ze h)⁻¹` (named `hc`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`ComplexParking.Galois.QW`](#def-complexparking-galois-qw), [`ComplexParking.Galois.Kz`](#def-complexparking-galois-kz), [`ComplexParking.Galois.zK`](#def-complexparking-galois-zk), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.Galois.ze`](#def-complexparking-galois-ze), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Galois.RegOf`](#def-complexparking-galois-regof), [`ComplexParking.Galois.ParkIso`](#def-complexparking-galois-parkiso), [`ComplexParking.Galois.BijAll`](#def-complexparking-galois-bijall).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`ComplexParking.Galois.QW`](#def-complexparking-galois-qw), [`ComplexParking.Galois.Kz`](#def-complexparking-galois-kz), [`ComplexParking.Galois.zK`](#def-complexparking-galois-zk), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.Galois.ze`](#def-complexparking-galois-ze), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Galois.RegOf`](#def-complexparking-galois-regof), [`ComplexParking.Galois.ParkIso`](#def-complexparking-galois-parkiso), [`ComplexParking.Galois.BijAll`](#def-complexparking-galois-bijall).
 
 **Second proof** `ShortProofs.S10_6.galois_one_short` (file `StrongParking/ShortProofs/S10_6.lean`):
 
@@ -5036,7 +5039,7 @@ theorem StrongParking.coxeter_regular {n : ℕ} {W : Subgroup (EuclideanSpace �
   - `NCCount.IsFinIrrRefl W` (named `hW`)
   - `NCCount.IsCoxeterElt W c` (named `hc`)
 
-**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`P6R95.cx`](#def-p6r95-cx), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.Galois.ze`](#def-complexparking-galois-ze), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`ComplexParking.Galois.BijAll`](#def-complexparking-galois-bijall), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.Galois.InjSome`](#def-complexparking-galois-injsome), [`ComplexParking.Galois.IsEig`](#def-complexparking-galois-iseig), [`ComplexParking.Galois.FixesQW`](#def-complexparking-galois-fixesqw), [`ComplexParking.Galois.QW`](#def-complexparking-galois-qw), [`PL6.IsWeylGroup`](#def-pl6-isweylgroup), [`GSTRONG.cρ`](#def-gstrong-c).
+**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`P6R95.cx`](#def-p6r95-cx), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.Galois.ze`](#def-complexparking-galois-ze), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`ComplexParking.Galois.BijAll`](#def-complexparking-galois-bijall), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.Galois.InjSome`](#def-complexparking-galois-injsome), [`ComplexParking.Galois.IsEig`](#def-complexparking-galois-iseig), [`ComplexParking.Galois.FixesQW`](#def-complexparking-galois-fixesqw), [`ComplexParking.Galois.QW`](#def-complexparking-galois-qw), [`PL6.IsWeylGroup`](#def-pl6-isweylgroup), [`GSTRONG.cρ`](#def-gstrong-c).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -5287,7 +5290,7 @@ theorem StrongParking.ExampleGalois.example_G312 :
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.Printed.Dih`](#def-complexparking-printed-dih), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.Galois.ze`](#def-complexparking-galois-ze), [`ComplexParking.Galois.BijAll`](#def-complexparking-galois-bijall), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.Galois.InjSome`](#def-complexparking-galois-injsome), [`ComplexParking.Galois.IsEig`](#def-complexparking-galois-iseig), [`ComplexParking.Galois.FixesQW`](#def-complexparking-galois-fixesqw), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCL.Sys`](#def-ncl-sys), [`P6R95.cx`](#def-p6r95-cx), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`HXP6R95Aux.e`](#def-hxp6r95aux-e), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Ract`](#def-complexparking-ract), [`ComplexParking.Rgen`](#def-complexparking-rgen), [`ComplexParking.Galois.IsSystem`](#def-complexparking-galois-issystem), [`ComplexParking.VT`](#def-complexparking-vt), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Fam.G`](#def-complexparking-fam-g), [`ComplexParking.Galois.QW`](#def-complexparking-galois-qw).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.Printed.Dih`](#def-complexparking-printed-dih), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.Galois.ze`](#def-complexparking-galois-ze), [`ComplexParking.Galois.BijAll`](#def-complexparking-galois-bijall), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.Galois.InjSome`](#def-complexparking-galois-injsome), [`ComplexParking.Galois.IsEig`](#def-complexparking-galois-iseig), [`ComplexParking.Galois.FixesQW`](#def-complexparking-galois-fixesqw), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCL.Sys`](#def-ncl-sys), [`P6R95.cx`](#def-p6r95-cx), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`HXP6R95Aux.e`](#def-hxp6r95aux-e), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`ComplexParking.Rgen`](VERIFY.md#def-complexparking-rgen), [`ComplexParking.Galois.IsSystem`](#def-complexparking-galois-issystem), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Fam.G`](#def-complexparking-fam-g), [`ComplexParking.Galois.QW`](#def-complexparking-galois-qw).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -5448,7 +5451,7 @@ theorem StrongParking.csp_four {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (hW : C
   - `IsPrimitiveRoot η ((k + 1) * h)` (named `hη`)
   - `ComplexParking.Sieve.IsCat d h k P` (named `hP`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Sieve.IsCat`](#def-complexparking-sieve-iscat), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg), [`ComplexParking.Sieve.rotH`](#def-complexparking-sieve-roth).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Sieve.IsCat`](#def-complexparking-sieve-iscat), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg), [`ComplexParking.Sieve.rotH`](#def-complexparking-sieve-roth).
 
 **Second proof** `ShortProofs.S11_1.csp_one_short` (file `StrongParking/ShortProofs/S11_1.lean`):
 
@@ -5513,7 +5516,8 @@ theorem ShortProofs.S11_1.csp_four_short {n : ℕ} {W : Subgroup (GL (Fin n) ℂ
 
 - One Lean theorem for each of the four parts.
 - `Sieve.IsCat` is the equation of `Cat^(k)(q)` without denominators.
-- Second proof: `ShortProofs.S11_1.csp_one_short`, `ShortProofs.S11_1.csp_two_short`, `ShortProofs.S11_1.csp_three_short`, `ShortProofs.S11_1.csp_four_short` in `ShortProofs/S11_1.lean`, with the same statements. They follow the printed proof, except that the points in the fixed space are counted on the whole space, with the added equations `s_i = 0`.
+- The paper prints two proofs of (3) and (4). The first one uses Proposition 11.7; its Lean theorems are `counts_all` (file `Remarks/CountsForAllRoots.lean`) and `counts_again` (file `Remarks/HilbertSeriesCounts.lean`), in the entry on Section 11.4 in the last part of this file. The next proof uses Bézout's theorem; its Lean theorems are `csp_three_short` and `csp_four_short`, and `csp_three` and `csp_four` also count in this way.
+- Second proof: `ShortProofs.S11_1.csp_one_short`, `ShortProofs.S11_1.csp_two_short`, `ShortProofs.S11_1.csp_three_short`, `ShortProofs.S11_1.csp_four_short` in `ShortProofs/S11_1.lean`, with the same statements. They follow the printed proof, for (3) and (4) the one with Bézout's theorem, except that the points in the fixed space are counted on the whole space, with the added equations `s_i = 0`.
 
 ### 11.2, proposition
 
@@ -5696,7 +5700,7 @@ theorem StrongParking.types {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} [Finite �
   - `∃ (v : Fin n → ℂ), (∀ (r : ↥W), ComplexParking.IsRefl r → (ComplexParking.mat r).mulVec v ≠ v) ∧ (ComplexParking.mat c).mulVec v = ρ • v` (named `hc`)
   - `IsPrimitiveRoot ω ((m + 1) * h)` (named `hω`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Types.NC`](#def-complexparking-types-nc), [`ComplexParking.Types.gen`](#def-complexparking-types-gen), [`ComplexParking.Types.IsFlat`](#def-complexparking-types-isflat), [`ComplexParking.Types.HasType`](#def-complexparking-types-hastype), [`ComplexParking.Types.Gam`](#def-complexparking-types-gam), [`ComplexParking.Types.gam_fintype`](#def-complexparking-types-gam-fintype), [`ComplexParking.Types.chi`](#def-complexparking-types-chi), [`ComplexParking.Types.eigIn`](#def-complexparking-types-eigin).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Types.NC`](#def-complexparking-types-nc), [`ComplexParking.Types.gen`](#def-complexparking-types-gen), [`ComplexParking.Types.IsFlat`](#def-complexparking-types-isflat), [`ComplexParking.Types.HasType`](#def-complexparking-types-hastype), [`ComplexParking.Types.Gam`](#def-complexparking-types-gam), [`ComplexParking.Types.gam_fintype`](#def-complexparking-types-gam-fintype), [`ComplexParking.Types.chi`](#def-complexparking-types-chi), [`ComplexParking.Types.eigIn`](#def-complexparking-types-eigin).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -5831,7 +5835,7 @@ theorem StrongParking.ExampleS3.example_types :
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`ComplexParking.Printed.Dih`](#def-complexparking-printed-dih), [`ComplexParking.Types.NC`](#def-complexparking-types-nc), [`ComplexParking.PLP8.cD`](#def-complexparking-plp8-cd), [`ComplexParking.PLP8.sD`](#def-complexparking-plp8-sd), [`ComplexParking.Types.IsFlat`](#def-complexparking-types-isflat), [`ComplexParking.Types.fixSp`](#def-complexparking-types-fixsp), [`ComplexParking.Types.Gam`](#def-complexparking-types-gam), [`ComplexParking.Types.chi`](#def-complexparking-types-chi), [`ComplexParking.Types.HasType`](#def-complexparking-types-hastype), [`ComplexParking.Types.setStab`](#def-complexparking-types-setstab), [`ComplexParking.Types.ptStab`](#def-complexparking-types-ptstab), [`ComplexParking.Types.eigIn`](#def-complexparking-types-eigin), [`ComplexParking.Types.gam_fintype`](#def-complexparking-types-gam-fintype), [`ComplexParking.Types.gen`](#def-complexparking-types-gen), [`ComplexParking.rlen`](#def-complexparking-rlen), [`ComplexParking.Sieve.IsCat`](#def-complexparking-sieve-iscat).
+**Definitions of the project:** [`ComplexParking.Printed.Dih`](#def-complexparking-printed-dih), [`ComplexParking.Types.NC`](#def-complexparking-types-nc), [`ComplexParking.PLP8.cD`](#def-complexparking-plp8-cd), [`ComplexParking.PLP8.sD`](#def-complexparking-plp8-sd), [`ComplexParking.Types.IsFlat`](#def-complexparking-types-isflat), [`ComplexParking.Types.fixSp`](#def-complexparking-types-fixsp), [`ComplexParking.Types.Gam`](#def-complexparking-types-gam), [`ComplexParking.Types.chi`](#def-complexparking-types-chi), [`ComplexParking.Types.HasType`](#def-complexparking-types-hastype), [`ComplexParking.Types.setStab`](#def-complexparking-types-setstab), [`ComplexParking.Types.ptStab`](#def-complexparking-types-ptstab), [`ComplexParking.Types.eigIn`](#def-complexparking-types-eigin), [`ComplexParking.Types.gam_fintype`](#def-complexparking-types-gam-fintype), [`ComplexParking.Types.gen`](#def-complexparking-types-gen), [`ComplexParking.rlen`](VERIFY.md#def-complexparking-rlen), [`ComplexParking.Sieve.IsCat`](#def-complexparking-sieve-iscat).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -5847,7 +5851,7 @@ theorem StrongParking.ExampleS3.example_types :
 >
 > $$\mathcal P_K(q) \coloneqq \frac1{|K|} \sum_{w \in K} \frac{\det(1 - q^{kh+1}w)}{\det(1 - qw)} ;$$
 >
-> if $c$ has a regular eigenvector of eigenvalue $\omega^{-k}$, this follows from Theorem 3.1(3) by the argument of [Armstrong, Reiner and Rhoades 2015, Section 3.2] and [Rhoades 2014, Theorem 3.7]. The general case reduces to this one, because the value does not depend on the choice of the primitive root of unity. We show this now. Let $\theta_1, \ldots, \theta_n$ be the coordinates of a system of degree $kh+1$. The summand of $w$ is the graded trace of $w^{-1}$ on $\mathbb C[V]/(\theta_1, \ldots, \theta_n)$, and this space has finite dimension, so $\mathcal P_K$ is a polynomial. For $u$ prime to $|W|$ the map $w \mapsto w^u$ is a bijection of $K$. Hence the coefficients of $\mathcal P_K$ are rational, and the integer $\mathcal P_K(\omega^j)$ is the same for every primitive $\omega$. For $K = W$ we have $\mathcal P_W(q) = \mathrm{Cat}^{(k)}(q)$ by a formula of Solomon [Solomon 1963, (5)], and this gives a second proof of Theorem 11.1(3).
+> if $c$ has a regular eigenvector of eigenvalue $\omega^{-k}$, this follows from Theorem 3.1(3) by the argument of [Armstrong, Reiner and Rhoades 2015, Section 3.2] and [Rhoades 2014, Theorem 3.7]. The general case reduces to this one, because the value does not depend on the choice of the primitive root of unity. We show this now. Let $\theta_1, \ldots, \theta_n$ be the coordinates of a system of degree $kh+1$. The summand of $w$ is the graded trace of $w^{-1}$ on $\mathbb C[V]/(\theta_1, \ldots, \theta_n)$, and this space has finite dimension, so $\mathcal P_K$ is a polynomial. For $u$ prime to $|W|$ the map $w \mapsto w^u$ is a bijection of $K$. Hence the coefficients of $\mathcal P_K$ are rational, and the integer $\mathcal P_K(\omega^j)$ is the same for every primitive $\omega$. For $K = W$ we have $\mathcal P_W(q) = \mathrm{Cat}^{(k)}(q)$ by a formula of Solomon [Solomon 1963, (5)], and this gives another proof of Theorem 11.1(3).
 
 **Status:** proved relative to a cited hypothesis.
 
@@ -5942,7 +5946,7 @@ theorem StrongParking.Remark115.remark_11_5_solomon {n : ℕ} {W : Subgroup (GL 
   - `IsPrimitiveRoot ζ h` (named `hζ`)
   - `ComplexParking.Printed.HasReg W ζ⁻¹ c` (named `hc`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`ComplexParking.Printed.IsSys`](#def-complexparking-printed-issys), [`StrongParking.Remark115.dt`](#def-strongparking-remark115-dt), [`StrongParking.Remark115.trPoly`](#def-strongparking-remark115-trpoly), [`StrongParking.Remark115.PK`](#def-strongparking-remark115-pk), [`StrongParking.Remark115.Kept`](#def-strongparking-remark115-kept), [`FCKOSZ.piece`](#def-fckosz-piece), [`FCKOSZ.gtr`](#def-fckosz-gtr), [`FCKOSZ.sub`](#def-fckosz-sub), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`StrongParking.Remark115.SolomonFormula`](#def-strongparking-remark115-solomonformula), [`ComplexParking.Sieve.IsCat`](#def-complexparking-sieve-iscat), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`ComplexParking.Printed.IsSys`](#def-complexparking-printed-issys), [`StrongParking.Remark115.dt`](#def-strongparking-remark115-dt), [`StrongParking.Remark115.trPoly`](#def-strongparking-remark115-trpoly), [`StrongParking.Remark115.PK`](#def-strongparking-remark115-pk), [`StrongParking.Remark115.Kept`](#def-strongparking-remark115-kept), [`FCKOSZ.piece`](#def-fckosz-piece), [`FCKOSZ.gtr`](#def-fckosz-gtr), [`FCKOSZ.sub`](#def-fckosz-sub), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`StrongParking.Remark115.SolomonFormula`](#def-strongparking-remark115-solomonformula), [`ComplexParking.Sieve.IsCat`](#def-complexparking-sieve-iscat), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -6043,7 +6047,7 @@ theorem StrongParking.GapFiltered.deformations_all {n : ℕ} {d D : Fin n → �
 - Reader: `deformations` SAME: one list of monomials for all Q, and the same count.
 - The weights `b_i` are `d i`, the `F_i` are `T i`, `λ` is `ω`, and `wt d m` is the weight of the monomial with the exponents `m`. The list `u` does not depend on `Q`.
 - The hypothesis on the number of the zeros is written without a quotient: `|{Q = 0}| · ∏ d_i = ∏ D_i`. An infinite set counts as 0 in Lean, and this is excluded because the right side is not 0.
-- The text after the proposition has its own entry in the last part of this file.
+- The first proof of Theorem 11.1 (3) and (4) uses this proposition. It has its own entries (Section 11.4) in the last part of this file.
 - Reader: `deformations_all` STRONGER. It adds that `N ∏ b_i = ∏ D_i` and that the scaling by `λ` preserves the set of the common zeros; the paper has both in the proof.
 
 ### 11.8, remark
@@ -6302,7 +6306,7 @@ theorem StrongParking.Remark116.parkModule_iso {n : ℕ} {W : Subgroup (GL (Fin 
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`StrongParking.Remark116.IsReps`](#def-strongparking-remark116-isreps), [`StrongParking.Remark116.Nar`](#def-strongparking-remark116-nar), [`ComplexParking.Types.chi`](#def-complexparking-types-chi), [`ComplexParking.Types.Gam`](#def-complexparking-types-gam), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Types.IsFlat`](#def-complexparking-types-isflat), [`ComplexParking.Types.fixSp`](#def-complexparking-types-fixsp), [`ComplexParking.Types.ptStab`](#def-complexparking-types-ptstab), [`StrongParking.Remark116.ext`](#def-strongparking-remark116-ext), [`ComplexParking.LPark`](#def-complexparking-lpark), [`StrongParking.Remark116.parkAction`](#def-strongparking-remark116-parkaction), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`StrongParking.Remark116.parkEquiv`](#def-strongparking-remark116-parkequiv), [`StrongParking.Remark116.parkStab`](#def-strongparking-remark116-parkstab), [`StrongParking.Remark116.parkInd`](#def-strongparking-remark116-parkind).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`StrongParking.Remark116.IsReps`](#def-strongparking-remark116-isreps), [`StrongParking.Remark116.Nar`](#def-strongparking-remark116-nar), [`ComplexParking.Types.chi`](#def-complexparking-types-chi), [`ComplexParking.Types.Gam`](#def-complexparking-types-gam), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Types.IsFlat`](#def-complexparking-types-isflat), [`ComplexParking.Types.fixSp`](#def-complexparking-types-fixsp), [`ComplexParking.Types.ptStab`](#def-complexparking-types-ptstab), [`StrongParking.Remark116.ext`](#def-strongparking-remark116-ext), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`StrongParking.Remark116.parkAction`](#def-strongparking-remark116-parkaction), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`StrongParking.Remark116.parkEquiv`](#def-strongparking-remark116-parkequiv), [`StrongParking.Remark116.parkStab`](#def-strongparking-remark116-parkstab), [`StrongParking.Remark116.parkInd`](#def-strongparking-remark116-parkind).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -6528,7 +6532,7 @@ theorem StrongParking.Remark123.type_A3 {c : ↥PARKSTRONG.W4} (hc : NCCount.IsC
 - Conditions of the statement itself:
   - `NCCount.IsCoxeterElt PARKSTRONG.W4 c` (named `hc`)
 
-**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PaperP.IsSys`](#def-paperp-issys), [`PaperP.IsoR`](#def-paperp-isor), [`NCL.EV`](#def-ncl-ev), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`PLF1.Tex`](#def-plf1-tex), [`C86.RPark`](#def-c86-rpark), [`ComplexParking.VT`](#def-complexparking-vt).
+**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PaperP.IsSys`](#def-paperp-issys), [`PaperP.IsoR`](#def-paperp-isor), [`NCL.EV`](#def-ncl-ev), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`PLF1.Tex`](#def-plf1-tex), [`C86.RPark`](#def-c86-rpark), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -6711,7 +6715,7 @@ theorem StrongParking.degrees_four_six {W : Subgroup (GL (Fin 2) ℂ)} (hW : Com
   - `ComplexParking.IsDegrees W ![4, 6]` (named `hd`)
   - `1 ≤ k` (named `hk`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps), [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`ComplexParking.Fam.G`](#def-complexparking-fam-g).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`ComplexParking.Fam.G`](#def-complexparking-fam-g).
 
 **Second proof** `ShortProofs.S12_5.rank_two_short` (file `StrongParking/ShortProofs/S12_5.lean`):
 
@@ -6831,7 +6835,7 @@ theorem StrongParking.Remarks.rank_two_list :
 - **Published theorem, assumed inside the statement and not proved here:** `StrongParking.Remarks.ShephardToddTable`. Source: G. C. Shephard and J. A. Todd, Finite unitary reflection groups, Canad. J. Math. 6 (1954), 274–304, Table VII, for the degrees; D. Bessis, Finite complex reflection arrangements are K(π,1), Ann. of Math. 181 (2015), 809–904, Theorem 2.4, for condition (D).
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`StrongParking.Remarks.AllReduced`](#def-strongparking-remarks-allreduced), [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps), [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`StrongParking.Remarks.ShephardToddTable`](#def-strongparking-remarks-shephardtoddtable), [`StrongParking.Remarks.listTwo`](#def-strongparking-remarks-listtwo), [`StrongParking.Remarks.listOne`](#def-strongparking-remarks-listone), [`ComplexParking.Fam.G`](#def-complexparking-fam-g), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PaperP.IsSys`](#def-paperp-issys), [`PaperP.Reduced`](#def-paperp-reduced).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`StrongParking.Remarks.AllReduced`](#def-strongparking-remarks-allreduced), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`StrongParking.Remarks.ShephardToddTable`](#def-strongparking-remarks-shephardtoddtable), [`StrongParking.Remarks.listTwo`](#def-strongparking-remarks-listtwo), [`StrongParking.Remarks.listOne`](#def-strongparking-remarks-listone), [`ComplexParking.Fam.G`](#def-complexparking-fam-g), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PaperP.IsSys`](#def-paperp-issys), [`PaperP.Reduced`](#def-paperp-reduced).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -7056,7 +7060,7 @@ theorem StrongParking.ExampleMonomialPoint.types_B_D (n : ℕ) :
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`NONREAL.NotRed`](#def-nonreal-notred), [`NONREAL.Mon`](#def-nonreal-mon), [`NONREAL.famT`](#def-nonreal-famt), [`ComplexParking.VT`](#def-complexparking-vt), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`StrongParking.ExampleMonomialPoint.pt`](#def-strongparking-examplemonomialpoint-pt), [`StrongParking.ExampleMonomialPoint.vec`](#def-strongparking-examplemonomialpoint-vec), [`NCL.de`](#def-ncl-de), [`StrongParking.ExampleMonomialPoint.refls`](#def-strongparking-examplemonomialpoint-refls), [`StrongParking.ExampleMonomialPoint.rootsB`](#def-strongparking-examplemonomialpoint-rootsb), [`StrongParking.ExampleMonomialPoint.rootsD`](#def-strongparking-examplemonomialpoint-rootsd).
+**Definitions of the project:** [`NONREAL.NotRed`](#def-nonreal-notred), [`NONREAL.Mon`](#def-nonreal-mon), [`NONREAL.famT`](#def-nonreal-famt), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`StrongParking.ExampleMonomialPoint.pt`](#def-strongparking-examplemonomialpoint-pt), [`StrongParking.ExampleMonomialPoint.vec`](#def-strongparking-examplemonomialpoint-vec), [`NCL.de`](#def-ncl-de), [`StrongParking.ExampleMonomialPoint.refls`](#def-strongparking-examplemonomialpoint-refls), [`StrongParking.ExampleMonomialPoint.rootsB`](#def-strongparking-examplemonomialpoint-rootsb), [`StrongParking.ExampleMonomialPoint.rootsD`](#def-strongparking-examplemonomialpoint-rootsd).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -7115,7 +7119,7 @@ Printed text of Section B.7, on the four systems:
 >
 > **(4)** $G_{27}$, $h = 30$, generated by the reflections that fix $f_1 = 10x^3y^3 + 9(x^5+y^5)z - 45x^2y^2z^2 - 135xyz^4 + 27z^6$. We define $f_2$, $f_3$, $\xi_1$, $\xi_2$ in the same way as for $G_{24}$. The system is $T = f_1\xi_1 + \bigl(f_2 - \frac1{15}f_1^2\bigr)\xi_2 + (f_3 + f_1^5)\operatorname{id}$. At a nonzero fixed point on the line of $(0,0,1)$ the differential has the eigenvalue $1$ on the plane $z = 0$.
 >
-> The eigenvalue in each item, and the equivariance for the first two groups, follow by substitution. The computation shows that $0$ is the only zero. For this let $D = h+1$ be the degree of $T$. If the products of $T_1$, $T_2$, $T_3$ with the monomials of degree $2D-2$ span all forms of degree $3D-2$, then $T$ has no nonzero zero. In the computation the matrix of these products has full rank, that is, its rank is the number of monomials of degree $3D-2$. It has this rank already modulo a prime ideal that contains $107$, in the ring of integers of the field of coefficients, so also in characteristic $0$. The last column of the table gives the number $\lambda$ with $T(v) = \lambda v$ at the stated vector $v$. \begin{center} \small \begin{tabular}{@{}lrrrr@{}} \toprule $W$ & $D$ & $3D-2$ & rank & $\lambda$ \\ \midrule $G_{25}$ & $13$ & $37$ & $741$ & $12$ \\ $G_{26}$ & $19$ & $55$ & $1596$ & $-763$ \\ $G_{24}$ & $15$ & $43$ & $990$ & $361 + 180\alpha$ \\ $G_{27}$ & $31$ & $91$ & $4278$ & $3907685673$ \\ \bottomrule \end{tabular} \end{center}
+> The eigenvalue in each item, and the equivariance for the first two groups, follow by substitution. The computation shows that $0$ is the only zero. For this let $D = h+1$ be the degree of $T$. If the products of $T_1$, $T_2$, $T_3$ with the monomials of degree $2D-2$ span all forms of degree $3D-2$, then $T$ has no nonzero zero. In the computation we first multiply $T$ by $36$ for $G_{24}$ and by $3$ for $G_{27}$. These numbers are common denominators of the coefficients, and the multiplication does not change the zeros of $T$. The matrix of the products then has full rank, that is, its rank is the number of monomials of degree $3D-2$. It has this rank already modulo a prime ideal that contains $107$, in the ring of integers of the field of coefficients, so also in characteristic $0$. The last column of the table gives the number $\lambda$ with $T(v) = \lambda v$ at the stated vector $v$, for $T$ as printed above, before this multiplication. \begin{center} \small \begin{tabular}{@{}lrrrr@{}} \toprule $W$ & $D$ & $3D-2$ & rank & $\lambda$ \\ \midrule $G_{25}$ & $13$ & $37$ & $741$ & $12$ \\ $G_{26}$ & $19$ & $55$ & $1596$ & $-763$ \\ $G_{24}$ & $15$ & $43$ & $990$ & $361 + 180\alpha$ \\ $G_{27}$ & $31$ & $91$ & $4278$ & $3907685673$ \\ \bottomrule \end{tabular} \end{center}
 
 **Status:** proved relative to a cited hypothesis.
 
@@ -7552,7 +7556,7 @@ theorem StrongParking.table_numbers {m : ℕ} (hm : 3 ≤ m) (k : ℕ) :
 - Conditions of the statement itself:
   - `3 ≤ m` (named `hm`)
 
-**Definitions of the project:** [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.fD`](#def-complexparking-printed-fd), [`ComplexParking.Printed.θD`](#def-complexparking-printed-d), [`ComplexParking.Printed.Dih`](#def-complexparking-printed-dih), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.PLP8.cD`](#def-complexparking-plp8-cd), [`ComplexParking.PLP8.Row`](#def-complexparking-plp8-row), [`ComplexParking.Printed.Theta`](#def-complexparking-printed-theta), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.cosetFix`](#def-complexparking-cosetfix), [`ComplexParking.Ract`](#def-complexparking-ract), [`ComplexParking.Rgen`](#def-complexparking-rgen), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.PLP8.Roots`](#def-complexparking-plp8-roots), [`ComplexParking.Printed.IsRt`](VERIFY.md#def-complexparking-printed-isrt), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.PLP8.one`](#def-complexparking-plp8-one), [`ComplexParking.PLP8.two`](#def-complexparking-plp8-two), [`ComplexParking.PLP8.sD`](#def-complexparking-plp8-sd).
+**Definitions of the project:** [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.fD`](#def-complexparking-printed-fd), [`ComplexParking.Printed.θD`](#def-complexparking-printed-d), [`ComplexParking.Printed.Dih`](#def-complexparking-printed-dih), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.PLP8.cD`](#def-complexparking-plp8-cd), [`ComplexParking.PLP8.Row`](#def-complexparking-plp8-row), [`ComplexParking.Printed.Theta`](#def-complexparking-printed-theta), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.cosetFix`](VERIFY.md#def-complexparking-cosetfix), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`ComplexParking.Rgen`](VERIFY.md#def-complexparking-rgen), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.PLP8.Roots`](#def-complexparking-plp8-roots), [`ComplexParking.Printed.IsRt`](VERIFY.md#def-complexparking-printed-isrt), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.PLP8.one`](#def-complexparking-plp8-one), [`ComplexParking.PLP8.two`](#def-complexparking-plp8-two), [`ComplexParking.PLP8.sD`](#def-complexparking-plp8-sd).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -7884,7 +7888,7 @@ theorem StrongParking.proposition_chains {n : ℕ} {W : Subgroup (GL (Fin n) ℂ
   - `ComplexParking.WellGen.IsRegEl c ρ` (named `hc`)
   - `1 ≤ k` (named `hk`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.cosetFix`](#def-complexparking-cosetfix), [`ComplexParking.pprod`](#def-complexparking-pprod), [`ComplexParking.absLe`](#def-complexparking-absle), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.cosetFix`](VERIFY.md#def-complexparking-cosetfix), [`ComplexParking.pprod`](#def-complexparking-pprod), [`ComplexParking.absLe`](#def-complexparking-absle), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
 
 **Second proof** `ShortProofs.SA_3.proposition_chains_short` (file `StrongParking/ShortProofs/SA_3.lean`):
 
@@ -7946,7 +7950,7 @@ theorem StrongParking.not_reduced_exists {n : ℕ} (W : Subgroup (NCL.EV n ≃�
   - `NCCount.IsCoxeterElt W c` (named `hc`)
   - `¬PARKRANGE.InRange n (m + 1) (orderOf c)` (named `h`)
 
-**Definitions of the project:** [`NCL.EV`](#def-ncl-ev), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PARKRANGE.InRange`](#def-parkrange-inrange), [`PARKSTRONG.Choice`](#def-parkstrong-choice), [`PARKSTRONG.pideal`](#def-parkstrong-pideal).
+**Definitions of the project:** [`NCL.EV`](#def-ncl-ev), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PARKRANGE.InRange`](#def-parkrange-inrange), [`PARKSTRONG.Choice`](#def-parkstrong-choice), [`PARKSTRONG.pideal`](VERIFY.md#def-parkstrong-pideal).
 
 **Second proof** `ShortProofs.SB_1.not_reduced_exists_short` (file `StrongParking/ShortProofs/SB_1.lean`):
 
@@ -7998,7 +8002,7 @@ theorem StrongParking.not_reduced_exists {n : ℕ} (W : Subgroup (NCL.EV n ≃�
   - `NCCount.IsCoxeterElt W c` (named `hc`)
   - `¬PARKRANGE.InRange n (m + 1) (orderOf c)` (named `h`)
 
-**Definitions of the project:** [`NCL.EV`](#def-ncl-ev), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PARKRANGE.InRange`](#def-parkrange-inrange), [`PARKSTRONG.Choice`](#def-parkstrong-choice), [`PARKSTRONG.pideal`](#def-parkstrong-pideal).
+**Definitions of the project:** [`NCL.EV`](#def-ncl-ev), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PARKRANGE.InRange`](#def-parkrange-inrange), [`PARKSTRONG.Choice`](#def-parkstrong-choice), [`PARKSTRONG.pideal`](VERIFY.md#def-parkstrong-pideal).
 
 **Second proof** `AppendixB.not_reduced_exists` (file `StrongParking/ShortProofs/AppendixBNotReduced.lean`):
 
@@ -8073,7 +8077,7 @@ theorem StrongParking.NewMultiplicity.few_points {n : ℕ}
   - `NCCount.IsFinIrrRefl W` (named `hW`)
   - `NCCount.IsCoxeterElt W c` (named `hc`)
 
-**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PARKSTRONG.Choice`](#def-parkstrong-choice), [`ComplexParking.VT`](#def-complexparking-vt), [`StrongParking.NewMultiplicity.orb`](#def-strongparking-newmultiplicity-orb), [`PARKDEGEN.mult`](#def-parkdegen-mult).
+**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PARKSTRONG.Choice`](#def-parkstrong-choice), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`StrongParking.NewMultiplicity.orb`](#def-strongparking-newmultiplicity-orb), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -8314,7 +8318,7 @@ theorem StrongParking.GapMultiplicity.hyperplane_count {n : ℕ} {W : Subgroup (
   - `a ≠ t` (named `hat`)
   - `∀ (j : Fin n), j ≠ a → j ≠ t → inner ℝ (α a) (α j) = 0` (named `hleaf`)
 
-**Definitions of the project:** [`NCL.EV`](#def-ncl-ev), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`NCL.Sys`](#def-ncl-sys), [`NRK2.oc`](#def-nrk2-oc), [`NCL.ac`](#def-ncl-ac), [`StrongParking.NewHyperplane.Eqv`](#def-strongparking-newhyperplane-eqv), [`NCL.de`](#def-ncl-de), [`PARKSTRONG.Choice`](#def-parkstrong-choice), [`ComplexParking.VT`](#def-complexparking-vt), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`StrongParking.LineBound.lines`](#def-strongparking-linebound-lines), [`StrongParking.NewMultiplicity.orb`](#def-strongparking-newmultiplicity-orb).
+**Definitions of the project:** [`NCL.EV`](#def-ncl-ev), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`NCL.Sys`](#def-ncl-sys), [`NRK2.oc`](#def-nrk2-oc), [`NCL.ac`](#def-ncl-ac), [`StrongParking.NewHyperplane.Eqv`](#def-strongparking-newhyperplane-eqv), [`NCL.de`](#def-ncl-de), [`PARKSTRONG.Choice`](#def-parkstrong-choice), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult), [`StrongParking.LineBound.lines`](#def-strongparking-linebound-lines), [`StrongParking.NewMultiplicity.orb`](#def-strongparking-newmultiplicity-orb).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -8349,7 +8353,7 @@ theorem hyperplane_lines (hn : 3 ≤ n) (hW : IsFinIrrRefl W) (hc : IsCoxeterElt
 
 **Informal statement** (printed text):
 
-> [...] The correspondence exists exactly when all fixed points are simple; [...]
+> [...] We prove, without the classification, that a map has this match exactly when each fixed point has multiplicity one, which Rhoades proved generic.
 >
 > if there is a bijection $V^T \to \mathrm{Park}_c(k)$, then $T$ has $(kh+1)^n$ fixed points, so $T$ is reduced; the converse is Theorem 1.1(2).
 
@@ -8398,11 +8402,11 @@ theorem StrongParking.TextIntro.one_system_duality {n : ℕ} {W : Subgroup (GL (
   - `ComplexParking.Galois.IsEig c (ω ^ (-↑(m + 1)))` (named `hc`)
   - `PARKDEGEN.IsSystem W ((m + 1) * h + 1) T` (named `hT`)
 
-**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PaperP.IsSys`](#def-paperp-issys), [`PaperP.IsoR`](#def-paperp-isor), [`ComplexParking.VT`](#def-complexparking-vt), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`PaperP.Reduced`](#def-paperp-reduced), [`PaperP.DualData`](#def-paperp-dualdata), [`ComplexParking.Galois.IsEig`](#def-complexparking-galois-iseig), [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`PaperP.Iso`](#def-paperp-iso), [`ComplexParking.Printed.IsRed`](#def-complexparking-printed-isred).
+**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PaperP.IsSys`](#def-paperp-issys), [`PaperP.IsoR`](#def-paperp-isor), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult), [`PaperP.Reduced`](#def-paperp-reduced), [`PaperP.DualData`](#def-paperp-dualdata), [`ComplexParking.Galois.IsEig`](#def-complexparking-galois-iseig), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PaperP.Iso`](#def-paperp-iso), [`ComplexParking.Printed.IsRed`](#def-complexparking-printed-isred).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- The sentence on a generic map is Theorem 1.2(1). The passages that are left out are in the entries on Theorem 1.2 and Example 2.1.
+- That a generic map has this property is Theorem 1.2(1). That Rhoades proved it is a credit, and that the proof does not use the classification is a remark on the proof; no Lean theorem states these two. The passages that are left out are in the entries on Theorem 1.2 and Example 2.1.
 - Reader: `one_system` SAME. `one_system_duality` STRONGER: all complex W with (D), all such c and all primitive omega. The number of the fixed points is only in one_system.
 - `one_system` has the four conditions for one system of a real group: there is a bijection, all multiplicities are 1, the system is reduced, there are `(kh+1)^n` fixed points. The bijection of the theorem commutes with `W` and with the rotation.
 
@@ -8682,7 +8686,7 @@ theorem StrongParking.ExampleS4.example_rank_three :
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`StrongParking.TextSmallest.Strong`](#def-strongparking-textsmallest-strong), [`NCL.EV`](#def-ncl-ev), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`PaperP.IsSys`](#def-paperp-issys), [`PLF1.Tex`](#def-plf1-tex), [`ComplexParking.VT`](#def-complexparking-vt), [`C86.RPark`](#def-c86-rpark), [`PaperP.IsoR`](#def-paperp-isor), [`StrongParking.TextSFour.E3`](#def-strongparking-textsfour-e3), [`C86.cM`](#def-c86-cm), [`P6R95.cx`](#def-p6r95-cx), [`ComplexParking.LPark`](#def-complexparking-lpark), [`HXP6R95Aux.e`](#def-hxp6r95aux-e), [`StrongParking.ExampleS4.J`](#def-strongparking-examples4-j), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`PaperP.Reduced`](#def-paperp-reduced), [`StrongParking.ExampleS4.curve`](#def-strongparking-examples4-curve), [`PLF1.resT`](#def-plf1-rest), [`PLF1.B2`](#def-plf1-b2), [`PLF1.A2`](#def-plf1-a2), [`PLF1.B1`](#def-plf1-b1), [`PLF1.A1`](#def-plf1-a1).
+**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`StrongParking.TextSmallest.Strong`](#def-strongparking-textsmallest-strong), [`NCL.EV`](#def-ncl-ev), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`PaperP.IsSys`](#def-paperp-issys), [`PLF1.Tex`](#def-plf1-tex), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`C86.RPark`](#def-c86-rpark), [`PaperP.IsoR`](#def-paperp-isor), [`StrongParking.TextSFour.E3`](#def-strongparking-textsfour-e3), [`C86.cM`](#def-c86-cm), [`P6R95.cx`](#def-p6r95-cx), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`HXP6R95Aux.e`](#def-hxp6r95aux-e), [`StrongParking.ExampleS4.J`](#def-strongparking-examples4-j), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult), [`PaperP.Reduced`](#def-paperp-reduced), [`StrongParking.ExampleS4.curve`](#def-strongparking-examples4-curve), [`PLF1.resT`](VERIFY.md#def-plf1-rest), [`PLF1.B2`](#def-plf1-b2), [`PLF1.A2`](#def-plf1-a2), [`PLF1.B1`](#def-plf1-b1), [`PLF1.A1`](#def-plf1-a1).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -8692,67 +8696,11 @@ theorem StrongParking.ExampleS4.example_rank_three :
 - The other three theorems have parts of the sentence.
 - `ExampleS4.example_rank_three` (the example with 77 fixed points) has its statement in the entry of Example 2.1.
 
-### 1.2, text after the theorem: the multiplicities do not determine which parking functions lie over a point
+### Section 1.3, text of the section: a group with (D) is generated by n reflections
 
 **Informal statement** (printed text):
 
-> Let $v$ be a fixed point of a system $T$, and let $G_v$ be its stabilizer in $W \times C_{kh}$. For a subgroup $H$ of $G_v$ take the multiplicity of $v$ as a fixed point of the restriction of $T$ to $V^H$. These numbers determine, up to isomorphism, the set of parking functions over $v$ with the action of $G_v$, for the maps that we construct in the proof of (2) (Corollary 8.9). For $v \ne 0$ they do not determine which parking functions these are: another choice in our construction gives a different set over the same point, as the text after that corollary shows.
-
-**Status:** proved.
-
-**Lean theorem** `StrongParking.TextWhichParking.not_determined` (file `StrongParking/Remarks/TextWhichParking.lean`):
-
-```lean
-theorem StrongParking.TextWhichParking.not_determined {n : ℕ}
-  {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : ↥W} (hW : NCCount.IsFinIrrRefl W)
-  (hc : NCCount.IsCoxeterElt W c) (m : ℕ) :
-  (∀ (T : Fin n → MvPolynomial (Fin n) ℂ),
-      PaperP.IsSys W ((m + 1) * orderOf c + 1) T →
-        ∃ (Φ : Set ↥W × (Fin (m + 2) → ↥W) → Fin n → ℂ), StrongParking.TextWhichParking.IsMap c m T Φ) ∧
-    (∀ (T : Fin n → MvPolynomial (Fin n) ℂ) (Φ : Set ↥W × (Fin (m + 2) → ↥W) → Fin n → ℂ),
-        StrongParking.TextWhichParking.IsMap c m T Φ →
-          StrongParking.TextWhichParking.IsMap c m T (Φ ∘ ⇑(PaperP.rot c)) ∧
-            ∀ v ∈ ComplexParking.VT T,
-              Set.BijOn (⇑(PaperP.rot c)) (StrongParking.TextWhichParking.Fib c m (Φ ∘ ⇑(PaperP.rot c)) v)
-                  (StrongParking.TextWhichParking.Fib c m Φ v) ∧
-                (∀ (H : Set (↥W × ℤ)),
-                    {a : Set ↥W × (Fin (m + 2) → ↥W) |
-                          a ∈ StrongParking.TextWhichParking.Fib c m (Φ ∘ ⇑(PaperP.rot c)) v ∧
-                            ∀ p ∈ H, (PaperP.lact p.1) ((PaperP.rot c ^ p.2) a) = a}.ncard =
-                      {a : Set ↥W × (Fin (m + 2) → ↥W) |
-                          a ∈ StrongParking.TextWhichParking.Fib c m Φ v ∧
-                            ∀ p ∈ H, (PaperP.lact p.1) ((PaperP.rot c ^ p.2) a) = a}.ncard) ∧
-                  (v ≠ 0 →
-                    (StrongParking.TextWhichParking.Fib c m Φ v).Nonempty ∧
-                      (StrongParking.TextWhichParking.Fib c m (Φ ∘ ⇑(PaperP.rot c)) v).Nonempty ∧
-                        Disjoint (StrongParking.TextWhichParking.Fib c m Φ v)
-                          (StrongParking.TextWhichParking.Fib c m (Φ ∘ ⇑(PaperP.rot c)) v))) ∧
-      ∃ (T : Fin n → MvPolynomial (Fin n) ℂ),
-        PaperP.IsSys W ((m + 1) * orderOf c + 1) T ∧ ∃ v ∈ ComplexParking.VT T, v ≠ 0
-```
-
-```text
-'StrongParking.TextWhichParking.not_determined' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions of the statement itself:
-  - `NCCount.IsFinIrrRefl W` (named `hW`)
-  - `NCCount.IsCoxeterElt W c` (named `hc`)
-
-**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PaperP.IsSys`](#def-paperp-issys), [`StrongParking.TextWhichParking.IsMap`](#def-strongparking-textwhichparking-ismap), [`PaperP.rot`](#def-paperp-rot), [`ComplexParking.VT`](#def-complexparking-vt), [`StrongParking.TextWhichParking.Fib`](#def-strongparking-textwhichparking-fib), [`PaperP.lact`](#def-paperp-lact).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- Reader: `not_determined` SAME, for the sentence read as "in general they do not determine". It is not true for each v: v = 0 is a fixed point of multiplicity 1, W fixes the one parking function over it, and this one has v_0 = c and all other v_i = 1. The theorem has the claim for each v other than 0. It uses the set of the tuples whose lengths have the sum l(c); the paper has the sum n, and l(c) = n by Theorem 3.1.
-- `IsMap c m T Φ` is: `Φ` sends the parking functions onto the fixed points, commutes with both actions, and has as many parking functions over a point as its multiplicity. For each such `Φ` the map `Φ ∘ rot` has the same properties, the sets over a point have the same numbers of fixed elements for all subsets of `W × ℤ`, and the two sets have no common element if `v ≠ 0`.
-- The sentence before it is Corollary 8.9. The next sentence of the print, on the four parking functions over a multiple fixed point, is in the entry on Example 2.1.
-
-### Section 1.2, text of the section: a group with (D) is generated by n reflections
-
-**Informal statement** (printed text):
-
-> A group with (D) is generated by $n$ reflections (see the proof of Lemma A.2)
+> Bessis calls the groups with (D) *duality groups*. An irreducible reflection group of rank $n$ is *well-generated* if it is generated by $n$ reflections. Every duality group is well-generated, and the proof of Lemma A.2 shows this without the classification.
 
 **Status:** proved.
 
@@ -8777,10 +8725,42 @@ theorem StrongParking.GapGenerated.n_reflections {n : ℕ} {W : Subgroup (GL (Fi
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Reader: SAME.
-- The second half of the printed sentence, the converse, is a citation and is not stated.
+- Reader: SAME, for the statement that a group with (D) is generated by `n` reflections. The first two sentences of the print are definitions.
+- The next sentence of the print, the converse, is a citation and is not stated.
 
-### Section 1.6, text of the section: the vector of an end node
+### 1.5, text after the theorem: the two rotations
+
+**Informal statement** (printed text):
+
+> The second rotation on $\mathrm{NC}^{(k)}$ is the first rotation on the tuples of $\mathrm{NC}^{(k+1)}$ with $v_0 = 1$.
+
+**Status:** proved.
+
+**Lean theorem** `StrongParking.TextPassages.chains_one` (file `StrongParking/Remarks/TextPassages.lean`):
+
+```lean
+theorem StrongParking.TextPassages.chains_one {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (k : ℕ) :
+  (∀ (v : Fin (k + 1) → ↥W), v ∈ ComplexParking.Sieve.NC c k ↔ Fin.cons 1 v ∈ ComplexParking.Sieve.NC c (k + 1)) ∧
+    Set.BijOn (fun (v : Fin (k + 1) → ↥W) ↦ Fin.cons 1 v) (ComplexParking.Sieve.NC c k)
+        {u : Fin (k + 1 + 1) → ↥W | u ∈ ComplexParking.Sieve.NC c (k + 1) ∧ u 0 = 1} ∧
+      ∀ (v : Fin (k + 1) → ↥W),
+        (ComplexParking.Sieve.rotG c) (Fin.cons 1 v) = Fin.cons 1 ((ComplexParking.Sieve.rotH c) v)
+```
+
+```text
+'StrongParking.TextPassages.chains_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg), [`ComplexParking.Sieve.rotH`](#def-complexparking-sieve-roth).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: `chains_one` STRONGER: any subgroup W and any c in W.
+
+### Section 1.7, text of the section: the vector of an end node
 
 **Informal statement** (printed text):
 
@@ -8934,38 +8914,6 @@ theorem StrongParking.TextIntro.end_node_fixed {n N : ℕ} (hn : 2 ≤ n) (hN : 
 - The vector `v` has the length 1, as in Appendix B; the print has any `v` other than 0. `T` need not be homogeneous.
 - `NCL.Dat` is a record of data of `W` (basic invariants, a Coxeter element, a regular eigenvector) that some library theorems assume. `record_exists` says that it exists for each `W`, so these theorems have no hidden hypothesis.
 
-### 1.5, text after the theorem: the two rotations
-
-**Informal statement** (printed text):
-
-> The second rotation on $\mathrm{NC}^{(k)}$ is the first rotation on the tuples of $\mathrm{NC}^{(k+1)}$ with $v_0 = 1$.
-
-**Status:** proved.
-
-**Lean theorem** `StrongParking.TextPassages.chains_one` (file `StrongParking/Remarks/TextPassages.lean`):
-
-```lean
-theorem StrongParking.TextPassages.chains_one {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (k : ℕ) :
-  (∀ (v : Fin (k + 1) → ↥W), v ∈ ComplexParking.Sieve.NC c k ↔ Fin.cons 1 v ∈ ComplexParking.Sieve.NC c (k + 1)) ∧
-    Set.BijOn (fun (v : Fin (k + 1) → ↥W) ↦ Fin.cons 1 v) (ComplexParking.Sieve.NC c k)
-        {u : Fin (k + 1 + 1) → ↥W | u ∈ ComplexParking.Sieve.NC c (k + 1) ∧ u 0 = 1} ∧
-      ∀ (v : Fin (k + 1) → ↥W),
-        (ComplexParking.Sieve.rotG c) (Fin.cons 1 v) = Fin.cons 1 ((ComplexParking.Sieve.rotH c) v)
-```
-
-```text
-'StrongParking.TextPassages.chains_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions in front of the statement: none. Lean lists none.
-
-**Definitions of the project:** [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg), [`ComplexParking.Sieve.rotH`](#def-complexparking-sieve-roth).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- Reader: `chains_one` STRONGER: any subgroup W and any c in W.
-
 ### 2.1, text after the example: the system with the coefficient 1
 
 **Informal statement** (printed text):
@@ -9071,7 +9019,7 @@ theorem StrongParking.GapSecond.not_determined (e : (Fin 3 → ℂ) → Fin 3 �
 - Conditions of the statement itself:
   - `Set.BijOn e (ComplexParking.VT StrongParking.NewSecond.T1) (ComplexParking.VT PLF1.Tex)` (named `he`)
 
-**Definitions of the project:** [`StrongParking.NewSecond.T1`](#def-strongparking-newsecond-t1), [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`P6R95.cx`](#def-p6r95-cx), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`ComplexParking.VT`](#def-complexparking-vt), [`StrongParking.NewSecond.Bad`](#def-strongparking-newsecond-bad), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`PLF1.Tex`](#def-plf1-tex), [`PARKSTRONG.pideal`](#def-parkstrong-pideal), [`PARKDEGEN.denom`](#def-parkdegen-denom), [`StrongParking.GapSecond.A3`](#def-strongparking-gapsecond-a3), [`StrongParking.GapSecond.tt`](#def-strongparking-gapsecond-tt), [`NCL.EV`](#def-ncl-ev), [`C86.cM`](#def-c86-cm).
+**Definitions of the project:** [`StrongParking.NewSecond.T1`](#def-strongparking-newsecond-t1), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`P6R95.cx`](#def-p6r95-cx), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`StrongParking.NewSecond.Bad`](#def-strongparking-newsecond-bad), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult), [`PLF1.Tex`](#def-plf1-tex), [`PARKSTRONG.pideal`](VERIFY.md#def-parkstrong-pideal), [`PARKDEGEN.denom`](VERIFY.md#def-parkdegen-denom), [`StrongParking.GapSecond.A3`](#def-strongparking-gapsecond-a3), [`StrongParking.GapSecond.tt`](#def-strongparking-gapsecond-tt), [`NCL.EV`](#def-ncl-ev), [`C86.cM`](#def-c86-cm).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -9216,7 +9164,7 @@ theorem StrongParking.LevelOneS4.components :
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps), [`P6R95.cx`](#def-p6r95-cx), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`StrongParking.LevelOneS4.T4`](#def-strongparking-levelones4-t4), [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`PaperP.Reduced`](#def-paperp-reduced), [`ComplexParking.VT`](#def-complexparking-vt), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`StrongParking.LevelOneS4.Bad`](#def-strongparking-levelones4-bad), [`GSTRONG.HomW`](#def-gstrong-homw), [`PaperP.IsSys`](#def-paperp-issys), [`StrongParking.LevelOneS4.L1`](#def-strongparking-levelones4-l1), [`StrongParking.LevelOneS4.L2`](#def-strongparking-levelones4-l2), [`GSTRONG.ZOpen`](#def-gstrong-zopen), [`StrongParking.GapComponent.Irr`](#def-strongparking-gapcomponent-irr), [`StrongParking.NewSecond.T1`](#def-strongparking-newsecond-t1), [`PLF1.Tex`](#def-plf1-tex).
+**Definitions of the project:** [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`P6R95.cx`](#def-p6r95-cx), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`StrongParking.LevelOneS4.T4`](#def-strongparking-levelones4-t4), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PaperP.Reduced`](#def-paperp-reduced), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult), [`StrongParking.LevelOneS4.Bad`](#def-strongparking-levelones4-bad), [`GSTRONG.HomW`](#def-gstrong-homw), [`PaperP.IsSys`](#def-paperp-issys), [`StrongParking.LevelOneS4.L1`](#def-strongparking-levelones4-l1), [`StrongParking.LevelOneS4.L2`](#def-strongparking-levelones4-l2), [`GSTRONG.ZOpen`](#def-gstrong-zopen), [`StrongParking.GapComponent.Irr`](#def-strongparking-gapcomponent-irr), [`StrongParking.NewSecond.T1`](#def-strongparking-newsecond-t1), [`PLF1.Tex`](#def-plf1-tex).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -9262,7 +9210,7 @@ theorem StrongParking.LevelOneS4.least_number :
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`P6R95.cx`](#def-p6r95-cx), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`ComplexParking.VT`](#def-complexparking-vt).
+**Definitions of the project:** [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`P6R95.cx`](#def-p6r95-cx), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -9326,7 +9274,7 @@ theorem StrongParking.TextSection3.quotient_map {n : ℕ} {W : Subgroup (GL (Fin
   - `ComplexParking.IsCRG W` (named `hW`)
   - `ComplexParking.BasicInv W f d` (named `hf`)
 
-**Definitions of the project:** [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.rlen`](#def-complexparking-rlen), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.BasicInv`](VERIFY.md#def-complexparking-basicinv), [`ComplexParking.Printed.IsFinMap`](#def-complexparking-printed-isfinmap), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm).
+**Definitions of the project:** [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.rlen`](VERIFY.md#def-complexparking-rlen), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.BasicInv`](VERIFY.md#def-complexparking-basicinv), [`ComplexParking.Printed.IsFinMap`](#def-complexparking-printed-isfinmap), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -9411,7 +9359,7 @@ theorem StrongParking.TextGradients.gradients_basis {n : ℕ}
   - `NCCount.IsCoxeterElt W c` (named `hc`)
   - `ComplexParking.BasicInv (P6R95.cx W) f d` (named `hf`)
 
-**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`ComplexParking.BasicInv`](VERIFY.md#def-complexparking-basicinv), [`P6R95.cx`](#def-p6r95-cx), [`ComplexParking.BasicFields`](VERIFY.md#def-complexparking-basicfields), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees).
+**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`ComplexParking.BasicInv`](VERIFY.md#def-complexparking-basicinv), [`P6R95.cx`](#def-p6r95-cx), [`ComplexParking.BasicFields`](VERIFY.md#def-complexparking-basicfields), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -9575,7 +9523,7 @@ theorem StrongParking.TextApply.coxeter_applies {n : ℕ}
   - `NCCount.IsFinIrrRefl W` (named `hW`)
   - `NCCount.IsCoxeterElt W c` (named `hc`)
 
-**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCL.cmat`](#def-ncl-cmat), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`P6R95.cx`](#def-p6r95-cx), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`ComplexParking.BasicInv`](VERIFY.md#def-complexparking-basicinv), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`NCCount.IsRefl`](#def-nccount-isrefl), [`NCL.cr`](#def-ncl-cr), [`PaperP.omR`](#def-paperp-omr), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`HXP6R95Aux.e`](#def-hxp6r95aux-e), [`ComplexParking.Printed.IsSys`](#def-complexparking-printed-issys), [`PaperP.IsSys`](#def-paperp-issys), [`ComplexParking.Printed.IsRed`](#def-complexparking-printed-isred), [`PaperP.Reduced`](#def-paperp-reduced), [`ComplexParking.Printed.FixT`](#def-complexparking-printed-fixt), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Ract`](#def-complexparking-ract), [`ComplexParking.Printed.rotG`](#def-complexparking-printed-rotg), [`PaperP.IsoR`](#def-paperp-isor).
+**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCL.cmat`](#def-ncl-cmat), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`P6R95.cx`](#def-p6r95-cx), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`ComplexParking.BasicInv`](VERIFY.md#def-complexparking-basicinv), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`NCCount.IsRefl`](#def-nccount-isrefl), [`NCL.cr`](#def-ncl-cr), [`PaperP.omR`](#def-paperp-omr), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`HXP6R95Aux.e`](#def-hxp6r95aux-e), [`ComplexParking.Printed.IsSys`](#def-complexparking-printed-issys), [`PaperP.IsSys`](#def-paperp-issys), [`ComplexParking.Printed.IsRed`](#def-complexparking-printed-isred), [`PaperP.Reduced`](#def-paperp-reduced), [`ComplexParking.Printed.FixT`](#def-complexparking-printed-fixt), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`ComplexParking.Printed.rotG`](#def-complexparking-printed-rotg), [`PaperP.IsoR`](#def-paperp-isor).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -10232,11 +10180,11 @@ theorem StrongParking.GapLabels.identity_entries {n : ℕ} {W : Subgroup (GL (Fi
 - Reader: SAME: the inclusion of the sets of fixed points, and the entry 1 at each `l`-th root of unity that is not a `k`-th root of unity.
 - The number `l` is `m + 1`. The pencil and the covering data that define the label are hypotheses, as in the definition of the label. `deck` is the group of the deck transformations in Mathlib.
 
-### 7.2, text after the lemma: real matrices
+### 7.2, text before the lemma: real matrices
 
 **Informal statement** (printed text):
 
-> For real $W$ this lemma needs no bundle. The eigenvalues of a real matrix of finite order are $1$, $-1$ and pairs $\{\lambda, \overline\lambda\}$. So $\alpha(w) = \frac12\operatorname{rk}(1-w)$ for such a matrix $w$, and both sides are $n/2$.
+> For real $W$ the next lemma needs no bundle. The eigenvalues of a real matrix of finite order are $1$, $-1$ and pairs $\{\lambda, \overline\lambda\}$. So $\alpha(w) = \frac12\operatorname{rk}(1-w)$ for such a matrix $w$, and both sides of the equation are $n/2$.
 
 **Status:** proved.
 
@@ -10544,7 +10492,7 @@ theorem StrongParking.theorem_generic {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} 
   - `ComplexParking.IsCodegrees W ds` (named `hds`)
   - `∃ (σ : Equiv.Perm (Fin n)), ∀ (i : Fin n), d i + ds (σ i) = h` (named `hD`)
 
-**Definitions of the project:** [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`StrongParking.ConstructedMaps.seg`](#def-strongparking-constructedmaps-seg), [`ComplexParking.VT`](#def-complexparking-vt), [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`ComplexParking.IsGoodMap`](#def-complexparking-isgoodmap), [`StrongParking.ConstructedMaps.line`](#def-strongparking-constructedmaps-line), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Ract`](#def-complexparking-ract), [`ComplexParking.Rgen`](#def-complexparking-rgen), [`StrongParking.ConstructedMaps.IsConstructed`](#def-strongparking-constructedmaps-isconstructed), [`ComplexParking.IsFinIrr`](VERIFY.md#def-complexparking-isfinirr), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsRegFor`](#def-complexparking-isregfor), [`PLF1.IsDeformMap`](#def-plf1-isdeformmap), [`StrongParking.ConstructedMaps.IsProofMap`](#def-strongparking-constructedmaps-isproofmap), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`GSTRONG.ZOpen`](#def-gstrong-zopen).
+**Definitions of the project:** [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`StrongParking.ConstructedMaps.seg`](#def-strongparking-constructedmaps-seg), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`ComplexParking.IsGoodMap`](VERIFY.md#def-complexparking-isgoodmap), [`StrongParking.ConstructedMaps.line`](#def-strongparking-constructedmaps-line), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`ComplexParking.Rgen`](VERIFY.md#def-complexparking-rgen), [`StrongParking.ConstructedMaps.IsConstructed`](#def-strongparking-constructedmaps-isconstructed), [`ComplexParking.IsFinIrr`](VERIFY.md#def-complexparking-isfinirr), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsRegFor`](#def-complexparking-isregfor), [`PLF1.IsDeformMap`](VERIFY.md#def-plf1-isdeformmap), [`StrongParking.ConstructedMaps.IsProofMap`](#def-strongparking-constructedmaps-isproofmap), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`GSTRONG.ZOpen`](#def-gstrong-zopen).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -10678,7 +10626,7 @@ theorem StrongParking.GapBurnside.same_fixed {n : ℕ} {W : Subgroup (GL (Fin n)
   - `a ∈ ComplexParking.LPark c (m + 1)`
   - `Φ a = v`
 
-**Definitions of the project:** [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`ComplexParking.IsGoodMap`](#def-complexparking-isgoodmap), [`PLF1.IsDeformMap`](#def-plf1-isdeformmap), [`ComplexParking.VT`](#def-complexparking-vt), [`PLF1.pmat`](#def-plf1-pmat), [`ComplexParking.LPark`](#def-complexparking-lpark), [`PLF1.pact`](#def-plf1-pact).
+**Definitions of the project:** [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`ComplexParking.IsGoodMap`](VERIFY.md#def-complexparking-isgoodmap), [`PLF1.IsDeformMap`](VERIFY.md#def-plf1-isdeformmap), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`PLF1.pmat`](VERIFY.md#def-plf1-pmat), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`PLF1.pact`](VERIFY.md#def-plf1-pact).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -10777,7 +10725,7 @@ theorem StrongParking.GapBurnside.induced.{u_1, u_2, u_3} {G : Type u_1} {A : Ty
 - Conditions of the statement itself:
   - `∀ (b : B), ∃! v : B, v ∈ R ∧ b ∈ MulAction.orbit G v` (named `hR`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`ComplexParking.IsGoodMap`](#def-complexparking-isgoodmap), [`PLF1.IsDeformMap`](#def-plf1-isdeformmap), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.VT`](#def-complexparking-vt), [`ComplexParking.Ract`](#def-complexparking-ract), [`ComplexParking.Rgen`](#def-complexparking-rgen), [`StrongParking.GapBurnside.Ind`](#def-strongparking-gapburnside-ind), [`StrongParking.GapBurnside.Fib`](#def-strongparking-gapburnside-fib), [`StrongParking.GapBurnside.instMulActionSubtypeMemSubgroupStabilizerFib`](#def-strongparking-gapburnside-instmulactionsubtypememsubgroupstabilizerfib), [`StrongParking.GapBurnside.instMulActionInd`](#def-strongparking-gapburnside-instmulactionind), [`StrongParking.GapBurnside.Ind.mk`](#def-strongparking-gapburnside-ind-mk).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`ComplexParking.IsGoodMap`](VERIFY.md#def-complexparking-isgoodmap), [`PLF1.IsDeformMap`](VERIFY.md#def-plf1-isdeformmap), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`ComplexParking.Rgen`](VERIFY.md#def-complexparking-rgen), [`StrongParking.GapBurnside.Ind`](#def-strongparking-gapburnside-ind), [`StrongParking.GapBurnside.Fib`](#def-strongparking-gapburnside-fib), [`StrongParking.GapBurnside.instMulActionSubtypeMemSubgroupStabilizerFib`](#def-strongparking-gapburnside-instmulactionsubtypememsubgroupstabilizerfib), [`StrongParking.GapBurnside.instMulActionInd`](#def-strongparking-gapburnside-instmulactionind), [`StrongParking.GapBurnside.Ind.mk`](#def-strongparking-gapburnside-ind-mk).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -10827,7 +10775,7 @@ theorem StrongParking.ConstructedMaps.family_line {n : ℕ} {W : Subgroup (GL (F
   - `∀ (x : Fin n → ℂ), ComplexParking.Printed.Pm T x = ComplexParking.Printed.TX f θ h M1 Y x` (named `hT`)
   - `ComplexParking.IsGoodMap W ((m + 1) * h + 1) T₁` (named `hT₁`)
 
-**Definitions of the project:** [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.XX`](#def-complexparking-printed-xx), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.TX`](#def-complexparking-printed-tx), [`ComplexParking.IsGoodMap`](#def-complexparking-isgoodmap), [`StrongParking.ConstructedMaps.line`](#def-strongparking-constructedmaps-line), [`ComplexParking.Printed.GX`](#def-complexparking-printed-gx).
+**Definitions of the project:** [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.XX`](#def-complexparking-printed-xx), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.TX`](#def-complexparking-printed-tx), [`ComplexParking.IsGoodMap`](VERIFY.md#def-complexparking-isgoodmap), [`StrongParking.ConstructedMaps.line`](#def-strongparking-constructedmaps-line), [`ComplexParking.Printed.GX`](#def-complexparking-printed-gx).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -10964,7 +10912,7 @@ theorem StrongParking.OrbitMeanExample.two_orbits {c : ↥PARKSTRONG.W4} (hc : N
   - `NCCount.IsCoxeterElt PARKSTRONG.W4 c` (named `hc`)
   - `3 * s0 ^ 4 = 1` (named `hs`)
 
-**Definitions of the project:** [`P6R95.cx`](#def-p6r95-cx), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`PLF1.Tex`](#def-plf1-tex), [`ComplexParking.Printed.FixW`](#def-complexparking-printed-fixw), [`PLF1.IsCoord`](#def-plf1-iscoord), [`PLF1.resT`](#def-plf1-rest), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.XX`](#def-complexparking-printed-xx), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.TX`](#def-complexparking-printed-tx), [`ComplexParking.Printed.IsPoly`](#def-complexparking-printed-ispoly), [`ComplexParking.Printed.GX`](#def-complexparking-printed-gx), [`ComplexParking.Printed.mlt`](#def-complexparking-printed-mlt), [`NCL.EV`](#def-ncl-ev), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`ComplexParking.IsGoodMap`](#def-complexparking-isgoodmap), [`PLF1.IsDeformMap`](#def-plf1-isdeformmap), [`HXP6R95Aux.e`](#def-hxp6r95aux-e), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Ract`](#def-complexparking-ract).
+**Definitions of the project:** [`P6R95.cx`](#def-p6r95-cx), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult), [`PLF1.Tex`](#def-plf1-tex), [`ComplexParking.Printed.FixW`](#def-complexparking-printed-fixw), [`PLF1.IsCoord`](VERIFY.md#def-plf1-iscoord), [`PLF1.resT`](VERIFY.md#def-plf1-rest), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.XX`](#def-complexparking-printed-xx), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.TX`](#def-complexparking-printed-tx), [`ComplexParking.Printed.IsPoly`](#def-complexparking-printed-ispoly), [`ComplexParking.Printed.GX`](#def-complexparking-printed-gx), [`ComplexParking.Printed.mlt`](#def-complexparking-printed-mlt), [`NCL.EV`](#def-ncl-ev), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`ComplexParking.IsGoodMap`](VERIFY.md#def-complexparking-isgoodmap), [`PLF1.IsDeformMap`](VERIFY.md#def-plf1-isdeformmap), [`HXP6R95Aux.e`](#def-hxp6r95aux-e), [`ComplexParking.om`](#def-complexparking-om), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -11100,7 +11048,7 @@ theorem StrongParking.ZeroCountExample.ten_zeros :
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`ComplexParking.VT`](#def-complexparking-vt), [`PLF1.Tex`](#def-plf1-tex), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`P6R95.cx`](#def-p6r95-cx), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.FixW`](#def-complexparking-printed-fixw), [`PLF1.IsCoord`](#def-plf1-iscoord), [`PLF1.resT`](#def-plf1-rest), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.XX`](#def-complexparking-printed-xx), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.TX`](#def-complexparking-printed-tx), [`ComplexParking.Printed.IsPoly`](#def-complexparking-printed-ispoly), [`ComplexParking.Printed.GX`](#def-complexparking-printed-gx), [`ComplexParking.Printed.mlt`](#def-complexparking-printed-mlt).
+**Definitions of the project:** [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`PLF1.Tex`](#def-plf1-tex), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult), [`P6R95.cx`](#def-p6r95-cx), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.FixW`](#def-complexparking-printed-fixw), [`PLF1.IsCoord`](VERIFY.md#def-plf1-iscoord), [`PLF1.resT`](VERIFY.md#def-plf1-rest), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.XX`](#def-complexparking-printed-xx), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.TX`](#def-complexparking-printed-tx), [`ComplexParking.Printed.IsPoly`](#def-complexparking-printed-ispoly), [`ComplexParking.Printed.GX`](#def-complexparking-printed-gx), [`ComplexParking.Printed.mlt`](#def-complexparking-printed-mlt).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -11275,7 +11223,7 @@ theorem StrongParking.TextClaims.orbit_map {n : ℕ} {W : Subgroup (GL (Fin n) �
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.pprod`](#def-complexparking-pprod), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.absLe`](#def-complexparking-absle), [`ComplexParking.LPark`](#def-complexparking-lpark), [`StrongParking.TextClaims.Over`](#def-strongparking-textclaims-over), [`StrongParking.TextClaims.Orbit`](#def-strongparking-textclaims-orbit), [`ComplexParking.Printed.rotG`](#def-complexparking-printed-rotg), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.pprod`](#def-complexparking-pprod), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.absLe`](#def-complexparking-absle), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`StrongParking.TextClaims.Over`](#def-strongparking-textclaims-over), [`StrongParking.TextClaims.Orbit`](#def-strongparking-textclaims-orbit), [`ComplexParking.Printed.rotG`](#def-complexparking-printed-rotg), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -11413,7 +11361,7 @@ theorem StrongParking.TextClaims.kreweras {n : ℕ} {W : Subgroup (GL (Fin n) �
   - `ComplexParking.IsDuality W h` (named `hD`)
   - `∃ (ρ : ℂ), IsPrimitiveRoot ρ h ∧ ComplexParking.WellGen.IsRegEl c ρ` (named `hc`)
 
-**Definitions of the project:** [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg), [`ComplexParking.Sieve.rotH`](#def-complexparking-sieve-roth), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.LPark`](#def-complexparking-lpark), [`StrongParking.TextClaims.Over`](#def-strongparking-textclaims-over), [`StrongParking.TextClaims.Orbit`](#def-strongparking-textclaims-orbit), [`ComplexParking.Printed.rotG`](#def-complexparking-printed-rotg), [`ComplexParking.absLe`](#def-complexparking-absle).
+**Definitions of the project:** [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg), [`ComplexParking.Sieve.rotH`](#def-complexparking-sieve-roth), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`StrongParking.TextClaims.Over`](#def-strongparking-textclaims-over), [`StrongParking.TextClaims.Orbit`](#def-strongparking-textclaims-orbit), [`ComplexParking.Printed.rotG`](#def-complexparking-printed-rotg), [`ComplexParking.absLe`](#def-complexparking-absle).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -11464,43 +11412,11 @@ theorem StrongParking.TextNotFaithful.not_faithful :
 - Reader: `not_faithful` STRONGER: an example, W = I_2(4), with all hypotheses of Section 11, for every k; the paper says only "need not be faithful".
 - The example is the dihedral group of order 8 with `h = 4`: `g^{2k}` and `ĝ^{2(k+1)}` are the identity, and the groups have the orders `4k` and `4(k+1)`.
 
-### Section 11.6, text of the section: the group of a flat acts faithfully
+### 11.1, text of the first proof of (3) and (4): the Hilbert series
 
 **Informal statement** (printed text):
 
-> The group $\Gamma_X := \{w \in W : wX = X\}/W_X$ acts faithfully on $X$.
-
-**Status:** proved.
-
-**Lean theorem** `StrongParking.TextFlats.gamma_faithful` (file `StrongParking/Remarks/TextFlats.lean`):
-
-```lean
-theorem StrongParking.TextFlats.gamma_faithful {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (X : Submodule ℂ (Fin n → ℂ)) :
-  (∀ (w : ↥(ComplexParking.Types.setStab W X)) (x : ↥X),
-      ↑(((ComplexParking.Types.gamRep W X) ↑w) x) = (ComplexParking.mat ↑w).mulVec ↑x) ∧
-    (∀ (ν : ComplexParking.Types.Gam W X), (∀ (x : ↥X), ((ComplexParking.Types.gamRep W X) ν) x = x) → ν = 1) ∧
-      Function.Injective ⇑(ComplexParking.Types.gamRep W X)
-```
-
-```text
-'StrongParking.TextFlats.gamma_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
-- Conditions in front of the statement: none. Lean lists none.
-
-**Definitions of the project:** [`ComplexParking.Types.setStab`](#def-complexparking-types-setstab), [`ComplexParking.Types.Gam`](#def-complexparking-types-gam), [`ComplexParking.Types.ptStab`](#def-complexparking-types-ptstab), [`ComplexParking.Types.gamRep`](#def-complexparking-types-gamrep), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
-
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
-
-- Reader: `gamma_faithful` STRONGER: every subgroup W and every subspace X, not only a flat.
-- `Gam W X` is `Γ_X`, and `gamRep W X` is its action on `X`.
-
-### 11.7, text after the proposition: the Hilbert series
-
-**Informal statement** (printed text):
-
-> By Proposition 11.2 these zeros correspond to the tuples, and $\sum_j q^{e_j}$ is the Hilbert series $\mathrm{Cat}^{(k)}(q)$ in the proof of (2).
+> By the proof of (2) the sum $\sum_jq^{e_j}$ is the Hilbert series $\mathrm{Cat}^{(k)}(q)$.
 
 **Status:** proved.
 
@@ -11545,11 +11461,11 @@ theorem StrongParking.GapHilbert.hilbert {n : ℕ} {W : Subgroup (GL (Fin n) ℂ
 - Reader: STRONGER. It holds for all weighted homogeneous `F_i` with the only common zero 0; the printed case is `D_i = kh + d_i`.
 - The formula is written as a product: `(∑ q^(e_j)) ∏ (1 - q^(d_i)) = ∏ (1 - q^(D_i))`.
 
-### 11.7, text after the proposition: the counts of Theorem 11.1 (3) and (4) again
+### 11.1, text of the first proof of (3) and (4): the counts from Proposition 11.7
 
 **Informal statement** (printed text):
 
-> This gives Theorem 11.1(3) and (4) again. [...] We take for $F_i$ the coordinates of $A_{k+1}$. For $Q_i$ we take the coordinates of $A[t^{k+1}-t]$ or of $A[t^{k+1}-1]$, with the $N_k$ simple zeros of Section 11.2. By Proposition 11.2 these zeros correspond to the tuples, and $\sum_j q^{e_j}$ is the Hilbert series $\mathrm{Cat}^{(k)}(q)$ in the proof of (2).
+> (3) and (4). Take $\lambda = \omega^j$ in (3) and $\lambda = \eta^j$ in (4). It generates the same group as $\omega_0^j$ or $\eta_0^j$, respectively. So by Proposition 11.2 the tuples in question correspond to the zeros $s$ of $A[t^{k+1}-t]$ or of $A[t^{k+1}-1]$ with $\lambda * s = s$. We apply Proposition 11.7, which we prove below from Lemma 5.5 alone, with these fields as $(Q_1, \ldots, Q_n)$. They have the $N_k$ simple zeros of Section 11.2. The weights of the monomials of $Q_i$ are $kh+d_i$ and, respectively, $d_i$ or $d_i-h$, and $\lambda$ has the same power for both weights, because $\lambda^{kh} = 1$ or $\lambda^{(k+1)h} = 1$. So by that proposition the number of these zeros is $\sum_j\lambda^{e_j}$, where the exponents are the weights of certain monomials. By the proof of (2) the sum $\sum_jq^{e_j}$ is the Hilbert series $\mathrm{Cat}^{(k)}(q)$. In (3) the factors of (11.1) with $\lambda^{d_i} \ne 1$ have the value $1$ at $q = \lambda$, because $\lambda^{kh} = 1$, and the others have the value $(kh+d_i)/d_i$. This gives the product.
 
 **Status:** proved.
 
@@ -11634,13 +11550,47 @@ theorem StrongParking.GapHilbert.counts_again {n : ℕ} {W : Subgroup (GL (Fin n
   - `ComplexParking.Printed.Pm f v = ComplexParking.Printed.en last` (named `hv`)
   - `ComplexParking.Printed.IsPoly F (ComplexParking.Printed.Am last M0 M1 (k + 1))` (named `hF`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.Sieve.IsCat`](#def-complexparking-sieve-iscat), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Sieve.rotH`](#def-complexparking-sieve-roth), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.IsPoly`](#def-complexparking-printed-ispoly), [`ComplexParking.Printed.Am`](#def-complexparking-printed-am), [`ComplexParking.Printed.qm`](#def-complexparking-printed-qm), [`ComplexParking.WBez.wt`](#def-complexparking-wbez-wt).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.Sieve.IsCat`](#def-complexparking-sieve-iscat), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Sieve.rotH`](#def-complexparking-sieve-roth), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.IsPoly`](#def-complexparking-printed-ispoly), [`ComplexParking.Printed.Am`](#def-complexparking-printed-am), [`ComplexParking.Printed.qm`](#def-complexparking-printed-qm), [`ComplexParking.WBez.wt`](#def-complexparking-wbez-wt).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Reader: `counts_all` SAME, for Theorem 11.1 (3) and (4): every primitive root of unity, every integer `j`, every `c` of the theorem, and the product formula. The polynomial `P` is `Cat^(k)`; that it exists is Theorem 11.1 (2).
 - `counts_again` alone is WEAKER: it has both counts for one primitive root of unity and for the elements `c` with the eigenvalue `e^(-2πi/h)` that belong to it, from Proposition 11.7. `counts_all` takes its other cases from this one, with an automorphism of the complex numbers and Remark 8.5. It does not use `csp_three` and `csp_four`, the theorems for Theorem 11.1.
-- The reason in the last words, that the sum is the Hilbert series, is in the entry before this one.
+- The proof in Lean has the printed steps for one root of unity: the bijection of Proposition 11.2, Proposition 11.7 for the two fields, and the Hilbert series. For another root the print uses that `λ` generates the same group as the power of the first root; Lean uses an automorphism of the complex numbers there.
+- That the sum is the Hilbert series is in the entry before this one.
+- The proof with Bézout's theorem, which the paper prints after this one, is in the entry on Theorem 11.1.
+
+### Section 11.6, text of the section: the group of a flat acts faithfully
+
+**Informal statement** (printed text):
+
+> The group $\Gamma_X := \{w \in W : wX = X\}/W_X$ acts faithfully on $X$.
+
+**Status:** proved.
+
+**Lean theorem** `StrongParking.TextFlats.gamma_faithful` (file `StrongParking/Remarks/TextFlats.lean`):
+
+```lean
+theorem StrongParking.TextFlats.gamma_faithful {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (X : Submodule ℂ (Fin n → ℂ)) :
+  (∀ (w : ↥(ComplexParking.Types.setStab W X)) (x : ↥X),
+      ↑(((ComplexParking.Types.gamRep W X) ↑w) x) = (ComplexParking.mat ↑w).mulVec ↑x) ∧
+    (∀ (ν : ComplexParking.Types.Gam W X), (∀ (x : ↥X), ((ComplexParking.Types.gamRep W X) ν) x = x) → ν = 1) ∧
+      Function.Injective ⇑(ComplexParking.Types.gamRep W X)
+```
+
+```text
+'StrongParking.TextFlats.gamma_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`ComplexParking.Types.setStab`](#def-complexparking-types-setstab), [`ComplexParking.Types.Gam`](#def-complexparking-types-gam), [`ComplexParking.Types.ptStab`](#def-complexparking-types-ptstab), [`ComplexParking.Types.gamRep`](#def-complexparking-types-gamrep), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: `gamma_faithful` STRONGER: every subgroup W and every subspace X, not only a flat.
+- `Gam W X` is `Γ_X`, and `gamRep W X` is its action on `X`.
 
 ### Section 13.1, text of the section: h = m, the Coxeter element c, the m reflections, the mirrors, the reduced factorizations of c and the vector (1,0)
 
@@ -11799,7 +11749,7 @@ theorem StrongParking.TextDihedralCoxeter.dihedral_coxeter {m : ℕ} (hm : 3 ≤
 - Conditions of the statement itself:
   - `3 ≤ m` (named `hm`)
 
-**Definitions of the project:** [`ComplexParking.Printed.Dih`](#def-complexparking-printed-dih), [`ComplexParking.PLP8.sD`](#def-complexparking-plp8-sd), [`ComplexParking.PLP8.cD`](#def-complexparking-plp8-cd), [`ComplexParking.rlen`](#def-complexparking-rlen), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.PLP8.ze`](#def-complexparking-plp8-ze), [`ComplexParking.Printed.Regular`](#def-complexparking-printed-regular), [`ComplexParking.PLP8.Wg`](#def-complexparking-plp8-wg), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.fD`](#def-complexparking-printed-fd), [`ComplexParking.Printed.θD`](#def-complexparking-printed-d), [`ComplexParking.Printed.Theta`](#def-complexparking-printed-theta), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`StrongParking.Remarks.E2`](#def-strongparking-remarks-e2), [`StrongParking.TextDihedralCoxeter.J`](#def-strongparking-textdihedralcoxeter-j), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt).
+**Definitions of the project:** [`ComplexParking.Printed.Dih`](#def-complexparking-printed-dih), [`ComplexParking.PLP8.sD`](#def-complexparking-plp8-sd), [`ComplexParking.PLP8.cD`](#def-complexparking-plp8-cd), [`ComplexParking.rlen`](VERIFY.md#def-complexparking-rlen), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.PLP8.ze`](#def-complexparking-plp8-ze), [`ComplexParking.Printed.Regular`](#def-complexparking-printed-regular), [`ComplexParking.PLP8.Wg`](#def-complexparking-plp8-wg), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.fD`](#def-complexparking-printed-fd), [`ComplexParking.Printed.θD`](#def-complexparking-printed-d), [`ComplexParking.Printed.Theta`](#def-complexparking-printed-theta), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`StrongParking.Remarks.E2`](#def-strongparking-remarks-e2), [`StrongParking.TextDihedralCoxeter.J`](#def-strongparking-textdihedralcoxeter-j), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -11954,7 +11904,7 @@ theorem StrongParking.TextClaims.points_eq_Psi {M0 M1 : Matrix (Fin 2) (Fin 2) (
 - Conditions of the statement itself:
   - `ComplexParking.Printed.IsPencil (ComplexParking.Printed.fD 3) (ComplexParking.Printed.θD 3) 1 M0 M1` (named `hM`)
 
-**Definitions of the project:** [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.fD`](#def-complexparking-printed-fd), [`ComplexParking.Printed.θD`](#def-complexparking-printed-d), [`ComplexParking.Printed.Dih`](#def-complexparking-printed-dih), [`ComplexParking.Printed.LabAt`](#def-complexparking-printed-labat), [`ComplexParking.PLP8.cD`](#def-complexparking-plp8-cd), [`StrongParking.ExampleS3.vv`](#def-strongparking-examples3-vv), [`ComplexParking.cosetFix`](#def-complexparking-cosetfix), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Printed.Theta`](#def-complexparking-printed-theta), [`ComplexParking.PLP8.Row`](#def-complexparking-plp8-row).
+**Definitions of the project:** [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.fD`](#def-complexparking-printed-fd), [`ComplexParking.Printed.θD`](#def-complexparking-printed-d), [`ComplexParking.Printed.Dih`](#def-complexparking-printed-dih), [`ComplexParking.Printed.LabAt`](#def-complexparking-printed-labat), [`ComplexParking.PLP8.cD`](#def-complexparking-plp8-cd), [`StrongParking.ExampleS3.vv`](#def-strongparking-examples3-vv), [`ComplexParking.cosetFix`](VERIFY.md#def-complexparking-cosetfix), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Printed.Theta`](#def-complexparking-printed-theta), [`ComplexParking.PLP8.Row`](#def-complexparking-plp8-row).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -12208,7 +12158,7 @@ theorem StrongParking.TextClaims.table_C {e m : ℕ} (he : 2 ≤ e) (hem : ¬(e 
   - `2 ≤ e` (named `he`)
   - `¬(e = 2 ∧ m = 0)` (named `hem`)
 
-**Definitions of the project:** [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.PLP8.Wg`](#def-complexparking-plp8-wg), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`ComplexParking.IsDuality`](#def-complexparking-isduality).
+**Definitions of the project:** [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.PLP8.Wg`](#def-complexparking-plp8-wg), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`ComplexParking.IsDuality`](#def-complexparking-isduality).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -12552,7 +12502,7 @@ theorem StrongParking.GapCovering.reduced_family {n : ℕ} {W : Subgroup (GL (Fi
   - `ComplexParking.IsCodegrees W ds` (named `hds`)
   - `∃ (σ : Equiv.Perm (Fin n)), ∀ (i : Fin n), d i + ds (σ i) = h` (named `hD`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`StrongParking.GapCovering.coefTop`](#def-strongparking-gapcovering-coeftop), [`StrongParking.GapCovering.Family`](#def-strongparking-gapcovering-family), [`ComplexParking.VT`](#def-complexparking-vt), [`StrongParking.GapCovering.proj`](#def-strongparking-gapcovering-proj).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`StrongParking.GapCovering.coefTop`](#def-strongparking-gapcovering-coeftop), [`StrongParking.GapCovering.Family`](#def-strongparking-gapcovering-family), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`StrongParking.GapCovering.proj`](#def-strongparking-gapcovering-proj).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -12595,7 +12545,7 @@ theorem StrongParking.TextOrders.rank_length {n : ℕ} {W : Subgroup (GL (Fin n)
   - `IsPrimitiveRoot ρ h` (named `hρ`)
   - `ComplexParking.WellGen.IsRegEl c ρ` (named `hc`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.rlen`](#def-complexparking-rlen), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.WellGen.IsRegEl`](#def-complexparking-wellgen-isregel), [`ComplexParking.rlen`](VERIFY.md#def-complexparking-rlen), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -13419,7 +13369,7 @@ theorem StrongParking.TextDiagram.without_end {n : ℕ}
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Reader: `perp_irreducible` SAME. `ups_exists` STRONGER: one linear form for the equivariant maps of all degrees. `product_rules` SAME. `end_node_exists` SAME for the end node and the vector `v`. `diagram_tree` WEAKER for this section: the tree is there; the end node is in `end_node_exists`; that the diagram without the end node is connected is in `without_end`. `scalars_exist` SAME. `without_end` STRONGER: any node with exactly one neighbour, in every rank. That an end node exists for n >= 3 is TextEndNode.end_node_exists.
-- `end_node_exists` and `scalars_exist` have their statements in the entry on Section 1.6. `diagram_tree` has its statement in the entry on Section B.2.
+- `end_node_exists` and `scalars_exist` have their statements in the entry on Section 1.7. `diagram_tree` has its statement in the entry on Section B.2.
 - The diagram without the end node is the graph on the other nodes with the same edges.
 
 ### Section B.4, text of the section: (B.3), (B.4) and the invariants of degree three
@@ -13642,7 +13592,7 @@ theorem StrongParking.GapLines.lines_points {n : ℕ} {W : Subgroup (EuclideanSp
   - `y ∈ ComplexParking.VT T` (named `hy`)
   - `IsPrimitiveRoot ω ((m + 1) * orderOf c)` (named `hω`)
 
-**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PARKSTRONG.Choice`](#def-parkstrong-choice), [`NCL.de`](#def-ncl-de), [`ComplexParking.VT`](#def-complexparking-vt), [`StrongParking.NewMultiplicity.orb`](#def-strongparking-newmultiplicity-orb), [`StrongParking.LineBound.lines`](#def-strongparking-linebound-lines), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`C86.cM`](#def-c86-cm).
+**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PARKSTRONG.Choice`](#def-parkstrong-choice), [`NCL.de`](#def-ncl-de), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`StrongParking.NewMultiplicity.orb`](#def-strongparking-newmultiplicity-orb), [`StrongParking.LineBound.lines`](#def-strongparking-linebound-lines), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult), [`C86.cM`](#def-c86-cm).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -13926,7 +13876,7 @@ theorem StrongParking.GapMultiplicity.s_four {c : ↥PARKSTRONG.W4} (hc : NCCoun
 - Conditions of the statement itself:
   - `NCCount.IsCoxeterElt PARKSTRONG.W4 c` (named `hc`)
 
-**Definitions of the project:** [`StrongParking.LineBound.lines`](#def-strongparking-linebound-lines), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`ComplexParking.VT`](#def-complexparking-vt), [`PLF1.Tex`](#def-plf1-tex), [`StrongParking.NewMultiplicity.orb`](#def-strongparking-newmultiplicity-orb), [`NCL.EV`](#def-ncl-ev), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`NCL.Sys`](#def-ncl-sys), [`PARKSTRONG.s`](#def-parkstrong-s), [`NRK2.oc`](#def-nrk2-oc), [`StrongParking.NewHyperplane.Eqv`](#def-strongparking-newhyperplane-eqv), [`NCL.de`](#def-ncl-de), [`PARKSTRONG.Choice`](#def-parkstrong-choice), [`PARKDEGEN.mult`](#def-parkdegen-mult).
+**Definitions of the project:** [`StrongParking.LineBound.lines`](#def-strongparking-linebound-lines), [`PARKSTRONG.W4`](#def-parkstrong-w4), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`PLF1.Tex`](#def-plf1-tex), [`StrongParking.NewMultiplicity.orb`](#def-strongparking-newmultiplicity-orb), [`NCL.EV`](#def-ncl-ev), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`NCL.Sys`](#def-ncl-sys), [`PARKSTRONG.s`](#def-parkstrong-s), [`NRK2.oc`](#def-nrk2-oc), [`StrongParking.NewHyperplane.Eqv`](#def-strongparking-newhyperplane-eqv), [`NCL.de`](#def-ncl-de), [`PARKSTRONG.Choice`](#def-parkstrong-choice), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -14400,7 +14350,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (h m : ℕ) (c : ↥W) (ω : ℂ) 
             ∀ x ∈ ComplexParking.VT θ, ω • x ∈ ComplexParking.VT θ ∧ Φ (ω • x) = ComplexParking.Rgen c (Φ x)
 ```
 
-Uses: [`ComplexParking.Rgen`](#def-complexparking-rgen), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.VT`](#def-complexparking-vt), [`ComplexParking.IsGoodMap`](#def-complexparking-isgoodmap), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Ract`](#def-complexparking-ract).
+Uses: [`ComplexParking.Rgen`](VERIFY.md#def-complexparking-rgen), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`ComplexParking.IsGoodMap`](VERIFY.md#def-complexparking-isgoodmap), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract).
 
 <a id="def-complexparking-galois-injsome"></a>
 **`ComplexParking.Galois.InjSome`** (line 168). Condition (2), `k = m + 1`: for some system there is an injective `W`-equivariant map of the parking functions to its fixed points that carries the cyclic generator to the multiplication by `ω`.
@@ -14419,7 +14369,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (h m : ℕ) (c : ↥W) (ω : ℂ) 
               ∀ p ∈ ComplexParking.LPark c (m + 1), F (ComplexParking.Rgen c p) = ω • F p
 ```
 
-Uses: [`ComplexParking.Galois.IsSystem`](#def-complexparking-galois-issystem), [`ComplexParking.Rgen`](#def-complexparking-rgen), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.VT`](#def-complexparking-vt), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Ract`](#def-complexparking-ract).
+Uses: [`ComplexParking.Galois.IsSystem`](#def-complexparking-galois-issystem), [`ComplexParking.Rgen`](VERIFY.md#def-complexparking-rgen), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract).
 
 <a id="def-complexparking-galois-iseig"></a>
 **`ComplexParking.Galois.IsEig`** (line 173). `μ` is an eigenvalue of `c` on `V`.
@@ -14444,7 +14394,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (m : ℕ) (c c' : ↥W) ↦
         ∀ p ∈ ComplexParking.LPark c (m + 1), Φ (ComplexParking.Rgen c p) = ComplexParking.Rgen c' (Φ p)
 ```
 
-Uses: [`ComplexParking.Rgen`](#def-complexparking-rgen), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Ract`](#def-complexparking-ract).
+Uses: [`ComplexParking.Rgen`](VERIFY.md#def-complexparking-rgen), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract).
 
 <a id="def-complexparking-galois-regof"></a>
 **`ComplexParking.Galois.RegOf`** (line 181). The regular elements of order `h`.
@@ -14493,76 +14443,6 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (c : ↥W) (ζ : ℂ) ↦
 
 Uses: [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
 
-<a id="def-complexparking-cosetfix"></a>
-**`ComplexParking.cosetFix`** (line 7551). The coset `u W_X`, `X` the fixed space of `x`.
-
-```lean
-def ComplexParking.cosetFix : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → ↥W → Set ↥W :=
-fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (u x : ↥W) ↦
-  {g : ↥W |
-    ∃ (t : ↥W),
-      (∀ (y : Fin n → ℂ), (ComplexParking.mat x).mulVec y = y → (ComplexParking.mat t).mulVec y = y) ∧ g = u * t}
-```
-
-Uses: [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
-
-<a id="def-complexparking-rgen"></a>
-**`ComplexParking.Rgen`** (line 7559). The generator of the cyclic group: `(C; v_0, ..., v_k) ↦ (C v_0 ... v_(k-1) c⁻¹; b v_0 b⁻¹, b, v_1, ..., v_(k-1))`, `b = c v_k c⁻¹`.
-
-```lean
-def ComplexParking.Rgen : {n : ℕ} →
-  {W : Subgroup (GL (Fin n) ℂ)} → ↥W → {m : ℕ} → Set ↥W × (Fin (m + 2) → ↥W) → Set ↥W × (Fin (m + 2) → ↥W) :=
-fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) {m : ℕ} (a : Set ↥W × (Fin (m + 2) → ↥W)) ↦
-  ({g : ↥W | ∃ t ∈ a.1, g = t * ((List.ofFn (Fin.init a.2)).prod * c⁻¹)},
-    Fin.cons (c * a.2 (Fin.last (m + 1)) * c⁻¹ * a.2 0 * (c * a.2 (Fin.last (m + 1)) * c⁻¹)⁻¹)
-      (Fin.cons (c * a.2 (Fin.last (m + 1)) * c⁻¹) fun (i : Fin m) ↦ a.2 i.succ.castSucc))
-```
-
-<a id="def-complexparking-ract"></a>
-**`ComplexParking.Ract`** (line 7565). The action of `W` on the coset.
-
-```lean
-def ComplexParking.Ract : {n : ℕ} →
-  {W : Subgroup (GL (Fin n) ℂ)} → ↥W → {k : ℕ} → Set ↥W × (Fin k → ↥W) → Set ↥W × (Fin k → ↥W) :=
-fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (w : ↥W) {k : ℕ} (a : Set ↥W × (Fin k → ↥W)) ↦
-  ({g : ↥W | ∃ t ∈ a.1, g = w * t}, a.2)
-```
-
-<a id="def-complexparking-vt"></a>
-**`ComplexParking.VT`** (line 7568). The points with `θ(x) = x`.
-
-```lean
-def ComplexParking.VT : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → Set (Fin n → ℂ) :=
-fun {n : ℕ} (θ : Fin n → MvPolynomial (Fin n) ℂ) ↦ {x : Fin n → ℂ | ∀ (i : Fin n), (MvPolynomial.eval x) (θ i) = x i}
-```
-
-<a id="def-complexparking-isgoodmap"></a>
-**`ComplexParking.IsGoodMap`** (line 7571). A homogeneous `W`-map of degree `D` with the only zero 0 and simple fixed points.
-
-```lean
-structure ComplexParking.IsGoodMap {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) (θ : Fin n → MvPolynomial (Fin n) ℂ) :
-  Prop
-number of parameters: 4
-fields:
-  ComplexParking.IsGoodMap.hom : ∀ (i : Fin n), (θ i).IsHomogeneous D
-  ComplexParking.IsGoodMap.zero : ∀ (x : Fin n → ℂ), (∀ (i : Fin n), (MvPolynomial.eval x) (θ i) = 0) → x = 0
-  ComplexParking.IsGoodMap.equiv : ComplexParking.IsEquiv W θ
-  ComplexParking.IsGoodMap.simple : ∀ x ∈ ComplexParking.VT θ,
-      (Matrix.of fun (i j : Fin n) ↦ (MvPolynomial.eval x) ((MvPolynomial.pderiv j) (θ i - MvPolynomial.X i))).det ≠ 0
-constructor:
-  ComplexParking.IsGoodMap.mk {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {D : ℕ} {θ : Fin n → MvPolynomial (Fin n) ℂ}
-    (hom : ∀ (i : Fin n), (θ i).IsHomogeneous D)
-    (zero : ∀ (x : Fin n → ℂ), (∀ (i : Fin n), (MvPolynomial.eval x) (θ i) = 0) → x = 0)
-    (equiv : ComplexParking.IsEquiv W θ)
-    (simple :
-      ∀ x ∈ ComplexParking.VT θ,
-        (Matrix.of fun (i j : Fin n) ↦ (MvPolynomial.eval x) ((MvPolynomial.pderiv j) (θ i - MvPolynomial.X i))).det ≠
-          0) :
-    ComplexParking.IsGoodMap W D θ
-```
-
-Uses: [`ComplexParking.IsEquiv`](VERIFY.md#def-complexparking-isequiv), [`ComplexParking.VT`](#def-complexparking-vt).
-
 <a id="def-complexparking-om"></a>
 **`ComplexParking.om`** (line 7578). The root of unity `exp(2 pi i / (k h))`.
 
@@ -14590,30 +14470,6 @@ fun {G : Type} [Group G] ↦ Relation.EqvGen ComplexParking.BraidMove
 
 Uses: [`ComplexParking.BraidMove`](#def-complexparking-braidmove).
 
-<a id="def-complexparking-rlen"></a>
-**`ComplexParking.rlen`** (line 10259). The reflection length (`⊤` for an element that is not a product of reflections).
-
-```lean
-def ComplexParking.rlen : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → ℕ∞ :=
-fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (w : ↥W) ↦
-  ⨅ (l : { l : List ↥W // (∀ x ∈ l, ComplexParking.IsRefl x) ∧ l.prod = w }), ↑(↑l).length
-```
-
-Uses: [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl).
-
-<a id="def-complexparking-lpark"></a>
-**`ComplexParking.LPark`** (line 10339). The parking functions with the reflection length, as in the source.
-
-```lean
-def ComplexParking.LPark : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → (k : ℕ) → Set (Set ↥W × (Fin (k + 1) → ↥W)) :=
-fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (k : ℕ) ↦
-  {a : Set ↥W × (Fin (k + 1) → ↥W) |
-    (∃ (u : ↥W), a.1 = ComplexParking.cosetFix u (a.2 0)) ∧
-      (List.ofFn a.2).prod = c ∧ ∑ i : Fin (k + 1), ComplexParking.rlen (a.2 i) = ↑n}
-```
-
-Uses: [`ComplexParking.cosetFix`](#def-complexparking-cosetfix), [`ComplexParking.rlen`](#def-complexparking-rlen).
-
 <a id="def-complexparking-absle"></a>
 **`ComplexParking.absLe`** (line 12975). The absolute order.
 
@@ -14623,7 +14479,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (p q : ↥W) ↦
   ComplexParking.rlen p + ComplexParking.rlen (p⁻¹ * q) = ComplexParking.rlen q
 ```
 
-Uses: [`ComplexParking.rlen`](#def-complexparking-rlen).
+Uses: [`ComplexParking.rlen`](VERIFY.md#def-complexparking-rlen).
 
 <a id="def-complexparking-pprod"></a>
 **`ComplexParking.pprod`** (line 12982). The partial product `v_0 v_1 ... v_(j-1)`.
@@ -14632,29 +14488,6 @@ Uses: [`ComplexParking.rlen`](#def-complexparking-rlen).
 def ComplexParking.pprod : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → {k : ℕ} → (Fin k → ↥W) → ℕ → ↥W :=
 fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {k : ℕ} (v : Fin k → ↥W) (j : ℕ) ↦ (List.take j (List.ofFn v)).prod
 ```
-
-<a id="def-complexparking-isdegrees"></a>
-**`ComplexParking.IsDegrees`** (line 14976). `d` is a list of the degrees of `W`.
-
-```lean
-def ComplexParking.IsDegrees : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → (Fin n → ℕ) → Prop :=
-fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (d : Fin n → ℕ) ↦
-  ∃ (f : Fin n → MvPolynomial (Fin n) ℂ), ComplexParking.BasicInv W f d
-```
-
-Uses: [`ComplexParking.BasicInv`](VERIFY.md#def-complexparking-basicinv).
-
-<a id="def-complexparking-iscodegrees"></a>
-**`ComplexParking.IsCodegrees`** (line 14979). `ds` is a list of the codegrees of `W`.
-
-```lean
-def ComplexParking.IsCodegrees : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → (Fin n → ℕ) → Prop :=
-fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (ds : Fin n → ℕ) ↦
-  ∃ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) (θ : Fin n → Fin n → MvPolynomial (Fin n) ℂ),
-    ComplexParking.BasicInv W f d ∧ ComplexParking.BasicFields W f θ ds
-```
-
-Uses: [`ComplexParking.BasicInv`](VERIFY.md#def-complexparking-basicinv), [`ComplexParking.BasicFields`](VERIFY.md#def-complexparking-basicfields).
 
 <a id="def-complexparking-fam-g"></a>
 **`ComplexParking.Fam.G`** (line 15692). The monomial 2 x 2 matrices whose entries are `m`-th roots of unity.
@@ -15018,7 +14851,7 @@ constructor:
     (dual : ∀ (i : Fin n), d i + ds i = h) : PaperP.DualData W d ds h
 ```
 
-Uses: [`ComplexParking.IsCodegrees`](#def-complexparking-iscodegrees), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees).
+Uses: [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees).
 
 <a id="def-paperp-iso"></a>
 **`PaperP.Iso`** (line 269). There is a bijection `V^T → Park_c(k)`, `k = m + 1`, that commutes with `W` and carries the multiplication by `ω` to `g`.
@@ -15035,7 +14868,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (m : ℕ) (ω : ℂ) (T
         ∀ x ∈ ComplexParking.VT T, ω • x ∈ ComplexParking.VT T ∧ Φ (ω • x) = (PaperP.rot c) (Φ x)
 ```
 
-Uses: [`PaperP.rot`](#def-paperp-rot), [`PaperP.lact`](#def-paperp-lact), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.VT`](#def-complexparking-vt), [`ComplexParking.LPark`](#def-complexparking-lpark).
+Uses: [`PaperP.rot`](#def-paperp-rot), [`PaperP.lact`](#def-paperp-lact), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark).
 
 <a id="def-paperp-issys"></a>
 **`PaperP.IsSys`** (line 503). A system of degree `D`: a homogeneous map `T : V → V` of degree `D` over `ℂ` that commutes with `W` and has the only zero `0`.
@@ -15061,7 +14894,7 @@ fun {n : ℕ} (T : Fin n → MvPolynomial (Fin n) ℂ) ↦
       (Matrix.of fun (i j : Fin n) ↦ (MvPolynomial.eval x) ((MvPolynomial.pderiv j) (T i))).mulVec u = u → u = 0
 ```
 
-Uses: [`ComplexParking.VT`](#def-complexparking-vt).
+Uses: [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt).
 
 <a id="def-paperp-omr"></a>
 **`PaperP.omR`** (line 513). `ω = exp(2 π i / (k h))`, `k = m + 1`, `h` the order of `c`.
@@ -15090,7 +14923,7 @@ fun {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] Euclidean
           PaperP.omR c m • x ∈ ComplexParking.VT T ∧ Φ (PaperP.omR c m • x) = (PaperP.rot c) (Φ x)
 ```
 
-Uses: [`C86.RPark`](#def-c86-rpark), [`PaperP.rot`](#def-paperp-rot), [`PaperP.lact`](#def-paperp-lact), [`ComplexParking.VT`](#def-complexparking-vt), [`C86.cM`](#def-c86-cm), [`PaperP.omR`](#def-paperp-omr).
+Uses: [`C86.RPark`](#def-c86-rpark), [`PaperP.rot`](#def-paperp-rot), [`PaperP.lact`](#def-paperp-lact), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`C86.cM`](#def-c86-cm), [`PaperP.omR`](#def-paperp-omr).
 
 ### File `Library/Main/LabelsOnCover.lean`
 
@@ -16308,7 +16141,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (k : ℕ) ↦
   {v : Fin (k + 1) → ↥W | (List.ofFn v).prod = c ∧ ∑ i : Fin (k + 1), ComplexParking.rlen (v i) = ↑n}
 ```
 
-Uses: [`ComplexParking.rlen`](#def-complexparking-rlen).
+Uses: [`ComplexParking.rlen`](VERIFY.md#def-complexparking-rlen).
 
 <a id="def-complexparking-sieve-roth"></a>
 **`ComplexParking.Sieve.rotH`** (line 1590). The map `ĝ(v_0, ..., v_k) = (b, v_0, v_1, ..., v_(k-1))`, `b = c v_k c⁻¹`, for `k ≥ 0`, as a permutation of all tuples.
@@ -16572,7 +16405,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (k : ℕ) ↦
   {v : Fin (k + 1) → ↥W | (List.ofFn v).prod = c ∧ ∑ i : Fin (k + 1), ComplexParking.rlen (v i) = ↑n}
 ```
 
-Uses: [`ComplexParking.rlen`](#def-complexparking-rlen).
+Uses: [`ComplexParking.rlen`](VERIFY.md#def-complexparking-rlen).
 
 <a id="def-complexparking-types-gen"></a>
 **`ComplexParking.Types.gen`** (line 166). The map `g (v_0, ..., v_k) = (b v_0 b⁻¹, b, v_1, ..., v_(k-1))`, `b = c v_k c⁻¹`, `k = m + 1`, as a permutation of `W^(k+1)`.
@@ -16628,14 +16461,6 @@ constructor:
 ```
 
 Uses: [`NCL.EV`](#def-ncl-ev), [`C86.cM`](#def-c86-cm).
-
-<a id="def-parkstrong-pideal"></a>
-**`PARKSTRONG.pideal`** (line 109). The ideal `(Θ - x)`.
-
-```lean
-def PARKSTRONG.pideal : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → Ideal (MvPolynomial (Fin n) ℂ) :=
-fun {n : ℕ} (θ : Fin n → MvPolynomial (Fin n) ℂ) ↦ Ideal.span (Set.range fun (i : Fin n) ↦ θ i - MvPolynomial.X i)
-```
 
 <a id="def-parkstrong-u"></a>
 **`PARKSTRONG.u`** (line 213). The four vertices of the regular tetrahedron: `u i` is the projection of the `i`-th standard basis vector of `ℝ^4` to the sum-zero space.
@@ -16712,32 +16537,6 @@ Uses: [`PARKSTRONG.W4`](#def-parkstrong-w4), [`NCL.EV`](#def-ncl-ev), [`PARKSTRO
 
 ### File `Library/Strong/EverySystem.lean`
 
-<a id="def-parkdegen-eqmaps"></a>
-**`PARKDEGEN.EqMaps`** (line 126). The space `𝒜` of the `W`-equivariant maps `V → V` whose coordinates are `0` or forms of degree `D`.
-
-```lean
-def PARKDEGEN.EqMaps : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → ℕ → Submodule ℂ (Fin n → MvPolynomial (Fin n) ℂ) :=
-fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) ↦
-  {
-    carrier :=
-      {T : Fin n → MvPolynomial (Fin n) ℂ | (∀ (i : Fin n), (T i).IsHomogeneous D) ∧ ComplexParking.IsEquiv W T},
-    add_mem' := @PARKDEGEN.EqMaps._proof_1 n W D, zero_mem' := PARKDEGEN.EqMaps._proof_2 W D,
-    smul_mem' := PARKDEGEN.EqMaps._proof_3 W D }
-```
-
-Uses: [`ComplexParking.IsEquiv`](VERIFY.md#def-complexparking-isequiv).
-
-<a id="def-parkdegen-issystem"></a>
-**`PARKDEGEN.IsSystem`** (line 143). A system of degree `D`: an element of `𝒜` with the only zero `0`.
-
-```lean
-def PARKDEGEN.IsSystem : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → ℕ → (Fin n → MvPolynomial (Fin n) ℂ) → Prop :=
-fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) (T : Fin n → MvPolynomial (Fin n) ℂ) ↦
-  T ∈ PARKDEGEN.EqMaps W D ∧ ∀ (x : Fin n → ℂ), (∀ (i : Fin n), (MvPolynomial.eval x) (T i) = 0) → x = 0
-```
-
-Uses: [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps).
-
 <a id="def-parkdegen-redsys"></a>
 **`PARKDEGEN.RedSys`** (line 147). The reduced systems of degree `D`: the systems such that `1` is not an eigenvalue of the differential at a fixed point.
 
@@ -16751,59 +16550,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) ↦
           (Matrix.of fun (i j : Fin n) ↦ (MvPolynomial.eval x) ((MvPolynomial.pderiv j) (↑T i))).mulVec u = u → u = 0}
 ```
 
-Uses: [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`ComplexParking.VT`](#def-complexparking-vt), [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps).
-
-<a id="def-parkdegen-denom"></a>
-**`PARKDEGEN.denom`** (line 389). The denominators of the local ring at `v`: the classes, modulo the coordinates of `T - id`, of the polynomials that are not `0` at `v`.
-
-```lean
-def PARKDEGEN.denom : {n : ℕ} →
-  (T : Fin n → MvPolynomial (Fin n) ℂ) → (Fin n → ℂ) → Submonoid (MvPolynomial (Fin n) ℂ ⧸ PARKSTRONG.pideal T) :=
-fun {n : ℕ} (T : Fin n → MvPolynomial (Fin n) ℂ) (v : Fin n → ℂ) ↦
-  Submonoid.map (Ideal.Quotient.mk (PARKSTRONG.pideal T))
-    { carrier := {p : MvPolynomial (Fin n) ℂ | (MvPolynomial.eval v) p ≠ 0}, mul_mem' := @PARKDEGEN.denom._proof_3 n v,
-      one_mem' := PARKDEGEN.denom._proof_4 v }
-```
-
-Uses: [`PARKSTRONG.pideal`](#def-parkstrong-pideal).
-
-<a id="def-parkdegen-mult"></a>
-**`PARKDEGEN.mult`** (line 400). **the multiplicity** of `v` as a solution of `T(v) = v`: the dimension of the local ring at `v` of the quotient of `ℂ[V]` by the coordinates of `T - id`.
-
-```lean
-def PARKDEGEN.mult : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → (Fin n → ℂ) → ℕ :=
-fun {n : ℕ} (T : Fin n → MvPolynomial (Fin n) ℂ) (v : Fin n → ℂ) ↦ Module.finrank ℂ (Localization (PARKDEGEN.denom T v))
-```
-
-Uses: [`PARKSTRONG.pideal`](#def-parkstrong-pideal), [`PARKDEGEN.denom`](#def-parkdegen-denom).
-
-<a id="def-parkdegen-lin"></a>
-**`PARKDEGEN.lin`** (line 872). The operations on the parking functions and the linear maps on `V`: the elements of `W`, and the generator of the cyclic group.
-
-```lean
-def PARKDEGEN.lin : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ℂ → Option ↥W → Matrix (Fin n) (Fin n) ℂ :=
-fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (ω : ℂ) (x : Option ↥W) ↦
-  match x with
-  | some w => ComplexParking.mat w
-  | none => ω • 1
-```
-
-Uses: [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
-
-<a id="def-parkdegen-ops"></a>
-**`PARKDEGEN.ops`** (line 877). The operations on the parking functions.
-
-```lean
-def PARKDEGEN.ops : {n : ℕ} →
-  {W : Subgroup (GL (Fin n) ℂ)} →
-    ↥W → (m : ℕ) → Option ↥W → Set ↥W × (Fin (m + 2) → ↥W) → Set ↥W × (Fin (m + 2) → ↥W) :=
-fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (m : ℕ) (x : Option ↥W) ↦
-  match (motive := Option ↥W → Set ↥W × (Fin (m + 2) → ↥W) → Set ↥W × (Fin (m + 2) → ↥W)) x with
-  | some w => ComplexParking.Ract w
-  | none => ComplexParking.Rgen c
-```
-
-Uses: [`ComplexParking.Rgen`](#def-complexparking-rgen), [`ComplexParking.Ract`](#def-complexparking-ract).
+Uses: [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps).
 
 ### File `Library/Strong/ExamplePlanes.lean`
 
@@ -16861,108 +16608,6 @@ Subgroup.closure {PARKSTRONG.s 1, PARKSTRONG.s 2}
 
 Uses: [`PARKSTRONG.W4`](#def-parkstrong-w4), [`NCL.EV`](#def-ncl-ev), [`PARKSTRONG.s`](#def-parkstrong-s).
 
-### File `Library/Strong/FibreMarks.lean`
-
-<a id="def-plf1-rest"></a>
-**`PLF1.resT`** (line 56). The map `T` in the coordinates of a subspace: `y ↦ A T(B y)`.
-
-```lean
-def PLF1.resT : {n d : ℕ} →
-  Matrix (Fin n) (Fin d) ℂ →
-    Matrix (Fin d) (Fin n) ℂ → (Fin n → MvPolynomial (Fin n) ℂ) → Fin d → MvPolynomial (Fin d) ℂ :=
-fun {n d : ℕ} (B : Matrix (Fin n) (Fin d) ℂ) (A : Matrix (Fin d) (Fin n) ℂ) (T : Fin n → MvPolynomial (Fin n) ℂ)
-    (i : Fin d) ↦
-  ∑ j : Fin n,
-    MvPolynomial.C (A i j) *
-      (MvPolynomial.aeval fun (k : Fin n) ↦ ∑ l : Fin d, MvPolynomial.C (B k l) * MvPolynomial.X l) (T j)
-```
-
-<a id="def-plf1-iscoord"></a>
-**`PLF1.IsCoord`** (line 61). `B`, `A` are linear coordinates of the subspace `E`: `y ↦ B y` is a bijection from `ℂ^d` to `E`, and `A` is inverse to it on `E`.
-
-```lean
-def PLF1.IsCoord : {n d : ℕ} → Submodule ℂ (Fin n → ℂ) → Matrix (Fin n) (Fin d) ℂ → Matrix (Fin d) (Fin n) ℂ → Prop :=
-fun {n d : ℕ} (E : Submodule ℂ (Fin n → ℂ)) (B : Matrix (Fin n) (Fin d) ℂ) (A : Matrix (Fin d) (Fin n) ℂ) ↦
-  A * B = 1 ∧ ∀ (x : Fin n → ℂ), x ∈ E ↔ ∃ (y : Fin d → ℂ), B.mulVec y = x
-```
-
-<a id="def-plf1-islimitmap"></a>
-**`PLF1.IsLimitMap`** (line 140). `Φ` is **the limit for `t → 0`** of the fixed points of `T_t = T + t (T' - T) = (1 - t) T + t T'`: along a filter `L` of parameters `t ≠ 0` that go to `0` (a path `t ↓ 0`, a sequence, an ultrafilter) there are bijections `f t` from `P` to the fixed points of `T_t` that carry the operations `op k` to the linear maps `M k`, and `Φ a = lim f t a`.
-
-```lean
-def PLF1.IsLimitMap : {n : ℕ} →
-  {α κ : Type} →
-    Set α →
-      (κ → α → α) →
-        (κ → Matrix (Fin n) (Fin n) ℂ) →
-          (Fin n → MvPolynomial (Fin n) ℂ) → (Fin n → MvPolynomial (Fin n) ℂ) → (α → Fin n → ℂ) → Prop :=
-fun {n : ℕ} {α κ : Type} (P : Set α) (op : κ → α → α) (M : κ → Matrix (Fin n) (Fin n) ℂ)
-    (T T' : Fin n → MvPolynomial (Fin n) ℂ) (Φ : α → Fin n → ℂ) ↦
-  ∃ (L : Filter ℂ) (f : ℂ → α → Fin n → ℂ),
-    L.NeBot ∧
-      L ≤ nhdsWithin 0 {0}ᶜ ∧
-        (∀ᶠ (t : ℂ) in L,
-            Set.BijOn (f t) P (ComplexParking.VT (T + t • (T' - T))) ∧
-              ∀ (k : κ), ∀ a ∈ P, f t (op k a) = (M k).mulVec (f t a)) ∧
-          ∀ a ∈ P, Filter.Tendsto (fun (t : ℂ) ↦ f t a) L (nhds (Φ a))
-```
-
-Uses: [`ComplexParking.VT`](#def-complexparking-vt).
-
-### File `Library/Strong/Fibres.lean`
-
-<a id="def-plf1-pact"></a>
-**`PLF1.pact`** (line 70). The action of the pair `(w, j)` on the parking functions: `w g^j`.
-
-```lean
-def PLF1.pact : {n : ℕ} →
-  {W : Subgroup (GL (Fin n) ℂ)} → ↥W → (m : ℕ) → ↥W × ℕ → Set ↥W × (Fin (m + 2) → ↥W) → Set ↥W × (Fin (m + 2) → ↥W) :=
-fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (m : ℕ) (g : ↥W × ℕ) (a : Set ↥W × (Fin (m + 2) → ↥W)) ↦
-  ComplexParking.Ract g.1 ((ComplexParking.Rgen c)^[g.2] a)
-```
-
-Uses: [`ComplexParking.Rgen`](#def-complexparking-rgen), [`ComplexParking.Ract`](#def-complexparking-ract).
-
-<a id="def-plf1-pmat"></a>
-**`PLF1.pmat`** (line 73). The action of the pair `(w, j)` on `V`: `ω^j w`.
-
-```lean
-def PLF1.pmat : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ℂ → ↥W × ℕ → Matrix (Fin n) (Fin n) ℂ :=
-fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (ω : ℂ) (g : ↥W × ℕ) ↦ ω ^ g.2 • ComplexParking.mat g.1
-```
-
-Uses: [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
-
-<a id="def-plf1-fixs"></a>
-**`PLF1.FixS`** (line 78). The common fixed space `V^S` of a set `S` of pairs `(w, j)`.
-
-```lean
-def PLF1.FixS : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → Set (↥W × ℕ) → ℂ → Submodule ℂ (Fin n → ℂ) :=
-fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (S : Set (↥W × ℕ)) (ω : ℂ) ↦
-  { carrier := {x : Fin n → ℂ | ∀ g ∈ S, (PLF1.pmat ω g).mulVec x = x}, add_mem' := @PLF1.FixS._proof_1 n W S ω,
-    zero_mem' := PLF1.FixS._proof_2 S ω, smul_mem' := PLF1.FixS._proof_3 S ω }
-```
-
-Uses: [`PLF1.pmat`](#def-plf1-pmat).
-
-<a id="def-plf1-isdeformmap"></a>
-**`PLF1.IsDeformMap`** (line 87). A map with the properties of the deformation map of Theorem 8.8: `Φ` is the limit for `t → 0` of bijections `f_t` from `Park_c(k)`, `k = m + 1`, to the fixed points of `(1 - t) T + t T'` that commute with `W` and carry the generator `g` to the multiplication by `ω`.
-
-```lean
-def PLF1.IsDeformMap : {n : ℕ} →
-  {W : Subgroup (GL (Fin n) ℂ)} →
-    ↥W →
-      (m : ℕ) →
-        ℂ →
-          (Fin n → MvPolynomial (Fin n) ℂ) →
-            (Fin n → MvPolynomial (Fin n) ℂ) → (Set ↥W × (Fin (m + 2) → ↥W) → Fin n → ℂ) → Prop :=
-fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (m : ℕ) (ω : ℂ) (T T' : Fin n → MvPolynomial (Fin n) ℂ)
-    (Φ : Set ↥W × (Fin (m + 2) → ↥W) → Fin n → ℂ) ↦
-  PLF1.IsLimitMap (ComplexParking.LPark c (m + 1)) (PARKDEGEN.ops c m) (PARKDEGEN.lin ω) T T' Φ
-```
-
-Uses: [`PLF1.IsLimitMap`](#def-plf1-islimitmap), [`PARKDEGEN.ops`](#def-parkdegen-ops), [`PARKDEGEN.lin`](#def-parkdegen-lin), [`ComplexParking.LPark`](#def-complexparking-lpark).
-
 ### File `Library/Strong/Generic.lean`
 
 <a id="def-gstrong-polyfun"></a>
@@ -17017,7 +16662,7 @@ fun {n : ℕ} (W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] Euclidean
       IsReduced (MvPolynomial (Fin n) ℂ ⧸ PARKSTRONG.pideal ↑Θ)}
 ```
 
-Uses: [`GSTRONG.HomW`](#def-gstrong-homw), [`PARKSTRONG.pideal`](#def-parkstrong-pideal).
+Uses: [`GSTRONG.HomW`](#def-gstrong-homw), [`PARKSTRONG.pideal`](VERIFY.md#def-parkstrong-pideal).
 
 <a id="def-gstrong-c"></a>
 **`GSTRONG.cρ`** (line 505). `W` as a group of complex matrices.
@@ -17109,7 +16754,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) ↦
   ∃ (T : ↥(PARKDEGEN.EqMaps W D)), PARKDEGEN.IsSystem W D ↑T ∧ T ∉ PARKDEGEN.RedSys W D
 ```
 
-Uses: [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps).
+Uses: [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps).
 
 ### File `Library/Strong/Range.lean`
 
@@ -17275,7 +16920,7 @@ fun {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] Euclidean
             Φ (StrongParking.Remarks.omU c m u • x) = (PaperP.rot c) (Φ x)
 ```
 
-Uses: [`C86.RPark`](#def-c86-rpark), [`PaperP.rot`](#def-paperp-rot), [`StrongParking.Remarks.omU`](#def-strongparking-remarks-omu), [`PaperP.lact`](#def-paperp-lact), [`ComplexParking.VT`](#def-complexparking-vt), [`C86.cM`](#def-c86-cm).
+Uses: [`C86.RPark`](#def-c86-rpark), [`PaperP.rot`](#def-paperp-rot), [`StrongParking.Remarks.omU`](#def-strongparking-remarks-omu), [`PaperP.lact`](#def-paperp-lact), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`C86.cM`](#def-c86-cm).
 
 ### File `StrongParking/Remarks/AllSystemsS4.lean`
 
@@ -17357,7 +17002,7 @@ def StrongParking.ConstructedMaps.seg : {n : ℕ} →
 fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {D : ℕ} (T T₁ : ↥(PARKDEGEN.EqMaps W D)) (t : ℝ) ↦ T + ↑t • (T₁ - T)
 ```
 
-Uses: [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps).
+Uses: [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps).
 
 <a id="def-strongparking-constructedmaps-isconstructed"></a>
 **`StrongParking.ConstructedMaps.IsConstructed`** (line 201). **a map constructed in the proof of Theorem 8.8**, with all the choices of that proof: `T₁` is a reduced system, `0 < a`, `T_t = (1 - t) T + t T₁` is a reduced system for `0 < t ≤ a`; `b x`, for the fixed points `x` of `T_a`, are the continuous branches on `(0, a]` with `b x a = x`, and for each `t` they are the different fixed points of `T_t`, each one once; `f` is an isomorphism from the fixed points of `T_a` to `Park_c(k)`, `k = m + 1`, that commutes with `W` and carries the multiplication by `ω` to `g`; and `Φ (f x)` is the limit of `b x t` for `t ↓ 0`.
@@ -17413,7 +17058,7 @@ constructor:
     StrongParking.ConstructedMaps.IsConstructed c m h ω T T₁ a b f Φ
 ```
 
-Uses: [`StrongParking.ConstructedMaps.line`](#def-strongparking-constructedmaps-line), [`ComplexParking.Rgen`](#def-complexparking-rgen), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.VT`](#def-complexparking-vt), [`ComplexParking.IsGoodMap`](#def-complexparking-isgoodmap), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Ract`](#def-complexparking-ract).
+Uses: [`StrongParking.ConstructedMaps.line`](#def-strongparking-constructedmaps-line), [`ComplexParking.Rgen`](VERIFY.md#def-complexparking-rgen), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`ComplexParking.IsGoodMap`](VERIFY.md#def-complexparking-isgoodmap), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract).
 
 <a id="def-strongparking-constructedmaps-isproofmap"></a>
 **`StrongParking.ConstructedMaps.IsProofMap`** (line 217). `Φ` is a map constructed in the proof of Theorem 8.8 for the system `T`, for some choices of `T₁`, `a`, the branches and the isomorphism.
@@ -17785,7 +17430,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (k : ℕ) ↦
         (StrongParking.Remark116.indTrivialEquiv ℂ (StrongParking.Remark116.parkStab v)).toLinearEquiv.symm
 ```
 
-Uses: [`StrongParking.Remark116.parkEquiv`](#def-strongparking-remark116-parkequiv), [`ComplexParking.Types.fixSp`](#def-complexparking-types-fixsp), [`StrongParking.Remark116.indTrivialEquiv`](#def-strongparking-remark116-indtrivialequiv), [`StrongParking.Remark116.parkStab`](#def-strongparking-remark116-parkstab), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Types.ptStab`](#def-complexparking-types-ptstab).
+Uses: [`StrongParking.Remark116.parkEquiv`](#def-strongparking-remark116-parkequiv), [`ComplexParking.Types.fixSp`](#def-complexparking-types-fixsp), [`StrongParking.Remark116.indTrivialEquiv`](#def-strongparking-remark116-indtrivialequiv), [`StrongParking.Remark116.parkStab`](#def-strongparking-remark116-parkstab), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Types.ptStab`](#def-complexparking-types-ptstab).
 
 <a id="def-strongparking-remark116-parkmoduleequiv"></a>
 **`StrongParking.Remark116.parkModuleEquiv`** (line 158). **Remark 11.8, modules: `ℂ[Park_c(k)]` is the direct sum over `NC^(k)` of the induced modules.** Printed words: "The permutation module ℂ[Park_c(k)] is the sum, over the elements of NC^(k), of the modules induced from the trivial module of W_X, X = Fix(v_0)." Statement: a `W`-linear isomorphism from the permutation representation of `W` on `Park_c(k)` to the direct sum over the tuples `v = (v_0, .., v_k)` of `NC^(k)(c)` of `Ind_{W_X}^W ℂ`, `X = Fix(v_0)`.
@@ -17802,7 +17447,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (k : ℕ) ↦
     (StrongParking.Remark116.parkModuleEquiv._proof_1 c k)
 ```
 
-Uses: [`StrongParking.Remark116.parkAction`](#def-strongparking-remark116-parkaction), [`StrongParking.Remark116.parkStab`](#def-strongparking-remark116-parkstab), [`StrongParking.Remark116.parkInd`](#def-strongparking-remark116-parkind), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.LPark`](#def-complexparking-lpark), [`StrongParking.Remark116.parkModuleLinearEquiv`](#def-strongparking-remark116-parkmodulelinearequiv).
+Uses: [`StrongParking.Remark116.parkAction`](#def-strongparking-remark116-parkaction), [`StrongParking.Remark116.parkStab`](#def-strongparking-remark116-parkstab), [`StrongParking.Remark116.parkInd`](#def-strongparking-remark116-parkind), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`StrongParking.Remark116.parkModuleLinearEquiv`](#def-strongparking-remark116-parkmodulelinearequiv).
 
 ### File `StrongParking/Remarks/RankTwoFixedPoints.lean`
 
@@ -17833,7 +17478,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) ↦
   ∀ (T : ↥(PARKDEGEN.EqMaps W D)), PARKDEGEN.IsSystem W D ↑T → T ∈ PARKDEGEN.RedSys W D
 ```
 
-Uses: [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps).
+Uses: [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps).
 
 <a id="def-strongparking-remarks-listtwo"></a>
 **`StrongParking.Remarks.listTwo`** (line 48). The groups with `k = 2`: the number of Shephard and Todd and the two degrees.
@@ -17862,7 +17507,7 @@ fun (G : ℕ → Subgroup (GL (Fin 2) ℂ)) ↦
       ComplexParking.IsDuality (G r.1) r.2.2 ∧ ComplexParking.IsDegrees (G r.1) ![r.2.1, r.2.2]
 ```
 
-Uses: [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`StrongParking.Remarks.listOne`](#def-strongparking-remarks-listone), [`StrongParking.Remarks.listTwo`](#def-strongparking-remarks-listtwo), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees).
+Uses: [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`StrongParking.Remarks.listOne`](#def-strongparking-remarks-listone), [`StrongParking.Remarks.listTwo`](#def-strongparking-remarks-listtwo), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees).
 
 ### File `StrongParking/Remarks/ReducedSystemsCovering.lean`
 
@@ -17878,7 +17523,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) ↦
     map_smul' := StrongParking.GapCovering.coefs._proof_2 W D }
 ```
 
-Uses: [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps).
+Uses: [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps).
 
 <a id="def-strongparking-gapcovering-coeftop"></a>
 **`StrongParking.GapCovering.coefTop`** (line 79). The topology of the coefficients on the space of the equivariant maps of degree `D`.
@@ -17890,7 +17535,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) ↦
   TopologicalSpace.induced (⇑(StrongParking.GapCovering.coefs W D)) inferInstance
 ```
 
-Uses: [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps), [`StrongParking.GapCovering.coefs`](#def-strongparking-gapcovering-coefs).
+Uses: [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`StrongParking.GapCovering.coefs`](#def-strongparking-gapcovering-coefs).
 
 <a id="def-strongparking-gapcovering-family"></a>
 **`StrongParking.GapCovering.Family`** (line 82). The pairs of a reduced system `T` and a fixed point of `T`.
@@ -17901,7 +17546,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) ↦
   { q : ↑(PARKDEGEN.RedSys W D) × (Fin n → ℂ) // q.2 ∈ ComplexParking.VT ↑↑q.1 }
 ```
 
-Uses: [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`ComplexParking.VT`](#def-complexparking-vt), [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps).
+Uses: [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps).
 
 <a id="def-strongparking-gapcovering-proj"></a>
 **`StrongParking.GapCovering.proj`** (line 85). The projection `(T, x) ↦ T`.
@@ -17912,7 +17557,7 @@ def StrongParking.GapCovering.proj : {n : ℕ} →
 fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) (q : StrongParking.GapCovering.Family W D) ↦ (↑q).1
 ```
 
-Uses: [`StrongParking.GapCovering.Family`](#def-strongparking-gapcovering-family), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`ComplexParking.VT`](#def-complexparking-vt), [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps).
+Uses: [`StrongParking.GapCovering.Family`](#def-strongparking-gapcovering-family), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps).
 
 ### File `StrongParking/Remarks/S11_5.lean`
 
@@ -17993,7 +17638,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (K : Subgroup ↥W) (c : ↥W) (m 
         (ComplexParking.Printed.rotG c)^[j] '' O = O}
 ```
 
-Uses: [`ComplexParking.Printed.rotG`](#def-complexparking-printed-rotg), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Ract`](#def-complexparking-ract).
+Uses: [`ComplexParking.Printed.rotG`](#def-complexparking-printed-rotg), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract).
 
 <a id="def-strongparking-remark115-solomonformula"></a>
 **`StrongParking.Remark115.SolomonFormula`** (line 464). **Solomon's formula** [Solomon 1963, (5)], the two variables `q` and `t`: `(1/|W|) ∑_w det(1 + t w)/det(1 - q w) = ∏_i (1 + t q^(d_i - 1))/(1 - q^(d_i))`.
@@ -18028,7 +17673,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (k : ℕ) ↦
     one_smul := StrongParking.Remark116.parkAction._proof_4 c k }
 ```
 
-Uses: [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Ract`](#def-complexparking-ract).
+Uses: [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract).
 
 <a id="def-strongparking-remark116-mk"></a>
 **`StrongParking.Remark116.mk`** (line 250). The element `(u W_X; v_0, .., v_k)` with `X = Fix(v_0)`.
@@ -18041,7 +17686,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {c : ↥W} {k : ℕ} (u : ↥W) (v
   ⟨(ComplexParking.cosetFix u (↑v 0), ↑v), StrongParking.Remark116.mk._proof_2 u v⟩
 ```
 
-Uses: [`ComplexParking.cosetFix`](#def-complexparking-cosetfix), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.LPark`](#def-complexparking-lpark).
+Uses: [`ComplexParking.cosetFix`](VERIFY.md#def-complexparking-cosetfix), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark).
 
 <a id="def-strongparking-remark116-parkequiv"></a>
 **`StrongParking.Remark116.parkEquiv`** (line 280). **The set `Park_c(k)` is the disjoint union, over the tuples `(v_0, .., v_k)`, of the sets `W/W_X`, `X = Fix(v_0)`.**.
@@ -18065,7 +17710,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (k : ℕ) ↦
       (StrongParking.Remark116.parkEquiv._proof_2 c k)).symm
 ```
 
-Uses: [`ComplexParking.Types.fixSp`](#def-complexparking-types-fixsp), [`StrongParking.Remark116.mk`](#def-strongparking-remark116-mk), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Types.ptStab`](#def-complexparking-types-ptstab).
+Uses: [`ComplexParking.Types.fixSp`](#def-complexparking-types-fixsp), [`StrongParking.Remark116.mk`](#def-strongparking-remark116-mk), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Types.ptStab`](#def-complexparking-types-ptstab).
 
 <a id="def-strongparking-remark116-ext"></a>
 **`StrongParking.Remark116.ext`** (line 299). The action of `W` on `∧^i V`.
@@ -18563,7 +18208,7 @@ def StrongParking.Remark127.ShephardTodd1954_table_VII_rank_three : Prop :=
               StrongParking.Remark127.ConjTo W StrongParking.Remark127.G27 ∧ ComplexParking.IsDegrees W ![6, 12, 30]
 ```
 
-Uses: [`StrongParking.Remark127.G25`](#def-strongparking-remark127-g25), [`StrongParking.Remark127.G26`](#def-strongparking-remark127-g26), [`StrongParking.Remark127.G23`](#def-strongparking-remark127-g23), [`StrongParking.Remark127.G27`](#def-strongparking-remark127-g27), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`NONREAL.Mon`](#def-nonreal-mon), [`StrongParking.Remark127.ConjTo`](#def-strongparking-remark127-conjto), [`StrongParking.Remark127.G24`](#def-strongparking-remark127-g24), [`ComplexParking.IsDegrees`](#def-complexparking-isdegrees).
+Uses: [`StrongParking.Remark127.G25`](#def-strongparking-remark127-g25), [`StrongParking.Remark127.G26`](#def-strongparking-remark127-g26), [`StrongParking.Remark127.G23`](#def-strongparking-remark127-g23), [`StrongParking.Remark127.G27`](#def-strongparking-remark127-g27), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`NONREAL.Mon`](#def-nonreal-mon), [`StrongParking.Remark127.ConjTo`](#def-strongparking-remark127-conjto), [`StrongParking.Remark127.G24`](#def-strongparking-remark127-g24), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees).
 
 ### File `StrongParking/Remarks/S12_7b.lean`
 
@@ -18585,7 +18230,7 @@ fun (W : Subgroup (GL (Fin 3) ℂ)) (D : ℕ) (T : Fin 3 → StrongParking.Remar
       ⟨T, StrongParking.Remark127.DegenerateAt._proof_1 W D T hT⟩ ∉ PARKDEGEN.RedSys W D
 ```
 
-Uses: [`PARKDEGEN.IsSystem`](#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps), [`StrongParking.Remark127.Po`](#def-strongparking-remark127-po).
+Uses: [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`StrongParking.Remark127.Po`](#def-strongparking-remark127-po).
 
 ### File `StrongParking/Remarks/S8_5.lean`
 
@@ -18632,7 +18277,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (k : ℕ) ↦
     ∃ a ∈ ComplexParking.LPark c k, O = {b : Set ↥W × (Fin (k + 1) → ↥W) | ∃ (w : ↥W), b = ComplexParking.Ract w a}}
 ```
 
-Uses: [`ComplexParking.LPark`](#def-complexparking-lpark), [`ComplexParking.Ract`](#def-complexparking-ract).
+Uses: [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract).
 
 ### File `StrongParking/Remarks/SecondSystemLocalRing.lean`
 
@@ -19000,7 +18645,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (k : ℕ) (v : Fin (k +
   {a : Set ↥W × (Fin (k + 1) → ↥W) | a ∈ ComplexParking.LPark c k ∧ a.2 = v}
 ```
 
-Uses: [`ComplexParking.LPark`](#def-complexparking-lpark).
+Uses: [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark).
 
 <a id="def-strongparking-textclaims-orbit"></a>
 **`StrongParking.TextClaims.Orbit`** (line 50). The `W`-orbit of `a`.
@@ -19012,7 +18657,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {k : ℕ} (a : Set ↥W × (Fin k 
   Set.range fun (w : ↥W) ↦ ComplexParking.Ract w a
 ```
 
-Uses: [`ComplexParking.Ract`](#def-complexparking-ract).
+Uses: [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract).
 
 ### File `StrongParking/Remarks/TextSFour.lean`
 
@@ -19151,7 +18796,7 @@ constructor:
     StrongParking.TextWhichParking.IsMap c m T Φ
 ```
 
-Uses: [`C86.RPark`](#def-c86-rpark), [`PaperP.rot`](#def-paperp-rot), [`PaperP.lact`](#def-paperp-lact), [`ComplexParking.VT`](#def-complexparking-vt), [`C86.cM`](#def-c86-cm), [`PARKDEGEN.mult`](#def-parkdegen-mult), [`PaperP.omR`](#def-paperp-omr).
+Uses: [`C86.RPark`](#def-c86-rpark), [`PaperP.rot`](#def-paperp-rot), [`PaperP.lact`](#def-paperp-lact), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`C86.cM`](#def-c86-cm), [`PARKDEGEN.mult`](VERIFY.md#def-parkdegen-mult), [`PaperP.omR`](#def-paperp-omr).
 
 <a id="def-strongparking-textwhichparking-fib"></a>
 **`StrongParking.TextWhichParking.Fib`** (line 47). The parking functions over `v`.

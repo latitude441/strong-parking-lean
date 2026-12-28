@@ -8,10 +8,10 @@ import StrongParking.Remarks.S8_5
 /-!
 # Hand proof and fidelity statement
 
-Place: Section 11.7, the text after the proof of Proposition 11.7.
+Place: Section 11.4, the first proof of Theorem 11.1(3) and (4).
 
 === PRINTED TEXT
-For the coordinates $F_i$ of $A_{k+1}$, and for the coordinates $Q_i$ of $A[t^{k+1}-t]$ or of $A[t^{k+1}-1]$, with the $N_k$ simple zeros of Section 11.2, this and Proposition 11.2 give Theorem 11.1(3) and (4) again, because $\sum_j q^{e_j}$ is the Hilbert series $\mathrm{Cat}^{(k)}(q)$ in the proof of (2).
+(3) and (4). Take $\lambda = \omega^j$ in (3) and $\lambda = \eta^j$ in (4). It generates the same group as $\omega_0^j$ or $\eta_0^j$, respectively. So by Proposition 11.2 the tuples in question correspond to the zeros $s$ of $A[t^{k+1}-t]$ or of $A[t^{k+1}-1]$ with $\lambda * s = s$. We apply Proposition 11.7, which we prove below from Lemma 5.5 alone, with these fields as $(Q_1, \ldots, Q_n)$. They have the $N_k$ simple zeros of Section 11.2. The weights of the monomials of $Q_i$ are $kh+d_i$ and, respectively, $d_i$ or $d_i-h$, and $\lambda$ has the same power for both weights, because $\lambda^{kh} = 1$ or $\lambda^{(k+1)h} = 1$. So by that proposition the number of these zeros is $\sum_j\lambda^{e_j}$, where the exponents are the weights of certain monomials. By the proof of (2) the sum $\sum_jq^{e_j}$ is the Hilbert series $\mathrm{Cat}^{(k)}(q)$. In (3) the factors of (11.1) with $\lambda^{d_i} \ne 1$ have the value $1$ at $q = \lambda$, because $\lambda^{kh} = 1$, and the others have the value $(kh+d_i)/d_i$. This gives the product.
 
 === HAND PROOF
 (One element, one root) GapHilbert.counts_again proves the counts from Proposition 11.7 for an element c with a regular eigenvector of the eigenvalue e^{-2 pi i/h}, for omega_0 = e^{2 pi i/(kh)} and eta_0 = e^{2 pi i/((k+1)h)}, and for j >= 0: the number is sum_x (omega_0^j)^{wt u_x}, and sum_x q^{wt u_x} is Cat^(k)(q). So it is Cat^(k)(omega_0^j).
@@ -166,7 +166,7 @@ theorem product {d : Fin n → ℕ} (hd : ∀ i, 0 < d i) {h k : ℕ} {P : Polyn
   push_cast
   rw [Finset.prod_div_distrib]
 
-/-- **Proposition 11.7 gives Theorem 11.1 (3) and (4) again, for all roots of unity, all exponents and all elements `c` of the theorem.** -/
+/-- **The first proof of Theorem 11.1 (3) and (4), from Proposition 11.7, for all roots of unity, all exponents and all elements `c` of the theorem.** -/
 theorem counts_all (hW : IsCRG W) {h : ℕ} (hD : IsDuality W h) {d : Fin n → ℕ} (hd : IsDegrees W d) {c : W}
     (hc : ∃ ρ, IsPrimitiveRoot ρ h ∧ IsRegEl c ρ) (k : ℕ) {P : Polynomial ℕ} (hP : IsCat d h k P) :
     (∀ η : ℂ, IsPrimitiveRoot η ((k + 1) * h) → ∀ j : ℤ,

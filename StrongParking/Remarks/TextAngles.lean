@@ -10,8 +10,8 @@ import StrongParking.Remarks.TextSystems
 Paper: "The Strong Parking Conjecture for reflection groups".
 
 === PRINTED TEXT
-* text after Lemma 7.2 (alpha_real, angles_real) :
-For real $W$ this lemma needs no bundle. The eigenvalues of a real matrix of finite order are $1$, $-1$ and pairs $\{\lambda, \overline\lambda\}$. So $\alpha(w) = \frac12\rk(1-w)$ for such a matrix $w$, and both sides are $n/2$.
+* text before Lemma 7.2 (alpha_real, angles_real) :
+For real $W$ the next lemma needs no bundle. The eigenvalues of a real matrix of finite order are $1$, $-1$ and pairs $\{\lambda, \overline\lambda\}$. So $\alpha(w) = \frac12\operatorname{rk}(1-w)$ for such a matrix $w$, and both sides of the equation are $n/2$.
 
 === HAND PROOF
 alpha_real. A matrix of finite order is diagonalizable with the eigenvalues e^(2 pi i t_k), 0 <= t_k < 1, and alpha is the sum of the t_k. The characteristic polynomial is real, so the multiset of the eigenvalues is stable under the complex conjugation. So 2 alpha is the sum over k of tau(e_k) + tau(conj e_k), which is 0 for e_k = 1 and 1 otherwise. The number of the k with e_k != 1 is rk(1 - w).
@@ -48,7 +48,7 @@ theorem tau_conj {t : ℝ} (h0 : 0 ≤ t) (h1 : t < 1) :
   · have : Int.fract t ≠ 0 := by rw [Int.fract_eq_self.mpr ⟨h0, h1⟩]; exact h
     rw [Int.fract_neg this, Int.fract_eq_self.mpr ⟨h0, h1⟩]; ring
 
-/-- **After Lemma 7.2**: `α(w) = rk(1 - w)/2` for a real matrix `w` of finite order. -/
+/-- **Before Lemma 7.2**: `α(w) = rk(1 - w)/2` for a real matrix `w` of finite order. -/
 theorem alpha_real (A : Matrix (Fin n) (Fin n) ℝ) {N : ℕ} (hN : 0 < N) (hA : A ^ N = 1) :
     alph (A.map Complex.ofReal) = (1 - A.map Complex.ofReal).rank / 2 := by
   classical
@@ -101,7 +101,7 @@ theorem alpha_real (A : Matrix (Fin n) (Fin n) ℝ) {N : ℕ} (hN : 0 < N) (hA :
     exact Finset.sum_congr rfl fun k _ => by by_cases h : t k = 0 <;> simp [h]
   rw [hr]; linarith
 
-/-- **After Lemma 7.2**: for real matrices of finite order both sides of Lemma 7.2 are `n/2`. -/
+/-- **Before Lemma 7.2**: for real matrices of finite order both sides of Lemma 7.2 are `n/2`. -/
 theorem angles_real {ι : Type*} (Z : Finset ι) (A : ι → Matrix (Fin n) (Fin n) ℝ) (Ai : Matrix (Fin n) (Fin n) ℝ)
     (hA : ∀ z ∈ Z, ∃ N, 0 < N ∧ A z ^ N = 1) (hAi : ∃ N, 0 < N ∧ Ai ^ N = 1)
     (h1 : ∀ v : Fin n → ℂ, Ai.map Complex.ofReal *ᵥ v = v → v = 0) (hsum : ∑ z ∈ Z, (1 - (A z).map Complex.ofReal).rank = n) :

@@ -9,7 +9,7 @@ import StrongParking.Statements
 
 Place: the paper "The Strong Parking Conjecture for reflection groups".
 
-=== PRINTED TEXT (Section 1.5, "Known cases")
+=== PRINTED TEXT (Section 14.1, "Known cases of the conjecture")
 "The second statement is the weak form, which compares only characters. It says that two modules over $W \times C_{kh}$ are isomorphic: the permutation module of $\mathrm{Park}_c(k)$, and the algebraic side $\mathbb C[V]/(\theta_1, \ldots, \theta_n)$, where $\theta_1, \ldots, \theta_n$ are the coordinates of a system. For real $W$ the weak form is the count of the fixed elements in Theorem 1.1(3). For real $W$ the statement does not depend on whether the generator of the cyclic group multiplies a polynomial of degree $a$ by $\omega^{a}$ or by $\omega^{-a}$; [...]"
 
 === HAND PROOF
@@ -477,7 +477,7 @@ noncomputable def arep {N : ℕ} [NeZero N] {D : ℕ} {T : Fin n → MvPolynomia
     change Ideal.Quotient.mk _ (subst (g.1 * h.1) ((cyc u hu (g.2 * h.2) : ℂˣ) : ℂ) p) = Ideal.Quotient.mk _ (subst g.1 _ (subst h.1 _ p))
     rw [map_mul, Units.val_mul, subst_mul]
 
-/-- **Section 1.4, the weak form for real `W`.** `θ = T` is any system of degree `kh + 1`, `k = m + 1`, and `ε = 1` or `-1` is the sign in `ω^(±a)`. -/
+/-- **Section 14.1, the weak form for real `W`.** `θ = T` is any system of degree `kh + 1`, `k = m + 1`, and `ε = 1` or `-1` is the sign in `ω^(±a)`. -/
 theorem weak_form (hW : NCCount.IsFinIrrRefl W) (hc : NCCount.IsCoxeterElt W c) (m : ℕ) {T : Fin n → MvPolynomial (Fin n) ℂ}
     (hT : IsSys W ((m + 1) * orderOf c + 1) T) {ε : ℤ} (hε : ε = 1 ∨ ε = -1) :
     ∃ (A : Representation ℂ (W × Multiplicative (ZMod ((m + 1) * orderOf c))) (MvPolynomial (Fin n) ℂ ⧸ Ideal.span (Set.range T)))

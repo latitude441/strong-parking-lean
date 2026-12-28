@@ -108,20 +108,20 @@ More numbered statements: `IntervalOrdersAndRoots` (Corollaries 4.9, 5.8 and 11.
 `OrbitEquationMultiplicity` has Proposition 9.4 (the multiplicities of the zeros of the orbit equations), and `LineCountBound` has the bound after Proposition B.3 with the number of the lines. Two more modules have statements for which `CLAIMS.tsv` has no row:
 `OrbitMultiplicityExample` (one value in the text after Proposition 9.4) and `LengthAdditivity` (ranks and reflection lengths below a Coxeter element).
 
-Eleven more modules: `HyperplanePointCount` (Lemma 8.6, Proposition B.3 and the text on Example 2.1 after it), `GeneratedByNReflections` (Section 1.2 and Appendix A), `LabelsForMultiples` (the text after Lemma 6.6), `FibresAsInducedSets` (the text after Corollary 8.9),
-`FilteredDeformationsNumber` and `HilbertSeriesCounts` (Proposition 11.7 and the text after it), `ReducedSystemsCovering` (Section 15.2) and `GradientCriticalPoints` (Section B.3). `SecondSystemLocalRing` has the local ring and the isomorphism of the two sets of fixed points
+Eleven more modules: `HyperplanePointCount` (Lemma 8.6, Proposition B.3 and the text on Example 2.1 after it), `GeneratedByNReflections` (Section 1.3 and Appendix A), `LabelsForMultiples` (the text after Lemma 6.6), `FibresAsInducedSets` (the text after Corollary 8.9),
+`FilteredDeformationsNumber` and `HilbertSeriesCounts` (Proposition 11.7 and the first proof of Theorem 11.1(3) and (4)), `ReducedSystemsCovering` (Section 15.2) and `GradientCriticalPoints` (Section B.3). `SecondSystemLocalRing` has the local ring and the isomorphism of the two sets of fixed points
 in the text after Example 2.1. `NoContinuousChoice` (an addition to Remark 8.10) has statements for which `CLAIMS.tsv` has no row.
 
-Five modules complete text that the modules above have in part: `IsotropyOfFixedSpaces` (the text after Corollary 8.9, with `FibresAsInducedSets`), `LoopOfSystems` (Remark 8.10), `CountsForAllRoots` (the text after Proposition 11.7, with `HilbertSeriesCounts`),
+Five modules complete text that the modules above have in part: `IsotropyOfFixedSpaces` (the text after Corollary 8.9, with `FibresAsInducedSets`), `LoopOfSystems` (Remark 8.10), `CountsForAllRoots` (the first proof of Theorem 11.1(3) and (4), with `HilbertSeriesCounts`),
 `ThetaNotGradient` (Section B.3) and `PointsOnLines` (the text after Proposition B.3, with `LineCountBound` and `HyperplanePointCount`).
 
 Seven more modules: `EndNodeLines` (Proposition B.3 in one theorem, with the number of the lines), `NonReducedComponent` and `NonReducedDimension` (the text after Proposition B.3 on the component of the set of the nonreduced systems, and the dimensions),
-`ParkInducedModules` (Remark 11.8, the sum of induced modules), `ConstructedMaps` (the maps that the proof of Theorem 8.8 constructs, with Corollary 8.9 and Proposition 9.4 for them),
+`ParkInducedModules` (Remark 11.8, the sum of induced modules), `ConstructedMaps` (the maps that the proof of Theorem 8.8 constructs, with Corollary 8.9 (Theorem 1.7) and Proposition 9.4 for them),
 `OrbitMeanExample` (the text after Proposition 9.4 on the point `(s,s,s)` of Example 2.1) and `ZeroCountExample` (the next paragraph: all zeros of `G_X` in this example).
 
 One more module: `AllSystemsS4` (Proposition 2.2 and the sentence after it: all systems for `S_4` and `k = 1`).
 
-The modules `Text*` hold claims in the text that have no number: the abstract and Section 1 (`TextIntro`, `TextSmallest`, `TextSFour`, `TextPassages`, `TextWhichParking`, `TextWeakForm`), Section 3 (`TextSection3`, `TextGradients`, `TextRealGroups`, `TextApply`), Sections 4 and 5 (`TextSection45`, `TextPassages`, `TextGradients`),
+The modules `Text*` hold claims in the text that have no number: the abstract and Section 1 (`TextIntro`, `TextSmallest`, `TextSFour`, `TextPassages`, `TextWhichParking`), Section 3 (`TextSection3`, `TextGradients`, `TextRealGroups`, `TextApply`), Sections 4 and 5 (`TextSection45`, `TextPassages`, `TextGradients`),
 Section 6 (`TextDeckClass`, `TextSection6`, `TextPassages`), Section 7 (`TextAngles`, `TextSection`), Sections 8 and 9 (`TextSystems`), Section 10 (`TextOrders`), Section 11 (`TextRotations`, `TextRotationMaps`, `TextOrbitMap`, `TextNotFaithful`, `TextFlats`), Section 13 (`TextDihedral`, `TextDihedralCoxeter`, `TextRotationMaps`, `TextPsi`, `TextA2`, `TextOnlyMap`, `TextChangeInvariants`,
-`TextCaseA`, `TextDegrees`, `TextReducible`), Appendix A (`TextOrders`) and Appendix B (`TextFacts`, `TextFactThree`, `TextFlats`, `TextDiagram`, `TextBlackWhite`, `TextCone`, `TextEndNode`, `TextRecord`, `TextHarmonic`).
+`TextCaseA`, `TextDegrees`, `TextReducible`), Section 14 (`TextWeakForm`), Appendix A (`TextOrders`) and Appendix B (`TextFacts`, `TextFactThree`, `TextFlats`, `TextDiagram`, `TextBlackWhite`, `TextCone`, `TextEndNode`, `TextRecord`, `TextHarmonic`).
 -/
