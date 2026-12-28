@@ -1,0 +1,163 @@
+printed	label	kind	lean	challenge	status	assumptions	second_proof
+1.1	intro:thm:main	theorem	StrongParking.intro_main	StrongParking.Solution.theorem_1_1	proved	none	-
+1.2	intro:thm:all	theorem	StrongParking.intro_all StrongParking.intro_all_duality	StrongParking.Solution.theorem_1_2 StrongParking.Solution.theorem_1_2_D	proved	none	-
+1.3	intro:thm:duality	theorem	StrongParking.intro_duality	StrongParking.Solution.theorem_1_3	proved	none	-
+1.4	intro:thm:roots	theorem	StrongParking.intro_roots	StrongParking.Solution.theorem_1_4	proved	none	-
+1.4	intro:thm:roots	text after the theorem: the bijection for all systems, and the example	StrongParking.Remarks.bijection_for_all_systems StrongParking.Remarks.some_or_all StrongParking.Remarks.dihedral_ten StrongParking.Remarks.dihedral_ten_matrices	-	proved	none	-
+1.5	intro:thm:sieving	theorem	StrongParking.intro_sieving	StrongParking.Solution.theorem_1_5	proved	none	-
+1.6	intro:thm:reconstruction	theorem	StrongParking.proposition_triv	-	proved	none	-
+2.1	strong:ex:s4	example, the sentences on the point (s,s,s)	StrongParking.Tex_sys StrongParking.mult_four StrongParking.example_four StrongParking.stab_S3 StrongParking.example_marks StrongParking.example_triple	-	proved	none	-
+2.1	strong:ex:s4	example, other sentences, and the sentence after the example	StrongParking.ExampleS4.example_rank_three StrongParking.ExampleS4.example_points StrongParking.ExampleS4.example_subgroups StrongParking.ExampleS4.example_coefficient	-	proved	none	-
+3.1	spine:thm:main	theorem	StrongParking.theorem_main	-	proved	none	ShortProofs.S3_1.theorem_main_short
+4.1	spine:lem:average	lemma	StrongParking.lemma_average	-	proved	none	-
+4.2	spine:lem:codeg	lemma	StrongParking.lemma_codeg	-	proved	none	-
+4.3	spine:lem:regular	lemma	StrongParking.lemma_regular	-	proved	none	-
+4.4	spine:lem:springer	lemma	StrongParking.lemma_springer	-	proved	none	-
+4.5	roots:line	lemma	StrongParking.eigen_line	-	proved	none	-
+4.6	spine:lem:linear	lemma	StrongParking.lemma_linear	-	proved	none	-
+4.7	spine:ex:U	example	StrongParking.ExampleS3.example_U	-	proved	none	-
+4.8	spine:lem:monodromy	lemma	StrongParking.lemma_monodromy_one StrongParking.lemma_monodromy_two StrongParking.lemma_monodromy_three StrongParking.lemma_monodromy_four	-	proved	none	ShortProofs.S4_8.lemma_monodromy_one_short ShortProofs.S4_8.lemma_monodromy_two_short ShortProofs.S4_8.lemma_monodromy_three_short ShortProofs.S4_8.lemma_monodromy_four_short
+4.9	spine:cor:diagonal	corollary	StrongParking.NewInterval.diagonalizable	-	proved	none	-
+4.10	spine:ex:roots	example	StrongParking.ExampleS3.example_roots	-	proved	none	-
+5.1	spine:lem:finite	lemma	StrongParking.lemma_finite	-	proved	none	-
+5.2	spine:lem:speed	lemma	StrongParking.lemma_speed_one StrongParking.lemma_speed_two	-	proved	none	-
+5.3	spine:prop:witt	proposition	StrongParking.NewFields.bracket StrongParking.NewFields.witt	-	proved	none	-
+5.4	spine:lem:zeros	lemma	StrongParking.lemma_zeros_one StrongParking.lemma_zeros_two	-	proved	none	ShortProofs.S5_3.lemma_zeros_one_short ShortProofs.S5_3.lemma_zeros_two_short
+5.5	spine:lem:wbezout	lemma	StrongParking.lemma_wbezout	-	proved	none	-
+5.6	spine:prop:zeros	proposition	StrongParking.proposition_zeros_one StrongParking.proposition_zeros_two	-	proved	none	-
+5.7	spine:prop:map	proposition	StrongParking.proposition_map	-	proved	none	-
+5.8	spine:cor:roots	corollary	StrongParking.NewInterval.one_roots StrongParking.NewInterval.common_zeros	-	proved	none	-
+5.9	spine:prop:simple	proposition	StrongParking.proposition_map	-	proved	none	-
+5.10	spine:ex:Theta	example	StrongParking.ExampleS3.example_Theta	-	proved	none	-
+6.1	spine:lem:lift	lemma	StrongParking.lemma_lift	-	proved	none	-
+6.2	spine:lem:zero	lemma	StrongParking.lemma_zero	-	proved	none	-
+6.3	spine:lem:type	lemma	StrongParking.lemma_type StrongParking.xs_rho	-	proved	none	-
+6.4	spine:lem:inj	lemma	StrongParking.lemma_inj	-	proved	none	-
+6.5	spine:lem:sectors	lemma	StrongParking.lemma_sectors	-	proved	none	-
+6.6	spine:lem:limit	lemma	StrongParking.lemma_limit_cov	-	proved	none	-
+6.7	spine:ex:labels	example	StrongParking.ExampleS3.example_labels	-	proved	none	-
+7.1	spine:lem:bundle	lemma	StrongParking.lemma_bundle StrongParking.split_deg	-	proved	none	ShortProofs.S7_1.lemma_bundle_short ShortProofs.S7_1.split_deg_short
+7.2	spine:lem:angles	lemma	StrongParking.lemma_angles	-	proved	none	-
+7.3	spine:prop:triv	proposition	StrongParking.proposition_triv	-	proved	none	-
+7.4	spine:cor:splitting	corollary	StrongParking.NewSplitting.splitting	-	proved	none	-
+7.5	spine:prop:surj	proposition	StrongParking.proposition_surj_cov	-	proved	none	-
+7.6	spine:cor:factor	corollary	StrongParking.corollary_factor	-	proved	none	ShortProofs.S7_5.corollary_factor_short
+8.1	spine:prop:Psi	proposition	StrongParking.proposition_Psi_cov	-	proved	none	-
+8.2	spine:ex:rotation	example	StrongParking.ExampleS3.example_rotation	-	proved	none	-
+8.3	spine:lem:burnside	lemma	StrongParking.lemma_burnside	-	proved	none	-
+8.4	spine:lem:bezout	lemma	StrongParking.lemma_bezout	-	proved	none	-
+8.5	spine:rem:omega	remark	StrongParking.Remark85.remark_8_5 StrongParking.Remark85.rotG_iso StrongParking.Remark85.enough	-	proved	none	-
+8.6	strong:lem:kernel	lemma	StrongParking.GapMultiplicity.kernel_system	-	proved	none	-
+8.7	strong:thm:generic	theorem	StrongParking.theorem_generic	-	proved	none	-
+8.8	strong:thm:every	theorem	StrongParking.theorem_every	-	proved	none	ShortProofs.S8_7.theorem_every_short
+8.9	strong:cor:fibre	corollary	StrongParking.collision_printed StrongParking.ConstructedMaps.constructed_deform StrongParking.ConstructedMaps.constructed_marks	-	proved	none	-
+8.10	strong:rem:loop	remark	StrongParking.GapLoopAll.loop_all StrongParking.NewRemarks.loop	-	proved	none	-
+9.1	spine:lem:kernel	lemma	StrongParking.lemma_kernel	-	proved	none	-
+9.2	spine:thm:orbit	theorem	StrongParking.theorem_orbit_one StrongParking.theorem_orbit_two StrongParking.theorem_orbit_three	-	proved	none	ShortProofs.S9_2.theorem_orbit_one_short ShortProofs.S9_2.theorem_orbit_two_short ShortProofs.S9_2.theorem_orbit_three_short
+9.3	spine:prop:quotient	proposition	StrongParking.NewQuotient.quotient	-	proved	none	-
+9.3	spine:prop:quotient	step of the proof: the theorem of Solomon on invariant one-forms, for the groups with (D)	StrongParking.NewQuotient.one_forms	-	proved	none	-
+9.4	spine:prop:orbitmult	proposition	StrongParking.ConstructedMaps.orbit_multiplicity StrongParking.LocalMultiplicity.local_multiplicity	-	proved	none	-
+9.5	spine:rem:count	remark	StrongParking.Remark93.remark_9_3 StrongParking.Remark93.average	-	proved	none	-
+9.6	spine:lem:dunkl	lemma	StrongParking.lemma_dunkl	-	proved relative to a cited hypothesis	The existence of the map ϑ (Gordon 2003; Gordon and Griffeth 2012, Theorem 2.11) is a hypothesis: the statement is about every map ϑ with the properties that the paper lists.	-
+9.7	spine:cor:cherednik	corollary	StrongParking.corollary_cherednik StrongParking.example_coxeter StrongParking.corollary_cherednik_coxeter	-	proved relative to a cited hypothesis	The existence of the map ϑ (Gordon 2003; Gordon and Griffeth 2012, Theorem 2.11) is a hypothesis: the statement is about every map ϑ with the properties that the paper lists.	ShortProofs.S9_5.corollary_cherednik_short ShortProofs.S9_5.example_coxeter_short ShortProofs.S9_5.corollary_cherednik_coxeter_short
+9.8	spine:prop:spectra	proposition	StrongParking.NewFields.theta_special StrongParking.NewFields.dunkl_regular StrongParking.NewCompare.not_multiple	-	proved relative to a cited hypothesis	For parts (2) and (3): The existence of the map ϑ (Gordon 2003; Gordon and Griffeth 2012, Theorem 2.11) is a hypothesis: the statement is about every map ϑ with the properties that the paper lists.	-
+10.1	roots:main	theorem	StrongParking.roots_main StrongParking.real_exponents	-	proved	none	-
+10.2	roots:free	lemma	StrongParking.roots_free	-	proved	none	-
+10.3	roots:field	lemma	StrongParking.roots_field	-	proved	none	-
+10.4	roots:witness	remark	StrongParking.Remark104.remark_10_4	-	proved	none	-
+10.5	roots:allroots	corollary	StrongParking.roots_allroots	-	proved	none	-
+10.6	roots:galois	corollary	StrongParking.galois_one StrongParking.galois_two StrongParking.galois_three StrongParking.galois_four	-	proved	none	ShortProofs.S10_6.galois_one_short ShortProofs.S10_6.galois_two_short ShortProofs.S10_6.galois_three_short ShortProofs.S10_6.galois_four_short
+10.7	roots:weyl	corollary	StrongParking.roots_weyl StrongParking.coxeter_regular	-	proved	none	-
+10.8	roots:examples	example	StrongParking.ExampleGalois.example_I2 StrongParking.ExampleGalois.example_H3 StrongParking.ExampleGalois.example_H4 StrongParking.ExampleGalois.example_G312	-	proved	none	-
+10.9	roots:trace	proposition	StrongParking.roots_trace	-	proved	none	ShortProofs.S10_9.roots_trace_short
+11.1	ncp:thm:csp	theorem	StrongParking.csp_one StrongParking.csp_two StrongParking.csp_three StrongParking.csp_four	-	proved	none	ShortProofs.S11_1.csp_one_short ShortProofs.S11_1.csp_two_short ShortProofs.S11_1.csp_three_short ShortProofs.S11_1.csp_four_short
+11.2	ncp:prop:tuples	proposition	StrongParking.proposition_tuples_label StrongParking.proposition_tuples_two	-	proved	none	-
+11.3	ncp:cor:orders	corollary	StrongParking.NewInterval.intervals	-	proved	none	-
+11.4	ncp:thm:types	theorem	StrongParking.types	-	proved	none	-
+11.5	ncp:ex:s3	example	StrongParking.ExampleS3.example_types	-	proved	none	-
+11.6	ncp:rem:orbits	remark	StrongParking.Remark115.remark_11_5 StrongParking.Remark115.remark_11_5_finite StrongParking.Remark115.remark_11_5_solomon	-	proved relative to a cited hypothesis	Solomon 1963 (Nagoya Math. J. 22), formula (5), is the named hypothesis SolomonFormula of remark_11_5_solomon only (the case K = W).	-
+11.7	ncp:prop:filtered	proposition	StrongParking.NewFiltered.deformations StrongParking.GapFiltered.deformations_all	-	proved	none	-
+11.8	ncp:rem:kirkman	remark	StrongParking.Remark116.remark_11_6 StrongParking.Remark116.remark_11_6_flats StrongParking.Remark116.remark_11_6_steps StrongParking.Remark116.exists_reps StrongParking.Remark116.parkEquiv StrongParking.Remark116.parkEquiv_smul StrongParking.Remark116.ext_fix_refl StrongParking.Remark116.indTrivialEquiv StrongParking.Remark116.parkModuleEquiv StrongParking.Remark116.parkModule_iso	-	proved	none	-
+12.1	strong:thm:range	theorem	StrongParking.strong_range	-	proved	none	-
+12.2	strong:prop:ranktwo	proposition	StrongParking.strong_ranktwo	-	proved	none	ShortProofs.S12_2.strong_ranktwo_short
+12.3	strong:cor:ranktwo	corollary, and the text after it: h = k = 3	StrongParking.NewRankTwo.rank_two	-	proved	none	-
+12.4	strong:rem:earlier	remark	StrongParking.Remark123.type_A2 StrongParking.Remark123.type_A3	-	proved	none	-
+12.5	strong:nr:prop	proposition	StrongParking.printed_system StrongParking.fuss_notRed	-	proved	none	ShortProofs.S12_4.printed_system_short ShortProofs.S12_4.fuss_notRed_short
+12.6	strong:nr:ranktwo	proposition	StrongParking.rank_two StrongParking.Gm12 StrongParking.degrees_four_six	-	proved	none	ShortProofs.S12_5.rank_two_short ShortProofs.S12_5.Gm12_short ShortProofs.S12_5.degrees_four_six_short
+12.6	strong:nr:ranktwo	text after the proposition: the list of the groups of rank two	StrongParking.Remarks.rank_two_list	-	proved relative to a cited hypothesis	The degrees of the 12 exceptional groups and the condition (D) for them are the named hypothesis ShephardToddTable: Shephard and Todd, Canad. J. Math. 6 (1954), Table VII, for the degrees, and Bessis, Annals of Mathematics 181 (2015), Theorem 2.4, for (D).	-
+12.7	strong:nr:monomial	example	StrongParking.fam_notRed StrongParking.famT_zero StrongParking.famT_mult StrongParking.Gd1n_notRed StrongParking.Gddn_notRed StrongParking.ExampleMonomial.example_monomial StrongParking.ExampleMonomialPoint.exists_s StrongParking.ExampleMonomialPoint.explicit_point StrongParking.ExampleMonomialPoint.types_B_D	-	proved	none	-
+12.8	strong:nr:rankthree	remark	StrongParking.Remark127.remark_12_7_table StrongParking.Remark127.remark_12_7_converse StrongParking.Remark127.remark_12_7_systems StrongParking.Remark127.rank_three_of_table StrongParking.Remark127.remark_12_7_higher StrongParking.Remark127.remark_12_7_printed_maps StrongParking.Remark127.remark_12_7_covariants StrongParking.Remark127.duality_Gmp3 StrongParking.Remark127.Gmp3_not_duality StrongParking.Remark127.remark_12_7_determinants	-	proved relative to a cited hypothesis	The list of the irreducible reflection groups of rank 3 with the degrees of G_24 to G_27 is the named hypothesis ShephardTodd1954_table_VII_rank_three: Shephard and Todd, Canad. J. Math. 6 (1954), Sections 2 and 3 and Table VII.	-
+13.1	ex:theta	proposition	StrongParking.proposition_dihedral	-	proved	none	ShortProofs.S13_1.proposition_dihedral_short
+13.2	ex:points	proposition	StrongParking.proposition_points StrongParking.table_roots StrongParking.table_sizes StrongParking.table_numbers	-	proved	none	-
+13.3	ex:explicit	proposition	StrongParking.proposition_explicit_A StrongParking.proposition_explicit_B StrongParking.proposition_explicit_C	-	proved	none	-
+A.1	spine:lem:order	lemma	StrongParking.lemma_order	-	proved	none	-
+A.2	spine:lem:parabolic	lemma	StrongParking.lemma_parabolic	-	proved	none	ShortProofs.SA_2.lemma_parabolic_short
+A.3	spine:prop:chains	proposition	StrongParking.proposition_chains	-	proved	none	ShortProofs.SA_3.proposition_chains_short
+B.1	strong:prop:nonreduced	proposition	StrongParking.not_reduced_exists	-	proved	none	ShortProofs.SB_1.not_reduced_exists_short
+B.1	strong:prop:nonreduced	proposition, uniform proof along Appendix B; its case n = 2 uses the library theorem PARKRANGE.fuss	StrongParking.not_reduced_exists	-	proved	none	AppendixB.not_reduced_exists AppendixB.not_reduced_three
+B.1	strong:prop:nonreduced	proposition, with a bound for the number of the fixed points	StrongParking.NewMultiplicity.few_points	-	proved	none	-
+B.2	strong:lem:cubic	lemma	AppendixB.degree_three AppendixB.second_degree_three	-	proved	none	-
+B.3	strong:prop:hyperplane	proposition	StrongParking.EndNodeLines.hyperplane_lines StrongParking.NewHyperplane.hyperplane StrongParking.GapMultiplicity.hyperplane_count	-	proved	none	-
+1.2	intro:thm:all	text after the theorem, and the abstract: one system	StrongParking.TextIntro.one_system StrongParking.TextIntro.one_system_duality	-	proved	none	-
+1.2	intro:thm:all	text after the theorem: the group of smallest rank and order	StrongParking.TextSmallest.smallest_group StrongParking.TextIntro.smallest_failure StrongParking.TextSFour.s_four_unique StrongParking.TextSFour.s_four_only StrongParking.ExampleS4.example_rank_three	-	proved	none	-
+1.2	intro:thm:all	text after the theorem: the multiplicities do not determine which parking functions lie over a point	StrongParking.TextWhichParking.not_determined	-	proved	none	-
+Section 1.2	intro:eq:D	text of the section: a group with (D) is generated by n reflections	StrongParking.GapGenerated.n_reflections	-	proved	none	-
+Section 1.6	intro:ss:idea	text of the section: the vector of an end node	StrongParking.TextEndNode.scalars_exist StrongParking.TextEndNode.scalars_linear StrongParking.TextEndNode.end_node_exists StrongParking.TextRecord.record_exists StrongParking.TextRecord.end_node_every StrongParking.TextIntro.end_node_fixed	-	proved	none	-
+1.5	intro:thm:sieving	text after the theorem: the two rotations	StrongParking.TextPassages.chains_one	-	proved	none	-
+2.1	strong:ex:s4	text after the example: the system with the coefficient 1	StrongParking.NewSecond.second StrongParking.GapSecond.local_ring StrongParking.GapSecond.sets_isomorphic StrongParking.GapSecond.not_determined	-	proved	none	-
+2.2	strong:prop:allfours	proposition	StrongParking.LevelOneS4.equivariant_maps StrongParking.LevelOneS4.fixed_points StrongParking.LevelOneS4.multiplicities StrongParking.LevelOneS4.components	-	proved	none	-
+2.2	strong:prop:allfours	text after the proposition: the least number of fixed points	StrongParking.LevelOneS4.least_number	-	proved	none	-
+Section 3.1	spine:ss:groups	text of the section: (3.1) and the quotient map	StrongParking.TextSection3.subadd StrongParking.TextSection3.quotient_map	-	proved	none	-
+Section 3.2	spine:ss:park	text of the section: the criterion for a system and for a reduced system	StrongParking.TextSection3.system_iff	-	proved	none	-
+Section 3.3	spine:ss:real	text of the section: the gradients are a basis of the fields	StrongParking.TextGradients.gradients_basis	-	proved	none	-
+Section 3.3	spine:ss:real	text of the section: irreducibility, the exponents and the regular eigenvectors; Theorem 3.1 applies to every Coxeter element	StrongParking.TextRealGroups.complex_irreducible StrongParking.TextRealGroups.coxeter_spectrum StrongParking.TextRealGroups.coxeter_plane StrongParking.TextRealGroups.rank_one StrongParking.TextApply.coxeter_applies	-	proved	none	-
+Section 4.1	spine:sec:roots	text of the section: the discriminant and the covering	StrongParking.TextSection45.covering StrongParking.TextPassages.disc_algebraic	-	proved	none	-
+Section 4.3	spine:ss:roots	text of the section: the rules for the roots and the monodromy	StrongParking.TextSection45.roots_move StrongParking.TextSection45.monodromy_rules StrongParking.TextSection45.free_homotopy	-	proved	none	-
+5.1	spine:lem:finite	text after the lemma: the restriction to Λ_1 = 0	StrongParking.TextSection45.finite_restricted	-	proved	none	-
+Section 5.3	spine:ss:system	text of the section: the fields L_r	StrongParking.TextPassages.jac_field StrongParking.TextSection45.field_L	-	proved	none	-
+Section 5.3	spine:ss:system	text of the section: the objects behind the construction	StrongParking.TextGradients.pencil_gram StrongParking.TextSection45.euler_field StrongParking.TextSection45.theta_lift	-	proved relative to a cited hypothesis	The theorem of Dubrovin (Surv. Differ. Geom. 4 (1998), Theorem 1 and Lemma 2.4) that the multiplication by the Euler field is U and that e_n is the unit is a hypothesis of theta_lift only (hU and hunit).	-
+Section 6.2	spine:ss:liouville	text of the section: the group Π_Z is free	StrongParking.TextSection6.deck_free	-	proved	none	-
+Section 6.2	spine:ss:liouville	text of the section: the elements δ of a point of Z	StrongParking.TextDeckClass.turn_class StrongParking.TextPassages.lifted_circle StrongParking.TextSection6.loop_class	-	proved	none	-
+Section 6.4	spine:ss:sectors	text of the section: the label map is a bijection	StrongParking.TextSection6.label_bijection	-	proved	none	-
+6.6	spine:lem:limit	text after the lemma: k divides l	StrongParking.GapLabels.identity_entries	-	proved	none	-
+7.2	spine:lem:angles	text after the lemma: real matrices	StrongParking.TextClaims.alpha_real StrongParking.TextClaims.angles_real	-	proved	none	-
+Section 7.2	spine:ss:surj	text of the section: the section for n = 1	StrongParking.TextClaims.section_rank_one	-	proved	none	-
+8.8	strong:thm:every	text of the proof: the maps that the proof constructs	StrongParking.ConstructedMaps.branch_unique StrongParking.ConstructedMaps.branch_limit StrongParking.ConstructedMaps.construct StrongParking.ConstructedMaps.proof_map_exists StrongParking.ConstructedMaps.constructed_deform StrongParking.ConstructedMaps.constructed_props StrongParking.theorem_generic	-	proved	none	-
+8.9	strong:cor:fibre	text after the corollary: n = 1	StrongParking.TextClaims.rank_one_reduced	-	proved	none	-
+8.9	strong:cor:fibre	text after the corollary: the group of all elements that fix the fixed space of H	StrongParking.GapIsotropy.isotropy_matrix StrongParking.GapIsotropy.isotropy_group StrongParking.GapBurnside.same_fixed	-	proved	none	-
+8.9	strong:cor:fibre	text after the corollary: the class in the Burnside ring	StrongParking.GapBurnside.park_induced StrongParking.GapBurnside.induced	-	proved	none	-
+9.4	spine:prop:orbitmult	text of the proof: T_1 = T_(X_1) and the family X_t	StrongParking.ConstructedMaps.family_line	-	proved	none	-
+9.4	spine:prop:orbitmult	text after the proposition: the point (s,s,s) of Example 2.1	StrongParking.OrbitMeanExample.stabilizer_S3 StrongParking.OrbitMeanExample.multiplicities StrongParking.OrbitMeanExample.mean_formula StrongParking.OrbitMeanExample.two_orbits	-	proved	none	-
+9.4	spine:prop:orbitmult	text after the proposition: all zeros of G_X in Example 2.1	StrongParking.ZeroCountExample.sixteen_points StrongParking.ZeroCountExample.simple_points StrongParking.ZeroCountExample.simple_orbits StrongParking.ZeroCountExample.ten_zeros	-	proved	none	-
+Section 9.1	spine:ss:orbit	text of the section: the display before Lemma 9.1	StrongParking.TextClaims.dpi_TX	-	proved	none	-
+9.7	spine:cor:cherednik	text after the corollary: the dihedral group of order 10	StrongParking.TextClaims.dihedral_ten	-	proved	none	-
+Section 10	roots:sec	text of the section: the order of a regular element	StrongParking.TextOrders.regular_order	-	proved	none	-
+Section 11	ncp:sec	text of the section: multichains, and the orbits of the parking functions	StrongParking.TextClaims.multichains StrongParking.TextClaims.orbit_map	-	proved	none	-
+Section 11.1	ncp:ss:actions	text of the section: the two maps and (11.4), the action on the orbits, and the Kreweras complement for k = 1	StrongParking.TextClaims.rotations_maps StrongParking.TextClaims.rotations StrongParking.TextClaims.orbit_map StrongParking.TextClaims.kreweras	-	proved	none	-
+11.1	ncp:thm:csp	text after the theorem: the actions need not be faithful	StrongParking.TextNotFaithful.not_faithful	-	proved	none	-
+Section 11.6	ncp:ss:types	text of the section: the group of a flat acts faithfully	StrongParking.TextFlats.gamma_faithful	-	proved	none	-
+11.7	ncp:prop:filtered	text after the proposition: the Hilbert series	StrongParking.GapHilbert.hilbert	-	proved	none	-
+11.7	ncp:prop:filtered	text after the proposition: the counts of Theorem 11.1 (3) and (4) again	StrongParking.GapSieve.counts_all StrongParking.GapHilbert.counts_again	-	proved	none	-
+Section 13.1	ex:dihedral	text of the section: h = m, the Coxeter element c, the m reflections, the mirrors, the reduced factorizations of c and the vector (1,0)	StrongParking.TextClaims.factorizations StrongParking.TextClaims.vector_regular StrongParking.TextClaims.case_C_two StrongParking.TextClaims.table_C StrongParking.TextDihedralCoxeter.dihedral_coxeter	-	proved	none	-
+13.1	ex:theta	text after the proposition: the first components and the sign	StrongParking.TextClaims.first_components StrongParking.TextClaims.sign_rule StrongParking.TextClaims.sign_rule_data	-	proved	none	-
+13.2	ex:points	text after the proposition: the map Ψ	StrongParking.TextClaims.points_eq_Psi	-	proved	none	-
+Section 13.2	ex:A2	text of the section: the group A_2	StrongParking.TextClaims.A2_formulas StrongParking.TextClaims.A2_table	-	proved	none	-
+Section 13.3	ex:families	text of the section: the degrees and codegrees	StrongParking.TextClaims.table_A StrongParking.TextClaims.table_B StrongParking.TextClaims.table_C	-	proved	none	-
+Section 13.3	ex:families	text of the section: G(2,2,2) is reducible	StrongParking.TextReducible.G222_reducible	-	proved	none	-
+Section 13.3	ex:families	text of the section: the only map with these speeds	StrongParking.TextClaims.only_map	-	proved	none	-
+Section 13.3	ex:families	text of the section: other basic invariants	StrongParking.TextClaims.change_invariants	-	proved	none	-
+13.3	ex:explicit	text after the proposition: (A), the factor 27 and (C) for n = 2	StrongParking.TextClaims.fixed_iff_critical StrongParking.TextClaims.factor_27 StrongParking.TextClaims.case_C_two	-	proved	none	-
+Section 14.1	earlier:ss:cases	text of the section: the weak form for real groups, and the two signs	StrongParking.TextWeakForm.weak_form	-	proved	none	-
+Section 15.2	questions:family	text of the section: the reduced systems are connected, and their fixed points are a finite covering	StrongParking.GapCovering.reduced_family	-	proved	none	-
+Appendix A	spine:eq:ranklength	text of the section, (A.1): the ranks and the lengths	StrongParking.TextOrders.rank_length	-	proved	none	-
+A.2	spine:lem:parabolic	text before the lemma and the end of its proof: the reflections of a factorization of c generate W	StrongParking.GapGenerated.every_factorization	-	proved	none	-
+Section B.1	strong:ss:facts	text of the section: the form on the flats, and the smallest flat that contains a point	StrongParking.TextFlats.form_flat StrongParking.TextFlats.smallest_flat	-	proved	none	-
+Section B.1	strong:ss:facts	text of the section: (R1) to (R4)	StrongParking.TextFacts.facts_one StrongParking.TextFacts.facts_two StrongParking.TextFactThree.facts_three StrongParking.TextFacts.facts_four	-	proved	none	-
+Section B.2	strong:ss:cubic	text of the section: the diagram, the product of the black and the white reflections, and an invariant of degree three	StrongParking.TextDiagram.diagram_tree StrongParking.TextDiagram.black_white AppendixB.trace_formula AppendixB.trace_terms AppendixB.degree_three AppendixB.second_degree_three	-	proved	none	-
+Section B.3	strong:ss:linear	text of the section: the cone and the properties (1) to (4)	StrongParking.TextCone.cone_exists AppendixB.gradient_system	-	proved	none	-
+Section B.3	strong:ss:linear	text of the section: the dimension for a gradient, and the system of S_3 is not a gradient	StrongParking.NewRemarks.milnor StrongParking.GapTheta.theta_not_gradient StrongParking.NewRemarks.not_gradient StrongParking.GapGradient.gradient	-	proved	none	-
+Section B.4	strong:ss:line	text of the section: the end node and (B.2)	AppendixB.perp_irreducible StrongParking.TextHarmonic.ups_exists StrongParking.TextHarmonic.product_rules StrongParking.TextEndNode.end_node_exists StrongParking.TextEndNode.scalars_exist StrongParking.TextDiagram.diagram_tree StrongParking.TextDiagram.without_end	-	proved	none	-
+Section B.4	strong:ss:line	text of the section: (B.3), (B.4) and the invariants of degree three	StrongParking.TextHarmonic.laplace_powers StrongParking.TextHarmonic.harmonic_exists StrongParking.TextHarmonic.harmonic_rules StrongParking.TextHarmonic.cubic_rules	-	proved	none	-
+B.3	strong:prop:hyperplane	text after the proposition: the bound with the number of the lines	StrongParking.LineBound.line_bound StrongParking.GapLines.lines_points	-	proved	none	-
+B.3	strong:prop:hyperplane	text after the proposition: a component of the set of the nonreduced systems, and the dimensions	StrongParking.ComponentDimension.nonreduced_dim StrongParking.ComponentDimension.component_dim StrongParking.GapComponent.component	-	proved	none	-
+B.3	strong:prop:hyperplane	text after the proposition: the system of Example 2.1	StrongParking.GapLines.four_lines StrongParking.GapMultiplicity.s_four	-	proved	none	-
