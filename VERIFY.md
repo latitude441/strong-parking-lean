@@ -1,7 +1,7 @@
 # Verification guide: *The Strong Parking Conjecture for reflection groups*
 
-This guide says, for each theorem of the paper that this release has, what Lean has proved and how you can check it yourself. It is for release `strong-parking-v1.2`.
-The statements and the axiom lists below were printed by Lean from the compiled files. `CORRESPONDENCE.md` compares each statement with the printed text.
+This guide says, for each theorem of the paper that this release has, what Lean has proved and how you can check it yourself. It is for release `strong-parking-v1.3`.
+Section 1 uses statements and axiom lists printed by Lean from the compiled files. The two entries for Theorem 12.9 in Section 2 use the source until the build regenerates the compiled statements and axiom lists. `CORRESPONDENCE.md` compares each statement with the printed text.
 
 What you must trust, and what you need not:
 
@@ -12,8 +12,8 @@ What you must trust, and what you need not:
 | Section | Content |
 |---|---|
 | 1 | The main theorems (8 Lean theorems for the seven theorems (1.1 to 1.7) of the introduction) |
-| 2 | The other statements of the paper: in the file [`VERIFY-OTHER.md`](VERIFY-OTHER.md) |
-| 3 | The definitions that the main theorems use (98); the 374 other ones are in `VERIFY-OTHER.md` |
+| 2 | 161 further entries in [`VERIFY-OTHER.md`](VERIFY-OTHER.md), including [Theorem 12.9](VERIFY-OTHER.md#four-groups) and its [two local facts](VERIFY-OTHER.md#four-local) |
+| 3 | The definitions that the main theorems use (98). The 391 further definitions are in `VERIFY-OTHER.md` |
 | 4 | Commit, toolchain and versions |
 | 5 | How to repeat the check |
 | 6 | What this does not show |
@@ -96,7 +96,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.2` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.3` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -203,7 +203,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.2` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.3` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -306,7 +306,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.2` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.3` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -405,7 +405,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.2` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.3` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -506,7 +506,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.2` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.3` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -605,7 +605,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.2` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.3` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -709,7 +709,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem. The conditions on `M0`, `M1`, `p`, `j`, `δi` and `dz` only name objects that the paper constructs before the theorem.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.2` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.3` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -841,7 +841,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.2` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.2^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.3` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.3^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -860,7 +860,7 @@ lake env lean .lake/look.lean
 
 ## 2. The other statements of the paper
 
-They are in the file [`VERIFY-OTHER.md`](VERIFY-OTHER.md), one entry for each row of `CLAIMS.tsv` that Section 1 does not cover, with the further definitions.
+The [161 entries in Section 2](VERIFY-OTHER.md) correspond to the rows of `CLAIMS.tsv` outside the seven theorem rows for Section 1. They include the four statements for G₂₉, G₃₂, G₃₃ and G₃₄ and the two facts used to prove them. The degree lists and condition (D) are conditions on the groups. The [audit](StrongParking/SpecificationAudit.md) compares both sets of definitions.
 
 ## 3. The definitions
 
@@ -2243,7 +2243,7 @@ Uses: [`PLF1.IsLimitMap`](#def-plf1-islimitmap), [`PARKDEGEN.ops`](#def-parkdege
 
 | What | Value |
 |---|---|
-| Release tag | `strong-parking-v1.2` |
+| Release tag | `strong-parking-v1.3` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 | Address | <https://github.com/latitude441/strong-parking-lean> |
@@ -2267,13 +2267,13 @@ All packages, from `lake-manifest.json`:
 1. Ask git for the commit of the tag. If you have the hash from another source, for example from the author or from an archive copy, compare the two:
 
 ```bash
-git rev-parse 'strong-parking-v1.2^{commit}'
+git rev-parse 'strong-parking-v1.3^{commit}'
 ```
 
-2. Compare the files with this guide. This guide lies outside the two folders of Lean files, so it can hold their hashes. The command must print exactly the lines below:
+2. Compare the files with this guide. This guide lies outside the two folders of Lean files, so it can hold their hashes. The command must reproduce the hashes below.
 
 ```bash
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library StrongParking; do echo "$(git rev-parse "strong-parking-v1.2:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library StrongParking; do echo "$(git rev-parse "strong-parking-v1.3:$f")  $f"; done
 ```
 
 ```text
@@ -2282,47 +2282,49 @@ cb02cf0ed6f107cefc41f4d21e23ccf2c75ea208  lakefile.toml
 a0d0169d4986bf20bef66e0137fba36e3be036d7  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 ea623d82e23fa988d03de9bd532c1bb40983240d  Library
-60335cdef5a525d1e3c462c742415d8c6830ed59  StrongParking
+990b1ffa9ac9dadeef9c43ef4b1644cd509d219d  StrongParking
 ```
 
 3. Step 2 reads the tag, not the files on your disk. So check also that your files are those of the tag. The first command must print nothing, and the second one must print only the word `unchanged`:
 
 ```bash
 git status --porcelain
-git diff --exit-code strong-parking-v1.2 && echo unchanged
+git diff --exit-code strong-parking-v1.3 && echo unchanged
 ```
 
 If steps 2 and 3 agree, the Lean files, the settings and the check script are the ones that this guide describes, whatever the commit is. Run it before you build. Only the commit hash covers this guide, `README.md` and the licences.
-If only step 1 fails, the tag was moved or a different revision was cited; `git log --oneline strong-parking-v1.2` and the changes of this file show what is new. The tags `strong-parking-v1` and `strong-parking-v1.1` are the earlier releases. A later revision gets a new tag; a published tag is not moved.
+If only step 1 fails, the tag was moved or a different revision was cited; `git log --oneline strong-parking-v1.3` and the changes of this file show what is new. The tags `strong-parking-v1`, `strong-parking-v1.1` and `strong-parking-v1.2` are the earlier releases. A later revision gets a new tag; a published tag is not moved.
 
 ## 5. How to repeat the check
 
-You need Linux, `git`, `curl`, `bash`, 15 GB of free disk and, for the full check, 24 GB of memory. We have not run the check on macOS. [elan](https://github.com/leanprover/elan) installs the Lean version that `lean-toolchain` names. The comparison program below also needs `bwrap` (package `bubblewrap`).
+You need Linux, `git`, `curl` and `bash`. The [table in the README](README.md#check) gives the measured time and disk use; memory was not measured. We have not run the check on macOS. [elan](https://github.com/leanprover/elan) installs the Lean version that `lean-toolchain` names. The comparison program below also needs `bwrap` (package `bubblewrap`).
 
 ```bash
 curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y   # elan; -y: no questions, needed without a terminal
 . "$HOME/.elan/env"                                               # puts lake on the PATH of this shell
 git clone https://github.com/latitude441/strong-parking-lean
 cd strong-parking-lean
-git checkout strong-parking-v1.2
-# now compare the hashes of Section 4
-lake exe cache get                                                # compiled Mathlib, about 1.5 minutes
+git checkout strong-parking-v1.3
+# compare the hashes of Section 4
+lake exe cache get                                                # compiled Mathlib
 LEAN_NUM_THREADS=8 bash check.sh StrongParking                    # choose the number of threads for your machine
 ```
 
-The last line must be `CHECK PASS: StrongParking`. The script builds the paper and its library, lists the axioms of 377 theorems, and compares the list with `StrongParking/AXIOMS.txt`.
+The last line must be `CHECK PASS: StrongParking`. The script builds the paper and its library, lists the axioms of 389 theorems and compares the list with `StrongParking/AXIOMS.txt`.
+
+**The run of this release.** On 29 December 2026 `bash check.sh StrongParking` with `--write` passed from an empty build folder and wrote the committed list of 389 entries.
 
 **What this does not show.** `check.sh` does not show that the statements are the released ones. If somebody changes a statement and its proof together, the script still passes; we tried it with a weaker Theorem 1.1. The hashes and the two git commands of Section 4 show that the files are the released ones.
 
-**What it costs.** We ran `check.sh` on 2026-12-28 on a shared Linux machine with 32 processors under heavy load, with `LEAN_NUM_THREADS=8`, from an empty build folder and with the compiled Mathlib in place. It built the 242 Lean files and passed in 21 minutes of wall time and 83 minutes of processor time. On a slower machine expect an hour. At its peak all Lean processes together had 27 GB of resident memory; shared Mathlib files are counted several times in this number. The largest process is the one for `StrongParking/Remarks/S12_7.lean` (long exact computations in the kernel): 20 GB of memory for about 4 minutes. The next one, `S12_7_Converse.lean`, needs 13 GB, and every other file at most 5.5 GB. Disk: 7.3 GB for the compiled Mathlib and its packages, 3.1 GB for the Lean toolchain, 2.0 GB for the build folder and 0.5 GB for the download cache, together 13 GB.
+**What it costs.** The full build covers 243 Lean files. The axiom check expects 389 distinct entries, including the 12 theorems of `Solution.lean` and 38 second proofs. On 29 December 2026 it took 15 minutes with eight threads and used about 12 GB of disk for the toolchain, Mathlib and the build folder. The [table in the README](README.md#check) gives the parts.
 
-**With less memory.** The two large files belong to Remark 12.8, and no theorem of the introduction uses them. This builds only the 108 files that Theorems 1.1 to 1.7 need:
+**Smaller build.** The following targets cover Theorems 1.1 to 1.7, Theorem 12.9 and its two local facts in 109 project files, counting both targets. They omit the two large computations for Remark 12.8.
 
 ```bash
 LEAN_NUM_THREADS=4 lake build StrongParking.Solution StrongParking.Remarks.ConstructedMaps
 ```
 
-With 4 threads this took 12 minutes on the same machine. The largest process had 5.4 GB of memory, and all Lean processes together at most 14 GB, with the shared files counted several times. So a computer with 16 GB is enough. After it, the commands of the next paragraph print the statements and the axioms of these theorems.
+The time and memory of this four-thread build were not measured. The following commands print the statements and the axioms.
 
 **Look at one theorem yourself.** This prints the type, the statement and the axioms from the compiled files:
 
@@ -2345,25 +2347,73 @@ open StrongParking.Challenge
 
 For Theorems 1.6 and 1.7 use the first of the two lines only. Then the text is that of Section 1, up to spaces and line breaks.
 
-**Optional: compare the solution with the challenge.** `check.sh` does not need this step. The Lean toolchain has a program for this, `lake comparator`. It checks that each main theorem of `Solution.lean` has exactly the statement in
-`Challenge.lean`, that it uses only the three standard axioms, and that the kernel of Lean accepts the whole proof again from an export. The first file below states the main theorems again, from `Challenge.lean` only, without a proof.
+**Theorem 12.9 and the two local facts.** The twelve names added to the axiom check are the six theorems of `StrongParking` below and the six solutions. The first six use the definitions of the paper. For each solution the command `#print` also shows the Mathlib-only proposition. The [theorem](VERIFY-OTHER.md#four-groups) and [proof](VERIFY-OTHER.md#four-local) entries of Section 2 give the correspondence and conditions.
+
+```bash
+cat > .lake/four.lean <<'EOF'
+import StrongParking.Solution
+set_option pp.funBinderTypes true
+#check @StrongParking.invariantValues
+#print axioms StrongParking.invariantValues
+#check @StrongParking.normalSeparation
+#print axioms StrongParking.normalSeparation
+#check @StrongParking.G29
+#print axioms StrongParking.G29
+#check @StrongParking.G32
+#print axioms StrongParking.G32
+#check @StrongParking.G33
+#print axioms StrongParking.G33
+#check @StrongParking.G34
+#print axioms StrongParking.G34
+#check @StrongParking.Solution.theorem_12_9_invariantValues
+#print StrongParking.Challenge.Theorem_12_9_invariantValues
+#print axioms StrongParking.Solution.theorem_12_9_invariantValues
+#check @StrongParking.Solution.theorem_12_9_normalSeparation
+#print StrongParking.Challenge.Theorem_12_9_normalSeparation
+#print axioms StrongParking.Solution.theorem_12_9_normalSeparation
+#check @StrongParking.Solution.theorem_12_9_G29
+#print StrongParking.Challenge.Theorem_12_9_G29
+#print axioms StrongParking.Solution.theorem_12_9_G29
+#check @StrongParking.Solution.theorem_12_9_G32
+#print StrongParking.Challenge.Theorem_12_9_G32
+#print axioms StrongParking.Solution.theorem_12_9_G32
+#check @StrongParking.Solution.theorem_12_9_G33
+#print StrongParking.Challenge.Theorem_12_9_G33
+#print axioms StrongParking.Solution.theorem_12_9_G33
+#check @StrongParking.Solution.theorem_12_9_G34
+#print StrongParking.Challenge.Theorem_12_9_G34
+#print axioms StrongParking.Solution.theorem_12_9_G34
+EOF
+lake env lean .lake/four.lean
+```
+
+**Optional: compare the solution with the challenge.** `check.sh` does not need this step. The Lean toolchain has a program for this, `lake comparator`. It checks that each of the 12 theorems of `Solution.lean` has exactly the statement in
+`Challenge.lean`, that it uses only the three standard axioms, and that the kernel of Lean accepts the whole proof again from an export. The first file below takes the 12 proposition names from `Challenge.lean` alone and restates them as theorems for the comparator.
 The `sorry` in it is the place of the proof that the solution must give.
 Test first that the sandbox can start: `bwrap --ro-bind / / true && echo sandbox works`. If it cannot, only the last command fails, after the two long exports.
 
 ```bash
 mkdir -p .lake/compare
-cat > .lake/compare/VerifyChallenge.lean <<'EOF'
-import StrongParking.Challenge
-theorem StrongParking.Solution.theorem_1_1 : StrongParking.Challenge.Theorem_1_1 := sorry
-theorem StrongParking.Solution.theorem_1_2 : StrongParking.Challenge.Theorem_1_2 := sorry
-theorem StrongParking.Solution.theorem_1_2_D : StrongParking.Challenge.Theorem_1_2_D := sorry
-theorem StrongParking.Solution.theorem_1_3 : StrongParking.Challenge.Theorem_1_3 := sorry
-theorem StrongParking.Solution.theorem_1_4 : StrongParking.Challenge.Theorem_1_4 := sorry
-theorem StrongParking.Solution.theorem_1_5 : StrongParking.Challenge.Theorem_1_5 := sorry
-EOF
+{
+  echo 'import StrongParking.Challenge'
+  sed -n 's/^def Theorem_\([A-Za-z0-9_]*\) : Prop :=.*/theorem StrongParking.Solution.theorem_\1 : StrongParking.Challenge.Theorem_\1 := sorry/p' StrongParking/Challenge.lean
+} > .lake/compare/VerifyChallenge.lean
 cat > .lake/compare/comparator.json <<'EOF'
 {"challenge_module": "VerifyChallenge", "solution_module": "StrongParking.Solution",
- "theorem_names": ["StrongParking.Solution.theorem_1_1", "StrongParking.Solution.theorem_1_2", "StrongParking.Solution.theorem_1_2_D", "StrongParking.Solution.theorem_1_3", "StrongParking.Solution.theorem_1_4", "StrongParking.Solution.theorem_1_5"],
+ "theorem_names": [
+   "StrongParking.Solution.theorem_1_1",
+   "StrongParking.Solution.theorem_1_2",
+   "StrongParking.Solution.theorem_1_2_D",
+   "StrongParking.Solution.theorem_1_3",
+   "StrongParking.Solution.theorem_1_4",
+   "StrongParking.Solution.theorem_1_5",
+   "StrongParking.Solution.theorem_12_9_invariantValues",
+   "StrongParking.Solution.theorem_12_9_normalSeparation",
+   "StrongParking.Solution.theorem_12_9_G29",
+   "StrongParking.Solution.theorem_12_9_G32",
+   "StrongParking.Solution.theorem_12_9_G33",
+   "StrongParking.Solution.theorem_12_9_G34"
+ ],
  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]}
 EOF
 KERNEL="Quot Quot.mk Quot.lift Quot.ind propext Classical.choice Quot.sound Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam"
@@ -2377,14 +2427,14 @@ unset LEAN_PATH
 lake comparator --config .lake/compare/comparator.json --challenge-from-export .lake/compare/VerifyChallenge.ndjson --solution-from-export .lake/compare/Solution.ndjson
 ```
 
-In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (Ubuntu and Debian: `apt-get update && apt-get install bubblewrap`). `bwrap` needs a kernel that lets a user make new namespaces. The exported files need 1.0 GB of disk.
+In this Lean version `lake comparator` runs on Linux only and needs the program `bwrap` (Ubuntu and Debian: `apt-get update && apt-get install bubblewrap`). `bwrap` needs a kernel that lets a user make new namespaces.
 
 **In a container.** Most containers do not allow new namespaces. Then `bwrap` prints "No permissions to create new namespace" or "Operation not permitted", and `lake comparator` ends with the line `Lean default kernel rejected the solution`. In this case that line says only that the sandbox did not start; it is not a verdict on the proofs. You have two ways:
 
 - Run the comparison on a computer or a virtual machine where the test above prints `sandbox works`.
 - Or stay in the container and add the option `--inadvisably-no-sandbox` to the last command. Lean then prints `WARNING: Sandbox disabled, this run is not trustworthy.` The sandbox protects the verdict against hostile files that the build runs. So this way is sound only if you trust that the files do not attack the checker; you can read them.
 
-We ran the comparison in such a container with this option, on the files of this release. It ended with `Your solution is okay!` for the 6 theorems of `Solution.lean`, after 8 minutes, most of them for the exports. We have not run it with the sandbox.
+On 29 December 2026 the comparison of all 12 solutions ran in a container with `--inadvisably-no-sandbox` and ended with `Your solution is okay!`. It took 5 minutes with the exports.
 
 **Optional: run the kernel again on the compiled files.**
 
@@ -2395,9 +2445,9 @@ lake env bash -c '
   echo "END: $(wc -l < .lake/modules.txt) modules"'
 ```
 
-The line `END:` must name 241 modules, and no line may start with `FAIL`. If one does, the reason is in `.lake/leanchecker-MODULE.log`. The list leaves out one module, `StrongParking.Remarks`: this file holds only imports and a comment, and `leanchecker` takes with its name also all files of `StrongParking/Remarks/`, which are in the list.
+The line `END:` must name 242 modules, and no line may start with `FAIL`. If one does, the reason is in `.lake/leanchecker-MODULE.log`. The list leaves out one module, `StrongParking.Remarks`: this file holds only imports and a comment, and `leanchecker` takes with its name also all files of `StrongParking/Remarks/`, which are in the list.
 
-We ran this program on each of the 241 modules, and it refused none: on the 235 modules of `strong-parking-v1.1` in one run (25 minutes with 4 processes), and on the 6 new modules of this release. The other modules have the same Lean code in the two releases.
+On 29 December 2026 the run over the 242 modules with four processes took 11 minutes and the program refused none.
 
 This is the same kernel, not an independent one. It finds a file in which something other than the kernel put a theorem.
 
@@ -2426,6 +2476,6 @@ This is the same kernel, not an independent one. It finds a file in which someth
 
 **Where Lean and print differ.** The number `k` is `m + 1` in Lean. Some names of files and theorems have the numbers of an earlier numbering, for example `remark_12_7_table` for Remark 12.8. The numbers of this guide, of `CLAIMS.tsv` and of `CORRESPONDENCE.md` are the printed ones.
 
-**Two sets of definitions.** Theorems 1.1 to 1.5 in Section 1 use the definitions of `Challenge.lean`. Theorems 1.6 and 1.7 and the entries of `VERIFY-OTHER.md` use those of `Library/`. `Solution.lean` proves each theorem of `Challenge.lean` from the theorem with the definitions of `Library/`.
+**Two sets of definitions.** Theorems 1.1 to 1.5 in Section 1 use `Challenge.lean`. Theorems 1.6 and 1.7 use `Library/`. Theorem 12.9 and the two facts from its proof in Section 2 have both versions. `Solution.lean` proves each proposition of `Challenge.lean` from the corresponding theorem in `Statements.lean`, which uses `Library/` and, for Theorem 12.9, `OpenCase.lean`.
 
 **What the check of the proofs trusts.** The kernel of Lean, the three standard axioms, Mathlib's definitions, and the compiled Mathlib files that `lake exe cache get` downloads. To remove the last point, build Mathlib yourself (`lake build` without the cache step; this takes hours).

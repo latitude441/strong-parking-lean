@@ -3,7 +3,7 @@
 Paper: *The Strong Parking Conjecture for reflection groups*, by W. J. Cahill. The numbers are the printed ones, and the printed text is that of the version of the paper that belongs to the release `strong-parking-v1.2`. Formulas can have another layout there. In a quotation, `[...]` marks an omission. Other words in square brackets are citations in short form or additions of ours.
 
 For each numbered statement: the printed text, the Lean statement, and every difference between them. The full files are `Statements.lean` and `Separate.lean`
-(the numbered statements), the files `Example*.lean` (Examples 2.1, 4.7, 4.10, 5.10, 6.7, 8.2, 10.8, 11.5 and 12.7), the folder `Remarks/` (the remarks, and the claims in the text without a number) and `Challenge.lean` (Theorems 1.1 to 1.5, stated from Mathlib definitions only). `CLAIMS.tsv` is the same list as a table.
+(the numbered statements), the files `Example*.lean` (Examples 2.1, 4.7, 4.10, 5.10, 6.7, 8.2, 10.8, 11.5 and 12.7), the folder `Remarks/` (the remarks and claims in the text without a number), `OpenCase.lean` (Theorem 12.9 and the two facts used in its proof) and `Challenge.lean` (Theorems 1.1 to 1.5 and 12.9, together with the two facts, stated from Mathlib definitions only). `CLAIMS.tsv` is the same list as a table.
 "Proved" means that the theorem compiles without `sorry` and uses the axioms `propext`, `Classical.choice` and `Quot.sound` only; see `AXIOMS.txt`.
 
 All theorems, propositions, lemmas, corollaries and examples of the paper have a Lean proof, and so have all remarks with a mathematical claim. `CLAIMS.tsv` gives the seven entries that use one of the published theorems below the status "proved relative to a cited hypothesis".
@@ -16,6 +16,8 @@ These published theorems are hypotheses; no other statement uses them:
 - in Remark 12.8, for the sentence that there are no other groups and for the last conclusion: the list of the groups of rank 3 in Shephard and Todd 1954;
 - in Section 5.3, for the sentence on the power of the Euler field only: Dubrovin 1998, Theorem 1 and Lemma 2.4.
 
+The two entries for Theorem 12.9 are new in the release `strong-parking-v1.3`; their printed text is from a later text of the paper than the other entries. Two other AI readers read these statements on 29 December 2026; the entry records what they found. The earlier reader comparisons below do not cover these entries.
+
 "Reader" is a separate AI reader. For the remarks, for the claims in the text and for 40 of the numbered statements (the entries with the words "Reader, statement against the print") this reader saw the Lean statement without its comments and without the paper; the words SAME, STRONGER, WEAKER and DIFFERENT are the result of a comparison of that reading with the print. An entry is "proved" if all its theorems together have every printed clause, also if one of them alone is WEAKER. "Reader verdict: FAITHFUL" in a comment of a Lean file says that the sentence in words next to it says what the Lean statement says. One more reader compared every entry of this file with the printed text that it quotes, and found no entry that claims more than its theorems together have. If the comparison was made with a longer text than the printed one, the entry says so and names the difference.
 The entries on the text after Theorem 1.1, on the end of Section 2 and on Section B.7, and the theorems `second_degree`, `order_ten` and `order_ten_exists`, are new in the release `strong-parking-v1.2`. That one more reading of the whole file was made before they came in. The reader of these entries saw the Lean statements, the definitions and the printed sentences, and not the proofs; the verdicts are FAITHFUL and FAITHFUL ON A SMALLER SCOPE. The second verdict is at two entries, "Text after Theorem 1.1" and "Section B.7", and each of them names what is missing. For these two, "proved" means the smaller scope.
 After these readings a script compared every quotation of this file with the final text of the paper. Where a quotation differed, because the paper had changed or because the quotation was not exact, it was corrected: in the text after Theorem 1.4 (Theorem 1.3 is applied to an element with the matching eigenvalue), at the end of Section 2 ("for each map $\Phi$ constructed in the proof of Theorem 8.8"), in the text after Example 2.1 and after Lemma 6.6 (a reference was missing), and in Section B.7, in the entry on Remark 12.8 ("of order $2$", and the reduction modulo $107$). No Lean statement changed. The readers have not read the corrected sentences.
@@ -24,7 +26,7 @@ Work of others: the files in `Library/ThirdParty/`, and some other files of `Lib
 Tau Ceti project and from PaperLib (Apache License 2.0); each file names its source and keeps the notice. Numbers in the names of files and theorems can
 differ from the printed numbers; the numbers of `CLAIMS.tsv` and of this file are the printed ones.
 
-Proofs: each theorem of `Statements.lean` and `Separate.lean` has a proof in `Library/`; the files `Example*.lean` hold their own proofs. For 18 statements the folder `ShortProofs/` has a
+The proofs of the theorems in `Statements.lean` and `Separate.lean` are in `Library/` and, for Theorem 12.9, in `OpenCase.lean`. The files `Example*.lean` hold their own proofs. For 18 statements the folder `ShortProofs/` has a
 second proof of the same statement, written along the proof that the paper prints. The last note of each such entry below names it and says where it differs from the print, and
 `CLAIMS.tsv` lists it in the column `second_proof`. Proposition B.1 has one more proof, along the printed argument of Appendix B, in the four files `ShortProofs/AppendixB*.lean`. Where the text uses another statement of the paper, a file of `ShortProofs/` can use the proof of that statement in `Library/`.
 Reader, for the statements of these second proofs: SAME as the printed ones. Each has the text of the statement in `Statements.lean` or `Separate.lean`, and the notes of its entry hold for it.
@@ -3639,7 +3641,7 @@ theorem types_B_D (n : ℕ) : Mon 2 2 n = Subgroup.closure (refls (rootsB n)) �
 
 Printed text:
 
-> Let $n = 3$, and let $W$ be not real. For $k \ge 2$ Proposition 12.5 gives a nonreduced system. For $k = 1$ there is one also. By the classification [Shephard and Todd 1954] and [Bessis 2015, Theorem 2.4] these groups are $G(d,1,3)$ and $G(d,d,3)$ with $d \ge 3$, for which we have Example 12.7, and $G_{24}$, $G_{25}$, $G_{26}$ and $G_{27}$. For the last four groups we give systems in Section B.7 and check them there by an exact computation. No theorem of this paper uses them. So for $n = 3$ there is a nonreduced system for every $W$ with (D) that is not real and every $k \ge 1$. We did not treat the case $k = 1$ for the groups $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$.
+> Let $n = 3$, and let $W$ be not real. For $k \ge 2$ Proposition 12.5 gives a nonreduced system. For $k = 1$ there is one also. By the classification [Shephard and Todd 1954] and [Bessis 2015, Theorem 2.4] these groups are $G(d,1,3)$ and $G(d,d,3)$ with $d \ge 3$, for which we have Example 12.7, and $G_{24}$, $G_{25}$, $G_{26}$ and $G_{27}$. For the last four groups we give systems in Section B.7 and check them there by an exact computation. No theorem of this paper uses them. So for $n = 3$ there is a nonreduced system for every $W$ with (D) that is not real and every $k \ge 1$.
 
 Printed text of Section B.7, on the four systems:
 
@@ -3786,7 +3788,62 @@ Differences and notes:
 - Only the reading of the whole file, named at the top, took all these theorems together with the print.
 - The table in Section B.7 and the text next to it report the exact computation of the paper: ranks of matrices modulo a prime, and the numbers `λ`. The ranks 741, 1596, 990 and 4278 have no Lean statement. Lean proves by an argument of its own that 0 is the only zero of each map. The numbers `λ` and the leading coefficients of `f_2` and `f_3` have an entry of their own, "Section B.7", in the last part of this file.
 - `Mon m q 3` is `G(m, m/q, 3)`. That `G24`, .., `G27`, with the printed generators, are the groups with these numbers in the table is a part of the hypothesis. `IsRealGp W` says that in some basis all matrices of `W` are real.
-- The sentence on `G_29`, `G_32`, `G_33` and `G_34` says what was not treated and is not a claim.
+- The case $k = 1$ for $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$ is the subject of [Theorem 12.9](#four-groups).
+
+<a id="four-groups"></a>
+## Theorem 12.9
+
+Printed text (`strong:nr:four`):
+
+> Let $W$ be $G_{29}$, $G_{32}$, $G_{33}$ or $G_{34}$. Then there is a system of degree $h+1$ that is not reduced.
+
+Status: proved. Lean: `StrongParking.G29`, `StrongParking.G32`, `StrongParking.G33`, `StrongParking.G34` in `Statements.lean`, from the theorems of the same names in `StrongParking.OpenCase` (`OpenCase.lean`).
+
+| Proof in `OpenCase.lean` | Proposition in `StrongParking.Challenge` | Theorem in `StrongParking.Solution` |
+|---|---|---|
+| `StrongParking.OpenCase.G29` | `Theorem_12_9_G29` | `theorem_12_9_G29` |
+| `StrongParking.OpenCase.G32` | `Theorem_12_9_G32` | `theorem_12_9_G32` |
+| `StrongParking.OpenCase.G33` | `Theorem_12_9_G33` | `theorem_12_9_G33` |
+| `StrongParking.OpenCase.G34` | `Theorem_12_9_G34` | `theorem_12_9_G34` |
+
+Formal text:
+
+```lean
+theorem G29 {W : Subgroup (GL (Fin 4) ℂ)} (hW : IsCRG W)
+    (hd : IsDegrees W ![4, 8, 12, 20]) (hD : IsDuality W 20) :
+    ∃ F, IsSystem W 21 F ∧ ¬ PaperP.Reduced F
+```
+
+Formal text:
+
+```lean
+theorem G32 {W : Subgroup (GL (Fin 4) ℂ)} (hW : IsCRG W)
+    (hd : IsDegrees W ![12, 18, 24, 30]) (hD : IsDuality W 30) :
+    ∃ F, IsSystem W 31 F ∧ ¬ PaperP.Reduced F
+```
+
+Formal text:
+
+```lean
+theorem G33 {W : Subgroup (GL (Fin 5) ℂ)} (hW : IsCRG W)
+    (hd : IsDegrees W ![4, 6, 10, 12, 18]) (hD : IsDuality W 18) :
+    ∃ F, IsSystem W 19 F ∧ ¬ PaperP.Reduced F
+```
+
+Formal text:
+
+```lean
+theorem G34 {W : Subgroup (GL (Fin 6) ℂ)} (hW : IsCRG W)
+    (hd : IsDegrees W ![6, 12, 18, 24, 30, 42]) (hD : IsDuality W 42) :
+    ∃ F, IsSystem W 43 F ∧ ¬ PaperP.Reduced F
+```
+
+Differences and notes:
+
+- The four statements quantify over every nontrivial finite irreducible complex reflection group with the indicated degrees and (D). The group names refer to the table following the theorem. The paper takes its degrees from Shephard and Todd (1954), Table VII, and uses well-generation for (D). Lean takes the degree list and (D) as conditions on `W`. It does not identify particular matrix groups or derive the table from the classification.
+- Reader, given only the Lean statements: it named the groups G29, G32, G33 and G34 from the hypotheses and reported no hypothesis that weakens a statement. Reader, given the printed theorem and the Lean statements: DIFFERENT for each of the four, because the text in front of it did not show that the degree list and (D) single out the named group, or that the named group has (D). These two facts are classical (Shephard and Todd 1954; Bessis 2015) and are not proved in Lean.
+- `PARKDEGEN.IsSystem` requires equivariance, homogeneity and no zero other than the origin. The negation of `PaperP.Reduced` says that at some fixed point the derivative fixes a nonzero vector.
+- The proofs in `StrongParking.OpenCase` use `localFacts`, the joint form of the [two local facts](#four-local), and `of_list`. They use the printed pairs $(a,2a)$ and explicit sums of lower unitary degrees for $h$. The sums are $5⋅4$, $12+18$, $3⋅6$ and $7⋅6$ in the order of the theorem.
 
 ## Proposition 13.1
 
@@ -5622,6 +5679,49 @@ Differences and notes:
 
 - Reader: `gamma_faithful` STRONGER: every subgroup W and every subspace X, not only a flat.
 - `Gam W X` is `Γ_X`, and `gamRep W X` is its action on `X`.
+
+<a id="four-local"></a>
+## Proof of Theorem 12.9, Steps 1 and 2. Invariant values and normal separation
+
+Printed text (`strong:nr:fourss`):
+
+> Call a degree $d$ \emph{unitary} if $d-1$ is prime to $h$.
+>
+> [...]
+>
+> Fix $i$ with $d_i = a$ and $j$ with $d_j = b$, and put $\tilde f \coloneqq \tilde f_i$ and $G \coloneqq F_j$. By Step 1, $\tilde f(v) \ne 0$ and $\kappa_j \ne 0$, and by Step 2, $L(G) \ne 0$.
+
+Status: proved. Lean: `StrongParking.invariantValues`, `StrongParking.normalSeparation` in `Statements.lean`, from the theorems of the same names in `StrongParking.OpenCase` (`OpenCase.lean`).
+
+| Proof in `OpenCase.lean` | Proposition in `StrongParking.Challenge` | Theorem in `StrongParking.Solution` |
+|---|---|---|
+| `StrongParking.OpenCase.invariantValues` | `Theorem_12_9_invariantValues` | `theorem_12_9_invariantValues` |
+| `StrongParking.OpenCase.normalSeparation` | `Theorem_12_9_normalSeparation` | `theorem_12_9_normalSeparation` |
+
+Formal text:
+
+```lean
+variable {n h : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d ds : Fin n → ℕ}
+theorem invariantValues (hW : IsCRG W) (hh : 0 < h) (hd : IsDegrees W d)
+    (hds : IsCodegrees W ds) (hD : ∃ σ : Equiv.Perm (Fin n), ∀ i, d i + ds (σ i) = h) :
+    OpenCase.InvariantValues W d h
+```
+
+Formal text:
+
+```lean
+variable {n h : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d ds : Fin n → ℕ}
+theorem normalSeparation (hW : IsCRG W) (hh : 0 < h) (hd : IsDegrees W d)
+    (hds : IsCodegrees W ds) (hD : ∃ σ : Equiv.Perm (Fin n), ∀ i, d i + ds (σ i) = h) :
+    OpenCase.NormalSeparation W d h
+```
+
+Differences and notes:
+
+- The paper takes $v ≠ 0$ spanning the fixed space of its stabilizer. `Vertex` uses the common fixed space of the reflections fixing $v$. These spaces agree for a reflection group by Steinberg's theorem on point stabilizers. The Lean construction chooses a vertex by maximizing the number of such reflections.
+- For every unitary degree $k<h$, Step 1 supplies a homogeneous invariant of degree $k$ nonzero at $v$. Steps 1 and 2 supply a homogeneous equivariant field $B$ of degree $h+1-k$ with $L(B) ≠ 0$. Lean asks for existence. The invariant and field may be different from the specific normalized ones in the print.
+- The second fact applies to **every** reflection $r$ fixing $v$ and every $x$ with $rx ≠ x$. With $u=x-rx$, the two scalars in `Column` satisfy $B(v)=sv$ and $dB(v)u=tu$. Thus $L(B)=t-s$. The two facts allow any degree and codegree lists paired by a permutation and require no decomposition of $h$.
+- The algebraic proof uses a differential equation for polynomials on the quotient line and the normal derivative of the parking map. It does not assert the printed normal form, the monodromy argument, or Step 3 for arbitrary degrees. The unitary summands suffice for [Theorem 12.9](#four-groups).
 
 ## Section 13.1: the mirrors and the reduced factorizations
 

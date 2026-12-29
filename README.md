@@ -2,15 +2,16 @@
 
 Lean 4 proofs of the theorems of the paper *The Strong Parking Conjecture for reflection groups* by W. J. Cahill. The statements are in `StrongParking/`. The proofs use `Library/`, which holds only the 104 files that this paper needs.
 
-**To judge the claims, read one file first:** `StrongParking/Challenge.lean` (429 lines). It states Theorems 1.1 to 1.5 from Mathlib definitions only. Theorems 1.6 and 1.7 are not in that file; `VERIFY.md` prints them with their definitions.
+**Start with [`StrongParking/Challenge.lean`](StrongParking/Challenge.lean)** (509 lines). Using Mathlib definitions only, it states Theorems 1.1 to 1.5 and 12.9, together with two local facts used in the proof of 12.9. `VERIFY.md` prints Theorems 1.6 and 1.7 with their definitions.
 
-**Paper.** W. J. Cahill, *The Strong Parking Conjecture for reflection groups*, December 2026, DOI [10.5281/zenodo.25704555](https://doi.org/10.5281/zenodo.25704555). **Release tag:** `strong-parking-v1.2`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**Paper.** W. J. Cahill, *The Strong Parking Conjecture for reflection groups*, December 2026, DOI [10.5281/zenodo.25704555](https://doi.org/10.5281/zenodo.25704555). **Release tag:** `strong-parking-v1.3`. **Toolchain:** `leanprover/lean4:v4.36.0-rc1`, with Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 The DOI is reserved: until the paper is published there, the link answers "DOI not found". This repository has no copy of the paper; `VERIFY.md` and `CORRESPONDENCE.md` quote the printed statements.
 
 ## What is proved, and what is not
 
-Each theorem, proposition, lemma, corollary and example of the paper has a Lean proof, and so has each remark with a mathematical claim. `CLAIMS.tsv` has 166 rows: 98 rows for the numbered statements (95 different numbers; 2.1 has two rows and B.1 has three) and 68 rows for claims in the text and in the proofs.
+Each theorem, proposition, lemma, corollary and example of the paper has a Lean proof, and so has each remark with a mathematical claim. `CLAIMS.tsv` has 168 rows. The 99 rows for numbered statements cover 96 different numbers (2.1 has two rows and B.1 has three). The other 69 rows cover claims in the text and in the proofs.
 
+- **[Theorem 12.9](VERIFY-OTHER.md#four-groups)** gives a system of degree $h+1$ that is not reduced for G₂₉, G₃₂, G₃₃ and G₃₄. The system degrees are 21, 31, 19 and 43 respectively. The statements apply to every finite irreducible complex reflection group with the indicated degree list and condition (D). The paper supplies the degree data for the named groups. The [two local facts](VERIFY-OTHER.md#four-local) hold for every lower unitary degree.
 - **No theorem of the introduction assumes a published result.** Lean lists no such hypothesis for Theorems 1.1 to 1.7.
 - **Five published results are named hypotheses of other entries.** Lean does not prove them here. Seven rows of `CLAIMS.tsv` use them and have the status "proved relative to a cited hypothesis":
   - the existence of the map ϑ, in Lemma 9.6, Corollary 9.7 and Proposition 9.8 (Gordon 2003; Gordon and Griffeth 2012, Theorem 2.11). The printed text takes this map from the literature too;
@@ -30,7 +31,7 @@ AI systems wrote the Lean statements, the Lean proofs and the proofs in words, u
 
 ## Check
 
-You need Linux, `git`, `curl`, `bash`, 15 GB of free disk and, for the full check, 24 GB of memory. We have run the check on Linux only. Lean runs on macOS too, but we have not tried `check.sh` there.
+You need Linux, `git`, `curl` and `bash`. Time and disk use of a full check are in the table under "Resource measurements"; memory was not measured. We have run the check on Linux only. Lean runs on macOS too, but we have not tried `check.sh` there.
 
 **1. Install [elan](https://github.com/leanprover/elan)**, the program that installs the Lean version that `lean-toolchain` names:
 
@@ -46,11 +47,13 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y
 ```bash
 git clone https://github.com/latitude441/strong-parking-lean
 cd strong-parking-lean
-git checkout strong-parking-v1.2
-# compare the hashes now: VERIFY.md, Section 4
-lake exe cache get    # compiled Mathlib, for the commit in lake-manifest.json; about 1.5 minutes
+git checkout strong-parking-v1.3
+# compare the hashes in VERIFY.md, Section 4
+lake exe cache get    # compiled Mathlib, for the commit in lake-manifest.json
 LEAN_NUM_THREADS=8 bash check.sh StrongParking
 ```
+
+**Build status.** On 29 December 2026 `check.sh` passed on this tree from an empty build folder, and `StrongParking/AXIOMS.txt` lists 389 theorems with the three standard axioms only. Theorem 12.9 is new in the paper's text; a copy of the paper without it has no such theorem.
 
 `LEAN_NUM_THREADS=8` limits the number of threads; choose a number for your machine. Without it Lean uses all processors.
 While step 1 runs, the script prints nothing. To see that it works: `tail -f .lake/build-StrongParking.log`. That log has many warnings of the form "imports ... from package `mathlib`, which is designed for use with the module system". They are expected and are not errors.
@@ -63,28 +66,26 @@ While step 1 runs, the script prints nothing. To see that it works: `tail -f .la
 
 **What `check.sh` does not show.** It does not show that the statements are the released ones: if somebody changes a statement and its proof together, the check still passes. The hashes in Section 4 of `VERIFY.md` show that the files are those of the release. Compare them, and check that git reports no changed file, before you build.
 
-**What it costs, as measured.** We ran `check.sh` on 2026-12-28 on a shared Linux machine with 32 processors under heavy load, with `LEAN_NUM_THREADS=8`, from an empty build folder and with the compiled Mathlib in place. It built the 242 Lean files and passed in 21 minutes of wall time and 83 minutes of processor time. On a slower machine expect an hour. At its peak all Lean processes together had 27 GB of resident memory; shared Mathlib files are counted several times in this number.
+**Resource measurements.** The full build covers 243 Lean files. The axiom check expects 389 distinct entries, including the 12 theorems of `Solution.lean` and 38 second proofs. Measured on 29 December 2026 on a rented Linux server with 16 virtual processors that did other work at the same time, with `LEAN_NUM_THREADS=8`, from an empty build folder with the compiled Mathlib in place.
 
-| | |
+| Measurement | Value |
 |---|---|
-| Memory of the largest process, `StrongParking/Remarks/S12_7.lean` | 20 GB, for about 4 minutes |
-| Memory of the second one, `StrongParking/Remarks/S12_7_Converse.lean` | 13 GB |
-| Memory of every other file | at most 5.5 GB for each process |
-| Disk: Mathlib and its dependencies | 7.3 GB |
+| Full check, wall time | 15 minutes |
+| Processor time | Not measured |
+| Memory | Not measured |
 | Disk: Lean toolchain | 3.1 GB |
-| Disk: build folder of this repository | 2.0 GB |
-| Disk: download cache of Mathlib | 0.5 GB |
-| Disk, total | 13 GB |
+| Disk: Mathlib and the other packages | 7.3 GB |
+| Disk: build folder | 1.7 GB |
 
-**With less memory, or for the introduction only.** The two large files belong to Remark 12.8. No theorem of the introduction uses them. This builds only the 108 files that Theorems 1.1 to 1.7 need:
+**Smaller build.** The following targets include Theorems 1.1 to 1.7, Theorem 12.9 and its two local facts. They import 109 project files in total, counting the targets themselves. They omit the large computations for Remark 12.8.
 
 ```bash
 LEAN_NUM_THREADS=4 lake build StrongParking.Solution StrongParking.Remarks.ConstructedMaps
 ```
 
-With 4 threads this took 12 minutes on the same machine. The largest process had 5.4 GB of memory, and all Lean processes together at most 14 GB, with the shared files counted several times. So a computer with 16 GB is enough. Then print the statements and the axioms with the commands of `VERIFY.md`, Section 5, "Look at one theorem yourself". `check.sh` itself always builds everything.
+The time and memory of this four-thread build were not measured. Then print the statements and the axioms with the commands in `VERIFY.md`, Section 5, "Look at one theorem yourself". `check.sh` itself always builds everything.
 
-**Two stronger checks** are in `VERIFY.md`, Section 5. They are optional. `leanchecker` runs the kernel again on the compiled files (25 minutes with 4 processes). `lake comparator` compares `Solution.lean` with `Challenge.lean`; it needs `bwrap`, which cannot start in most containers, and Section 5 says what to do there.
+**Two optional checks** are in `VERIFY.md`, Section 5. `leanchecker` runs the kernel again on 242 modules. `lake comparator` compares the 12 theorems of `Solution.lean` with `Challenge.lean` and needs `bwrap`. Section 5 covers containers where `bwrap` cannot start. Both passed on 29 December 2026: 11 minutes for `leanchecker` with four processes, 5 minutes for the comparison with its exports, which ran without the sandbox.
 
 ## Files
 
@@ -92,12 +93,13 @@ In `StrongParking/`:
 
 | File | Content |
 |---|---|
-| `CLAIMS.tsv` | the numbered statements of the paper, and claims in the text without a number: printed number, label, Lean name, status, assumptions, and the second Lean proof, if there is one in `ShortProofs/` |
+| `CLAIMS.tsv` | the numbered statements of the paper, and claims in the text without a number: printed number, label, Lean name, the corresponding theorem of `Solution.lean` where available, status, assumptions, and the second Lean proof, if there is one in `ShortProofs/` |
 | `CORRESPONDENCE.md` | for each statement: the printed text, the Lean statement, and the differences. The file is long, so GitHub can show it as plain text only; the same holds for `VERIFY-OTHER.md`. Read them in an editor that shows Markdown |
 | `SpecificationAudit.md` | for each main definition: the comparison with the definition in the paper and with the literature, and examples to test it |
-| `Challenge.lean` | Theorems 1.1 to 1.5 as propositions; the file imports Mathlib only and writes out every other definition |
-| `Solution.lean` | a proof of each proposition of `Challenge.lean` |
+| `Challenge.lean` | 12 propositions from Mathlib definitions only, covering Theorems 1.1 to 1.5, Theorem 12.9 and its two local facts |
+| `Solution.lean` | a proof of each of the 12 propositions in `Challenge.lean` |
 | `Statements.lean` | the numbered statements of the paper, among them Theorem 1.6 (`proposition_triv`; the paper proves it as Proposition 7.3) and Theorem 1.7 (`collision_printed`; the paper proves it as Corollary 8.9) |
+| `OpenCase.lean` | Theorem 12.9 (`G29`, `G32`, `G33`, `G34`) and the two facts used in its proof (`invariantValues`, `normalSeparation`), indexed in `Statements.lean` |
 | `Separate.lean` | statements that need a file of their own, because their library files cannot be imported together with the others |
 | `AXIOMS.txt` | the axioms of each theorem, written by `check.sh` |
 | `Example*.lean` | the examples of the paper with their proofs |
@@ -113,9 +115,10 @@ Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved
 
 - Lean: `lean-toolchain`
 - Mathlib and its dependencies: `lake-manifest.json` (exact commits)
-- This repository: the tag `strong-parking-v1.2`. `git rev-parse 'strong-parking-v1.2^{commit}'` prints its commit. GitHub shows it under "Tags"; the list "Releases" can be empty.
-- New in `strong-parking-v1.2`: six modules in `StrongParking/Remarks/` with eight theorems for passages of the paper that had none, or that needed two theorems together (`SecondDegree`, `TextConstantFactor`, `TextOrderTen`, `TextLinePoint`, `TextLineValues`, `TextLeadingOne`); two theorems of `Library/` that belong to Lemma 5.1 and Proposition 11.2 are now in `CLAIMS.tsv` and `AXIOMS.txt` (`ll_exists`, `isLab_iff`); this guide has measured figures and a check for less memory. No Lean statement or proof of the earlier releases was changed.
-- The tags `strong-parking-v1` and `strong-parking-v1.1` are the earlier releases. The Lean code is the same in these two.
+- This repository: the tag `strong-parking-v1.3`. `git rev-parse 'strong-parking-v1.3^{commit}'` prints its commit. GitHub shows it under "Tags"; the list "Releases" can be empty.
+- New in `strong-parking-v1.3`: `StrongParking/OpenCase.lean` for Theorem 12.9 and its two local facts, two rows of `CLAIMS.tsv` and six propositions with their solutions.
+- New in `strong-parking-v1.2`: six modules in `StrongParking/Remarks/` with eight theorems for passages of the paper that had none, or that needed two theorems together (`SecondDegree`, `TextConstantFactor`, `TextOrderTen`, `TextLinePoint`, `TextLineValues`, `TextLeadingOne`); two theorems of `Library/` that belong to Lemma 5.1 and Proposition 11.2 are now in `CLAIMS.tsv` and `AXIOMS.txt` (`ll_exists`, `isLab_iff`); this guide includes a smaller build. No Lean statement or proof of the earlier releases was changed.
+- The tags `strong-parking-v1`, `strong-parking-v1.1` and `strong-parking-v1.2` are the earlier releases. The Lean code is the same in the first two.
 
 ## Citation
 

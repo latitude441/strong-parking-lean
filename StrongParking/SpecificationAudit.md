@@ -3,7 +3,7 @@
 This file compares the definitions behind the theorems with the definitions of the paper and of the literature. It is a reading of definitions. It does not check proofs; Lean
 does that. The test examples are stated here and are not run in Lean. `CORRESPONDENCE.md` compares the theorems with the printed text.
 
-The definitions are quoted from `Library/`, and `Statements.lean` uses them. `Challenge.lean` writes out the definitions of the introduction again, from Mathlib only, under the
+The definitions are quoted from `Library/` and `StrongParking/OpenCase.lean`, and `Statements.lean` uses them. `Challenge.lean` writes out the definitions for Theorems 1.1 to 1.5 and 12.9 again, from Mathlib only, under the
 names of the table below. `Solution.lean` proves the theorems for the definitions of `Challenge.lean`.
 
 ## 1. Result
@@ -18,7 +18,7 @@ Each definition has one of three marks.
 |---|---|---|---|---|
 | 1 | Real reflection group | SAME | reducible groups and the zero space are excluded | `IsRealReflectionGroup` |
 | 2 | Complex reflection group | SAME | the trivial group is excluded by one clause | `IsComplexReflectionGroup` |
-| 3 | Condition (D) and the number h | SAME WITH A CONVENTION | an existence form; sorted lists are not asked | `SatisfiesD` |
+| 3 | Condition (D) and the number h | SAME WITH A CONVENTION | an existence form; sorted lists are not asked | `SatisfiesD`, `IsDegrees`, `IsCodegrees`, `IsDuality` |
 | 4 | Coxeter element | SAME WITH A CONVENTION | roots of length 1; h is the order of c | `IsCoxeterElement` |
 | 5 | Regular eigenvector | SAME | two forms, equal by the theorem of Steinberg | `HasEigenvalue` (an eigenvector only) |
 | 6 | Reflection length | SAME WITH A CONVENTION | a value is fixed also where the length does not exist | `realLength`, `length` |
@@ -29,6 +29,8 @@ Each definition has one of three marks.
 | 11 | Parking system | SAME | the coordinates are those of the matrices | `IsRealSystem`, `IsSystem` |
 | 12 | Reduced system | SAME | two forms, proved equal | `Reduced` |
 | 13 | Zariski open set | SAME | the empty set is open; "non-empty" is a separate clause | `ZariskiOpen` |
+| 14 | Vertex and unitary degree | SAME WITH A CONVENTION | the fixed space is tested on reflections | `Vertex`, `UnitaryDegree` |
+| 15 | Invariant values and normal separation | SAME WITH A CONVENTION | existence of the invariant and field used in the proof | `Theorem_12_9_invariantValues`, `Theorem_12_9_normalSeparation`, `Scalars`, `Column` |
 
 This reading found no hidden hypothesis that makes a printed theorem weaker.
 
@@ -154,7 +156,7 @@ Comparison. Conventions:
 3. The equation h = d_n is not a clause. It follows, because the smallest codegree is 0.
 4. The codegrees are defined as (degree of the coefficients) - 1 of a basis of the equivariant polynomial fields. This is the usual definition.
 
-The statements use also two forms with all clauses written out: `Setting` (`Library/ParkingSpace/Setting.lean`, sorted degrees and h = d_n as clauses) and `DualData` (`Library/Main/Introduction.lean`, given lists of degrees and codegrees). In `Challenge.lean` the condition is `SatisfiesD`.
+The statements use also two forms with all clauses written out: `Setting` (`Library/ParkingSpace/Setting.lean`, sorted degrees and h = d_n as clauses) and `DualData` (`Library/Main/Introduction.lean`, given lists of degrees and codegrees). In `Challenge.lean` the introduction uses `SatisfiesD` and Theorem 12.9 uses `IsDuality`.
 
 Test example. W the symmetric group on 3 letters: degrees 2, 3, codegrees 1, 0, sums 3, 3, so (D) holds with h = 3. With the second list in the order 0, 1 the sums are 2 and 4. The definition asks for one good order, so it is still true.
 
@@ -448,6 +450,58 @@ def RedSys (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) : Set (EqMaps W D) :=
 Comparison. This is the standard definition without coordinates. An empty family gives the empty set, which is open. So "non-empty" must be a separate clause, and it is one in `intro_all` (real groups) and in `intro_all_duality` (all groups with (D)). The surrounding space is the space of all equivariant homogeneous maps of the degree, the zero map included, as in print.
 
 Test example. n = 1, W = {1, -1}, degree 3: the space is {a·x³ : a in ℂ}, and the reduced systems are the points a ≠ 0. This set is Zariski open and not empty.
+
+### No. 14. A vertex and a unitary degree. SAME WITH A CONVENTION
+
+Theorem 12.9 (`strong:nr:four`) uses a line spanned by a nonzero vector v whose stabilizer has that line as its fixed space. The paper calls a degree k unitary when k − 1 is prime to h.
+
+`StrongParking/OpenCase.lean` uses `Vec n` for the space `Fin n → ℂ`.
+
+```lean
+def Vertex (W : Subgroup (GL (Fin n) ℂ)) (v : Vec n) : Prop :=
+  v ≠ 0 ∧ ∀ y : Vec n, (∀ r : W, IsRefl r → mat r *ᵥ v = v → mat r *ᵥ y = y) →
+    ∃ c : ℂ, y = c • v
+
+def UnitaryDegree (d : Fin n → ℕ) (h a : ℕ) : Prop :=
+  (∃ i, d i = a) ∧ Nat.Coprime (a - 1) h
+```
+
+The common fixed space in `Vertex` contains the line automatically. The last clause gives the converse inclusion. The definition uses the reflections in the stabilizer. They generate the stabilizer by Steinberg's theorem. The Lean proof uses the reflection condition directly. Membership in the degree list is part of `UnitaryDegree`. The restriction to k < h is a separate hypothesis of each local fact.
+
+Test example. For the signed permutation matrices on ℂ² the mirrors through v = (1, 0) intersect in ℂv. The vector (1, 2) lies on no mirror, so it is not a vertex. With degrees 2, 4 and h = 4 both degrees are unitary, and only 2 is below h. For G₃₃, 4 is below h = 18 but fails the test since gcd(3, 18) = 3.
+
+### No. 15. Invariant values and normal separation. SAME WITH A CONVENTION
+
+Steps 1 and 2 before the proof of Theorem 12.9 give an invariant that does not vanish at v and a field on which the linear condition L does not vanish. The two local statements allow any n, any h > 0 and any lists of degrees d and codegrees ds with dᵢ + ds_{σ(i)} = h for some permutation σ.
+
+`StrongParking/OpenCase.lean` uses `Poly n` for the polynomials in n variables over ℂ and `FieldMap n` for n such polynomials.
+
+```lean
+def Scalars (v u : Vec n) (F : FieldMap n) (s t : ℂ) : Prop :=
+  (∀ i, eval v (F i) = s * v i) ∧ (∀ i, de v u (F i) = t * u i)
+
+def Column (W : Subgroup (GL (Fin n) ℂ)) (h : ℕ) (v u : Vec n) (k : ℕ) : Prop :=
+  ∃ B ∈ EqMaps W (h + 1 - k), ∃ s t, Scalars v u B s t ∧ s ≠ t
+```
+
+- `invariantValues` gives `InvariantValues`. At every vertex and for each lower unitary degree k there exists a homogeneous invariant q of degree k with q(v) ≠ 0.
+- `normalSeparation` gives `NormalSeparation`. For every such v and k, every reflection r fixing v and every x moved by r, `Column` holds for u = x − rx. These are exactly the nonzero vectors in the image of 1 − r. The directional derivative `NCL.de` is the sum of the partial derivatives times the coordinates of u. Thus L(B) = t − s, and `s ≠ t` is the required separation.
+- The local results assert existence, without prescribing the basic invariant or column of the printed normal form. The four proofs use their joint form `localFacts`. Neither fact assumes the sum of degrees used to construct a system.
+
+Test example. For the signed permutations above take r(x,y) = (x,−y), u = (0,1) and k = 2. The invariant x² + y² takes the value 1 at v. The equivariant field B(x,y) = (x³,y³) has degree 4 + 1 − 2 = 3. It satisfies B(v) = v and dB(v)u = 0, giving scalars 1 and 0. The field (x² + y²)(x,y) has both scalars 1 and fails the test.
+
+#### The four applications of Nos. 2, 3, 11, 12, 14 and 15
+
+| Group in print | Degree list | h | Degree of the system | Statement in `StrongParking` | Proposition in `StrongParking.Challenge` |
+|---|---|---|---|---|---|
+| G29 | 4, 8, 12, 20 | 20 | 21 | `G29` | `Theorem_12_9_G29` |
+| G32 | 12, 18, 24, 30 | 30 | 31 | `G32` | `Theorem_12_9_G32` |
+| G33 | 4, 6, 10, 12, 18 | 18 | 19 | `G33` | `Theorem_12_9_G33` |
+| G34 | 6, 12, 18, 24, 30, 42 | 42 | 43 | `G34` | `Theorem_12_9_G34` |
+
+Each row assumes `IsCRG`, `IsDegrees` for that list and `IsDuality` for that h. The challenge uses `IsComplexReflectionGroup` and writes the two existence conditions with `IsBasicInvariants` and `IsBasicFields`. Condition (D) may be witnessed by different basic invariants. The paper identifies the degree lists by Shephard and Todd, Table VII, and uses well-generation for (D). The Lean statements apply to every W with the given data and make no identification of a matrix realization.
+
+The conclusion uses `PARKDEGEN.IsSystem` and the negation of `PaperP.Reduced`. It requires a homogeneous equivariant map with only the zero 0 and a fixed point where the derivative fixes a nonzero vector. In `Solution.lean` the group and basis records are compared field by field. The definitions of a system, reducedness and the two local conclusions agree by unfolding.
 
 ## 6. Points that this audit did not settle
 

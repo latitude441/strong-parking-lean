@@ -9,9 +9,9 @@ import StrongParking.Statements
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: Theorems 1.1, 1.2, 1.3, 1.4 and 1.5, "The Strong Parking Conjecture for reflection groups".
+Printed: Theorems 1.1 to 1.5, Theorem 12.9 and two local facts from its proof, "The Strong Parking Conjecture for reflection groups".
 
-This file proves the statements that Challenge.lean writes with Mathlib notions only. Each of them is, after its definitions are unfolded, the theorem of the same number in Statements.lean. The only definitions that do not agree by unfolding are records of properties, and four lemmas compare them field by field: realGroup_of (finite irreducible real reflection groups), invariants_of (basic invariants of given degrees), fields_of (basic equivariant fields of given codegrees), and dual_of (condition (D): a finite irreducible complex reflection group with degrees d_i, codegrees d*_i and d_i + d*_i = h). With these, theorem_1_1 is intro_main, theorem_1_2 is intro_all, theorem_1_2_D is intro_all_duality, theorem_1_3 is intro_duality, theorem_1_4 is intro_roots and theorem_1_5 is intro_sieving. The mathematical reasons are the following. Throughout k = m + 1.
+This file proves the statements that Challenge.lean writes with Mathlib notions only. Each of them is, after its definitions are unfolded, the theorem of the same number in Statements.lean. The only definitions that do not agree by unfolding are records of properties, and for the introduction four lemmas compare them field by field: realGroup_of (finite irreducible real reflection groups), invariants_of (basic invariants of given degrees), fields_of (basic equivariant fields of given codegrees), and dual_of (condition (D): a finite irreducible complex reflection group with degrees d_i, codegrees d*_i and d_i + d*_i = h). With these, theorem_1_1 is intro_main, theorem_1_2 is intro_all, theorem_1_2_D is intro_all_duality, theorem_1_3 is intro_duality, theorem_1_4 is intro_roots and theorem_1_5 is intro_sieving. The mathematical reasons are the following. Throughout k = m + 1.
 
 theorem_1_1. Let W be real and c a Coxeter element of order h. (0) 1 is not an eigenvalue of c, so c fixes only 0. In a finite real reflection group the reflection length of an element is the codimension of its fixed space (Carter), so l(c) = n. The existence of a reduced system of degree k h + 1 comes from the openness and non-emptiness of the set of the reduced systems. For a reduced system T, the parking space theorem for reduced systems gives the bijection V^T -> Park_c(k). For the count, the complexified group satisfies (D), and c has an eigenvector for w^(-k) = exp(-2 pi i / h) on no mirror. The elements fixed by g^j followed by an element u of W correspond under the bijection to the fixed points of T in the subspace of the x with w^j u x = x, that is, in the eigenspace of u for w^(-j). The number is (k h + 1)^e with e the dimension of this space (count_int). An element of finite order is semisimple, so e is the multiplicity in the characteristic polynomial. The matrix of u is real, so the conjugate numbers w^j and w^(-j) have the same multiplicity.
 
@@ -29,6 +29,8 @@ theorem_1_2_D. Here W has (D), w is a primitive root of unity of order k h, and 
 theorem_1_3. Again let mu = w^(-k). (a) By the theory of Springer, for each primitive root of unity mu of order h some element of W has an eigenvector for mu on no mirror, and all elements with the eigenvalue mu are conjugate. (b) For such an element c the space of the fixed points is 0, so l(c) >= n; and c is a product of n reflections, so l(c) = n. (c) A reduced system exists, namely the system of the Lyashko-Looijenga map, whose fixed points have the labels in Park_c(k). This is the bijection for this one system and w = exp(2 pi i / (k h)); a field automorphism of C carries it to each other primitive root of unity. For any reduced system T each subgroup L of W x C_(kh) fixes (k h + 1)^(dim V^L) points of V^T, by the theorem of Bezout on the fixed space of L. The number does not depend on T, so by the lemma of Burnside all reduced systems have isomorphic sets of fixed points. (d) The elements of Park_c(k) that g^j followed by u fixes correspond to the fixed points x of T with w^j u x = x. These are the fixed points in the eigenspace of u for w^(-j), and their number is (k h + 1)^e. As u has finite order, e is the multiplicity in the characteristic polynomial. (e) The map from the points with n different roots to the sets of n different numbers is a covering of degree n! h^n / |W|, the product of the weights h, 2h, .., nh divided by the product of the degrees. The points over one set correspond to the factorizations of c into n reflections. This is the number. The space of the points with n different roots is connected, so the braid group is transitive on them, and its generators act by the moves on two neighbours.
 
 theorem_1_5. The numbers d_i are the weights of the coordinates of a weighted homogeneous map with the only zero 0 and with the coordinate degrees k h + d_i. So the product of the (1 - q^(k h + d_i)) / (1 - q^(d_i)) is the Hilbert series of the quotient ring, a polynomial P with coefficients in the natural numbers; it is the only one, because the product of the 1 - q^(d_i) is not 0. The orbits of W on Park_c(k) are the elements of NC^(k), and the orbits of W on the fixed points of a reduced system are the zeros of the corresponding map on the quotient C^n; the bijection of theorem_1_3 carries g to the action of w with the weights d_i. For an action of a root of unity on the simple zeros of such a map, the number of the fixed zeros is the value of the Hilbert series at this root of unity. This gives P(w^j) for g^j. The second rotation on NC^(k) is the first one on the tuples of NC^(k+1) with v_0 = 1, that is, on the zeros at which 0 is no root; the same count with the root of unity of order (k + 1) h gives P(eta^j). For j = 0 the value P(1) is the number of the elements of NC^(k).
+
+Theorem 12.9. The last four lemmas compare the group, the two degree lists and (D) using the same conversions for basic invariants and fields. At a vertex, an invariant of each lower unitary degree is nonzero there and a field of the complementary degree separates the two scalars. These facts allow corrections of a reduced system and a pencil in the space where the scalars agree. A system in this pencil has a multiple fixed point. The first comment of OpenCase.lean gives the proof, including the four choices of degrees.
 
 === STATEMENTS
 * theorem_1_1 : For every n, every finite irreducible real reflection group W on R^n (a subgroup of the linear isometries, generated by its reflections, n >= 1), every Coxeter element c of W (the product, in some order, of the simple reflections of a simple system), and every natural number m, with k = m + 1, h = the order of c and w = exp(2 pi i / (k h)): (0) the reflection length of c is n; (1) there is a reduced system of degree k h + 1, where a system is a homogeneous polynomial map T from C^n to C^n that commutes with W and has 0 as its only zero, and it is reduced if 1 is not an eigenvalue of its differential at any fixed point; (2) for every reduced system T of degree k h + 1 there is a bijection from the set of the fixed points of T onto Park_c(k) that commutes with W and carries the multiplication by w to the rotation g, where Park_c(k) is the set of the pairs (u W_X; v_0, .., v_k) with X = Fix(v_0), v_0 .. v_k = c and l(v_0) + .. + l(v_k) = l(c), W acts by left multiplication on the coset, and g(C; v_0, .., v_k) = (C b^(-1); b v_0 b^(-1), b, v_1, .., v_(k-1)) with b = c v_k c^(-1); (3) for every u in W and every integer j, the number of the elements of Park_c(k) fixed by g^j followed by u is (k h + 1)^e, where e is the root multiplicity of w^j in the characteristic polynomial of u; and this multiplicity is the same for w^j and w^(-j).
@@ -48,12 +50,14 @@ theorem_1_5. The numbers d_i are the weights of the coordinates of a weighted ho
   Difference from the print: that Cat^(k)(q) is a polynomial is the clause that P exists, and the equation has no denominators.
   The statement is that of the theorem intro_sieving of Statements.lean, written with the definitions of Challenge.lean. The verdict for intro_sieving is FAITHFUL.
   Reader verdict: STRONGER than the printed Theorem 1.5: the coefficients of Cat^(k)(q) are natural numbers
+* theorem_12_9_invariantValues and theorem_12_9_normalSeparation give the two existence conclusions from Steps 1 and 2 for each vertex and each unitary degree below h. The second is for every reflection fixing the vertex and every nonzero displacement of that reflection.
+* theorem_12_9_G29, theorem_12_9_G32, theorem_12_9_G33 and theorem_12_9_G34 give a system that is not reduced, of degree 21, 31, 19 and 43 respectively. They take the degree lists and (D) as conditions on W, as in Statements.lean.
 -/
 
 /-!
 # The theorems of `Challenge.lean`, proved
 
-Each theorem here has a statement of `Challenge.lean` as its type. The first lemmas compare the structures of `Challenge.lean` with those of `Library/`; all other
+Each theorem here has a statement of `Challenge.lean` as its type. The lemmas compare the structures of `Challenge.lean` with those of `Library/`; all other
 definitions agree by unfolding.
 -/
 
@@ -88,5 +92,46 @@ theorem theorem_1_3 : Theorem_1_3 := fun S m _ hω => intro_duality (dual_of S) 
 theorem theorem_1_4 : Theorem_1_4 := fun S => intro_roots (dual_of S)
 
 theorem theorem_1_5 : Theorem_1_5 := fun S _ hc m => intro_sieving (dual_of S) hc m
+
+/-! ## Theorem 12.9 -/
+
+lemma complexGroup_of {n : ℕ} {W : Subgroup (Matrix.GeneralLinearGroup (Fin n) ℂ)}
+    (hW : IsComplexReflectionGroup W) : ComplexParking.IsCRG W :=
+  ⟨⟨hW.finite, hW.irreducible, hW.nontrivial⟩, hW.generated⟩
+
+lemma degrees_of {n : ℕ} {W : Subgroup (Matrix.GeneralLinearGroup (Fin n) ℂ)} {d : Fin n → ℕ}
+    (hd : IsDegrees W d) : ComplexParking.IsDegrees W d := by
+  obtain ⟨f, hf⟩ := hd
+  exact ⟨f, invariants_of hf⟩
+
+lemma codegrees_of {n : ℕ} {W : Subgroup (Matrix.GeneralLinearGroup (Fin n) ℂ)} {ds : Fin n → ℕ}
+    (hds : IsCodegrees W ds) : ComplexParking.IsCodegrees W ds := by
+  obtain ⟨f, d, θ, hf, hθ⟩ := hds
+  exact ⟨f, d, θ, invariants_of hf, fields_of hθ⟩
+
+lemma duality_of {n : ℕ} {W : Subgroup (Matrix.GeneralLinearGroup (Fin n) ℂ)} {h : ℕ}
+    (hD : IsDuality W h) : ComplexParking.IsDuality W h := by
+  obtain ⟨f, d, θ, ds, hf, hθ, he⟩ := hD
+  exact ⟨f, d, θ, ds, invariants_of hf, fields_of hθ, he⟩
+
+theorem theorem_12_9_invariantValues : Theorem_12_9_invariantValues :=
+  fun hW hh hd hds hD =>
+    StrongParking.invariantValues (complexGroup_of hW) hh (degrees_of hd) (codegrees_of hds) hD
+
+theorem theorem_12_9_normalSeparation : Theorem_12_9_normalSeparation :=
+  fun hW hh hd hds hD =>
+    StrongParking.normalSeparation (complexGroup_of hW) hh (degrees_of hd) (codegrees_of hds) hD
+
+theorem theorem_12_9_G29 : Theorem_12_9_G29 :=
+  fun hW hd hD => StrongParking.G29 (complexGroup_of hW) (degrees_of hd) (duality_of hD)
+
+theorem theorem_12_9_G32 : Theorem_12_9_G32 :=
+  fun hW hd hD => StrongParking.G32 (complexGroup_of hW) (degrees_of hd) (duality_of hD)
+
+theorem theorem_12_9_G33 : Theorem_12_9_G33 :=
+  fun hW hd hD => StrongParking.G33 (complexGroup_of hW) (degrees_of hd) (duality_of hD)
+
+theorem theorem_12_9_G34 : Theorem_12_9_G34 :=
+  fun hW hd hD => StrongParking.G34 (complexGroup_of hW) (degrees_of hd) (duality_of hD)
 
 end StrongParking.Solution

@@ -166,6 +166,10 @@ StrongParking.Remark127.remark_12_7_covariants: Classical.choice, Quot.sound, pr
 StrongParking.Remark127.duality_Gmp3: Classical.choice, Quot.sound, propext
 StrongParking.Remark127.Gmp3_not_duality: Classical.choice, Quot.sound, propext
 StrongParking.Remark127.remark_12_7_determinants: Classical.choice, Quot.sound, propext
+StrongParking.G29: Classical.choice, Quot.sound, propext
+StrongParking.G32: Classical.choice, Quot.sound, propext
+StrongParking.G33: Classical.choice, Quot.sound, propext
+StrongParking.G34: Classical.choice, Quot.sound, propext
 StrongParking.proposition_dihedral: Classical.choice, Quot.sound, propext
 StrongParking.proposition_points: Classical.choice, Quot.sound, propext
 StrongParking.table_roots: Classical.choice, Quot.sound, propext
@@ -274,6 +278,8 @@ StrongParking.GapHilbert.hilbert: Classical.choice, Quot.sound, propext
 StrongParking.GapSieve.counts_all: Classical.choice, Quot.sound, propext
 StrongParking.GapHilbert.counts_again: Classical.choice, Quot.sound, propext
 StrongParking.TextFlats.gamma_faithful: Classical.choice, Quot.sound, propext
+StrongParking.invariantValues: Classical.choice, Quot.sound, propext
+StrongParking.normalSeparation: Classical.choice, Quot.sound, propext
 StrongParking.TextClaims.factorizations: Classical.choice, Quot.sound, propext
 StrongParking.TextClaims.vector_regular: Classical.choice, Quot.sound, propext
 StrongParking.TextClaims.case_C_two: Classical.choice, Quot.sound, propext
@@ -335,6 +341,12 @@ StrongParking.Solution.theorem_1_2_D: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_1_3: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_1_4: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_1_5: Classical.choice, Quot.sound, propext
+StrongParking.Solution.theorem_12_9_invariantValues: Classical.choice, Quot.sound, propext
+StrongParking.Solution.theorem_12_9_normalSeparation: Classical.choice, Quot.sound, propext
+StrongParking.Solution.theorem_12_9_G29: Classical.choice, Quot.sound, propext
+StrongParking.Solution.theorem_12_9_G32: Classical.choice, Quot.sound, propext
+StrongParking.Solution.theorem_12_9_G33: Classical.choice, Quot.sound, propext
+StrongParking.Solution.theorem_12_9_G34: Classical.choice, Quot.sound, propext
 StrongParking.example_coxeter: Classical.choice, Quot.sound, propext
 StrongParking.corollary_cherednik_coxeter: Classical.choice, Quot.sound, propext
 ShortProofs.S3_1.theorem_main_short: Classical.choice, Quot.sound, propext

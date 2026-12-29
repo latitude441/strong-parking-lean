@@ -8,7 +8,7 @@ import Mathlib
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: this file states Theorems 1.1, 1.2, 1.3, 1.4 and 1.5 of "The Strong Parking Conjecture for reflection groups" as propositions. It does not prove them. Theorem 1.6 is not in this file: `StrongParking.proposition_triv` in `Statements.lean` states and proves it. Theorem 1.7 is not in this file: it is Corollary 8.9, `StrongParking.collision_printed` in `Statements.lean`.
+Printed: this file states Theorems 1.1 to 1.5 and 12.9 of "The Strong Parking Conjecture for reflection groups" as propositions, together with two local facts used to prove Theorem 12.9. It does not prove them. Theorem 1.6 is not in this file: `StrongParking.proposition_triv` in `Statements.lean` states and proves it. Theorem 1.7 is not in this file: it is Corollary 8.9, `StrongParking.collision_printed` in `Statements.lean`.
 
 The file defines the objects of the theorems from the library Mathlib only: the parking functions as pairs of a coset and a tuple, the rotation, the action of W, the fixed points of a polynomial map, reduced maps, the multiplicity, real and complex reflection groups, Coxeter elements, degrees and codegrees, systems, and the bijections. The number k of the paper is m + 1 with a natural number m.
 
@@ -20,21 +20,21 @@ rightMul_one. For a set C in a group and an element x let C x be the set of the 
 * rightMul_one : For every group G and every subset C of G: the set C 1 = {g : g = t 1 for some t in C} is C.
   Reader verdict: FAITHFUL
 
-The six propositions of this file, and how they differ from the print. `Solution.lean` proves each of them; the hand proofs, and the statements in words, are in its first comment. In all of them k = m + 1.
+The six propositions of the introduction, and how they differ from the print. `Solution.lean` proves each of them; the hand proofs, and the statements in words, are in its first comment. In all of them k = m + 1.
 * Theorem_1_1 : the printed Theorem 1.1. It says more in one clause: the reflection length of c is n, which the print has in Theorem 1.3. The number h is the order of c. The multiplicity of an eigenvalue is its multiplicity as a root of the characteristic polynomial; for a matrix of finite order this is the dimension of the eigenspace. The last clause is the printed sentence in brackets on w^j and w^(-j).
 * Theorem_1_2 : the printed Theorem 1.2 without its last sentence. Zariski open means: the set of the points at which some function of a family of polynomial functions on the vector space of the equivariant homogeneous maps is not 0. The multiplicity `mult T v` is the dimension over C of the local ring at v of the equations T(x) = x.
 * Theorem_1_2_D : the last sentence of the printed Theorem 1.2, that is, (1) and (2) for the groups, the elements c and the numbers w of Theorem 1.3.
 * Theorem_1_3 : the printed Theorem 1.3, with (1), (2) and (3) of Theorem 1.1 written out. `SatisfiesD` has the degrees and the codegrees as lists in an order with d_i + ds_i = h; the print orders the lists and puts h = d_n, and the condition here is not stronger. The number of the factorizations is an equation in Q. `BraidEq` is the equivalence relation that `BraidMove` generates. `BraidMove` is the inverse of the printed move, so the classes are the orbits of the braid group.
 * Theorem_1_4 : the printed Theorem 1.4. The four statements are a list in `List.TFAE`. The sentence on real groups in (3) is the second clause, for each integer u; `IsRealGroup` means that a change of basis makes all matrices real. The degree of the field is the third clause, an equation in Q.
 * Theorem_1_5 : the printed Theorem 1.5. That Cat^(k)(q) is a polynomial with coefficients in the natural numbers is the clause that P exists, and `IsCat` is its equation without denominators. `rotTuple` is the rotation g of the tuples, and `shiftTuple` is the second rotation.
-The six propositions and the definitions they use were read and compared with the print: Theorem_1_1 and Theorem_1_5 STRONGER (the length of c, and the natural coefficients), the other four SAME. The verdicts for the theorems are in `Solution.lean` and `Statements.lean`.
+These six propositions and the definitions they use were read and compared with the print: Theorem_1_1 and Theorem_1_5 STRONGER (the length of c, and the natural coefficients), the other four SAME. The verdicts for the theorems are in `Solution.lean` and `Statements.lean`. The six further propositions concern Theorem 12.9. Four give the conclusion for the respective degree lists and (D), and two give the existence statements used from Steps 1 and 2. The group names indicate the data in the printed table.
 -/
 
 /-!
-# The main theorems, stated from Mathlib definitions only
+# Theorems 1.1 to 1.5 and 12.9, stated from Mathlib definitions only
 
-This file is all that a reader has to trust about the statements of Theorems 1.1 to 1.5: it imports Mathlib and nothing else, every further notion is defined
-here, and it proves none of the six theorems. Each theorem is a definition of type `Prop`. `Solution.lean` proves each of them.
+This file is all that a reader has to trust about the statements of Theorems 1.1 to 1.5 and 12.9: it imports Mathlib and nothing else, every further notion is defined
+here, and it proves none of the twelve propositions. Each theorem is a definition of type `Prop`. `Solution.lean` proves each of them.
 
 Conventions. The number `k ≥ 1` of the paper is `m + 1` with `m : ℕ`. The space `V` is `ℂ^n`, as `Fin n → ℂ`. A polynomial map `T : V → V`
 is the family of its `n` coordinates. A real reflection group is a subgroup of the linear isometries of `ℝ^n`, and it acts on `ℂ^n` by the
@@ -425,5 +425,85 @@ def Theorem_1_5 : Prop :=
         P.eval₂ (Nat.castRingHom ℂ) (Complex.exp (2 * Real.pi * Complex.I / ((m + 1) * h : ℕ)) ^ j)) ∧
       ∀ j : ℤ, ({v | v ∈ NC c (m + 1) ∧ (shiftTuple c ^ j) v = v}.ncard : ℂ) =
         P.eval₂ (Nat.castRingHom ℂ) (Complex.exp (2 * Real.pi * Complex.I / ((m + 1 + 1) * h : ℕ)) ^ j)
+
+/-! ## Theorem 12.9 and the two local facts used in its proof
+
+The four group names stand for the degree lists of the table in Section 12, with condition (D).
+The local facts allow the degrees and codegrees to be given in any order.
+-/
+section four
+variable {n : ℕ} (W : Subgroup (GL (Fin n) ℂ))
+
+/-- The degrees of a system of basic invariants of W. -/
+def IsDegrees (d : Fin n → ℕ) : Prop := ∃ f, IsBasicInvariants W f d
+
+/-- The codegrees of a system of basic fields of W. -/
+def IsCodegrees (ds : Fin n → ℕ) : Prop :=
+  ∃ f d θ, IsBasicInvariants W f d ∧ IsBasicFields W f θ ds
+
+/-- Condition (D) in existence form. The degree list in the theorem is specified separately. -/
+def IsDuality (h : ℕ) : Prop :=
+  ∃ f d θ ds, IsBasicInvariants W f d ∧ IsBasicFields W f θ ds ∧ ∀ i, d i + ds i = h
+
+/-- The intersection of the mirrors containing v is the line spanned by v. -/
+def Vertex (v : Fin n → ℂ) : Prop :=
+  v ≠ 0 ∧ ∀ y : Fin n → ℂ, (∀ r : W, IsReflection r → mat r *ᵥ v = v → mat r *ᵥ y = y) →
+    ∃ c : ℂ, y = c • v
+
+/-- A degree k in the list d with k − 1 prime to h. -/
+def UnitaryDegree (d : Fin n → ℕ) (h k : ℕ) : Prop :=
+  (∃ i, d i = k) ∧ Nat.Coprime (k - 1) h
+
+/-- B acts by s at v and its differential acts by t on u. -/
+def Scalars (v u : Fin n → ℂ) (B : Fin n → MvPolynomial (Fin n) ℂ) (s t : ℂ) : Prop :=
+  (∀ i, eval v (B i) = s * v i) ∧ (∀ i, (∑ j, eval v (pderiv j (B i)) * u j) = t * u i)
+
+/-- An equivariant field of the complementary degree with different scalars. -/
+def Column (h : ℕ) (v u : Fin n → ℂ) (k : ℕ) : Prop :=
+  ∃ B ∈ maps W (h + 1 - k), ∃ s t, Scalars v u B s t ∧ s ≠ t
+
+end four
+
+/-- **Theorem 12.9, proof, Step 1.** A nonvanishing invariant at each vertex. -/
+def Theorem_12_9_invariantValues : Prop :=
+  ∀ {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {h : ℕ} {d ds : Fin n → ℕ},
+    IsComplexReflectionGroup W → 0 < h → IsDegrees W d → IsCodegrees W ds →
+    (∃ σ : Equiv.Perm (Fin n), ∀ i, d i + ds (σ i) = h) →
+    ∀ v, Vertex W v → ∀ k, UnitaryDegree d h k → k < h →
+      ∃ q : MvPolynomial (Fin n) ℂ, q.IsHomogeneous k ∧
+        (∀ (w : W) x, eval (mat w *ᵥ x) q = eval x q) ∧ eval v q ≠ 0
+
+/-- **Theorem 12.9, proof, Steps 1 and 2.** A field with different scalars for each normal direction. -/
+def Theorem_12_9_normalSeparation : Prop :=
+  ∀ {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {h : ℕ} {d ds : Fin n → ℕ},
+    IsComplexReflectionGroup W → 0 < h → IsDegrees W d → IsCodegrees W ds →
+    (∃ σ : Equiv.Perm (Fin n), ∀ i, d i + ds (σ i) = h) →
+    ∀ v, Vertex W v → ∀ r : W, IsReflection r → mat r *ᵥ v = v →
+      ∀ x, mat r *ᵥ x ≠ x → ∀ k, UnitaryDegree d h k → k < h →
+        Column W h v (x - mat r *ᵥ x) k
+
+/-- **Theorem 12.9, G29.** A system of degree 21 that is not reduced. -/
+def Theorem_12_9_G29 : Prop :=
+  ∀ {W : Subgroup (GL (Fin 4) ℂ)}, IsComplexReflectionGroup W →
+    IsDegrees W ![4, 8, 12, 20] → IsDuality W 20 →
+    ∃ F, IsSystem W 21 F ∧ ¬ Reduced F
+
+/-- **Theorem 12.9, G32.** A system of degree 31 that is not reduced. -/
+def Theorem_12_9_G32 : Prop :=
+  ∀ {W : Subgroup (GL (Fin 4) ℂ)}, IsComplexReflectionGroup W →
+    IsDegrees W ![12, 18, 24, 30] → IsDuality W 30 →
+    ∃ F, IsSystem W 31 F ∧ ¬ Reduced F
+
+/-- **Theorem 12.9, G33.** A system of degree 19 that is not reduced. -/
+def Theorem_12_9_G33 : Prop :=
+  ∀ {W : Subgroup (GL (Fin 5) ℂ)}, IsComplexReflectionGroup W →
+    IsDegrees W ![4, 6, 10, 12, 18] → IsDuality W 18 →
+    ∃ F, IsSystem W 19 F ∧ ¬ Reduced F
+
+/-- **Theorem 12.9, G34.** A system of degree 43 that is not reduced. -/
+def Theorem_12_9_G34 : Prop :=
+  ∀ {W : Subgroup (GL (Fin 6) ℂ)}, IsComplexReflectionGroup W →
+    IsDegrees W ![6, 12, 18, 24, 30, 42] → IsDuality W 42 →
+    ∃ F, IsSystem W 43 F ∧ ¬ Reduced F
 
 end StrongParking.Challenge

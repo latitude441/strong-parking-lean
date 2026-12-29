@@ -32,7 +32,7 @@ No published theorem enters as a hypothesis.
 === PRINTED TEXT (verbatim)
 \begin{remark}\label{strong:nr:rankthree}
 Let $n = 3$, and let $W$ be not real. For $k \ge 2$ Proposition~\ref{strong:nr:prop} gives a nonreduced system. For $k = 1$ there is one also. By the classification \cite{ShephardTodd1954} and \cite[Theorem~2.4]{Bessis2015} these groups are $G(d,1,3)$ and $G(d,d,3)$ with $d \ge 3$, for which we have Example~\ref{strong:nr:monomial}, and $G_{24}$, $G_{25}$, $G_{26}$ and $G_{27}$. For the last four groups we give systems in Section~\ref{strong:ss:four} and check them there by an exact computation. No theorem of this paper uses them.
-So for $n = 3$ there is a nonreduced system for every $W$ with \eqref{spine:eq:D} that is not real and every $k \ge 1$. We did not treat the case $k = 1$ for the groups $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$.
+So for $n = 3$ there is a nonreduced system for every $W$ with \eqref{spine:eq:D} that is not real and every $k \ge 1$.
 \end{remark}
 
 Section B.7, to which the remark refers:
