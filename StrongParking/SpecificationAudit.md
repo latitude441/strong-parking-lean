@@ -3,7 +3,7 @@
 This file compares the definitions behind the theorems with the definitions of the paper and of the literature. It is a reading of definitions. It does not check proofs; Lean
 does that. The test examples are stated here and are not run in Lean. `CORRESPONDENCE.md` compares the theorems with the printed text.
 
-The definitions are quoted from `Library/` and `StrongParking/OpenCase.lean`, and `Statements.lean` uses them. `Challenge.lean` writes out the definitions for Theorems 1.1 to 1.5 and 12.9 again, from Mathlib only, under the
+The definitions are quoted from `Library/` and `StrongParking/OpenCase.lean`, and `Statements.lean` uses them. `Challenge.lean` writes out the definitions for Theorems 1.1 to 1.5 and 12.9 and Corollary 12.10 again, from Mathlib only, under the
 names of the table below. `Solution.lean` proves the theorems for the definitions of `Challenge.lean`.
 
 ## 1. Result
@@ -31,6 +31,7 @@ Each definition has one of three marks.
 | 13 | Zariski open set | SAME | the empty set is open; "non-empty" is a separate clause | `ZariskiOpen` |
 | 14 | Vertex and unitary degree | SAME WITH A CONVENTION | the fixed space is tested on reflections | `Vertex`, `UnitaryDegree` |
 | 15 | Invariant values and normal separation | SAME WITH A CONVENTION | existence of the invariant and field used in the proof | `Theorem_12_9_invariantValues`, `Theorem_12_9_normalSeparation`, `Scalars`, `Column` |
+| 16 | Two unitary degrees | SAME | membership and coprimality for both degrees, with the strict bound on their multiple | `Theorem_12_9` |
 
 This reading found no hidden hypothesis that makes a printed theorem weaker.
 
@@ -156,7 +157,7 @@ Comparison. Conventions:
 3. The equation h = d_n is not a clause. It follows, because the smallest codegree is 0.
 4. The codegrees are defined as (degree of the coefficients) - 1 of a basis of the equivariant polynomial fields. This is the usual definition.
 
-The statements use also two forms with all clauses written out: `Setting` (`Library/ParkingSpace/Setting.lean`, sorted degrees and h = d_n as clauses) and `DualData` (`Library/Main/Introduction.lean`, given lists of degrees and codegrees). In `Challenge.lean` the introduction uses `SatisfiesD` and Theorem 12.9 uses `IsDuality`.
+The statements use also two forms with all clauses written out: `Setting` (`Library/ParkingSpace/Setting.lean`, sorted degrees and h = d_n as clauses) and `DualData` (`Library/Main/Introduction.lean`, given lists of degrees and codegrees). In `Challenge.lean` the introduction uses `SatisfiesD` and both Theorem 12.9 and Corollary 12.10 use `IsDuality`.
 
 Test example. W the symmetric group on 3 letters: degrees 2, 3, codegrees 1, 0, sums 3, 3, so (D) holds with h = 3. With the second list in the order 0, 1 the sums are 2 and 4. The definition asks for one good order, so it is still true.
 
@@ -453,7 +454,7 @@ Test example. n = 1, W = {1, -1}, degree 3: the space is {a·x³ : a in ℂ}, an
 
 ### No. 14. A vertex and a unitary degree. SAME WITH A CONVENTION
 
-Theorem 12.9 (`strong:nr:four`) uses a line spanned by a nonzero vector v whose stabilizer has that line as its fixed space. The paper calls a degree k unitary when k − 1 is prime to h.
+The proof of Theorem 12.9 (`strong:nr:pair`) uses a line spanned by a nonzero vector v whose stabilizer has that line as its fixed space. The paper calls a degree k unitary when k − 1 is prime to h.
 
 `StrongParking/OpenCase.lean` uses `Vec n` for the space `Fin n → ℂ`.
 
@@ -472,7 +473,7 @@ Test example. For the signed permutation matrices on ℂ² the mirrors through v
 
 ### No. 15. Invariant values and normal separation. SAME WITH A CONVENTION
 
-Steps 1 and 2 before the proof of Theorem 12.9 give an invariant that does not vanish at v and a field on which the linear condition L does not vanish. The two local statements allow any n, any h > 0 and any lists of degrees d and codegrees ds with dᵢ + ds_{σ(i)} = h for some permutation σ.
+Steps 1 and 2 in the proof of Theorem 12.9 give an invariant that does not vanish at v and a field on which the linear condition L does not vanish. The two local statements allow any n, any h > 0 and any lists of degrees d and codegrees ds with dᵢ + ds_{σ(i)} = h for some permutation σ.
 
 `StrongParking/OpenCase.lean` uses `Poly n` for the polynomials in n variables over ℂ and `FieldMap n` for n such polynomials.
 
@@ -486,18 +487,38 @@ def Column (W : Subgroup (GL (Fin n) ℂ)) (h : ℕ) (v u : Vec n) (k : ℕ) : P
 
 - `invariantValues` gives `InvariantValues`. At every vertex and for each lower unitary degree k there exists a homogeneous invariant q of degree k with q(v) ≠ 0.
 - `normalSeparation` gives `NormalSeparation`. For every such v and k, every reflection r fixing v and every x moved by r, `Column` holds for u = x − rx. These are exactly the nonzero vectors in the image of 1 − r. The directional derivative `NCL.de` is the sum of the partial derivatives times the coordinates of u. Thus L(B) = t − s, and `s ≠ t` is the required separation.
-- The local results assert existence, without prescribing the basic invariant or column of the printed normal form. The four proofs use their joint form `localFacts`. Neither fact assumes the sum of degrees used to construct a system.
+- The local results assert existence, without prescribing the basic invariant or column of the printed normal form. Neither fact assumes a decomposition of h.
 
 Test example. For the signed permutations above take r(x,y) = (x,−y), u = (0,1) and k = 2. The invariant x² + y² takes the value 1 at v. The equivariant field B(x,y) = (x³,y³) has degree 4 + 1 − 2 = 3. It satisfies B(v) = v and dB(v)u = 0, giving scalars 1 and 0. The field (x² + y²)(x,y) has both scalars 1 and fails the test.
 
-#### The four applications of Nos. 2, 3, 11, 12, 14 and 15
+### No. 16. Two unitary degrees. SAME
 
-| Group in print | Degree list | h | Degree of the system | Statement in `StrongParking` | Proposition in `StrongParking.Challenge` |
-|---|---|---|---|---|---|
-| G29 | 4, 8, 12, 20 | 20 | 21 | `G29` | `Theorem_12_9_G29` |
-| G32 | 12, 18, 24, 30 | 30 | 31 | `G32` | `Theorem_12_9_G32` |
-| G33 | 4, 6, 10, 12, 18 | 18 | 19 | `G33` | `Theorem_12_9_G33` |
-| G34 | 6, 12, 18, 24, 30, 42 | 42 | 43 | `G34` | `Theorem_12_9_G34` |
+Theorem 12.9 (`strong:nr:pair`) is `StrongParking.unitary_pair_general`. Its Mathlib-only proposition in `StrongParking.Challenge` is
+
+```lean
+def Theorem_12_9 : Prop :=
+  ∀ {n h a m : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d : Fin n → ℕ},
+    IsComplexReflectionGroup W → IsDegrees W d → IsDuality W h →
+    UnitaryDegree d h a → 2 ≤ m → UnitaryDegree d h (m * a) → m * a < h →
+    ∃ F, IsSystem W (h + 1) F ∧ ¬ Reduced F
+```
+
+- Nos. 2 and 3 give the group, the degree list and (D). The list d can be permuted independently of the witnesses to (D). The proof uses `degrees_perm` to transfer both memberships.
+- No. 14 gives exactly the two membership and coprimality tests. The multiplier m in the paper is an integer at least two, so taking it in ℕ does not restrict its range. The degree a is positive, hence a < ma and the bound ma < h puts both degrees below h.
+- Nos. 11 and 12 give the system and its failure of reducedness. No vertex, correcting field or decomposition of h is a hypothesis. `StrongParking.Solution.theorem_12_9` converts the group and basis records and uses the same unitary tests by unfolding.
+
+Test example. For G₃₂ take h = 30, a = 12 and m = 2. Both 12 and 24 occur, gcd(11,30) = gcd(23,30) = 1, and 24 < 30. The system has degree 31. For G₃₃ the choice a = 6, m = 3 gives 18, a unitary degree since gcd(17,18) = 1. It fails the strict bound. Taking m = 2 gives 12 and passes.
+
+#### Corollary 12.10 (`strong:nr:four`). The four applications of No. 16
+
+Each proof applies Theorem 12.9 with m = 2. The challenge and solution names keep the earlier number 12.9.
+
+| Group in print | Degree list | h | (a, ma) | Degree of the system | Statement in `StrongParking` | Proposition in `StrongParking.Challenge` |
+|---|---|---|---|---|---|---|
+| G29 | 4, 8, 12, 20 | 20 | (4, 8) | 21 | `G29` | `Theorem_12_9_G29` |
+| G32 | 12, 18, 24, 30 | 30 | (12, 24) | 31 | `G32` | `Theorem_12_9_G32` |
+| G33 | 4, 6, 10, 12, 18 | 18 | (6, 12) | 19 | `G33` | `Theorem_12_9_G33` |
+| G34 | 6, 12, 18, 24, 30, 42 | 42 | (6, 12) | 43 | `G34` | `Theorem_12_9_G34` |
 
 Each row assumes `IsCRG`, `IsDegrees` for that list and `IsDuality` for that h. The challenge uses `IsComplexReflectionGroup` and writes the two existence conditions with `IsBasicInvariants` and `IsBasicFields`. Condition (D) may be witnessed by different basic invariants. The paper identifies the degree lists by Shephard and Todd, Table VII, and uses well-generation for (D). The Lean statements apply to every W with the given data and make no identification of a matrix realization.
 

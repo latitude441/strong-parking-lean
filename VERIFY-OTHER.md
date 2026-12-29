@@ -4,9 +4,9 @@ This file is Section 2 of the guide `VERIFY.md`, with the definitions that only 
 
 ## 2. The other statements of the paper
 
-There are 161 entries, one for each row of `CLAIMS.tsv` outside the seven theorem rows of Section 1, in table order. The printed text is quoted from `CORRESPONDENCE.md`; `[...]` marks an omission. Commit and toolchain: Section 4. Reproduction: Section 5.
+There are 162 entries, one for each row of `CLAIMS.tsv` outside the seven theorem rows of Section 1, in table order. The printed text is quoted from `CORRESPONDENCE.md`; `[...]` marks an omission. Commit and toolchain: Section 4. Reproduction: Section 5.
 
-The two entries for [Theorem 12.9](#four-groups) and its [local facts](#four-local) quote the Lean source, including the six proposition names for the comparison in Section 5. The build must supply the compiled statements and axiom lists. The further definitions below include the corresponding source definitions.
+The three entries for [Theorem 12.9](#unitary-pair), its [two local facts](#four-local) and [Corollary 12.10](#four-groups) also name the seven propositions of `Challenge.lean` for the comparison in Section 5 and give the axioms of their solutions.
 
 A long statement can use many definitions. The entry names those that the statement mentions directly; Section 3 names, for each of them, the definitions that it uses in turn.
 
@@ -7470,78 +7470,151 @@ theorem StrongParking.Remark127.remark_12_7_determinants :
 - Only the reading of the whole file, named at the top, took all these theorems together with the print.
 - The table in Section B.7 and the text next to it report the exact computation of the paper: ranks of matrices modulo a prime, and the numbers `λ`. The ranks 741, 1596, 990 and 4278 have no Lean statement. Lean proves by an argument of its own that 0 is the only zero of each map. The numbers `λ` and the leading coefficients of `f_2` and `f_3` have an entry of their own, "Section B.7", in the last part of this file.
 - `Mon m q 3` is `G(m, m/q, 3)`. That `G24`, .., `G27`, with the printed generators, are the groups with these numbers in the table is a part of the hypothesis. `IsRealGp W` says that in some basis all matrices of `W` are real.
-- The case $k = 1$ for $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$ is the subject of [Theorem 12.9](#four-groups).
+- The case $k = 1$ for $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$ is the subject of [Corollary 12.10](#four-groups).
 
-<a id="four-groups"></a>
+<a id="unitary-pair"></a>
 ### 12.9, theorem
 
-**Informal statement** (printed text, `strong:nr:four`)
+**Informal statement** (printed text):
+
+> Let $W$ satisfy (D), and call a degree $d$ \emph{unitary} if $d-1$ is prime to $h$. Suppose that there are unitary degrees $a$ and $b = ma < h$ with an integer $m \ge 2$. Then there is a system of degree $h+1$ that is not reduced.
+
+**Status:** proved. The proof in words is in [`OpenCase.lean`](StrongParking/OpenCase.lean).
+
+**Lean theorem** `StrongParking.unitary_pair_general` (file `StrongParking/Statements.lean`):
+
+```lean
+theorem StrongParking.unitary_pair_general {n h a m : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d : Fin n → ℕ}
+  (hW : ComplexParking.IsCRG W) (hd : ComplexParking.IsDegrees W d) (hD : ComplexParking.IsDuality W h)
+  (ha : StrongParking.OpenCase.UnitaryDegree d h a) (hm : 2 ≤ m) (hb : StrongParking.OpenCase.UnitaryDegree d h (m * a))
+  (hlt : m * a < h) : ∃ (F : Fin n → MvPolynomial (Fin n) ℂ), PARKDEGEN.IsSystem W (h + 1) F ∧ ¬PaperP.Reduced F
+```
+
+```text
+'StrongParking.unitary_pair_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongParking.Solution.theorem_12_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Proof in `StrongParking.OpenCase.unitary_pair_general`. The proposition `StrongParking.Challenge.Theorem_12_9` is proved by `StrongParking.Solution.theorem_12_9`; the second line above is for this solution.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `ComplexParking.IsCRG W` (named `hW`)
+  - `ComplexParking.IsDegrees W d` (named `hd`)
+  - `ComplexParking.IsDuality W h` (named `hD`)
+  - `StrongParking.OpenCase.UnitaryDegree d h a` (named `ha`)
+  - `2 ≤ m` (named `hm`)
+  - `StrongParking.OpenCase.UnitaryDegree d h (m * a)` (named `hb`)
+  - `m * a < h` (named `hlt`)
+
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`StrongParking.OpenCase.UnitaryDegree`](#def-strongparking-opencase-unitarydegree), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PaperP.Reduced`](#def-paperp-reduced).
+
+**Definitions in the challenge:** [`StrongParking.Challenge.IsComplexReflectionGroup`](VERIFY.md#def-strongparking-challenge-iscomplexreflectiongroup), [`StrongParking.Challenge.IsDegrees`](#def-strongparking-challenge-isdegrees), [`StrongParking.Challenge.IsDuality`](#def-strongparking-challenge-isduality), [`StrongParking.Challenge.UnitaryDegree`](#def-strongparking-challenge-unitarydegree), [`StrongParking.Challenge.IsSystem`](VERIFY.md#def-strongparking-challenge-issystem), [`StrongParking.Challenge.Reduced`](VERIFY.md#def-strongparking-challenge-reduced).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `IsCRG W` says that $W$ is a nontrivial finite irreducible complex reflection group. `IsDuality W h` is (D). The list $d$ in `IsDegrees W d` may be given in any order. The proof matches it to the degrees witnessing (D) by a permutation.
+- `UnitaryDegree d h k` requires both that $k$ occurs in $d$ and that $\gcd(k-1,h)=1$. The multiplier $m$ here is the integer in $b=ma$. Since $m\ge 2$, a natural number suffices. Positivity of $a$ gives $a<ma<h$.
+- The conclusion requires an equivariant homogeneous polynomial map of degree $h+1$ with only the zero $0$ and with eigenvalue $1$ in the derivative at some fixed point. There is no classification hypothesis or assumption that $h$ is a sum of lower unitary degrees.
+- The proof uses the [two local facts](#four-local). The quotient pencil and a power of the degree $a$ invariant give nonvanishing invariants of weights $h+a-ma$ and $(m-1)a$. Lean splits each weight into summands admitting both a nonvanishing invariant and a separating field. For the part of Step 3 needed when no further split is possible, it uses an invariant gradient and polynomial bounds on the quotient line.
+
+<a id="four-groups"></a>
+### 12.10, corollary
+
+**Informal statement** (printed text):
 
 > Let $W$ be $G_{29}$, $G_{32}$, $G_{33}$ or $G_{34}$. Then there is a system of degree $h+1$ that is not reduced.
 
-**Status:** proved. The statements below are taken from the source. The proof in words is in [`OpenCase.lean`](StrongParking/OpenCase.lean).
+**Status:** proved. The proof in words is in [`OpenCase.lean`](StrongParking/OpenCase.lean).
 
-**Lean theorem** `StrongParking.G29` (file `StrongParking/Statements.lean`)
-
-```lean
-theorem G29 {W : Subgroup (GL (Fin 4) ℂ)} (hW : IsCRG W)
-    (hd : IsDegrees W ![4, 8, 12, 20]) (hD : IsDuality W 20) :
-    ∃ F, IsSystem W 21 F ∧ ¬ PaperP.Reduced F
-```
-
-- Proof in `StrongParking.OpenCase.G29`. The proposition `StrongParking.Challenge.Theorem_12_9_G29` is proved by `StrongParking.Solution.theorem_12_9_G29`.
-- Cited theorems taken as hypotheses: **none**.
-- Conditions of the statement itself include `IsCRG W`, `IsDegrees W ![4, 8, 12, 20]` and `IsDuality W 20`.
-- Axioms for the statement and its solution: **not computed for this build**. Regenerate both entries with `check.sh`.
-
-**Lean theorem** `StrongParking.G32` (file `StrongParking/Statements.lean`)
+**Lean theorem** `StrongParking.G29` (file `StrongParking/Statements.lean`):
 
 ```lean
-theorem G32 {W : Subgroup (GL (Fin 4) ℂ)} (hW : IsCRG W)
-    (hd : IsDegrees W ![12, 18, 24, 30]) (hD : IsDuality W 30) :
-    ∃ F, IsSystem W 31 F ∧ ¬ PaperP.Reduced F
+theorem StrongParking.G29 {W : Subgroup (GL (Fin 4) ℂ)} (hW : ComplexParking.IsCRG W)
+  (hd : ComplexParking.IsDegrees W ![4, 8, 12, 20]) (hD : ComplexParking.IsDuality W 20) :
+  ∃ (F : Fin 4 → MvPolynomial (Fin 4) ℂ), PARKDEGEN.IsSystem W 21 F ∧ ¬PaperP.Reduced F
 ```
 
-- Proof in `StrongParking.OpenCase.G32`. The proposition `StrongParking.Challenge.Theorem_12_9_G32` is proved by `StrongParking.Solution.theorem_12_9_G32`.
-- Cited theorems taken as hypotheses: **none**.
-- Conditions of the statement itself include `IsCRG W`, `IsDegrees W ![12, 18, 24, 30]` and `IsDuality W 30`.
-- Axioms for the statement and its solution: **not computed for this build**. Regenerate both entries with `check.sh`.
+```text
+'StrongParking.G29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongParking.Solution.theorem_12_9_G29' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
 
-**Lean theorem** `StrongParking.G33` (file `StrongParking/Statements.lean`)
+- Proof in `StrongParking.OpenCase.G29`. The proposition `StrongParking.Challenge.Theorem_12_9_G29` is proved by `StrongParking.Solution.theorem_12_9_G29`; the second line above is for this solution.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `ComplexParking.IsCRG W` (named `hW`)
+  - `ComplexParking.IsDegrees W ![4, 8, 12, 20]` (named `hd`)
+  - `ComplexParking.IsDuality W 20` (named `hD`)
+
+**Lean theorem** `StrongParking.G32` (file `StrongParking/Statements.lean`):
 
 ```lean
-theorem G33 {W : Subgroup (GL (Fin 5) ℂ)} (hW : IsCRG W)
-    (hd : IsDegrees W ![4, 6, 10, 12, 18]) (hD : IsDuality W 18) :
-    ∃ F, IsSystem W 19 F ∧ ¬ PaperP.Reduced F
+theorem StrongParking.G32 {W : Subgroup (GL (Fin 4) ℂ)} (hW : ComplexParking.IsCRG W)
+  (hd : ComplexParking.IsDegrees W ![12, 18, 24, 30]) (hD : ComplexParking.IsDuality W 30) :
+  ∃ (F : Fin 4 → MvPolynomial (Fin 4) ℂ), PARKDEGEN.IsSystem W 31 F ∧ ¬PaperP.Reduced F
 ```
 
-- Proof in `StrongParking.OpenCase.G33`. The proposition `StrongParking.Challenge.Theorem_12_9_G33` is proved by `StrongParking.Solution.theorem_12_9_G33`.
-- Cited theorems taken as hypotheses: **none**.
-- Conditions of the statement itself include `IsCRG W`, `IsDegrees W ![4, 6, 10, 12, 18]` and `IsDuality W 18`.
-- Axioms for the statement and its solution: **not computed for this build**. Regenerate both entries with `check.sh`.
+```text
+'StrongParking.G32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongParking.Solution.theorem_12_9_G32' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
 
-**Lean theorem** `StrongParking.G34` (file `StrongParking/Statements.lean`)
+- Proof in `StrongParking.OpenCase.G32`. The proposition `StrongParking.Challenge.Theorem_12_9_G32` is proved by `StrongParking.Solution.theorem_12_9_G32`; the second line above is for this solution.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `ComplexParking.IsCRG W` (named `hW`)
+  - `ComplexParking.IsDegrees W ![12, 18, 24, 30]` (named `hd`)
+  - `ComplexParking.IsDuality W 30` (named `hD`)
+
+**Lean theorem** `StrongParking.G33` (file `StrongParking/Statements.lean`):
 
 ```lean
-theorem G34 {W : Subgroup (GL (Fin 6) ℂ)} (hW : IsCRG W)
-    (hd : IsDegrees W ![6, 12, 18, 24, 30, 42]) (hD : IsDuality W 42) :
-    ∃ F, IsSystem W 43 F ∧ ¬ PaperP.Reduced F
+theorem StrongParking.G33 {W : Subgroup (GL (Fin 5) ℂ)} (hW : ComplexParking.IsCRG W)
+  (hd : ComplexParking.IsDegrees W ![4, 6, 10, 12, 18]) (hD : ComplexParking.IsDuality W 18) :
+  ∃ (F : Fin 5 → MvPolynomial (Fin 5) ℂ), PARKDEGEN.IsSystem W 19 F ∧ ¬PaperP.Reduced F
 ```
 
-- Proof in `StrongParking.OpenCase.G34`. The proposition `StrongParking.Challenge.Theorem_12_9_G34` is proved by `StrongParking.Solution.theorem_12_9_G34`.
-- Cited theorems taken as hypotheses: **none**.
-- Conditions of the statement itself include `IsCRG W`, `IsDegrees W ![6, 12, 18, 24, 30, 42]` and `IsDuality W 42`.
-- Axioms for the statement and its solution: **not computed for this build**. Regenerate both entries with `check.sh`.
+```text
+'StrongParking.G33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongParking.Solution.theorem_12_9_G33' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
 
-**Definitions of the project** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PaperP.Reduced`](#def-paperp-reduced).
+- Proof in `StrongParking.OpenCase.G33`. The proposition `StrongParking.Challenge.Theorem_12_9_G33` is proved by `StrongParking.Solution.theorem_12_9_G33`; the second line above is for this solution.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `ComplexParking.IsCRG W` (named `hW`)
+  - `ComplexParking.IsDegrees W ![4, 6, 10, 12, 18]` (named `hd`)
+  - `ComplexParking.IsDuality W 18` (named `hD`)
 
-**Definitions in the challenge** [`StrongParking.Challenge.IsComplexReflectionGroup`](VERIFY.md#def-strongparking-challenge-iscomplexreflectiongroup), [`StrongParking.Challenge.IsDegrees`](#def-strongparking-challenge-isdegrees), [`StrongParking.Challenge.IsDuality`](#def-strongparking-challenge-isduality), [`StrongParking.Challenge.IsSystem`](VERIFY.md#def-strongparking-challenge-issystem), [`StrongParking.Challenge.Reduced`](VERIFY.md#def-strongparking-challenge-reduced).
+**Lean theorem** `StrongParking.G34` (file `StrongParking/Statements.lean`):
 
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`)
+```lean
+theorem StrongParking.G34 {W : Subgroup (GL (Fin 6) ℂ)} (hW : ComplexParking.IsCRG W)
+  (hd : ComplexParking.IsDegrees W ![6, 12, 18, 24, 30, 42]) (hD : ComplexParking.IsDuality W 42) :
+  ∃ (F : Fin 6 → MvPolynomial (Fin 6) ℂ), PARKDEGEN.IsSystem W 43 F ∧ ¬PaperP.Reduced F
+```
 
-- The four statements quantify over every nontrivial finite irreducible complex reflection group with the indicated degrees and (D). The group names refer to the table following the theorem. The paper takes its degrees from Shephard and Todd (1954), Table VII, and uses well-generation for (D). Lean takes the degree list and (D) as conditions on `W`. It does not identify particular matrix groups or derive the table from the classification.
+```text
+'StrongParking.G34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongParking.Solution.theorem_12_9_G34' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Proof in `StrongParking.OpenCase.G34`. The proposition `StrongParking.Challenge.Theorem_12_9_G34` is proved by `StrongParking.Solution.theorem_12_9_G34`; the second line above is for this solution.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `ComplexParking.IsCRG W` (named `hW`)
+  - `ComplexParking.IsDegrees W ![6, 12, 18, 24, 30, 42]` (named `hd`)
+  - `ComplexParking.IsDuality W 42` (named `hD`)
+
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PaperP.Reduced`](#def-paperp-reduced).
+
+**Definitions in the challenge:** [`StrongParking.Challenge.IsComplexReflectionGroup`](VERIFY.md#def-strongparking-challenge-iscomplexreflectiongroup), [`StrongParking.Challenge.IsDegrees`](#def-strongparking-challenge-isdegrees), [`StrongParking.Challenge.IsDuality`](#def-strongparking-challenge-isduality), [`StrongParking.Challenge.IsSystem`](VERIFY.md#def-strongparking-challenge-issystem), [`StrongParking.Challenge.Reduced`](VERIFY.md#def-strongparking-challenge-reduced).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- The four statements quantify over every nontrivial finite irreducible complex reflection group with the indicated degrees and (D). The group names refer to the table in the proof of the corollary. The paper takes its degrees from Shephard and Todd (1954), Table VII, and uses well-generation for (D). Lean takes the degree list and (D) as conditions on `W`. It does not identify particular matrix groups or derive the table from the classification.
 - `PARKDEGEN.IsSystem` requires equivariance, homogeneity and no zero other than the origin. The negation of `PaperP.Reduced` says that at some fixed point the derivative fixes a nonzero vector.
-- The proofs in `StrongParking.OpenCase` use `localFacts`, the joint form of the [two local facts](#four-local), and `of_list`. They use the printed pairs $(a,2a)$ and explicit sums of lower unitary degrees for $h$. The sums are $5⋅4$, $12+18$, $3⋅6$ and $7⋅6$ in the order of the theorem.
+- The four proofs apply [Theorem 12.9](#unitary-pair) with $m=2$ and the respective pairs $(4,8)$, $(12,24)$, $(6,12)$ and $(6,12)$. The proposition and solution names retain `12_9` from the earlier numbering of the four cases.
 
 ### 13.1, proposition
 
@@ -11975,54 +12048,70 @@ theorem StrongParking.TextFlats.gamma_faithful {n : ℕ} (W : Subgroup (GL (Fin 
 <a id="four-local"></a>
 ### 12.9, text of the proof: invariant values and normal separation
 
-**Informal statement** (printed text, `strong:nr:fourss`)
+**Informal statement** (printed text):
 
-> Call a degree $d$ \emph{unitary} if $d-1$ is prime to $h$.
+> Let $W$ satisfy (D), and call a degree $d$ \emph{unitary} if $d-1$ is prime to $h$.
 >
 > [...]
 >
 > Fix $i$ with $d_i = a$ and $j$ with $d_j = b$, and put $\tilde f \coloneqq \tilde f_i$ and $G \coloneqq F_j$. By Step 1, $\tilde f(v) \ne 0$ and $\kappa_j \ne 0$, and by Step 2, $L(G) \ne 0$.
 
-**Status:** proved. The statements below are taken from the source. The proof in words is in [`OpenCase.lean`](StrongParking/OpenCase.lean).
+**Status:** proved. The proof in words is in [`OpenCase.lean`](StrongParking/OpenCase.lean).
 
-**Lean theorem** `StrongParking.invariantValues` (file `StrongParking/Statements.lean`)
-
-```lean
-variable {n h : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d ds : Fin n → ℕ}
-theorem invariantValues (hW : IsCRG W) (hh : 0 < h) (hd : IsDegrees W d)
-    (hds : IsCodegrees W ds) (hD : ∃ σ : Equiv.Perm (Fin n), ∀ i, d i + ds (σ i) = h) :
-    OpenCase.InvariantValues W d h
-```
-
-- Proof in `StrongParking.OpenCase.invariantValues`. The proposition `StrongParking.Challenge.Theorem_12_9_invariantValues` is proved by `StrongParking.Solution.theorem_12_9_invariantValues`.
-- Cited theorems taken as hypotheses: **none**.
-- Conditions of the statement itself include `IsCRG W`, `0 < h`, `IsDegrees W d`, `IsCodegrees W ds` and the displayed permutation condition.
-- Axioms for the statement and its solution: **not computed for this build**. Regenerate both entries with `check.sh`.
-
-**Lean theorem** `StrongParking.normalSeparation` (file `StrongParking/Statements.lean`)
+**Lean theorem** `StrongParking.invariantValues` (file `StrongParking/Statements.lean`):
 
 ```lean
-variable {n h : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d ds : Fin n → ℕ}
-theorem normalSeparation (hW : IsCRG W) (hh : 0 < h) (hd : IsDegrees W d)
-    (hds : IsCodegrees W ds) (hD : ∃ σ : Equiv.Perm (Fin n), ∀ i, d i + ds (σ i) = h) :
-    OpenCase.NormalSeparation W d h
+theorem StrongParking.invariantValues {n h : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d ds : Fin n → ℕ} (hW : ComplexParking.IsCRG W)
+  (hh : 0 < h) (hd : ComplexParking.IsDegrees W d) (hds : ComplexParking.IsCodegrees W ds)
+  (hD : ∃ (σ : Equiv.Perm (Fin n)), ∀ (i : Fin n), d i + ds (σ i) = h) : StrongParking.OpenCase.InvariantValues W d h
 ```
 
-- Proof in `StrongParking.OpenCase.normalSeparation`. The proposition `StrongParking.Challenge.Theorem_12_9_normalSeparation` is proved by `StrongParking.Solution.theorem_12_9_normalSeparation`.
-- Cited theorems taken as hypotheses: **none**.
-- Conditions of the statement itself include `IsCRG W`, `0 < h`, `IsDegrees W d`, `IsCodegrees W ds` and the displayed permutation condition.
-- Axioms for the statement and its solution: **not computed for this build**. Regenerate both entries with `check.sh`.
+```text
+'StrongParking.invariantValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongParking.Solution.theorem_12_9_invariantValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
 
-**Definitions of the project** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`StrongParking.OpenCase.InvariantValues`](#def-strongparking-opencase-invariantvalues), [`StrongParking.OpenCase.NormalSeparation`](#def-strongparking-opencase-normalseparation).
+- Proof in `StrongParking.OpenCase.invariantValues`. The proposition `StrongParking.Challenge.Theorem_12_9_invariantValues` is proved by `StrongParking.Solution.theorem_12_9_invariantValues`; the second line above is for this solution.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `ComplexParking.IsCRG W` (named `hW`)
+  - `0 < h` (named `hh`)
+  - `ComplexParking.IsDegrees W d` (named `hd`)
+  - `ComplexParking.IsCodegrees W ds` (named `hds`)
+  - `∃ (σ : Equiv.Perm (Fin n)), ∀ (i : Fin n), d i + ds (σ i) = h` (named `hD`)
 
-**Definitions in the challenge** [`StrongParking.Challenge.IsComplexReflectionGroup`](VERIFY.md#def-strongparking-challenge-iscomplexreflectiongroup), [`StrongParking.Challenge.IsDegrees`](#def-strongparking-challenge-isdegrees), [`StrongParking.Challenge.IsCodegrees`](#def-strongparking-challenge-iscodegrees), [`StrongParking.Challenge.Vertex`](#def-strongparking-challenge-vertex), [`StrongParking.Challenge.UnitaryDegree`](#def-strongparking-challenge-unitarydegree), [`StrongParking.Challenge.IsReflection`](VERIFY.md#def-strongparking-challenge-isreflection), [`StrongParking.Challenge.mat`](VERIFY.md#def-strongparking-challenge-mat), [`StrongParking.Challenge.Column`](#def-strongparking-challenge-column).
+**Lean theorem** `StrongParking.normalSeparation` (file `StrongParking/Statements.lean`):
 
-**Differences from the print, and notes** (from `CORRESPONDENCE.md`)
+```lean
+theorem StrongParking.normalSeparation {n h : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d ds : Fin n → ℕ} (hW : ComplexParking.IsCRG W)
+  (hh : 0 < h) (hd : ComplexParking.IsDegrees W d) (hds : ComplexParking.IsCodegrees W ds)
+  (hD : ∃ (σ : Equiv.Perm (Fin n)), ∀ (i : Fin n), d i + ds (σ i) = h) : StrongParking.OpenCase.NormalSeparation W d h
+```
+
+```text
+'StrongParking.normalSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongParking.Solution.theorem_12_9_normalSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Proof in `StrongParking.OpenCase.normalSeparation`. The proposition `StrongParking.Challenge.Theorem_12_9_normalSeparation` is proved by `StrongParking.Solution.theorem_12_9_normalSeparation`; the second line above is for this solution.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `ComplexParking.IsCRG W` (named `hW`)
+  - `0 < h` (named `hh`)
+  - `ComplexParking.IsDegrees W d` (named `hd`)
+  - `ComplexParking.IsCodegrees W ds` (named `hds`)
+  - `∃ (σ : Equiv.Perm (Fin n)), ∀ (i : Fin n), d i + ds (σ i) = h` (named `hD`)
+
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsCodegrees`](VERIFY.md#def-complexparking-iscodegrees), [`StrongParking.OpenCase.InvariantValues`](#def-strongparking-opencase-invariantvalues), [`StrongParking.OpenCase.NormalSeparation`](#def-strongparking-opencase-normalseparation).
+
+**Definitions in the challenge:** [`StrongParking.Challenge.IsComplexReflectionGroup`](VERIFY.md#def-strongparking-challenge-iscomplexreflectiongroup), [`StrongParking.Challenge.IsDegrees`](#def-strongparking-challenge-isdegrees), [`StrongParking.Challenge.IsCodegrees`](#def-strongparking-challenge-iscodegrees), [`StrongParking.Challenge.Vertex`](#def-strongparking-challenge-vertex), [`StrongParking.Challenge.UnitaryDegree`](#def-strongparking-challenge-unitarydegree), [`StrongParking.Challenge.IsReflection`](VERIFY.md#def-strongparking-challenge-isreflection), [`StrongParking.Challenge.mat`](VERIFY.md#def-strongparking-challenge-mat), [`StrongParking.Challenge.Column`](#def-strongparking-challenge-column).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - The paper takes $v ≠ 0$ spanning the fixed space of its stabilizer. `Vertex` uses the common fixed space of the reflections fixing $v$. These spaces agree for a reflection group by Steinberg's theorem on point stabilizers. The Lean construction chooses a vertex by maximizing the number of such reflections.
 - For every unitary degree $k<h$, Step 1 supplies a homogeneous invariant of degree $k$ nonzero at $v$. Steps 1 and 2 supply a homogeneous equivariant field $B$ of degree $h+1-k$ with $L(B) ≠ 0$. Lean asks for existence. The invariant and field may be different from the specific normalized ones in the print.
 - The second fact applies to **every** reflection $r$ fixing $v$ and every $x$ with $rx ≠ x$. With $u=x-rx$, the two scalars in `Column` satisfy $B(v)=sv$ and $dB(v)u=tu$. Thus $L(B)=t-s$. The two facts allow any degree and codegree lists paired by a permutation and require no decomposition of $h$.
-- The algebraic proof uses a differential equation for polynomials on the quotient line and the normal derivative of the parking map. It does not assert the printed normal form, the monodromy argument, or Step 3 for arbitrary degrees. The unitary summands suffice for [Theorem 12.9](#four-groups).
+- The algebraic proof uses a differential equation for polynomials on the quotient line and the normal derivative of the parking map. The proof of [Theorem 12.9](#unitary-pair) also treats factors of degrees that need not be unitary. Its use of Step 3 is confined to weights that cannot be split further. Neither local statement asserts the printed normal form or Step 3.
 
 ### Section 13.1, text of the section: h = m, the Coxeter element c, the m reflections, the mirrors, the reduced factorizations of c and the vector (1,0)
 
@@ -17301,73 +17390,89 @@ fun (n k h : ℕ) ↦ n = 1 ∨ n = 2 ∧ k = 1 ∨ n = 2 ∧ k = 2 ∧ Odd h
 
 ### File `StrongParking/Challenge.lean`
 
-The seven definitions below are used by the Mathlib-only statements of Theorem 12.9 and the two local facts. These are source excerpts. The section variables are `{n : ℕ} (W : Subgroup (GL (Fin n) ℂ))`. Only definitions that use `W` have it as an argument.
+The seven definitions below are used by the Mathlib-only statements of Theorem 12.9, its two local facts and Corollary 12.10.
 
 <a id="def-strongparking-challenge-isdegrees"></a>
 **`StrongParking.Challenge.IsDegrees`** (line 438). The degree list of basic invariants.
 
 ```lean
-def IsDegrees (d : Fin n → ℕ) : Prop := ∃ f, IsBasicInvariants W f d
+def StrongParking.Challenge.IsDegrees : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → (Fin n → ℕ) → Prop :=
+fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (d : Fin n → ℕ) ↦
+  ∃ (f : Fin n → MvPolynomial (Fin n) ℂ), StrongParking.Challenge.IsBasicInvariants W f d
 ```
 
-Uses [`StrongParking.Challenge.IsBasicInvariants`](VERIFY.md#def-strongparking-challenge-isbasicinvariants).
+Uses: [`StrongParking.Challenge.IsBasicInvariants`](VERIFY.md#def-strongparking-challenge-isbasicinvariants).
 
 <a id="def-strongparking-challenge-iscodegrees"></a>
 **`StrongParking.Challenge.IsCodegrees`** (line 441). The codegree list of basic fields.
 
 ```lean
-def IsCodegrees (ds : Fin n → ℕ) : Prop :=
-  ∃ f d θ, IsBasicInvariants W f d ∧ IsBasicFields W f θ ds
+def StrongParking.Challenge.IsCodegrees : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → (Fin n → ℕ) → Prop :=
+fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (ds : Fin n → ℕ) ↦
+  ∃ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) (θ : Fin n → Fin n → MvPolynomial (Fin n) ℂ),
+    StrongParking.Challenge.IsBasicInvariants W f d ∧ StrongParking.Challenge.IsBasicFields W f θ ds
 ```
 
-Uses [`StrongParking.Challenge.IsBasicInvariants`](VERIFY.md#def-strongparking-challenge-isbasicinvariants), [`StrongParking.Challenge.IsBasicFields`](VERIFY.md#def-strongparking-challenge-isbasicfields).
+Uses: [`StrongParking.Challenge.IsBasicInvariants`](VERIFY.md#def-strongparking-challenge-isbasicinvariants), [`StrongParking.Challenge.IsBasicFields`](VERIFY.md#def-strongparking-challenge-isbasicfields).
 
 <a id="def-strongparking-challenge-isduality"></a>
 **`StrongParking.Challenge.IsDuality`** (line 445). Condition (D) with existentially quantified lists.
 
 ```lean
-def IsDuality (h : ℕ) : Prop :=
-  ∃ f d θ ds, IsBasicInvariants W f d ∧ IsBasicFields W f θ ds ∧ ∀ i, d i + ds i = h
+def StrongParking.Challenge.IsDuality : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → ℕ → Prop :=
+fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (h : ℕ) ↦
+  ∃ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) (θ : Fin n → Fin n → MvPolynomial (Fin n) ℂ) (ds : Fin n → ℕ),
+    StrongParking.Challenge.IsBasicInvariants W f d ∧
+      StrongParking.Challenge.IsBasicFields W f θ ds ∧ ∀ (i : Fin n), d i + ds i = h
 ```
 
-Uses [`StrongParking.Challenge.IsBasicInvariants`](VERIFY.md#def-strongparking-challenge-isbasicinvariants), [`StrongParking.Challenge.IsBasicFields`](VERIFY.md#def-strongparking-challenge-isbasicfields).
+Uses: [`StrongParking.Challenge.IsBasicInvariants`](VERIFY.md#def-strongparking-challenge-isbasicinvariants), [`StrongParking.Challenge.IsBasicFields`](VERIFY.md#def-strongparking-challenge-isbasicfields).
 
 <a id="def-strongparking-challenge-vertex"></a>
 **`StrongParking.Challenge.Vertex`** (line 449). The mirrors containing the nonzero vector v intersect in its line.
 
 ```lean
-def Vertex (v : Fin n → ℂ) : Prop :=
-  v ≠ 0 ∧ ∀ y : Fin n → ℂ, (∀ r : W, IsReflection r → mat r *ᵥ v = v → mat r *ᵥ y = y) →
-    ∃ c : ℂ, y = c • v
+def StrongParking.Challenge.Vertex : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → (Fin n → ℂ) → Prop :=
+fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (v : Fin n → ℂ) ↦
+  v ≠ 0 ∧
+    ∀ (y : Fin n → ℂ),
+      (∀ (r : ↥W),
+          StrongParking.Challenge.IsReflection r →
+            (StrongParking.Challenge.mat r).mulVec v = v → (StrongParking.Challenge.mat r).mulVec y = y) →
+        ∃ (c : ℂ), y = c • v
 ```
 
-Uses [`StrongParking.Challenge.IsReflection`](VERIFY.md#def-strongparking-challenge-isreflection), [`StrongParking.Challenge.mat`](VERIFY.md#def-strongparking-challenge-mat).
+Uses: [`StrongParking.Challenge.IsReflection`](VERIFY.md#def-strongparking-challenge-isreflection), [`StrongParking.Challenge.mat`](VERIFY.md#def-strongparking-challenge-mat).
 
 <a id="def-strongparking-challenge-unitarydegree"></a>
 **`StrongParking.Challenge.UnitaryDegree`** (line 454). A degree k with k − 1 prime to h.
 
 ```lean
-def UnitaryDegree (d : Fin n → ℕ) (h k : ℕ) : Prop :=
-  (∃ i, d i = k) ∧ Nat.Coprime (k - 1) h
+def StrongParking.Challenge.UnitaryDegree : {n : ℕ} → (Fin n → ℕ) → ℕ → ℕ → Prop :=
+fun {n : ℕ} (d : Fin n → ℕ) (h k : ℕ) ↦ (∃ (i : Fin n), d i = k) ∧ (k - 1).Coprime h
 ```
 
 <a id="def-strongparking-challenge-scalars"></a>
 **`StrongParking.Challenge.Scalars`** (line 458). The value on v and the directional derivative on u, written in coordinates.
 
 ```lean
-def Scalars (v u : Fin n → ℂ) (B : Fin n → MvPolynomial (Fin n) ℂ) (s t : ℂ) : Prop :=
-  (∀ i, eval v (B i) = s * v i) ∧ (∀ i, (∑ j, eval v (pderiv j (B i)) * u j) = t * u i)
+def StrongParking.Challenge.Scalars : {n : ℕ} →
+  (Fin n → ℂ) → (Fin n → ℂ) → (Fin n → MvPolynomial (Fin n) ℂ) → ℂ → ℂ → Prop :=
+fun {n : ℕ} (v u : Fin n → ℂ) (B : Fin n → MvPolynomial (Fin n) ℂ) (s t : ℂ) ↦
+  (∀ (i : Fin n), (MvPolynomial.eval v) (B i) = s * v i) ∧
+    ∀ (i : Fin n), ∑ j : Fin n, (MvPolynomial.eval v) ((MvPolynomial.pderiv j) (B i)) * u j = t * u i
 ```
 
 <a id="def-strongparking-challenge-column"></a>
 **`StrongParking.Challenge.Column`** (line 462). An equivariant field of complementary degree with different scalars.
 
 ```lean
-def Column (h : ℕ) (v u : Fin n → ℂ) (k : ℕ) : Prop :=
-  ∃ B ∈ maps W (h + 1 - k), ∃ s t, Scalars v u B s t ∧ s ≠ t
+def StrongParking.Challenge.Column : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → ℕ → (Fin n → ℂ) → (Fin n → ℂ) → ℕ → Prop :=
+fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (h : ℕ) (v u : Fin n → ℂ) (k : ℕ) ↦
+  ∃ B ∈ StrongParking.Challenge.maps W (h + 1 - k), ∃ (s : ℂ) (t : ℂ), StrongParking.Challenge.Scalars v u B s t ∧ s ≠ t
 ```
 
-Uses [`StrongParking.Challenge.maps`](VERIFY.md#def-strongparking-challenge-maps), [`StrongParking.Challenge.Scalars`](#def-strongparking-challenge-scalars).
+Uses: [`StrongParking.Challenge.maps`](VERIFY.md#def-strongparking-challenge-maps), [`StrongParking.Challenge.Scalars`](#def-strongparking-challenge-scalars).
 
 ### File `StrongParking/ExampleMonomialPoint.lean`
 
@@ -17486,92 +17591,117 @@ MvPolynomial.X 0 ^ 2 + 2 * MvPolynomial.X 0 * MvPolynomial.X 1 - 1
 
 ### File `StrongParking/OpenCase.lean`
 
-These are the source definitions used in the proof of Theorem 12.9. The section variable `{n : ℕ}` is implicit in the predicates. The file opens `MvPolynomial`, `Matrix`, `ComplexParking`, `PARKDEGEN` and `NCL (de)`.
+The nine definitions below are used for Theorem 12.9, its two local facts and Corollary 12.10.
 
 <a id="def-strongparking-opencase-poly"></a>
-**`StrongParking.OpenCase.Poly`** (line 137). A polynomial in n variables over ℂ.
+**`StrongParking.OpenCase.Poly`** (line 189). A polynomial in n variables over ℂ.
 
 ```lean
-abbrev Poly (n : ℕ) := MvPolynomial (Fin n) ℂ
+@[reducible] def StrongParking.OpenCase.Poly : ℕ → Type :=
+fun (n : ℕ) ↦ MvPolynomial (Fin n) ℂ
 ```
 
 <a id="def-strongparking-opencase-fieldmap"></a>
-**`StrongParking.OpenCase.FieldMap`** (line 138). A polynomial map on ℂⁿ.
+**`StrongParking.OpenCase.FieldMap`** (line 190). A polynomial map on ℂⁿ.
 
 ```lean
-abbrev FieldMap (n : ℕ) := Fin n → Poly n
+@[reducible] def StrongParking.OpenCase.FieldMap : ℕ → Type :=
+fun (n : ℕ) ↦ Fin n → StrongParking.OpenCase.Poly n
 ```
 
-Uses [`StrongParking.OpenCase.Poly`](#def-strongparking-opencase-poly).
+Uses: [`StrongParking.OpenCase.Poly`](#def-strongparking-opencase-poly).
 
 <a id="def-strongparking-opencase-vec"></a>
-**`StrongParking.OpenCase.Vec`** (line 139). A vector in ℂⁿ.
+**`StrongParking.OpenCase.Vec`** (line 191). A vector in ℂⁿ.
 
 ```lean
-abbrev Vec (n : ℕ) := Fin n → ℂ
+@[reducible] def StrongParking.OpenCase.Vec : ℕ → Type :=
+fun (n : ℕ) ↦ Fin n → ℂ
 ```
 
 <a id="def-strongparking-opencase-unitarydegree"></a>
-**`StrongParking.OpenCase.UnitaryDegree`** (line 142). A member a of the list d with a − 1 prime to h.
+**`StrongParking.OpenCase.UnitaryDegree`** (line 194). A member a of the list d with a − 1 prime to h.
 
 ```lean
-def UnitaryDegree (d : Fin n → ℕ) (h a : ℕ) : Prop :=
-  (∃ i, d i = a) ∧ Nat.Coprime (a - 1) h
+def StrongParking.OpenCase.UnitaryDegree : {n : ℕ} → (Fin n → ℕ) → ℕ → ℕ → Prop :=
+fun {n : ℕ} (d : Fin n → ℕ) (h a : ℕ) ↦ (∃ (i : Fin n), d i = a) ∧ (a - 1).Coprime h
 ```
 
 <a id="def-strongparking-opencase-scalars"></a>
-**`StrongParking.OpenCase.Scalars`** (line 429). The value and the derivative on the two lines.
+**`StrongParking.OpenCase.Scalars`** (line 481). The value and the derivative on the two lines.
 
 ```lean
-def Scalars (v u : Vec n) (F : FieldMap n) (s t : ℂ) : Prop :=
-  (∀ i, eval v (F i) = s * v i) ∧ (∀ i, de v u (F i) = t * u i)
+def StrongParking.OpenCase.Scalars : {n : ℕ} →
+  StrongParking.OpenCase.Vec n → StrongParking.OpenCase.Vec n → StrongParking.OpenCase.FieldMap n → ℂ → ℂ → Prop :=
+fun {n : ℕ} (v u : StrongParking.OpenCase.Vec n) (F : StrongParking.OpenCase.FieldMap n) (s t : ℂ) ↦
+  (∀ (i : Fin n), (MvPolynomial.eval v) (F i) = s * v i) ∧ ∀ (i : Fin n), NCL.de v u (F i) = t * u i
 ```
 
-Uses [`StrongParking.OpenCase.Vec`](#def-strongparking-opencase-vec), [`StrongParking.OpenCase.FieldMap`](#def-strongparking-opencase-fieldmap), [`NCL.de`](#def-ncl-de).
+Uses: [`StrongParking.OpenCase.Vec`](#def-strongparking-opencase-vec), [`StrongParking.OpenCase.FieldMap`](#def-strongparking-opencase-fieldmap), [`NCL.de`](#def-ncl-de).
 
 <a id="def-strongparking-opencase-column"></a>
-**`StrongParking.OpenCase.Column`** (line 508). The field used to correct the linear condition.
+**`StrongParking.OpenCase.Column`** (line 560). The field used to correct the linear condition.
 
 ```lean
-def Column (W : Subgroup (GL (Fin n) ℂ)) (h : ℕ) (v u : Vec n) (k : ℕ) : Prop :=
-  ∃ B ∈ EqMaps W (h + 1 - k), ∃ s t, Scalars v u B s t ∧ s ≠ t
+def StrongParking.OpenCase.Column : {n : ℕ} →
+  Subgroup (GL (Fin n) ℂ) → ℕ → StrongParking.OpenCase.Vec n → StrongParking.OpenCase.Vec n → ℕ → Prop :=
+fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (h : ℕ) (v u : StrongParking.OpenCase.Vec n) (k : ℕ) ↦
+  ∃ B ∈ PARKDEGEN.EqMaps W (h + 1 - k), ∃ (s : ℂ) (t : ℂ), StrongParking.OpenCase.Scalars v u B s t ∧ s ≠ t
 ```
 
-Uses [`StrongParking.OpenCase.Vec`](#def-strongparking-opencase-vec), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`StrongParking.OpenCase.Scalars`](#def-strongparking-opencase-scalars).
+Uses: [`StrongParking.OpenCase.Vec`](#def-strongparking-opencase-vec), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`StrongParking.OpenCase.Scalars`](#def-strongparking-opencase-scalars).
 
 <a id="def-strongparking-opencase-vertex"></a>
-**`StrongParking.OpenCase.Vertex`** (line 597). The nonzero vectors on one-dimensional intersections of mirrors.
+**`StrongParking.OpenCase.Vertex`** (line 649). The nonzero vectors on one-dimensional intersections of mirrors.
 
 ```lean
-def Vertex (W : Subgroup (GL (Fin n) ℂ)) (v : Vec n) : Prop :=
-  v ≠ 0 ∧ ∀ y : Vec n, (∀ r : W, IsRefl r → mat r *ᵥ v = v → mat r *ᵥ y = y) →
-    ∃ c : ℂ, y = c • v
+def StrongParking.OpenCase.Vertex : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → StrongParking.OpenCase.Vec n → Prop :=
+fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (v : StrongParking.OpenCase.Vec n) ↦
+  v ≠ 0 ∧
+    ∀ (y : StrongParking.OpenCase.Vec n),
+      (∀ (r : ↥W),
+          ComplexParking.IsRefl r → (ComplexParking.mat r).mulVec v = v → (ComplexParking.mat r).mulVec y = y) →
+        ∃ (c : ℂ), y = c • v
 ```
 
-Uses [`StrongParking.OpenCase.Vec`](#def-strongparking-opencase-vec), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
+Uses: [`StrongParking.OpenCase.Vec`](#def-strongparking-opencase-vec), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
 
 <a id="def-strongparking-opencase-invariantvalues"></a>
-**`StrongParking.OpenCase.InvariantValues`** (line 730). A nonvanishing invariant for each unitary degree below h at each vertex.
+**`StrongParking.OpenCase.InvariantValues`** (line 782). A nonvanishing invariant for each unitary degree below h at each vertex.
 
 ```lean
-def InvariantValues (W : Subgroup (GL (Fin n) ℂ)) (d : Fin n → ℕ) (h : ℕ) : Prop :=
-  ∀ v, Vertex W v → ∀ k, UnitaryDegree d h k → k < h →
-    ∃ q : Poly n, q.IsHomogeneous k ∧ IsInv W q ∧ eval v q ≠ 0
+def StrongParking.OpenCase.InvariantValues : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → (Fin n → ℕ) → ℕ → Prop :=
+fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (d : Fin n → ℕ) (h : ℕ) ↦
+  ∀ (v : StrongParking.OpenCase.Vec n),
+    StrongParking.OpenCase.Vertex W v →
+      ∀ (k : ℕ),
+        StrongParking.OpenCase.UnitaryDegree d h k →
+          k < h →
+            ∃ (q : StrongParking.OpenCase.Poly n),
+              MvPolynomial.IsHomogeneous q k ∧ ComplexParking.IsInv W q ∧ (MvPolynomial.eval v) q ≠ 0
 ```
 
-Uses [`StrongParking.OpenCase.Vertex`](#def-strongparking-opencase-vertex), [`StrongParking.OpenCase.UnitaryDegree`](#def-strongparking-opencase-unitarydegree), [`StrongParking.OpenCase.Poly`](#def-strongparking-opencase-poly), [`ComplexParking.IsInv`](#def-complexparking-isinv).
+Uses: [`StrongParking.OpenCase.Vertex`](#def-strongparking-opencase-vertex), [`StrongParking.OpenCase.UnitaryDegree`](#def-strongparking-opencase-unitarydegree), [`StrongParking.OpenCase.Poly`](#def-strongparking-opencase-poly), [`ComplexParking.IsInv`](#def-complexparking-isinv).
 
 <a id="def-strongparking-opencase-normalseparation"></a>
-**`StrongParking.OpenCase.NormalSeparation`** (line 735). A separating field for every nonzero displacement of a reflection fixing the vertex.
+**`StrongParking.OpenCase.NormalSeparation`** (line 787). A separating field for every nonzero displacement of a reflection fixing the vertex.
 
 ```lean
-def NormalSeparation (W : Subgroup (GL (Fin n) ℂ)) (d : Fin n → ℕ) (h : ℕ) : Prop :=
-  ∀ v, Vertex W v → ∀ r : W, IsRefl r → mat r *ᵥ v = v →
-    ∀ x, mat r *ᵥ x ≠ x → ∀ k, UnitaryDegree d h k → k < h →
-      Column W h v (x - mat r *ᵥ x) k
+def StrongParking.OpenCase.NormalSeparation : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → (Fin n → ℕ) → ℕ → Prop :=
+fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (d : Fin n → ℕ) (h : ℕ) ↦
+  ∀ (v : StrongParking.OpenCase.Vec n),
+    StrongParking.OpenCase.Vertex W v →
+      ∀ (r : ↥W),
+        ComplexParking.IsRefl r →
+          (ComplexParking.mat r).mulVec v = v →
+            ∀ (x : Fin n → ℂ),
+              (ComplexParking.mat r).mulVec x ≠ x →
+                ∀ (k : ℕ),
+                  StrongParking.OpenCase.UnitaryDegree d h k →
+                    k < h → StrongParking.OpenCase.Column W h v (x - (ComplexParking.mat r).mulVec x) k
 ```
 
-Uses [`StrongParking.OpenCase.Vertex`](#def-strongparking-opencase-vertex), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`StrongParking.OpenCase.UnitaryDegree`](#def-strongparking-opencase-unitarydegree), [`StrongParking.OpenCase.Column`](#def-strongparking-opencase-column).
+Uses: [`StrongParking.OpenCase.Vertex`](#def-strongparking-opencase-vertex), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`StrongParking.OpenCase.UnitaryDegree`](#def-strongparking-opencase-unitarydegree), [`StrongParking.OpenCase.Column`](#def-strongparking-opencase-column).
 
 ### File `StrongParking/Remarks/AllSystemsRoots.lean`
 

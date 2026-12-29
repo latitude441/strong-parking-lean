@@ -8,11 +8,11 @@ import Library.ParkingSpace.Monodromy
 import Library.ParkingSpace.RootSpeed
 
 /-!
-# Theorem 12.9. A system of degree h + 1 that is not reduced
+# Two unitary degrees and a system of degree h + 1 that is not reduced
 
 Source. "The Strong Parking Conjecture for reflection groups", Section 12,
-"The groups G₂₉, G₃₂, G₃₃ and G₃₄" (`strong:nr:fourss`), Theorem
-`strong:nr:four` and the steps preceding its proof.
+"Two unitary degrees, and the groups G₂₉, G₃₂, G₃₃ and G₃₄" (`strong:nr:fourss`),
+Theorem 12.9 (`strong:nr:pair`) and Corollary 12.10 (`strong:nr:four`).
 
 === HAND PROOF
 
@@ -50,7 +50,7 @@ K(z) = τ(S − diag(N)) + ΦℓA. Hence for P(x) = z + t e the direction
 w = (2t + τ)x − Θ(x) satisfies
     J(x)w = h t(t + τ)e,    dQ(x)w = Q(x)((t + τ)I − Φℓ)A.
 
-If Aa = Nⱼa and ℓa = 0, the field G = Qa satisfies dG w = b(t + τ)G
+If Aξ = Nⱼξ and ℓξ = 0, the field G = Qξ satisfies dG w = b(t + τ)G
 with b = Nⱼ. If cA = Nⱼc and cΦ = 0, the row c η(z)⁻¹ J satisfies
 the same equation with b = h − Nⱼ, by differentiating its product with Q.
 A Hermitian pairing obtained by summing over the group turns the row into
@@ -69,27 +69,70 @@ each support condition defines a stable coordinate space by the product
 rule for differences. On it the shifted matrix or its transpose has zero
 row j. On the left, cΦ ≠ 0 gives a nonzero Φᵢ in the support. Its pullback
 has degree dᵢ, so multiplication gives the invariant of degree dⱼ.
-On the right, write m for the row of normal scalars of Q and μ = mΦ.
+On the right, write ν for the row of normal scalars of Q and μ = νΦ.
 Simplicity of Θ at a rescaling of v gives μ ≠ τ. Differentiating the
 expansion in the direction u and using Euler's formula gives
-    (μ − τ)m = μℓA − τmA.
-Thus ma = ℓa ≠ 0 would give Nⱼ = 1. Some column in the support has
-different scalars. Multiplying by the invariant for the difference brings
-its degree to Nⱼ and preserves the inequality. Degrees agree up to a
-permutation, so both facts hold for the given list.
+    (μ − τ)ν = μℓA − τνA.
+Thus νξ = ℓξ ≠ 0 would give Nⱼ = 1. Some column in the support has
+different scalars. Multiplication by the invariant for the difference
+gives degree Nⱼ and preserves the inequality. A permutation of the
+degrees transfers both facts to the given list.
+
+Call k supported if a homogeneous invariant of degree k is nonzero at v
+(`ValueAt`). Supported weights add. For k > 0, expand in basic invariants.
+A term of weight k nonzero at v gives Pᵢ(v) ≠ 0 with k − dᵢ supported.
+Since (ηΦ)ᵢ = dᵢPᵢ(v) and a nonzero ηᵢⱼ gives the supported difference
+dᵢ − dⱼ, we can choose j with Φⱼ ≠ 0 and k − dⱼ supported.
+
+We show by induction that every supported k < h is a sum of weights
+with both a nonvanishing invariant and a field separating the scalars
+(`factorList`). Use the empty sum for zero. If any such j has dⱼ < k,
+apply induction to dⱼ and k − dⱼ. Otherwise k = dⱼ. Lift the degree k
+part of Φ to a right eigenvector z′ of A of eigenvalue b = h + 1 − k,
+preserving its degree k entries. Indeed the diagonal blocks of A are
+scalar. Solving in order of increasing degree gives z′ supported where
+dᵢ − k is supported. Dually every left eigenvector c for b is supported
+where k − dᵢ is supported. Hence c z′ = c Φ, since any lower nonzero
+contribution to c Φ would have given a split.
+
+Suppose ℓz′ = 0. Put G = Qz′. The polynomial equation above, now without
+coprimality, says that a nonzero term tʳ in Pᵢ(G(x)) requires hr = b dᵢ.
+At t = τ invertibility gives a nonzero component Pᵢ(G(x)) = yᵢ tʳ.
+For t = s^h with s ≠ 0 the vector Y = s^(−b) G(x) therefore has constant
+quotient y. Write H = dPᵢ(G(x)). Each entry of H Q descends to a
+polynomial pⱼ(t), and homogeneity gives
+    s^b pⱼ(s^h) = s^(hr) dPᵢ(Y) Qⱼ(x).
+Properness of P bounds Y, bounds x near zero and bounds x/s at infinity.
+Since b < h the bound at zero implies that tʳ divides pⱼ. At infinity
+the quotient grows at most as |s|^Nⱼ with Nⱼ < h, so it is constant
+by Liouville's theorem applied to its difference quotient at zero.
+
+Thus H Q = tʳ c for a constant row c. Euler's formula gives c z′ = dᵢ yᵢ ≠ 0.
+Differentiating in direction w and cancelling tʳ gives
+    (t + τ)(c A − b c) = (c Φ) ℓ A.
+Taking t = τ and 2τ gives c A = b c. Since Ae = e and ℓe = 1, we get
+c Φ = 0, contradicting c z′ = c Φ. Thus ℓz′ ≠ 0. The normal derivative
+argument above supplies a separating field and completes the induction.
+
+Now take the unitary degrees a and ma < h with m ≥ 2. They are distinct,
+so the rank is at least two. The first local fact gives an invariant g
+of degree a nonzero at v. Its power g^(m−1) supplies weight (m−1)a.
+For the complementary weight take Pᵢ(v) ≠ 0 with a − dᵢ supported and
+choose j with ℓⱼ ≠ 0 in the support of a right eigenvector for ma as
+above. Then dⱼ − ma is supported. Entry (i,j) of J(v)Q(v) equals
+dᵢPᵢ(v)ℓⱼ ≠ 0 and has weight h + dᵢ − dⱼ. Adding the two differences
+gives h + a − ma. Both complementary weights are below h. Applying
+the induction to each gives the required list of total weight h.
 
 The construction. Take a reduced system T₀ of degree h + 1 by `theorem_generic`.
-For the four groups take a = 4, 12, 6, 6 respectively. Both a and 2a
-are unitary and 2a < h. For g of degree a and B of degree h + 1 − 2a
-given by the two facts, L(g²B) ≠ 0. Put T = T₀ − (L(T₀)/L(g²B))g²B.
-On g = 0 the value and derivative are unchanged. Thus there is no nonzero
-pair (x, λ) there with T(x) = λ^h x and det(dT(x) − λ^h I) = 0
-(`Clean`). For λ ≠ 0 use reducedness at x/λ. For λ = 0 use the zero
-condition on T₀. For the sums
-    20 = 4 + 4 + 4 + 4 + 4,    30 = 12 + 18,
-    18 = 6 + 6 + 6,            42 = 6 + 6 + 6 + 6 + 6 + 6 + 6
-take a product p of invariants q given by the first fact for the summands.
-For each q the second fact allows a correction by q times a field that
+For a separating field B of degree h + 1 − ma the value L(g^m B) is nonzero.
+Put T = T₀ − (L(T₀)/L(g^m B))g^m B. Since m ≥ 2, the value and derivative
+on g = 0 are unchanged. Thus there is no nonzero pair (x, λ) there with
+T(x) = λ^h x and det(dT(x) − λ^h I) = 0 (`Clean`). For λ ≠ 0 use reducedness
+at x/λ. For λ = 0 use the zero condition on T₀.
+
+Take the product p of the invariants q for the list of total weight h.
+For each q a correction by a multiple of q times its separating field
 makes L zero and leaves T₀ unchanged on q = 0. Having only the zero 0
 there is open, as is the condition `Clean`. Intersect these conditions
 one at a time on lines joining the choices. Each nonempty open on such
@@ -108,8 +151,18 @@ constant for the derivation, hence also their ratios. Differentiating
 has L = 0 since L(p id) = 0. Its common scalar s is nonzero, so for
 ε^h s = 1 it fixes εv and its differential there fixes u ≠ 0.
 
+For G₂₉, G₃₂, G₃₃ and G₃₄ apply the theorem with m = 2 and a = 4, 12, 6
+and 6 respectively. The degree lists give the two membership tests,
+the two coprimality tests and the strict upper bound in each case.
+
 === FIDELITY
 
+* `unitary_pair_general` assumes `IsCRG`, a degree list and (D) in the form
+  `IsDuality W h`. The degrees a and ma < h have predecessors prime to h
+  and m ≥ 2. No decomposition of h is assumed. The conclusion is a system
+  of degree h + 1 that is not reduced. The gradient of an invariant and
+  polynomial bounds give the part of Step 3 needed when a supported
+  weight cannot be split.
 * For `G29`, `G32`, `G33` and `G34` the respective degree lists are
   (4,8,12,20), (12,18,24,30), (4,6,10,12,18) and (6,12,18,24,30,42).
   The statements give a system that is not reduced, of degree 21, 31, 19
@@ -122,8 +175,7 @@ has L = 0 since L(p id) = 0. Its common scalar s is nonzero, so for
   h, and for every r and x as above in the second assertion. Neither assumes
   a decomposition of h. They do not specify the normalized fields of the
   paper. The argument uses polynomial identities in place of continuation
-  and Puiseux expansions. The displayed sums allow unitary factors throughout,
-  so the assertion of Step 3 for other degrees is unnecessary.
+  and Puiseux expansions.
 -/
 
 noncomputable section
@@ -1331,11 +1383,10 @@ end VertexLine
 /-! ### Descent of the scalar differential equation to the quotient -/
 
 section Scalar
-theorem polyEuler {p : Polynomial ℂ} {h b d : ℕ} {τ : ℂ}
-    (h0 : 0 < h) (hd : 0 < d) (hc : Nat.Coprime h b)
+theorem eulerSupport {p : Polynomial ℂ} {h b d : ℕ} {τ : ℂ}
     (he : ∀ t : ℂ, t ≠ 0 → t + τ ≠ 0 →
       (h : ℂ) * t * p.derivative.eval t = (b : ℂ) * d * p.eval t) :
-    (d < h → p = 0) ∧ (d = h → ∀ t : ℂ, p.eval t = p.coeff b * t^b) := by
+    ∀ k, p.coeff k ≠ 0 → h*k = b*d := by
   have e : Polynomial.C (h : ℂ) * (p.derivative * Polynomial.X) =
       Polynomial.C ((b : ℂ) * d) * p := by
     apply mul_left_cancel₀ (show Polynomial.X * (Polynomial.X + Polynomial.C τ) ≠
@@ -1361,6 +1412,14 @@ theorem polyEuler {p : Polynomial ℂ} {h b d : ℕ} {τ : ℂ}
       | succ m => rw [Polynomial.coeff_mul_X, Polynomial.coeff_derivative, mul_comm]; push_cast; rfl
     rw [e', ← mul_assoc] at hh
     exact_mod_cast mul_right_cancel₀ hk hh
+  exact hcoeff
+
+theorem polyEuler {p : Polynomial ℂ} {h b d : ℕ} {τ : ℂ}
+    (h0 : 0 < h) (hd : 0 < d) (hc : Nat.Coprime h b)
+    (he : ∀ t : ℂ, t ≠ 0 → t + τ ≠ 0 →
+      (h : ℂ) * t * p.derivative.eval t = (b : ℂ) * d * p.eval t) :
+    (d < h → p = 0) ∧ (d = h → ∀ t : ℂ, p.eval t = p.coeff b * t^b) := by
+  have hcoeff := eulerSupport he
   constructor
   · intro hlt
     ext k
@@ -1390,11 +1449,13 @@ def Flow (G : FieldMap n) (b : ℕ) : Prop :=
   ∀ t : ℂ, t ≠ 0 → t + L.tau ≠ 0 → ∀ x, D.P x = D.P v + t • D.e →
     diff G x (L.dir x t) = ((t + L.tau) * b) • valF G x
 
-theorem descend {b : ℕ} {G : FieldMap n} (hg : L.Flow G b) (hc : Nat.Coprime D.h b)
+theorem flowPoly {b : ℕ} {G : FieldMap n} (hg : L.Flow G b)
     (i : Fin n) {q : Poly n} (hq : q.IsHomogeneous (D.d i))
     (hi : ∀ (w : W) x, eval (valF G (D.act w x)) q = eval (valF G x) q) :
-    ∃ c : ℂ, ∀ (t : ℂ) x, D.P x = D.P v + t • D.e →
-      eval (valF G x) q = if i = D.last then c * t^b else 0 := by
+    ∃ p : Polynomial ℂ, (∀ t : ℂ, t ≠ 0 → t + L.tau ≠ 0 →
+      (D.h : ℂ) * t * p.derivative.eval t = (b : ℂ) * D.d i * p.eval t) ∧
+      ∀ (t : ℂ) x, D.P x = D.P v + t • D.e →
+      eval (valF G x) q = p.eval t := by
   obtain ⟨f, hf⟩ := D.gen (aeval G q) (by
     intro w x
     rw [eval_aeval, eval_aeval]
@@ -1420,12 +1481,20 @@ theorem descend {b : ℕ} {G : FieldMap n} (hg : L.Flow G b) (hc : Nat.Coprime D
     rw [L.Jdir x t hx, Printed.de_smul', hder] at e
     apply mul_left_cancel₀ ht'
     linear_combination -e
+  refine ⟨p, he, fun t x hx => ?_⟩
+  rw [hp, ← hx]
+  change eval (fun j => eval x (G j)) q = eval (fun j => eval x (D.p j)) f
+  rw [← eval_aeval, ← eval_aeval, hf]
+
+theorem descend {b : ℕ} {G : FieldMap n} (hg : L.Flow G b) (hc : Nat.Coprime D.h b)
+    (i : Fin n) {q : Poly n} (hq : q.IsHomogeneous (D.d i))
+    (hi : ∀ (w : W) x, eval (valF G (D.act w x)) q = eval (valF G x) q) :
+    ∃ c : ℂ, ∀ (t : ℂ) x, D.P x = D.P v + t • D.e →
+      eval (valF G x) q = if i = D.last then c * t^b else 0 := by
+  obtain ⟨p, he, hp⟩ := L.flowPoly hg i hq hi
   obtain ⟨h1, h2⟩ := polyEuler D.h_pos (by have := D.d_ge i; omega) hc he
   refine ⟨p.coeff b, fun t x hx => ?_⟩
-  have e : eval (valF G x) q = eval (D.P x) f := by
-    change eval (fun j => eval x (G j)) q = eval (fun j => eval x (D.p j)) f
-    rw [← eval_aeval, ← eval_aeval, hf]
-  rw [e, hx, ← hp]
+  rw [hp t x hx]
   split_ifs with h
   · exact h2 (h ▸ D.d_last) t
   · rw [h1 (D.d_lt i h), Polynomial.eval_zero]
@@ -1505,9 +1574,9 @@ theorem dmat (x : Vec n) (t : ℂ) (hx : D.P x = D.P v + t • D.e) (a : Vec n) 
   rw [extendCol h a, ← mulVec_mulVec, ← mulVec_mulVec, sub_mulVec, smul_mulVec,
     one_mulVec, L.Uact]
 
-theorem right_ne (j : Fin n) (hc : Nat.Coprime (D.d j - 1) D.h)
-    {a : Vec n} (ha : a ≠ 0) (he : F.A (D.P v) *ᵥ a = (N D j : ℂ) • a) :
-    L.l ⬝ᵥ a ≠ 0 := by
+theorem eigenFlow (j : Fin n)
+    {a : Vec n} (he : F.A (D.P v) *ᵥ a = (N D j : ℂ) • a) :
+    L.l ⬝ᵥ a = 0 → ∃ G : FieldMap n, L.Flow G (N D j) ∧ ∀ x, valF G x = D.Tm x *ᵥ a := by
   intro h
   let G : FieldMap n := fun i => ∑ k, D.q k i * C (a k)
   have val (x : Vec n) : valF G x = D.Tm x *ᵥ a := by
@@ -1520,6 +1589,13 @@ theorem right_ne (j : Fin n) (hc : Nat.Coprime (D.d j - 1) D.h)
       simp [diff, G, de_sum, de_mul, de_C, dv, CDat.Tmp, mulVec, dotProduct]
     rw [hd, val, L.dmat F x t hx, he, dotProduct_smul, h, smul_zero, zero_smul, sub_zero,
       smul_smul, mulVec_smul]
+  exact ⟨G, hG, val⟩
+
+theorem right_ne (j : Fin n) (hc : Nat.Coprime (D.d j - 1) D.h)
+    {a : Vec n} (ha : a ≠ 0) (he : F.A (D.P v) *ᵥ a = (N D j : ℂ) • a) :
+    L.l ⬝ᵥ a ≠ 0 := by
+  intro h
+  obtain ⟨G, hG, val⟩ := L.eigenFlow F j he h
   have hc' : Nat.Coprime D.h (N D j) := by
     rw [show N D j = D.h - (D.d j - 1) by have := D.d_ge j; unfold N; omega]
     exact (Nat.coprime_self_sub_right (by have := D.d_le j; omega)).mpr hc.symm
@@ -1859,15 +1935,17 @@ theorem residue {m : Vec n}
   linear_combination a i * h i
 end VertexLine
 
-
 namespace VertexLine
 variable {D} {v : Vec n} (L : VertexLine D v)
 
 include L F in
-theorem column (j : Fin n) (hc : Nat.Coprime (D.d j - 1) D.h) (hj : D.d j < D.h)
+/-- A supported eigenvector with nonzero line scalar gives a separating field. -/
+theorem columnOfEigen (j : Fin n) (hj : D.d j < D.h)
     (R : ∀ w, D.R w = mat w)
     {r : W} (hr : IsRefl r) (hrv : mat r *ᵥ v = v)
     {x : Vec n} (hx : mat r *ᵥ x ≠ x) :
+    ∀ a : Vec n, L.l ⬝ᵥ a ≠ 0 → F.A (D.P v) *ᵥ a = (N D j : ℂ) • a →
+    (∀ i, a i ≠ 0 → Access W v (D.d j) (D.d i)) →
     Column W D.h v (x - mat r *ᵥ x) (D.d j) := by
   let u := x - mat r *ᵥ x
   have hu : u ≠ 0 := sub_ne_zero.mpr hx.symm
@@ -1877,7 +1955,7 @@ theorem column (j : Fin n) (hc : Nat.Coprime (D.d j - 1) D.h) (hj : D.d j < D.h)
     exact ⟨m, fun i => funext (hm i)⟩
   let μ := m ⬝ᵥ phi D (D.P v)
   have hμ : μ ≠ L.tau := L.simple hu (dth hm hin R)
-  obtain ⟨a, ha, he, hs⟩ := L.right F j hc R
+  intro a ha he hs
   have hne : m ⬝ᵥ a ≠ L.l ⬝ᵥ a := by
     intro hh
     have e := L.residue F hu hm hin R a
@@ -1906,7 +1984,725 @@ theorem column (j : Fin n) (hc : Nat.Coprime (D.d j - 1) D.h) (hj : D.d j < D.h)
   rw [show D.d i - D.d j + (D.h + 1 - D.d i) = D.h + 1 - D.d j by
     have := D.d_le i; omega] at hmem
   exact ⟨_, hmem, _, _, sc.mul (hin p hi'), fun e => hmi (mul_left_cancel₀ hn e)⟩
+
+include L F in
+theorem column (j : Fin n) (hc : Nat.Coprime (D.d j - 1) D.h) (hj : D.d j < D.h)
+    (R : ∀ w, D.R w = mat w)
+    {r : W} (hr : IsRefl r) (hrv : mat r *ᵥ v = v)
+    {x : Vec n} (hx : mat r *ᵥ x ≠ x) :
+    Column W D.h v (x - mat r *ᵥ x) (D.d j) := by
+  obtain ⟨a, ha, he, hs⟩ := L.right F j hc R
+  exact L.columnOfEigen F j hj R hr hrv hx a ha he hs
 end VertexLine
+
+/-! ### Polynomial bounds on a ramified line -/
+
+open Filter Bornology in
+omit [Fintype W] in
+theorem strip_powers {p : Polynomial ℂ} {b r : ℕ} {B : ℝ} (hb : b < h)
+    (hp : ∀ s : ℂ, s ≠ 0 → ‖s‖ ≤ 1 →
+      ‖s‖ ^ b * ‖p.eval (s^h)‖ ≤ (‖s‖ ^ h) ^ r * B) :
+    ∃ q : Polynomial ℂ, p = Polynomial.X^r * q := by
+  induction r generalizing p with
+  | zero => exact ⟨p, by simp⟩
+  | succ r ih =>
+    have hp0 : p.eval 0 = 0 := by
+      have lim : Tendsto (fun s : ℂ => ‖p.eval (s^h)‖) (𝓝[≠] 0) (𝓝 ‖p.eval 0‖) := by
+        have hh : h ≠ 0 := by omega
+        simpa [zero_pow hh] using
+          (show Continuous (fun s : ℂ => ‖p.eval (s^h)‖) by fun_prop).continuousWithinAt
+            (x := 0) (s := {0}ᶜ) |>.tendsto
+      have hc : Tendsto (fun s : ℂ => ‖s‖ ^ (h-b) * ((‖s‖ ^ h)^r * B))
+          (𝓝[≠] 0) (𝓝 0) := by
+        have hh : h-b ≠ 0 := by omega
+        simpa [zero_pow hh] using
+          (show Continuous (fun s : ℂ => ‖s‖ ^ (h-b) * ((‖s‖ ^ h)^r * B)) by fun_prop).continuousWithinAt
+            (x := 0) (s := {0}ᶜ) |>.tendsto
+      apply norm_le_zero_iff.mp
+      apply le_of_tendsto_of_tendsto lim hc
+      filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds
+        (Metric.ball_mem_nhds (0 : ℂ) zero_lt_one)] with s hs hs'
+      have hs0 : s ≠ 0 := hs
+      rw [Metric.mem_ball, dist_zero_right] at hs'
+      apply le_of_mul_le_mul_left _ (pow_pos (norm_pos_iff.mpr hs0) b)
+      rw [← mul_assoc, ← pow_add, Nat.add_sub_of_le hb.le, ← mul_assoc, ← pow_succ']
+      exact hp s hs0 hs'.le
+    obtain ⟨q, hq⟩ := Polynomial.X_dvd_iff.mpr ((Polynomial.coeff_zero_eq_eval_zero p).trans hp0)
+    obtain ⟨f, hf⟩ := ih (p := q) (by
+      intro s hs hs'
+      have eq := hp s hs hs'
+      rw [hq, Polynomial.eval_mul, Polynomial.eval_X, norm_mul, norm_pow, mul_left_comm,
+        pow_succ' _ r, mul_assoc] at eq
+      exact le_of_mul_le_mul_left eq (pow_pos (norm_pos_iff.mpr hs) h))
+    exact ⟨f, by rw [hq, hf, pow_succ', mul_assoc]⟩
+
+open Filter Bornology in
+omit [Fintype W] in
+theorem sublinear_poly {q : Polynomial ℂ} {k : ℕ} {B : ℝ} (hk : k < h)
+    (hq : ∀ s : ℂ, 1 < ‖s‖ → ‖q.eval (s^h)‖ ≤ ‖s‖ ^ k * B) :
+    ∀ t, q.eval t = q.coeff 0 := by
+  let f := fun s : ℂ => q.divX.eval (s^h)
+  have hd : Differentiable ℂ f := by unfold f; fun_prop
+  have ht : Tendsto f (cobounded ℂ) (𝓝 0) := by
+    rw [tendsto_zero_iff_norm_tendsto_zero]
+    have lim : Tendsto (fun s : ℂ => ‖s⁻¹‖ * (B + ‖q.coeff 0‖)) (cobounded ℂ) (𝓝 0) := by
+      simpa using (tendsto_inv₀_cobounded (α := ℂ)).norm.mul_const (B + ‖q.coeff 0‖)
+    refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_ lim
+    filter_upwards [tendsto_norm_cobounded_atTop.eventually_gt_atTop 1] with s hs
+    have hh := hq s hs
+    have hb : 0 ≤ B := nonneg_of_mul_nonneg_right ((norm_nonneg _).trans hh)
+      (pow_pos (zero_lt_one.trans hs) k)
+    have eq : s^h * f s = q.eval (s^h) - q.coeff 0 := by
+      unfold f
+      conv_rhs => lhs; rw [← Polynomial.divX_mul_X_add q]
+      rw [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_C,
+        add_sub_cancel_right, mul_comm]
+    rw [norm_inv, le_inv_mul_iff₀ (zero_lt_one.trans hs)]
+    apply le_of_mul_le_mul_left _ (pow_pos (zero_lt_one.trans hs) (h-1))
+    rw [← mul_assoc, ← pow_succ, Nat.sub_add_cancel (by omega : 1 ≤ h), ← norm_pow, ← norm_mul,
+      eq, mul_add]
+    apply (norm_sub_le _ _).trans
+    exact add_le_add (hh.trans (mul_le_mul_of_nonneg_right
+      (pow_le_pow_right₀ hs.le (by omega)) hb))
+      (le_mul_of_one_le_left (norm_nonneg _) (one_le_pow₀ hs.le))
+  intro t
+  obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq t (by omega : 0 < h)
+  rw [Metric.cobounded_eq_cocompact] at ht
+  have hz : q.divX.eval t = 0 := hs ▸ (show q.divX.eval (s^h) = 0 from hd.apply_eq_of_tendsto_cocompact s ht)
+  conv_lhs => rw [← Polynomial.divX_mul_X_add q]
+  simp [hz]
+
+open Metric in
+/-- The bounds at zero and infinity force the descended polynomial to be a single monomial. -/
+theorem rowRigidity {D : CDat (Fin n) W} {p : Polynomial ℂ} {k b r : ℕ}
+    (hb : b < D.h) (hk : k < D.h) (z y : Vec n)
+    (u : Vec n → Vec n → ℂ) (hu : Continuous (fun a : Vec n × Vec n => u a.1 a.2))
+    (hs : ∀ (Y x : Vec n) (s : ℂ), u Y (s • x) = s^k * u Y x)
+    (hp : ∀ s : ℂ, s ≠ 0 → ∀ x, D.P x = z + s^D.h • D.e →
+      ∃ Y, D.P Y = y ∧ s^b * p.eval (s^D.h) = (s^D.h)^r * u Y x) :
+    ∃ c : ℂ, ∀ t, p.eval t = c * t^r := by
+  let K := closedBall (0 : ℂ) 1
+  have hK : IsCompact K := isCompact_closedBall _ _
+  let f := fun s : ℂ => z + s^D.h • D.e
+  let g := fun s : ℂ => D.sc s z + D.e
+  have hf : Continuous f := by unfold f; fun_prop
+  have hg : Continuous g := by
+    apply Continuous.add _ continuous_const
+    exact continuous_pi fun i => by simp only [CDat.sc]; fun_prop
+  have hX := D.isProperMap_P.isCompact_preimage ((hK.image hf).union (hK.image hg))
+  have hY := D.isProperMap_P.isCompact_preimage (isCompact_singleton (x := y))
+  obtain ⟨B, hB⟩ := (hY.prod hX).exists_bound_of_continuousOn hu.continuousOn
+  have h1 (s : ℂ) (hs0 : s ≠ 0) : ∃ Y x, D.P Y = y ∧ D.P x = f s ∧
+      ‖s‖^b * ‖p.eval (s^D.h)‖ = (‖s‖^D.h)^r * ‖u Y x‖ := by
+    obtain ⟨x, hx⟩ := D.P_surj (f s)
+    obtain ⟨Y, hY, he⟩ := hp s hs0 x hx
+    refine ⟨Y, x, hY, hx, ?_⟩
+    simpa only [norm_mul, norm_pow] using congrArg norm he
+  obtain ⟨q, hq⟩ := strip_powers (p := p) (r := r) (B := B) hb (by
+    intro s hs0 hle
+    obtain ⟨Y, x, hy, hx, he⟩ := h1 s hs0
+    rw [he]
+    exact mul_le_mul_of_nonneg_left (hB (Y,x)
+      ⟨hy, Or.inl ⟨s, mem_closedBall_zero_iff.mpr hle, hx.symm⟩⟩) (by positivity))
+  have h2 : ∀ t, q.eval t = q.coeff 0 := by
+    apply sublinear_poly (B := B) hk
+    intro s hlt
+    have hpos := zero_lt_one.trans hlt
+    have hs0 := norm_pos_iff.mp hpos
+    obtain ⟨Y, x, hy, hx, he⟩ := h1 s hs0
+    have he' : ‖s‖^b * ‖q.eval (s^D.h)‖ = ‖u Y x‖ := by
+      rw [hq, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, norm_mul,
+        norm_pow, norm_pow, mul_left_comm] at he
+      exact mul_left_cancel₀ (by positivity : (‖s‖^D.h)^r ≠ 0) he
+    have hx' : D.P (s⁻¹ • x) = g s⁻¹ := by
+      rw [D.P_smul, hx, show f s = z + s^D.h • D.e from rfl, D.sc_line, inv_pow, inv_mul_cancel₀
+        (pow_ne_zero _ hs0), one_smul]
+    have he'' : u Y x = s^k * u Y (s⁻¹ • x) := by
+      rw [← hs, smul_inv_smul₀ hs0]
+    apply (le_mul_of_one_le_left (norm_nonneg _) (one_le_pow₀ (n := b) hlt.le)).trans
+    rw [he', he'', norm_mul, norm_pow]
+    exact mul_le_mul_of_nonneg_left (hB (Y,s⁻¹ • x)
+      ⟨hy, Or.inr ⟨s⁻¹, mem_closedBall_zero_iff.mpr (by
+        rw [norm_inv]; exact inv_le_one_of_one_le₀ hlt.le), hx'.symm⟩⟩) (by positivity)
+  refine ⟨q.coeff 0, fun t => ?_⟩
+  rw [hq, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, h2, mul_comm]
+
+namespace VertexLine
+variable {D} {v : Vec n} (L : VertexLine D v)
+variable {G : FieldMap n} {b : ℕ}
+
+theorem flowScale (hg : L.Flow G b)
+    (he : ∀ (w : W) x, valF G (D.act w x) = D.act w (valF G x))
+    (hn : ∀ x, IsUnit (D.Tm x).det → valF G x ≠ 0) :
+    ∃ (y : Vec n) (i : Fin n) (r : ℕ), D.h*r = b*D.d i ∧
+      (∀ (s : ℂ) x, D.P x = D.P v + s^D.h • D.e →
+        D.P (valF G x) = D.sc (s^b) y) ∧
+      (∀ (t : ℂ) x, D.P x = D.P v + t • D.e →
+        D.P (valF G x) i = y i * t^r) ∧ y i ≠ 0 := by
+  choose p heq hp using fun i => L.flowPoly hg i (D.hom i) (by
+    intro w x
+    rw [he]
+    exact D.inv w _ i)
+  have hw := fun i => eulerSupport (heq i)
+  obtain ⟨x, hx⟩ := D.P_surj (D.P v + L.tau • D.e)
+  have hu := L.unitT hx L.tau_ne (show L.tau + L.tau ≠ 0 by
+    rw [← two_mul]; exact mul_ne_zero two_ne_zero L.tau_ne)
+  obtain ⟨i, hi⟩ : ∃ i, (p i).eval L.tau ≠ 0 := by
+    by_contra! h
+    apply hn x hu
+    apply D.P_eq_zero
+    exact funext fun i => (hp i _ x hx).trans (h i)
+  have hpi : p i ≠ 0 := by intro e; rw [e, Polynomial.eval_zero] at hi; contradiction
+  obtain ⟨r, hr⟩ : ∃ r, (p i).coeff r ≠ 0 := by
+    by_contra! h
+    exact hpi (by ext k; rw [h, Polynomial.coeff_zero])
+  have heval (t : ℂ) : (p i).eval t = (p i).eval 1 * t^r := by
+    rw [Polynomial.eval_eq_sum_range, Polynomial.eval_eq_sum_range, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    by_cases hk : (p i).coeff k = 0
+    · simp [hk]
+    have := Nat.eq_of_mul_eq_mul_left D.h_pos ((hw i k hk).trans (hw i r hr).symm)
+    simp [this]
+  refine ⟨fun j => (p j).eval 1, i, r, hw i r hr, ?_,
+    fun t z hz => (hp i t z hz).trans (heval t), ?_⟩
+  · intro s z hz
+    funext j
+    change eval (valF G z) _ = (s^b)^D.d j * (p j).eval 1
+    rw [hp j _ z hz, Polynomial.eval_eq_sum_range, Polynomial.eval_eq_sum_range, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    by_cases hk : (p j).coeff k = 0
+    · simp [hk]
+    rw [← pow_mul, hw j k hk, pow_mul, one_pow, mul_one, mul_comm]
+  · rw [heval] at hi
+    exact left_ne_zero_of_mul hi
+
+/-- A gradient of an invariant at the flowing vector supplies a covector. -/
+def testRow (D : CDat (Fin n) W) (G : FieldMap n) (i : Fin n) : FieldMap n :=
+  fun j => aeval G (pderiv j (D.p i))
+
+theorem testVal (i : Fin n) (x : Vec n) :
+    valF (testRow D G i) x = (D.J (valF G x)).row i := by
+  funext j
+  exact eval_aeval _ _ _
+
+theorem testDiff (hg : L.Flow G b) (i : Fin n) (t : ℂ) (ht : t ≠ 0)
+    (ht' : t + L.tau ≠ 0) (x : Vec n) (hx : D.P x = D.P v + t • D.e) :
+    diff (testRow D G i) x (L.dir x t) =
+      ((t + L.tau) * b * ((D.d i - 1 : ℕ) : ℂ)) • valF (testRow D G i) x := by
+  funext j
+  simp only [diff, testRow, chainDe, hg t ht ht' x hx, Printed.de_smul',
+    eulerD (D.hom i).pderiv, Pi.smul_apply, smul_eq_mul, valF, eval_aeval, mul_assoc]
+  rfl
+
+theorem prodVal (H : FieldMap n) (j : Fin n) (x : Vec n) :
+    eval x (prodP D H j) = (valF H x ᵥ* D.Tm x) j := by
+  simp [prodP, valF, vecMul, dotProduct, CDat.Tm]
+
+theorem lineTest (he : ∀ (w : W) x, valF G (D.act w x) = D.act w (valF G x))
+    (i j : Fin n) :
+    ∃ p : Polynomial ℂ, ∀ (t : ℂ) x, D.P x = D.P v + t • D.e →
+      eval x (prodP D (testRow D G i) j) = p.eval t ∧
+      de x (L.dir x t) (prodP D (testRow D G i) j) =
+        D.h * t * (t + L.tau) * p.derivative.eval t := by
+  obtain ⟨f, hf⟩ := D.gen (prodP D (testRow D G i) j) (by
+    intro w x
+    change eval (D.act w x) _ = _
+    rw [prodVal, prodVal, testVal, testVal, he, D.Tm_act]
+    change (D.J (D.act w (valF G x)) * (D.R w * D.Tm x)) i j =
+      (D.J (valF G x) * D.Tm x) i j
+    rw [← Matrix.mul_assoc, D.J_act])
+  obtain ⟨p, hp⟩ := line_poly f (D.P v) D.e
+  refine ⟨p, fun t x hx => ?_⟩
+  rw [hf]
+  constructor
+  · rw [eval_aeval, hp, ← hx]; rfl
+  · rw [D.de_cp, L.Jdir x t hx, dotProduct_smul, smul_eq_mul, hx]
+    congr 1
+    have hline : HasDerivAt (fun a : ℂ => D.P v + a • D.e) D.e t := by
+      simpa using ((hasDerivAt_id t).smul_const D.e).const_add (D.P v)
+    have h1 := deriv_curve f hline
+    simp only [← hp] at h1
+    exact h1.unique (p.hasDerivAt t)
+
+theorem rigidTest (hb : b < D.h) (i : Fin n) {r : ℕ} {y : Vec n}
+    (hr : D.h*r = b*D.d i)
+    (hy : ∀ (s : ℂ) x, D.P x = D.P v + s^D.h • D.e →
+        D.P (valF G x) = D.sc (s^b) y)
+    (he : ∀ (w : W) x, valF G (D.act w x) = D.act w (valF G x))
+    (j : Fin n) :
+    ∃ c : ℂ, ∀ (t : ℂ) x, D.P x = D.P v + t • D.e →
+      (valF (testRow D G i) x ᵥ* D.Tm x) j = c * t^r ∧
+      de x (L.dir x t) (prodP D (testRow D G i) j) =
+        (t + L.tau) * (b : ℂ) * D.d i * (c * t^r) := by
+  obtain ⟨p, hp⟩ := L.lineTest he i j
+  let u := fun Y x : Vec n => (D.J Y * D.Tm x) i j
+  have hu : Continuous (fun a : Vec n × Vec n => u a.1 a.2) := by
+    simp only [u, Matrix.mul_apply, CDat.J, CDat.Tm, of_apply]
+    refine continuous_finsetSum _ fun l _ => ?_
+    exact ((MvPolynomial.continuous_eval _).comp continuous_fst).mul
+      ((MvPolynomial.continuous_eval _).comp continuous_snd)
+  have hs (Y x : Vec n) (s : ℂ) : u Y (s • x) = s^N D j * u Y x := by
+    simp only [u, Matrix.mul_apply, D.Tm_smul, Finset.mul_sum, N]
+    exact Finset.sum_congr rfl fun l _ => mul_left_comm _ _ _
+  obtain ⟨c, hc⟩ := rowRigidity (p := p) (r := r) hb
+    (show N D j < D.h by have := D.d_ge j; unfold N; omega) (D.P v) y u hu hs (by
+      intro s hs0 x hx
+      let Y := (s^b)⁻¹ • valF G x
+      have hY : D.P Y = y := by
+        rw [show Y = (s^b)⁻¹ • valF G x from rfl, D.P_smul, hy s x hx, ← D.sc_mul,
+          inv_mul_cancel₀ (pow_ne_zero _ hs0)]
+        funext l; simp [CDat.sc]
+      have h1 := (hp _ x hx).1
+      rw [prodVal, testVal] at h1
+      change u (valF G x) x = _ at h1
+      have h2 : valF G x = s^b • Y := (smul_inv_smul₀ (pow_ne_zero _ hs0) _).symm
+      refine ⟨Y, hY, ?_⟩
+      rw [← h1, h2, ← pow_mul, hr, pow_mul]
+      simp only [u, Matrix.mul_apply, D.J_smul, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun l _ => ?_
+      rw [← mul_assoc, ← mul_assoc, ← pow_succ', Nat.sub_add_cancel (by have := D.d_ge i; omega), mul_assoc])
+  have ep : p = Polynomial.C c * Polynomial.X ^ r := by
+    apply Polynomial.funext
+    intro t
+    simp [hc]
+  refine ⟨c, fun t x hx => ?_⟩
+  obtain ⟨hv, hd⟩ := hp t x hx
+  rw [prodVal, hc] at hv
+  refine ⟨hv, ?_⟩
+  have hh : (D.h : ℂ) * r = (b : ℂ) * D.d i := by exact_mod_cast hr
+  rw [hd, ep, Polynomial.derivative_C_mul, Polynomial.derivative_X_pow]
+  rw [mul_assoc (t + L.tau) (b : ℂ), ← hh]
+  by_cases hz : r = 0
+  · simp [hz]
+  · simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
+    have hpow : t^r = t * t^(r-1) := by rw [← pow_succ', Nat.sub_add_cancel (by omega : 1 ≤ r)]
+    rw [hpow]
+    ring
+
+include R in
+/-- The polynomial form of Step 3. A pure Euler solution has a left
+eigenvector annihilating Φ which pairs nontrivially with its column. -/
+theorem flowDual (hg : L.Flow G b) (hb : b < D.h)
+    {a : Vec n} (ha : a ≠ 0) (hv : ∀ x, valF G x = D.Tm x *ᵥ a) :
+    ∃ c : Vec n, c ᵥ* F.A (D.P v) = (b : ℂ) • c ∧
+      c ⬝ᵥ phi D (D.P v) = 0 ∧ c ⬝ᵥ a ≠ 0 := by
+  have he (w : W) (x : Vec n) : valF G (D.act w x) = D.act w (valF G x) := by
+    rw [hv, hv, D.Tm_act, ← mulVec_mulVec]; rfl
+  obtain ⟨y, i, r, hr, hy, hp, hn⟩ := L.flowScale hg he (by
+    intro x hu hz
+    rw [hv] at hz
+    exact hu.ne_zero (exists_mulVec_eq_zero_iff.mp ⟨_, ha, hz⟩))
+  choose c hc using L.rigidTest hb i hr hy he
+  let H := testRow D G i
+  have hc' (t : ℂ) (x : Vec n) (hx : D.P x = D.P v + t • D.e) :
+      valF H x ᵥ* D.Tm x = t^r • c := by
+    funext j
+    exact (hc j t x hx).1.trans (mul_comm _ _)
+  have hc0 : c ⬝ᵥ a ≠ 0 := by
+    obtain ⟨x, hx⟩ := D.P_surj (D.P v + (1 : ℂ) • D.e)
+    have hu := hc' 1 x hx
+    rw [one_pow, one_smul] at hu
+    have hz := hp 1 x hx
+    rw [one_pow, mul_one] at hz
+    have hi : (D.d i : ℂ) ≠ 0 := by exact_mod_cast (show D.d i ≠ 0 by have := D.d_ge i; omega)
+    rw [← hu, ← dotProduct_mulVec, ← hv, show H = testRow D G i from rfl, testVal]
+    change de (valF G x) (valF G x) (D.p i) ≠ 0
+    rw [eulerD (D.hom i)]
+    exact mul_ne_zero hi (show D.P (valF G x) i ≠ 0 by rwa [hz])
+  let A := F.A (D.P v)
+  have rel (j : Fin n) (t : ℂ) (ht : t ≠ 0) (ht' : t + L.tau ≠ 0) :
+      (t + L.tau) * ((c ᵥ* A) j - b * c j) =
+        (L.l ⬝ᵥ A.col j) * (c ⬝ᵥ phi D (D.P v)) := by
+    obtain ⟨x, hx⟩ := D.P_surj (D.P v + t • D.e)
+    have h1 := (hc j t x hx).2
+    have h2 := hc' t x hx
+    change valF (testRow D G i) x ᵥ* D.Tm x = _ at h2
+    have h3 : valF (testRow D G i) x ⬝ᵥ (D.Tm x).col j = c j * t^r := (hc j t x hx).1
+    rw [prodD, L.testDiff hg i t ht ht' x hx, L.dcol F x t hx, dotProduct_mulVec, h2,
+      smul_dotProduct, h3, dotProduct_sub, dotProduct_smul, dotProduct_smul,
+      smul_dotProduct, smul_dotProduct, Nat.cast_sub (by have := D.d_ge i; omega : 1 ≤ D.d i),
+      Nat.cast_one] at h1
+    simp only [smul_eq_mul] at h1
+    change (t + L.tau) * (c ⬝ᵥ (F.A (D.P v)).col j - b * c j) = _
+    apply mul_left_cancel₀ (pow_ne_zero r ht)
+    unfold A
+    linear_combination h1
+  have ce : c ᵥ* A = (b : ℂ) • c := by
+    funext j
+    have h1 := rel j L.tau L.tau_ne (by rw [← two_mul]; exact mul_ne_zero two_ne_zero L.tau_ne)
+    have h2 := rel j (L.tau + L.tau) (by rw [← two_mul]; exact mul_ne_zero two_ne_zero L.tau_ne)
+      (by rw [show L.tau + L.tau + L.tau = 3 * L.tau by ring]
+          exact mul_ne_zero (by norm_num) L.tau_ne)
+    change (c ᵥ* A) j = b * c j
+    apply mul_left_cancel₀ L.tau_ne
+    linear_combination h2 - h1
+  refine ⟨c, ce, ?_, hc0⟩
+  have hlast : A.col D.last = D.e := by
+    funext j
+    change F.A (D.P v) j D.last = _
+    rw [F.entry R v j D.last (by rw [D.d_last]; exact D.d_le j)]
+    by_cases hj : j = D.last
+    · subst j; simp [CDat.e, N, D.d_last]
+    · simp [CDat.e, hj]
+  have h1 := rel D.last L.tau L.tau_ne (by rw [← two_mul]; exact mul_ne_zero two_ne_zero L.tau_ne)
+  rw [ce, Pi.smul_apply, smul_eq_mul, sub_self, mul_zero, hlast, L.leq, one_mul] at h1
+  exact h1.symm
+
+end VertexLine
+
+/-! ### Lifting the degree block through the triangular change of frame -/
+
+/- Vanishing on rows with nonzero diagonal which depend only on earlier
+rows in the same set. The order need only be strict off the diagonal. -/
+omit [Fintype W] in
+theorem triangularZero (M : Mat n) (w : Fin n → ℕ) (P : Fin n → Prop)
+    (hd : ∀ i, P i → M i i ≠ 0)
+    (he : ∀ i j, P i → j ≠ i → M i j ≠ 0 → P j ∧ w j < w i)
+    (a : Vec n) (ha : ∀ i, P i → (M *ᵥ a) i = 0) :
+    ∀ i, P i → a i = 0 := by
+  classical
+  intro i hi
+  by_contra hne
+  obtain ⟨l, hl, hmin⟩ := Finset.exists_min_image
+    (Finset.univ.filter fun j => P j ∧ a j ≠ 0) w ⟨i, by simp [hi, hne]⟩
+  obtain ⟨hlp, hla⟩ := (Finset.mem_filter.mp hl).2
+  have hz := ha l hlp
+  change ∑ j, M l j * a j = 0 at hz
+  rw [Finset.sum_eq_single l] at hz
+  · exact mul_ne_zero (hd l hlp) hla hz
+  · intro j _ hj
+    by_cases h : M l j = 0
+    · rw [h, zero_mul]
+    obtain ⟨hp, hlt⟩ := he l j hlp hj h
+    by_cases h' : a j = 0
+    · rw [h', mul_zero]
+    exact (hlt.not_ge (hmin j (by simp [hp, h']))).elim
+  · simp
+
+/- Lift arbitrary data on the zero diagonal block to a null vector. -/
+omit [Fintype W] in
+theorem triangularLift (M : Mat n) (w : Fin n → ℕ) (k : ℕ)
+    (hd : ∀ i, M i i = 0 ↔ w i = k)
+    (he : ∀ i j, j ≠ i → M i j ≠ 0 → w j < w i)
+    (z : Vec n) : ∃ a : Vec n, M *ᵥ a = 0 ∧ ∀ i, w i = k → a i = z i := by
+  classical
+  let B : Mat n := Matrix.of fun i j => if w i = k then (1 : Mat n) i j else M i j
+  have hu : IsUnit B.det := by
+    apply isUnit_iff_ne_zero.mpr
+    intro hz
+    obtain ⟨a, ha, h⟩ := exists_mulVec_eq_zero_iff.mpr hz
+    apply ha
+    have h0 := triangularZero B w (fun _ => True)
+      (fun i _ => by by_cases hi : w i = k <;> simp [B, hi, hd])
+      (by
+        intro i j _ hj hn
+        by_cases hi : w i = k
+        · simp [B, hi, hj.symm] at hn
+        · exact ⟨trivial, he i j hj (by simpa [B, hi] using hn)⟩)
+      a (fun i _ => congrFun h i)
+    exact funext fun i => h0 i trivial
+  let y : Vec n := fun i => if w i = k then z i else 0
+  let a := B⁻¹ *ᵥ y
+  have hy : B *ᵥ a = y := by
+    rw [show a = B⁻¹ *ᵥ y from rfl, mulVec_mulVec, mul_nonsing_inv _ hu, one_mulVec]
+  have h0 (i) (hi : w i ≠ k) : (M *ᵥ a) i = 0 := by
+    simpa [B, mulVec, dotProduct, hi, y] using congrFun hy i
+  have hlt := triangularZero M w (fun i => w i < k)
+    (fun i hi => mt (hd i).mp (ne_of_lt hi))
+    (fun i j hi hj hn => ⟨(he i j hj hn).trans hi, he i j hj hn⟩)
+    a (fun i hi => h0 i (ne_of_lt hi))
+  refine ⟨a, funext fun i => ?_, fun i hi => ?_⟩
+  · by_cases hi : w i = k
+    · change ∑ j, M i j * a j = 0
+      refine Finset.sum_eq_zero fun j _ => ?_
+      by_cases hij : j = i
+      · subst j; rw [(hd i).mpr hi, zero_mul]
+      by_cases hm : M i j = 0
+      · rw [hm, zero_mul]
+      rw [hlt j ((he i j hij hm).trans_eq hi), mul_zero]
+    · exact h0 i hi
+  · simpa [B, mulVec, dotProduct, hi, y, Matrix.one_apply] using congrFun hy i
+
+namespace Frame
+variable {D} (F : Frame D) {v : Vec n}
+
+def shift (v : Vec n) (j : Fin n) := F.A (D.P v) - (N D j : ℂ) • (1 : Mat n)
+
+include R in
+theorem diagonal_zero (v : Vec n) (j i : Fin n) :
+    F.shift v j i i = 0 ↔ D.d i = D.d j := by
+  simp only [shift, Matrix.sub_apply, F.entry R v i i le_rfl, Matrix.smul_apply,
+    Matrix.one_apply_eq, smul_eq_mul, mul_one, sub_eq_zero, Nat.cast_inj]
+  have := D.d_le i
+  have := D.d_le j
+  unfold N
+  omega
+
+include R in
+theorem lower (v : Vec n) (j i l : Fin n) (hne : l ≠ i) (hn : F.shift v j i l ≠ 0) :
+    D.d l < D.d i ∧ Access W v (D.d l) (D.d i) := by
+  apply F.step R v i l
+  intro h0
+  exact hn (by simp [shift, A, diagN, bvec, h0, hne.symm])
+
+include R in
+/-- Lift the degree block of Φ to a right eigenvector with supported degree differences. -/
+theorem liftBlock (v : Vec n) (j : Fin n) :
+    ∃ a : Vec n, F.A (D.P v) *ᵥ a = (N D j : ℂ) • a ∧
+      (∀ i, D.d i = D.d j → a i = phi D (D.P v) i) ∧
+      (∀ i, a i ≠ 0 → Access W v (D.d j) (D.d i)) := by
+  classical
+  obtain ⟨a, he, ha⟩ := triangularLift (F.shift v j) D.d (D.d j)
+    (F.diagonal_zero R v j) (fun i l hl hn => (F.lower R v j i l hl hn).1) (phi D (D.P v))
+  refine ⟨a, ?_, ha, ?_⟩
+  · rwa [shift, sub_mulVec, smul_mulVec, one_mulVec, sub_eq_zero] at he
+  intro i hi
+  by_contra hbad
+  apply hi
+  apply triangularZero (F.shift v j) D.d (fun l => ¬ Access W v (D.d j) (D.d l))
+    _ _ a (fun l _ => congrFun he l) i hbad
+  · intro l hl hz
+    apply hl
+    rw [(F.diagonal_zero R v j l).mp hz]
+    exact ac_refl _ _
+  · intro l s hl hsl hn
+    obtain ⟨hlt, hacc⟩ := F.lower R v j l s hsl hn
+    exact ⟨fun h => hl (h.trans hacc), hlt⟩
+
+include R in
+theorem leftSupport (j : Fin n) {c : Vec n} (he : c ᵥ* F.A (D.P v) = (N D j : ℂ) • c) :
+    ∀ i, c i ≠ 0 → Access W v (D.d i) (D.d j) := by
+  have hz : (F.shift v j)ᵀ *ᵥ c = 0 := by
+    rw [mulVec_transpose, shift, vecMul_sub, vecMul_smul, vecMul_one, he, sub_self]
+  intro i hi
+  by_contra hbad
+  apply hi
+  apply triangularZero (F.shift v j)ᵀ (N D) (fun l => ¬ Access W v (D.d l) (D.d j))
+    _ _ c (fun l _ => congrFun hz l) i hbad
+  · intro l hl h
+    apply hl
+    rw [(F.diagonal_zero R v j l).mp h]
+    exact ac_refl _ _
+  · intro l s hl hsl hn
+    obtain ⟨hlt, hacc⟩ := F.lower R v j s l hsl.symm hn
+    refine ⟨fun h => hl (hacc.trans h), ?_⟩
+    have := D.d_le s
+    unfold N
+    omega
+end Frame
+
+/-! ### Factoring supported weights into degrees with correcting fields -/
+
+include R in
+theorem basicFactor {v : Vec n} {k : ℕ} (hk : 0 < k) (hv : ValueAt W v k) :
+    ∃ i, D.P v i ≠ 0 ∧ Access W v (D.d i) k := by
+  obtain ⟨p, hp, hi, hn⟩ := hv
+  obtain ⟨q, hq⟩ := D.gen p (by
+    intro w x
+    change eval (D.R w *ᵥ x) p = _
+    rw [R]
+    exact hi w x)
+  have h : eval v (homogeneousComponent k (aeval D.p q)) ≠ 0 := by
+    rw [← hq, comp_of_hom hp, ite_eq_left rfl]
+    exact hn
+  clear hq
+  induction q using MvPolynomial.induction_on with
+  | C c =>
+    change eval v (homogeneousComponent k (aeval D.p (C c))) ≠ 0 at h
+    rw [aeval_C] at h
+    change eval v (homogeneousComponent k (C c)) ≠ 0 at h
+    rw [comp_of_hom (isHomogeneous_C _ c), ite_eq_right hk.ne', map_zero] at h
+    contradiction
+  | add p q ih iq =>
+    rw [map_add, map_add, map_add] at h
+    by_cases ha : eval v (homogeneousComponent k (aeval D.p p)) = 0
+    · rw [ha, zero_add] at h
+      exact iq h
+    · exact ih ha
+  | mul_X p i _ =>
+    rw [map_mul, aeval_X, mul_comm, comp_mul (D.hom i), map_mul] at h
+    have h1 := right_ne_zero_of_mul h
+    have hle : D.d i ≤ k := by
+      by_contra hn
+      simp [ComplexParking.hc, hn] at h1
+    exact ⟨i, left_ne_zero_of_mul h, hle, _, hc_hom _ _ _, (invcomp D R p).hc _ _, h1⟩
+
+include R in
+theorem etaAccess (v : Vec n) (i j : Fin n) (hne : D.eta (D.P v) i j ≠ 0) :
+    Access W v (D.d j) (D.d i) := by
+  by_cases he : D.d j = D.d i
+  · rw [he]; exact ac_refl _ _
+  let p := aeval D.p (D.etap i j)
+  have hv (x : Vec n) : eval x p = D.eta (D.P x) i j := by
+    rw [show p = aeval D.p (D.etap i j) from rfl, eval_aeval, ← D.ev_etap]
+    rfl
+  have hs (x : Vec n) : (2 : ℂ)^D.d j * eval ((2 : ℂ) • x) p = 2^D.d i * eval x p := by
+    rw [hv, hv, D.P_smul]
+    have h := congrFun (congrFun (D.eta_sc 2 (D.P x)) i) j
+    rw [Matrix.smul_apply, smul_eq_mul, mul_diagonal, diagonal_mul] at h
+    apply mul_right_cancel₀ (pow_ne_zero (D.h - D.d j) (two_ne_zero : (2 : ℂ) ≠ 0))
+    rw [mul_right_comm, ← pow_add, Nat.add_sub_of_le (D.d_le j)]
+    exact h
+  have hz : eval 0 p = 0 := by
+    by_contra h
+    have eq := hs 0
+    rw [smul_zero] at eq
+    have hpow := mul_right_cancel₀ h eq
+    exact he (Nat.pow_right_injective (le_refl 2) (by exact_mod_cast hpow))
+  exact (gap (p := p) (invcomp D R _) hz hs (by rwa [hv])).2
+
+include R in
+theorem phiFactor {v : Vec n} {k : ℕ} (hk : 0 < k) (hv : ValueAt W v k) :
+    ∃ i, phi D (D.P v) i ≠ 0 ∧ Access W v (D.d i) k := by
+  obtain ⟨j, hj, hacc⟩ := basicFactor D R hk hv
+  have hd : (D.d j : ℂ) ≠ 0 := by exact_mod_cast (show D.d j ≠ 0 by have := D.d_ge j; omega)
+  have h : (D.eta (D.P v) *ᵥ phi D (D.P v)) j ≠ 0 := by
+    rw [phi, mulVec_mulVec, D.eta_U, D.B_e]
+    exact mul_ne_zero hd hj
+  change ∑ i, D.eta (D.P v) j i * phi D (D.P v) i ≠ 0 at h
+  obtain ⟨i, -, hi⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
+  exact ⟨i, right_ne_zero_of_mul hi, (etaAccess D R v j i (left_ne_zero_of_mul hi)).trans hacc⟩
+
+namespace VertexLine
+variable {D} {v : Vec n} (L : VertexLine D v)
+
+include R in
+theorem block_nonzero (j : Fin n) (hj : phi D (D.P v) j ≠ 0)
+    (hmin : ∀ i, phi D (D.P v) i ≠ 0 → Access W v (D.d i) (D.d j) → D.d i = D.d j)
+    {a : Vec n} (he : F.A (D.P v) *ᵥ a = (N D j : ℂ) • a)
+    (ha : ∀ i, D.d i = D.d j → a i = phi D (D.P v) i)
+    (hs : ∀ i, a i ≠ 0 → Access W v (D.d j) (D.d i)) : L.l ⬝ᵥ a ≠ 0 := by
+  intro h
+  have hne : a ≠ 0 := by
+    intro hz
+    apply hj
+    rw [← ha j rfl, hz]; rfl
+  obtain ⟨G, hg, hv⟩ := L.eigenFlow F j he h
+  have hb : N D j < D.h := by have := D.d_ge j; have := D.d_le j; unfold N; omega
+  obtain ⟨c, hc, hc0, hca⟩ := L.flowDual R F hg hb hne hv
+  apply hca
+  rw [← hc0]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  by_cases hci : c i = 0
+  · rw [hci, zero_mul, zero_mul]
+  have hac := F.leftSupport R j hc i hci
+  by_cases hd : D.d i = D.d j
+  · rw [ha i hd]
+  have hp : phi D (D.P v) i = 0 := Classical.byContradiction fun h0 => hd (hmin i h0 hac)
+  have hz : a i = 0 := by
+    by_contra h0
+    exact hd (le_antisymm hac.1 (hs i h0).1)
+  rw [hp, hz]
+
+include L F R in
+/-- Decompose a supported weight below h into weights with both a seed and a separating field. -/
+theorem factorList {r : W} (hr : IsRefl r) (hrv : mat r *ᵥ v = v)
+    {x : Vec n} (hx : mat r *ᵥ x ≠ x)
+    (k : ℕ) (hk : k < D.h) (hv : ValueAt W v k) :
+    ∃ l : List ℕ, l.sum = k ∧ ∀ t ∈ l,
+      t < D.h ∧ Seed W v (x - mat r *ᵥ x) t ∧ Column W D.h v (x - mat r *ᵥ x) t := by
+  induction k using Nat.strong_induction_on with
+  | h k ih =>
+    by_cases hk0 : k = 0
+    · exact ⟨[], by simp [hk0]⟩
+    have hseed : Seed W v (x - mat r *ᵥ x) k := by
+      obtain ⟨p, hp, hi, hn⟩ := hv
+      exact ⟨p, hp, hi, invariant_normal hrv x hi, hn⟩
+    by_cases split : ∃ i, phi D (D.P v) i ≠ 0 ∧ Access W v (D.d i) k ∧ D.d i < k
+    · obtain ⟨i, hi, ha, hlt⟩ := split
+      have hd := D.d_ge i
+      obtain ⟨l, hl, hl'⟩ := ih (D.d i) hlt (hlt.trans hk) (phi_value D R v i hi)
+      obtain ⟨l', hr', hr''⟩ := ih (k-D.d i) (by omega) (by omega) ha.2
+      refine ⟨l ++ l', by rw [List.sum_append, hl, hr']; omega, fun t ht => ?_⟩
+      exact (List.mem_append.mp ht).elim (hl' t) (hr'' t)
+    have hmin (i) (hi : phi D (D.P v) i ≠ 0) (ha : Access W v (D.d i) k) : D.d i = k :=
+      ha.1.eq_or_lt.resolve_right fun hlt => split ⟨i, hi, ha, hlt⟩
+    obtain ⟨j, hj, ha⟩ := phiFactor D R (Nat.pos_of_ne_zero hk0) hv
+    have hd := hmin j hj ha
+    have hcol : Column W D.h v (x - mat r *ᵥ x) k := by
+      rw [← hd]
+      obtain ⟨a, he, ha', hs⟩ := F.liftBlock R v j
+      have hl := L.block_nonzero R F j hj (by rw [hd]; exact hmin) he ha' hs
+      exact L.columnOfEigen F j (by omega) R hr hrv hx a hl he hs
+    exact ⟨[k], by simp, fun t ht => by
+      have : t = k := by simpa using ht
+      subst t
+      exact ⟨hk, hseed, hcol⟩⟩
+end VertexLine
+
+omit [Fintype W] in
+theorem ValueAt.add {v : Vec n} {a b : ℕ} (ha : ValueAt W v a) (hb : ValueAt W v b) :
+    ValueAt W v (a + b) := by
+  obtain ⟨p, hp, hi, hn⟩ := ha
+  obtain ⟨q, hq, hj, hm⟩ := hb
+  exact ⟨p * q, hp.mul hq, hi.mul hj, by rw [map_mul]; exact mul_ne_zero hn hm⟩
+
+namespace VertexLine
+variable {D} {v : Vec n} (L : VertexLine D v)
+
+include R in
+theorem pencilValue (i j : Fin n) (hi : D.P v i ≠ 0) (hj : L.l j ≠ 0) :
+    ValueAt W v (D.d i + D.h - D.d j) := by
+  have he : D.B (D.P v) *ᵥ bvec j = L.l j • (D.B (D.P v) *ᵥ D.e) := by
+    rw [D.B_P, ← mulVec_mulVec, ← mulVec_mulVec, L.acts, D.Tm_e, mulVec_smul,
+      bvec, dotProduct_single, mul_one]
+  rw [bvec, mulVec_single_one, D.B_e] at he
+  have hd : (D.d i : ℂ) ≠ 0 := by exact_mod_cast (show D.d i ≠ 0 by have := D.d_ge i; omega)
+  refine ⟨aeval D.p (D.Bp i j), hom_of_eval fun x => ?_, invcomp D R _, ?_⟩
+  · rw [eval_aeval, eval_aeval]
+    change D.B (D.P ((2 : ℂ) • x)) i j = _ * D.B (D.P x) i j
+    rw [D.P_smul, D.B_sc]
+  · rw [eval_aeval]
+    change (D.B (D.P v)).col j i ≠ 0
+    rw [he, Pi.smul_apply, smul_eq_mul]
+    exact mul_ne_zero hj (mul_ne_zero hd hi)
+
+include L F R in
+/-- A nonzero entry of the pencil supplies the complementary weight. -/
+theorem complementValue {a : ℕ} (ha : 0 < a) (hv : ValueAt W v a)
+    (j : Fin n) (hc : Nat.Coprime (D.d j - 1) D.h) :
+    ValueAt W v (a + D.h - D.d j) := by
+  obtain ⟨i, hi, h1, h2⟩ := basicFactor D R ha hv
+  obtain ⟨z, hz, -, hs⟩ := L.right F j hc R
+  change ∑ l, L.l l * z l ≠ 0 at hz
+  obtain ⟨l, -, hl⟩ := Finset.exists_ne_zero_of_sum_ne_zero hz
+  obtain ⟨h3, h4⟩ := hs l (right_ne_zero_of_mul hl)
+  have h := ((L.pencilValue R i l hi (left_ne_zero_of_mul hl)).add h2).add h4
+  rwa [show D.d i + D.h - D.d l + (a - D.d i) + (D.d l - D.d j) = a + D.h - D.d j by
+    have := D.d_le l; omega] at h
+
+include L R F in
+/-- The two unitary degrees supply the first correction and the factors of total degree h. -/
+theorem pairData {r : W} (hr : IsRefl r) (hrv : mat r *ᵥ v = v)
+    {x : Vec n} (hx : mat r *ᵥ x ≠ x) (ha : UnitaryDegree D.d D.h a)
+    (hm : 2 ≤ m) (hb : UnitaryDegree D.d D.h (m * a)) (hlt : m * a < D.h) :
+    Seed W v (x - mat r *ᵥ x) a ∧ Column W D.h v (x - mat r *ᵥ x) (m * a) ∧
+    ∃ l : List ℕ, l.sum = D.h ∧ ∀ k ∈ l,
+      k < D.h ∧ Seed W v (x - mat r *ᵥ x) k ∧ Column W D.h v (x - mat r *ᵥ x) k := by
+  obtain ⟨⟨i, hi⟩, hca⟩ := ha
+  obtain ⟨⟨j, hj⟩, hcb⟩ := hb
+  have ha0 : 0 < a := by have := D.d_ge i; omega
+  have hab : a < m*a := by nlinarith
+  have hv : ValueAt W v a := by
+    rw [← hi] at hca ⊢
+    exact L.value F i hca R
+  have hcomp := L.complementValue R F ha0 hv j (by rwa [hj])
+  rw [hj] at hcomp
+  obtain ⟨p, hp, hpi, hpn⟩ := hv
+  have hpow : ValueAt W v ((m-1)*a) := by
+    refine ⟨p^(m-1), by simpa [mul_comm] using hp.pow (m-1), ?_, by rw [map_pow]; exact pow_ne_zero _ hpn⟩
+    intro w y
+    rw [map_pow, map_pow, hpi w y]
+  have hadd : (m-1)*a + (a + D.h - m*a) = D.h := by rw [Nat.sub_mul, one_mul]; omega
+  obtain ⟨l, hl, h1⟩ := L.factorList R F hr hrv hx (a + D.h - m*a) (by omega) hcomp
+  obtain ⟨l', hl', h2⟩ := L.factorList R F hr hrv hx ((m-1)*a) (by omega) hpow
+  refine ⟨⟨p, hp, hpi, invariant_normal hrv x hpi, hpn⟩, ?_, l' ++ l, ?_, fun k hk => ?_⟩
+  · rw [← hj]
+    exact L.column F j (by rwa [hj]) (by rwa [hj]) R hr hrv hx
+  · rw [List.sum_append, hl', hl, hadd]
+  · exact (List.mem_append.mp hk).elim (h2 k) (h1 k)
+end VertexLine
+
 end Datum
 
 /-! ### Transport to the prescribed degree list -/
@@ -1954,53 +2750,80 @@ theorem normalSeparation (hW : IsCRG W) (hh : 0 < h) (hd : IsDegrees W d)
     NormalSeparation W d h :=
   (localFactsOfPos hW hh hd ((duality_iff_lists hW hd hds).mpr hD)).2
 
-/-- **Theorem 12.9, G29.** A system of degree 21 that is not reduced. -/
+/-- **Theorem 12.9.** Two unitary degrees `a` and `m * a < h` with `2 ≤ m` give
+a system of degree `h + 1` that is not reduced. -/
+theorem unitary_pair_general {n h a m : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d : Fin n → ℕ}
+    (hW : IsCRG W) (hd : IsDegrees W d) (hD : IsDuality W h)
+    (ha : UnitaryDegree d h a) (hm : 2 ≤ m) (hb : UnitaryDegree d h (m * a)) (hlt : m * a < h) :
+    ∃ F, IsSystem W (h + 1) F ∧ ¬ PaperP.Reduced F := by
+  have hh := duality_pos hW.toIsFinIrr hD
+  have ha0 := degree_pos hW hd ha
+  have hab : a < m * a := by nlinarith
+  obtain ⟨i, hi⟩ := ha.1
+  obtain ⟨j, hj⟩ := hb.1
+  have hij : i ≠ j := by rintro rfl; omega
+  obtain ⟨v, hv⟩ := vertex_exists hW i
+  obtain ⟨r, hr, hrv⟩ := hv.mirror hij
+  obtain ⟨x, hx⟩ : ∃ x, mat r *ᵥ x ≠ x := by
+    by_contra! H
+    have e := mat_ext H
+    subst r
+    change (1 - (1 : Matrix (Fin n) (Fin n) ℂ)).rank = 1 at hr
+    rw [sub_self, Matrix.rank_zero] at hr
+    contradiction
+  have hu := sub_ne_zero.mpr (Ne.symm hx)
+  obtain ⟨ds, hds⟩ := (exists_degrees hW).2
+  have hdual := (duality_iff_lists hW hd hds).mp hD
+  obtain ⟨F, hF⟩ : (RedSys W (h + 1)).Nonempty := by
+    exact (congrArg (fun k : ℕ => (RedSys W (k + 1)).Nonempty) (Nat.one_mul h)).mp
+      (theorem_generic hW hh hd hds hdual 0).2
+  obtain ⟨s, t, he⟩ := field_scalars hv hr hrv hx F.2.2
+  classical
+  let := hW.finite
+  let := Fintype.ofFinite W
+  obtain ⟨c, hc⟩ := exists_regular hW.toIsFinIrr hD (Complex.isPrimitiveRoot_exp h hh.ne')
+  obtain ⟨D, hDh, -, R⟩ := exists_datum hW.toIsFinIrr hD hc
+  have hdeg : IsDegrees W D.d := by
+    refine ⟨D.p, D.hom, fun i w x => ?_, fun p hp => D.gen p ?_⟩
+    · rw [← R]; exact D.inv w x i
+    · intro w x
+      change eval (D.R w *ᵥ x) p = _
+      rw [R]
+      exact hp w x
+  obtain ⟨σ, hσ⟩ := degrees_perm hW hdeg hd
+  subst h
+  obtain ⟨L⟩ := mkLine D R hv
+  have ha' : UnitaryDegree D.d D.h a := ⟨⟨σ i, (hσ i).symm.trans hi⟩, ha.2⟩
+  have hb' : UnitaryDegree D.d D.h (m * a) := ⟨⟨σ j, (hσ j).symm.trans hj⟩, hb.2⟩
+  obtain ⟨hs, hc', l, hl, hd'⟩ := L.pairData R (frame D R) hr hrv hx ha' hm hb' hlt
+  exact construct hF he hv.1 hu ha0 hm hlt hs hc' l hl hd'
+
+/-- **Corollary 12.10, G29.** A system of degree 21 that is not reduced. -/
 theorem G29 {W : Subgroup (GL (Fin 4) ℂ)} (hW : IsCRG W)
     (hd : IsDegrees W ![4, 8, 12, 20]) (hD : IsDuality W 20) :
     ∃ F, IsSystem W 21 F ∧ ¬ PaperP.Reduced F := by
-  obtain ⟨hInv, hSep⟩ := localFacts hW hd hD
-  refine of_list (a := 4) (m := 2) hW hd hD ⟨⟨0, rfl⟩, by decide⟩ (by decide)
-    ⟨⟨1, rfl⟩, by decide⟩ (by decide) ⟨[4, 4, 4, 4, 4], rfl, ?_⟩ hInv hSep
-  intro k hk
-  simp at hk
-  subst k
-  exact ⟨⟨⟨0, rfl⟩, by decide⟩, by decide⟩
+  exact unitary_pair_general (a := 4) (m := 2) hW hd hD
+    ⟨⟨0, rfl⟩, by decide⟩ (by decide) ⟨⟨1, rfl⟩, by decide⟩ (by decide)
 
-/-- **Theorem 12.9, G32.** A system of degree 31 that is not reduced. -/
+/-- **Corollary 12.10, G32.** A system of degree 31 that is not reduced. -/
 theorem G32 {W : Subgroup (GL (Fin 4) ℂ)} (hW : IsCRG W)
     (hd : IsDegrees W ![12, 18, 24, 30]) (hD : IsDuality W 30) :
     ∃ F, IsSystem W 31 F ∧ ¬ PaperP.Reduced F := by
-  obtain ⟨hInv, hSep⟩ := localFacts hW hd hD
-  refine of_list (a := 12) (m := 2) hW hd hD ⟨⟨0, rfl⟩, by decide⟩ (by decide)
-    ⟨⟨2, rfl⟩, by decide⟩ (by decide) ⟨[12, 18], rfl, ?_⟩ hInv hSep
-  intro k hk
-  simp at hk
-  rcases hk with rfl | rfl
-  · exact ⟨⟨⟨0, rfl⟩, by decide⟩, by decide⟩
-  · exact ⟨⟨⟨1, rfl⟩, by decide⟩, by decide⟩
+  exact unitary_pair_general (a := 12) (m := 2) hW hd hD
+    ⟨⟨0, rfl⟩, by decide⟩ (by decide) ⟨⟨2, rfl⟩, by decide⟩ (by decide)
 
-/-- **Theorem 12.9, G33.** A system of degree 19 that is not reduced. -/
+/-- **Corollary 12.10, G33.** A system of degree 19 that is not reduced. -/
 theorem G33 {W : Subgroup (GL (Fin 5) ℂ)} (hW : IsCRG W)
     (hd : IsDegrees W ![4, 6, 10, 12, 18]) (hD : IsDuality W 18) :
     ∃ F, IsSystem W 19 F ∧ ¬ PaperP.Reduced F := by
-  obtain ⟨hInv, hSep⟩ := localFacts hW hd hD
-  refine of_list (a := 6) (m := 2) hW hd hD ⟨⟨1, rfl⟩, by decide⟩ (by decide)
-    ⟨⟨3, rfl⟩, by decide⟩ (by decide) ⟨[6, 6, 6], rfl, ?_⟩ hInv hSep
-  intro k hk
-  simp at hk
-  subst k
-  exact ⟨⟨⟨1, rfl⟩, by decide⟩, by decide⟩
+  exact unitary_pair_general (a := 6) (m := 2) hW hd hD
+    ⟨⟨1, rfl⟩, by decide⟩ (by decide) ⟨⟨3, rfl⟩, by decide⟩ (by decide)
 
-/-- **Theorem 12.9, G34.** A system of degree 43 that is not reduced. -/
+/-- **Corollary 12.10, G34.** A system of degree 43 that is not reduced. -/
 theorem G34 {W : Subgroup (GL (Fin 6) ℂ)} (hW : IsCRG W)
     (hd : IsDegrees W ![6, 12, 18, 24, 30, 42]) (hD : IsDuality W 42) :
     ∃ F, IsSystem W 43 F ∧ ¬ PaperP.Reduced F := by
-  obtain ⟨hInv, hSep⟩ := localFacts hW hd hD
-  refine of_list (a := 6) (m := 2) hW hd hD ⟨⟨0, rfl⟩, by decide⟩ (by decide)
-    ⟨⟨1, rfl⟩, by decide⟩ (by decide) ⟨[6, 6, 6, 6, 6, 6, 6], rfl, ?_⟩ hInv hSep
-  intro k hk
-  simp at hk
-  subst k
-  exact ⟨⟨⟨0, rfl⟩, by decide⟩, by decide⟩
+  exact unitary_pair_general (a := 6) (m := 2) hW hd hD
+    ⟨⟨0, rfl⟩, by decide⟩ (by decide) ⟨⟨1, rfl⟩, by decide⟩ (by decide)
 
 end StrongParking.OpenCase

@@ -54,7 +54,7 @@ import StrongParking.OpenCase
 === HAND PROOF
 Printed: the numbered statements of "The Strong Parking Conjecture for reflection groups", from Theorem 1.1 to Proposition B.1.
 
-Each theorem of this file uses the corresponding theorem in the library or, for Theorem 12.9, in OpenCase.lean. The arguments below are the arguments of the library, statement by statement, with the names of the main lemmas. The long steps have their own files, where the proof is given in full.
+Each theorem of this file uses the corresponding theorem in the library or, for Theorem 12.9 and Corollary 12.10, in OpenCase.lean. The arguments below are the arguments of the library, statement by statement, with the names of the main lemmas. The long steps have their own files, where the proof is given in full.
 
 CONVENTIONS AND OBJECTS
 
@@ -274,7 +274,7 @@ fam_notRed (Example 12.7). The map is homogeneous of degree Md + 1. A monomial m
 
 Gd1n_notRed, Gddn_notRed (Example 12.7). Put M = kn, or M = k(n-1). Then M d is k times the number h of the statement. The hypotheses on n and k give M >= 3 in the first case and M >= 2 in the second case. Take q = 2 if M >= 3 and q = 3 if M = 2 (then n = 3). So M does not divide q and q <= n; use fam_notRed.
 
-invariantValues, normalSeparation, G29, G32, G33, G34 (12.9). At a vertex the expansion of the derivatives of the basic fields along the parking map gives two facts for each lower unitary degree. An invariant is nonzero there, and an equivariant field of the complementary degree has different scalars on the line and in the normal direction. Correct a reduced system to make the scalars equal. A product of nonvanishing invariants of total degree h gives a pencil in this linear space that contains a system. A rescaling of the vertex is then a multiple fixed point. See OpenCase.lean for the two facts, the four sums of degrees and the proof with derivations.
+invariantValues, normalSeparation, unitary_pair_general (12.9), G29, G32, G33, G34 (12.10). At a vertex a lower unitary degree gives a nonvanishing invariant and a field of complementary degree separating the value and normal scalars. For the pair a, ma, the first correction uses the mth power of the invariant of degree a. The quotient pencil gives a nonvanishing invariant of degree h + a − ma. Splitting this weight and (m − 1)a gives factors of total degree h with separating fields. A radial pencil then yields a system with matching scalars, so a rescaling of the vertex is a multiple fixed point. The four cases take m = 2. See OpenCase.lean for the polynomial argument in Step 3 and the proof with derivations.
 
 SECTION 13
 
@@ -492,7 +492,8 @@ printed_system. This is one use of the theorem of the same name in the file Prin
 * Gddn_notRed : Let d >= 1, k >= 1, and n >= 3, or n = 2 and k >= 3. For the group of the monomial n x n matrices whose entries are d-th roots of unity with product 1, G(d, d, n), there is a system of degree k((n-1)d) + 1 that is not reduced. (d = 1 is allowed.)
   Reader verdict: FAITHFUL
 * invariantValues, normalSeparation (proof of 12.9). For a complex reflection group with (D) and each degree k < h with k − 1 prime to h, at each vertex v there is a homogeneous invariant of degree k nonzero at v. For each reflection r fixing v and each u = x − rx ≠ 0 there is a homogeneous equivariant B of degree h + 1 − k with B(v) = s v, dB(v)u = t u and s ≠ t. Here v is nonzero and the mirrors through v intersect in its line.
-* G29, G32, G33, G34 (12.9). For every complex reflection group with (D) and the respective degree list (4,8,12,20), (12,18,24,30), (4,6,10,12,18) or (6,12,18,24,30,42), there is a system of degree 21, 31, 19 or 43, respectively, that is not reduced. The four names refer to the printed table.
+* unitary_pair_general (12.9). For every complex reflection group with (D) and unitary degrees a and ma < h with m ≥ 2, some system of degree h + 1 is not reduced. A degree k is unitary when k − 1 is prime to h.
+* G29, G32, G33, G34 (12.10). For every complex reflection group with (D) and the respective degree list (4,8,12,20), (12,18,24,30), (4,6,10,12,18) or (6,12,18,24,30,42), there is a system of degree 21, 31, 19 or 43, respectively, that is not reduced. The four names refer to the printed table.
 * proposition_dihedral : Let m >= 3, W the dihedral group of order 2m on C^2 in the coordinates (z, w) in which its rotations are diagonal, f = (zw, -(z^m + w^m)) and theta = (-(w^{m-1}, z^{m-1}), (z, w)/m) its basic invariants and fields, last the second index, h = m, and M_0, M_1 any pencil for f and theta. Then for each natural number k and all complex z, w, Theta(z, w) = (-1)^k h E U^k e_2 at (z, w) has the coordinates sum_{j=0}^{k} binom(2k+1, 2j) z^{m(k-j)+1} w^{mj} and sum_{j=0}^{k} binom(2k+1, 2j) w^{m(k-j)+1} z^{mj}. (k = 0 is allowed; W is only used through its invariants and fields.)
   Reader verdict: FAITHFUL
 * proposition_points : Let m >= 3, W the dihedral group of order 2m on C^2 (as in proposition_dihedral), zeta = e(1/m), c = diag(zeta^{-1}, zeta), s_l(z, w) = (zeta^{-l} w, zeta^l z), K a natural number, k = K + 1 and M_0, M_1 a pencil. Put r(x) = e(x/(km)). A row (v, p) is one of: (r1) v_0 = c and all other v_i = 1, p = (0, 0); (r2) v_j = c for one j with 1 <= j <= k and all other v_i = 1, p = r(j - k)(1, 0); (r3) v_0 = s_l and v_j = s_{l-1} for some integer l and 1 <= j <= k and all other v_i = 1, p = 4^{-1/m} r(j - k)(1, zeta^l); (r4) v_i = s_l and v_j = s_{l-1} for some integer l and 1 <= i < j <= k and all other entries 1, p = (r((i+j)/2 - k) cos(pi(j-i)/(2k))^{2/m}, zeta^l r((i+j-k)/2) sin(pi(j-i)/(2k))^{2/m}). Then: (1) a tuple v is in a parking function (C; v) of LPark(c, k) for some C if and only if v is in some row; (2) each v is in at most one row (one point p); (3) the fixed points of Theta are exactly the points u p, p from a row and u in W; (4) there is a function Phi from the pairs to C^2 with Phi(u Fix(v_0); v) = u p for every row (v, p) and u in W, a bijection from LPark(c, k) to the fixed points of Theta, with w a and g a in LPark(c, k), Phi(w a) = w Phi(a) and Phi(g a) = e(1/(km)) Phi(a) for each a in LPark(c, k) and w in W.
@@ -2111,25 +2112,33 @@ theorem normalSeparation (hW : IsCRG W) (hh : 0 < h) (hd : IsDegrees W d)
     OpenCase.NormalSeparation W d h :=
   OpenCase.normalSeparation hW hh hd hds hD
 
-/-- **Theorem 12.9, G29.** A system of degree 21 that is not reduced. -/
+/-- **Theorem 12.9.** Two unitary degrees give a system of degree h + 1 that is not reduced. -/
+theorem unitary_pair_general {n h a m : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d : Fin n → ℕ}
+    (hW : IsCRG W) (hd : IsDegrees W d) (hD : IsDuality W h)
+    (ha : OpenCase.UnitaryDegree d h a) (hm : 2 ≤ m)
+    (hb : OpenCase.UnitaryDegree d h (m * a)) (hlt : m * a < h) :
+    ∃ F, IsSystem W (h + 1) F ∧ ¬ PaperP.Reduced F :=
+  OpenCase.unitary_pair_general hW hd hD ha hm hb hlt
+
+/-- **Corollary 12.10, G29.** A system of degree 21 that is not reduced. -/
 theorem G29 {W : Subgroup (GL (Fin 4) ℂ)} (hW : IsCRG W)
     (hd : IsDegrees W ![4, 8, 12, 20]) (hD : IsDuality W 20) :
     ∃ F, IsSystem W 21 F ∧ ¬ PaperP.Reduced F :=
   OpenCase.G29 hW hd hD
 
-/-- **Theorem 12.9, G32.** A system of degree 31 that is not reduced. -/
+/-- **Corollary 12.10, G32.** A system of degree 31 that is not reduced. -/
 theorem G32 {W : Subgroup (GL (Fin 4) ℂ)} (hW : IsCRG W)
     (hd : IsDegrees W ![12, 18, 24, 30]) (hD : IsDuality W 30) :
     ∃ F, IsSystem W 31 F ∧ ¬ PaperP.Reduced F :=
   OpenCase.G32 hW hd hD
 
-/-- **Theorem 12.9, G33.** A system of degree 19 that is not reduced. -/
+/-- **Corollary 12.10, G33.** A system of degree 19 that is not reduced. -/
 theorem G33 {W : Subgroup (GL (Fin 5) ℂ)} (hW : IsCRG W)
     (hd : IsDegrees W ![4, 6, 10, 12, 18]) (hD : IsDuality W 18) :
     ∃ F, IsSystem W 19 F ∧ ¬ PaperP.Reduced F :=
   OpenCase.G33 hW hd hD
 
-/-- **Theorem 12.9, G34.** A system of degree 43 that is not reduced. -/
+/-- **Corollary 12.10, G34.** A system of degree 43 that is not reduced. -/
 theorem G34 {W : Subgroup (GL (Fin 6) ℂ)} (hW : IsCRG W)
     (hd : IsDegrees W ![6, 12, 18, 24, 30, 42]) (hD : IsDuality W 42) :
     ∃ F, IsSystem W 43 F ∧ ¬ PaperP.Reduced F :=

@@ -166,6 +166,7 @@ StrongParking.Remark127.remark_12_7_covariants: Classical.choice, Quot.sound, pr
 StrongParking.Remark127.duality_Gmp3: Classical.choice, Quot.sound, propext
 StrongParking.Remark127.Gmp3_not_duality: Classical.choice, Quot.sound, propext
 StrongParking.Remark127.remark_12_7_determinants: Classical.choice, Quot.sound, propext
+StrongParking.unitary_pair_general: Classical.choice, Quot.sound, propext
 StrongParking.G29: Classical.choice, Quot.sound, propext
 StrongParking.G32: Classical.choice, Quot.sound, propext
 StrongParking.G33: Classical.choice, Quot.sound, propext
@@ -343,6 +344,7 @@ StrongParking.Solution.theorem_1_4: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_1_5: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_12_9_invariantValues: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_12_9_normalSeparation: Classical.choice, Quot.sound, propext
+StrongParking.Solution.theorem_12_9: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_12_9_G29: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_12_9_G32: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_12_9_G33: Classical.choice, Quot.sound, propext

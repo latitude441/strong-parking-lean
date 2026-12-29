@@ -8,9 +8,9 @@ import Mathlib
 # Hand proof and fidelity statement
 
 === HAND PROOF
-Printed: this file states Theorems 1.1 to 1.5 and 12.9 of "The Strong Parking Conjecture for reflection groups" as propositions, together with two local facts used to prove Theorem 12.9. It does not prove them. Theorem 1.6 is not in this file: `StrongParking.proposition_triv` in `Statements.lean` states and proves it. Theorem 1.7 is not in this file: it is Corollary 8.9, `StrongParking.collision_printed` in `Statements.lean`.
+This file states Theorems 1.1 to 1.5, Theorem 12.9, two facts from its proof and Corollary 12.10 of "The Strong Parking Conjecture for reflection groups". Theorems 1.6 and 1.7 appear in `Statements.lean` as `StrongParking.proposition_triv` and `StrongParking.collision_printed` (Corollary 8.9).
 
-The file defines the objects of the theorems from the library Mathlib only: the parking functions as pairs of a coset and a tuple, the rotation, the action of W, the fixed points of a polynomial map, reduced maps, the multiplicity, real and complex reflection groups, Coxeter elements, degrees and codegrees, systems, and the bijections. The number k of the paper is m + 1 with a natural number m.
+The file defines the objects of the theorems from the library Mathlib only: the parking functions as pairs of a coset and a tuple, the rotation, the action of W, the fixed points of a polynomial map, reduced maps, the multiplicity, real and complex reflection groups, Coxeter elements, degrees and codegrees, systems, and the bijections. In the introduction the number k of the paper is m + 1 with a natural number m.
 
 The proofs in the file only show that the definitions make sense: the rotation of tuples, the rotation of pairs and the action of W are given with their inverse maps, so that their integral powers are defined, and some sets of maps are closed under addition and multiplication by scalars.
 
@@ -27,16 +27,16 @@ The six propositions of the introduction, and how they differ from the print. `S
 * Theorem_1_3 : the printed Theorem 1.3, with (1), (2) and (3) of Theorem 1.1 written out. `SatisfiesD` has the degrees and the codegrees as lists in an order with d_i + ds_i = h; the print orders the lists and puts h = d_n, and the condition here is not stronger. The number of the factorizations is an equation in Q. `BraidEq` is the equivalence relation that `BraidMove` generates. `BraidMove` is the inverse of the printed move, so the classes are the orbits of the braid group.
 * Theorem_1_4 : the printed Theorem 1.4. The four statements are a list in `List.TFAE`. The sentence on real groups in (3) is the second clause, for each integer u; `IsRealGroup` means that a change of basis makes all matrices real. The degree of the field is the third clause, an equation in Q.
 * Theorem_1_5 : the printed Theorem 1.5. That Cat^(k)(q) is a polynomial with coefficients in the natural numbers is the clause that P exists, and `IsCat` is its equation without denominators. `rotTuple` is the rotation g of the tuples, and `shiftTuple` is the second rotation.
-These six propositions and the definitions they use were read and compared with the print: Theorem_1_1 and Theorem_1_5 STRONGER (the length of c, and the natural coefficients), the other four SAME. The verdicts for the theorems are in `Solution.lean` and `Statements.lean`. The six further propositions concern Theorem 12.9. Four give the conclusion for the respective degree lists and (D), and two give the existence statements used from Steps 1 and 2. The group names indicate the data in the printed table.
+These six propositions and the definitions they use were read and compared with the print: Theorem_1_1 and Theorem_1_5 STRONGER (the length of c, and the natural coefficients), the other four SAME. The verdicts for the theorems are in `Solution.lean` and `Statements.lean`. The seven further propositions state the unitary pair theorem, the existence conclusions from Steps 1 and 2 of its proof, and the four cases of the corollary with the degree lists and (D) as hypotheses.
 -/
 
 /-!
-# Theorems 1.1 to 1.5 and 12.9, stated from Mathlib definitions only
+# Theorems 1.1 to 1.5 and 12.9 and Corollary 12.10, stated from Mathlib definitions only
 
-This file is all that a reader has to trust about the statements of Theorems 1.1 to 1.5 and 12.9: it imports Mathlib and nothing else, every further notion is defined
-here, and it proves none of the twelve propositions. Each theorem is a definition of type `Prop`. `Solution.lean` proves each of them.
+This file imports only Mathlib and defines every further notion here. Each of the thirteen statements
+is a definition of type `Prop`. `Solution.lean` proves each of them.
 
-Conventions. The number `k ≥ 1` of the paper is `m + 1` with `m : ℕ`. The space `V` is `ℂ^n`, as `Fin n → ℂ`. A polynomial map `T : V → V`
+Conventions. In the introduction `k = m + 1`. In Theorem 12.9 `m` is the multiplier of `a`. The space `V` is `ℂ^n`, as `Fin n → ℂ`. A polynomial map `T : V → V`
 is the family of its `n` coordinates. A real reflection group is a subgroup of the linear isometries of `ℝ^n`, and it acts on `ℂ^n` by the
 same matrices. A complex reflection group is a subgroup of `GL_n(ℂ)`. The Coxeter number `h` of a real group is the order of the Coxeter
 element `c`.
@@ -426,9 +426,9 @@ def Theorem_1_5 : Prop :=
       ∀ j : ℤ, ({v | v ∈ NC c (m + 1) ∧ (shiftTuple c ^ j) v = v}.ncard : ℂ) =
         P.eval₂ (Nat.castRingHom ℂ) (Complex.exp (2 * Real.pi * Complex.I / ((m + 1 + 1) * h : ℕ)) ^ j)
 
-/-! ## Theorem 12.9 and the two local facts used in its proof
+/-! ## Theorem 12.9, two local facts and Corollary 12.10
 
-The four group names stand for the degree lists of the table in Section 12, with condition (D).
+The four group names stand for the degree lists and (D) in Section 12. Their Lean names retain the earlier number 12.9.
 The local facts allow the degrees and codegrees to be given in any order.
 -/
 section four
@@ -482,25 +482,32 @@ def Theorem_12_9_normalSeparation : Prop :=
       ∀ x, mat r *ᵥ x ≠ x → ∀ k, UnitaryDegree d h k → k < h →
         Column W h v (x - mat r *ᵥ x) k
 
-/-- **Theorem 12.9, G29.** A system of degree 21 that is not reduced. -/
+/-- **Theorem 12.9.** Two unitary degrees give a system of degree h + 1 that is not reduced. -/
+def Theorem_12_9 : Prop :=
+  ∀ {n h a m : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d : Fin n → ℕ},
+    IsComplexReflectionGroup W → IsDegrees W d → IsDuality W h →
+    UnitaryDegree d h a → 2 ≤ m → UnitaryDegree d h (m * a) → m * a < h →
+    ∃ F, IsSystem W (h + 1) F ∧ ¬ Reduced F
+
+/-- **Corollary 12.10, G29.** A system of degree 21 that is not reduced. -/
 def Theorem_12_9_G29 : Prop :=
   ∀ {W : Subgroup (GL (Fin 4) ℂ)}, IsComplexReflectionGroup W →
     IsDegrees W ![4, 8, 12, 20] → IsDuality W 20 →
     ∃ F, IsSystem W 21 F ∧ ¬ Reduced F
 
-/-- **Theorem 12.9, G32.** A system of degree 31 that is not reduced. -/
+/-- **Corollary 12.10, G32.** A system of degree 31 that is not reduced. -/
 def Theorem_12_9_G32 : Prop :=
   ∀ {W : Subgroup (GL (Fin 4) ℂ)}, IsComplexReflectionGroup W →
     IsDegrees W ![12, 18, 24, 30] → IsDuality W 30 →
     ∃ F, IsSystem W 31 F ∧ ¬ Reduced F
 
-/-- **Theorem 12.9, G33.** A system of degree 19 that is not reduced. -/
+/-- **Corollary 12.10, G33.** A system of degree 19 that is not reduced. -/
 def Theorem_12_9_G33 : Prop :=
   ∀ {W : Subgroup (GL (Fin 5) ℂ)}, IsComplexReflectionGroup W →
     IsDegrees W ![4, 6, 10, 12, 18] → IsDuality W 18 →
     ∃ F, IsSystem W 19 F ∧ ¬ Reduced F
 
-/-- **Theorem 12.9, G34.** A system of degree 43 that is not reduced. -/
+/-- **Corollary 12.10, G34.** A system of degree 43 that is not reduced. -/
 def Theorem_12_9_G34 : Prop :=
   ∀ {W : Subgroup (GL (Fin 6) ℂ)}, IsComplexReflectionGroup W →
     IsDegrees W ![6, 12, 18, 24, 30, 42] → IsDuality W 42 →
