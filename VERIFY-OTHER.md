@@ -16,7 +16,7 @@ A long statement can use many definitions. The entry names those that the statem
 
 Printed text after the theorem:
 
-> For the dihedral group of order $10$, $k = 1$ and $u = 2$, every system is reduced, and no system has the bijection in (1).
+> For the dihedral group of order $10$, $k = 1$ and $u = 2$, every system is reduced, and no system has the bijection in (1). Indeed, $\zeta^{-1}$ is a simple eigenvalue of $c$, so by Theorem 1.3 the element $cg$ fixes $h+1 = 6$ parking functions. But $c$ together with multiplication by $\zeta^2$ fixes only the point $0$, because $\zeta^{-2}$ is not an eigenvalue of $c$.
 >
 > Statement (1) concerns only the reduced systems. By Theorem 1.3 their fixed point sets are all isomorphic, with the actions of $W$ and of multiplication by $\omega$, so the bijection exists for all of them or for none. For real $W$ it exists for *all* systems if and only if $(W,k)$ is one of the cases of Theorem 1.2(3) and $u$ is congruent to an exponent of $W$ modulo $h$. Indeed, suppose that every system has the bijection. Then every system has $(kh+1)^n$ fixed points and is reduced. So Theorem 1.2(3) gives the first condition, on the group and the parameter, and Theorem 1.4 gives the second, on the root of unity. The converse follows from the same two theorems.
 
@@ -119,7 +119,51 @@ theorem StrongParking.Remarks.dihedral_ten_matrices :
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`P6R95.cx`](#def-p6r95-cx), [`PaperP.IsSys`](#def-paperp-issys), [`StrongParking.Remarks.IsoU`](#def-strongparking-remarks-isou), [`PaperP.Reduced`](#def-paperp-reduced), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.Printed.Dih`](#def-complexparking-printed-dih), [`PaperP.DualData`](#def-paperp-dualdata), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`ComplexParking.Galois.IsEig`](#def-complexparking-galois-iseig), [`PaperP.Iso`](#def-paperp-iso).
+**Lean theorem** `StrongParking.TextOrderTen.order_ten` (file `StrongParking/Remarks/TextOrderTen.lean`):
+
+```lean
+theorem StrongParking.TextOrderTen.order_ten {W : Subgroup (EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))}
+  {c : ↥W} (hW : NCCount.IsFinIrrRefl W) (hc : NCCount.IsCoxeterElt W c) (h10 : Nat.card ↥W = 10) {ζ : ℂ}
+  (hζ : ζ = Complex.exp (2 * ↑Real.pi * Complex.I / 5)) :
+  orderOf c = 5 ∧
+    PaperP.omR c 0 = ζ ∧
+      StrongParking.Remarks.omU c 0 2 = ζ ^ 2 ∧
+        Polynomial.rootMultiplicity ζ⁻¹ (C86.cM W c).charpoly = 1 ∧
+          {a : Set ↥W × (Fin (1 + 1) → ↥W) | a ∈ C86.RPark W c 1 ∧ (PaperP.lact c) ((PaperP.rot c) a) = a}.ncard = 6 ∧
+            (∀ (x : Fin 2 → ℂ), (C86.cM W c).mulVec x = (ζ ^ 2)⁻¹ • x → x = 0) ∧
+              (∀ (x : Fin 2 → ℂ), ζ ^ 2 • (C86.cM W c).mulVec x = x ↔ x = 0) ∧
+                ∀ (T : Fin 2 → MvPolynomial (Fin 2) ℂ),
+                  PaperP.IsSys W 6 T →
+                    {x : Fin 2 → ℂ | x ∈ ComplexParking.VT T ∧ ζ ^ 2 • (C86.cM W c).mulVec x = x} = {0}
+```
+
+```text
+'StrongParking.TextOrderTen.order_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NCCount.IsFinIrrRefl W` (named `hW`)
+  - `NCCount.IsCoxeterElt W c` (named `hc`)
+  - `Nat.card ↥W = 10` (named `h10`)
+  - `ζ = Complex.exp (2 * ↑Real.pi * Complex.I / 5)` (named `hζ`)
+
+**Lean theorem** `StrongParking.TextOrderTen.order_ten_exists` (file `StrongParking/Remarks/TextOrderTen.lean`):
+
+```lean
+theorem StrongParking.TextOrderTen.order_ten_exists :
+  ∃ (W : Subgroup (EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))) (c : ↥W),
+    NCCount.IsFinIrrRefl W ∧ NCCount.IsCoxeterElt W c ∧ Nat.card ↥W = 10
+```
+
+```text
+'StrongParking.TextOrderTen.order_ten_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`P6R95.cx`](#def-p6r95-cx), [`PaperP.IsSys`](#def-paperp-issys), [`StrongParking.Remarks.IsoU`](#def-strongparking-remarks-isou), [`PaperP.Reduced`](#def-paperp-reduced), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.Printed.Dih`](#def-complexparking-printed-dih), [`PaperP.DualData`](#def-paperp-dualdata), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`ComplexParking.Galois.IsEig`](#def-complexparking-galois-iseig), [`PaperP.Iso`](#def-paperp-iso), [`PaperP.omR`](#def-paperp-omr), [`StrongParking.Remarks.omU`](#def-strongparking-remarks-omu), [`C86.cM`](#def-c86-cm), [`C86.RPark`](#def-c86-rpark), [`PaperP.lact`](#def-paperp-lact), [`PaperP.rot`](#def-paperp-rot), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
@@ -127,7 +171,8 @@ theorem StrongParking.Remarks.dihedral_ten_matrices :
 - `IsoU c m u T` is the bijection for the system `T` and `ω = e^(2πiu/(kh))`, `k = m + 1`. The number `u` is prime to `kh`, as in Theorem 1.4.
 - "The dihedral group of order 10" is every finite irreducible real reflection group of rank 2 with 10 elements; one exists. `dihedral_ten_matrices` is the same for the matrix group of Section 13.
 - That all reduced systems have isomorphic fixed point sets is Theorem 1.3; it is not a part of `some_or_all`.
-- The print gives a reason for the example: `cg` fixes 6 parking functions, and `c` with the multiplication by `ζ^2` fixes only the point 0. The number 6 is a case of Theorem 1.3; these two sentences have no theorem of their own here.
+- The two reasons of the print are `order_ten`. Reader: FAITHFUL; it holds for each such group and each Coxeter element. `order_ten_exists`: FAITHFUL; such a group exists.
+- In `order_ten`, "simple eigenvalue" is: a root of the characteristic polynomial of multiplicity 1. The number 6 comes from Theorem 1.1(3); the print cites Theorem 1.3, and the two agree for real groups. `PaperP.omR c 0` is `ω` for `u = 1`, and `Remarks.omU c 0 2` is `ω` for `u = 2`.
 
 ### 2.1, example, the sentences on the point (s,s,s)
 
@@ -1423,12 +1468,31 @@ theorem StrongParking.lemma_finite {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {f 
   - `ComplexParking.Printed.IsPencil f θ last M0 M1` (named `hM`)
   - `ComplexParking.Printed.IsLL last M0 M1 Λ` (named `hΛ`)
 
+**Lean theorem** `ComplexParking.Printed.ll_exists` (file `Library/ParkingSpace/RootSpeed.lean`):
+
+```lean
+theorem ComplexParking.Printed.ll_exists {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {f : Fin n → MvPolynomial (Fin n) ℂ}
+  {d : Fin n → ℕ} {θ : Fin n → Fin n → MvPolynomial (Fin n) ℂ} {ds : Fin n → ℕ} {last : Fin n} {h : ℕ}
+  {M0 M1 : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) ℂ)} (S : ComplexParking.Printed.Setting W f d θ ds last h)
+  (hM : ComplexParking.Printed.IsPencil f θ last M0 M1) :
+  ∃! Λ : Fin n → MvPolynomial (Fin n) ℂ, ComplexParking.Printed.IsLL last M0 M1 Λ
+```
+
+```text
+'ComplexParking.Printed.ll_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `ComplexParking.Printed.Setting W f d θ ds last h` (named `S`)
+  - `ComplexParking.Printed.IsPencil f θ last M0 M1` (named `hM`)
+
 **Definitions of the project:** [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.IsLL`](#def-complexparking-printed-isll), [`ComplexParking.Printed.IsFinMap`](#def-complexparking-printed-isfinmap), [`ComplexParking.Printed.Ff`](#def-complexparking-printed-ff), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
 - Reader, statement against the print: `lemma_finite` alone has a part of the print (PARTLY); together with `ComplexParking.Printed.ll_exists`, SAME.
-- `lemma_finite` takes the polynomials `Λ_i` as given (`hΛ`). `ComplexParking.Printed.ll_exists` (file `Library/ParkingSpace/RootSpeed.lean`) proves that exactly one such family of polynomials exists, so that `Λ` is a polynomial map. `CLAIMS.tsv` and `AXIOMS.txt` do not list this theorem.
+- `lemma_finite` takes the polynomials `Λ_i` as given (`hΛ`). `ComplexParking.Printed.ll_exists` (file `Library/ParkingSpace/RootSpeed.lean`) proves that exactly one such family of polynomials exists, so that `Λ` is a polynomial map. The two theorems together are the lemma; `CLAIMS.tsv` lists both.
 - "Finite" is written as: the ring of all polynomials is a finitely generated module over the ring that the coordinates of the map generate. The printed proof uses the word in this sense.
 
 ### 5.2, lemma
@@ -5589,11 +5653,43 @@ theorem StrongParking.proposition_tuples_two {n : ℕ} {W : Subgroup (GL (Fin n)
   - `ComplexParking.Printed.IsPencil f θ last M0 M1` (named `hM`)
   - `ComplexParking.IsRegFor W c (Complex.exp (2 * ↑Real.pi * Complex.I / ↑h))⁻¹` (named `hc`)
 
-**Definitions of the project:** [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.Apsi`](#def-complexparking-printed-apsi), [`ComplexParking.Printed.IsLab`](#def-complexparking-printed-islab), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Printed.wsc`](#def-complexparking-printed-wsc), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg), [`ComplexParking.IsRegFor`](#def-complexparking-isregfor), [`ComplexParking.Sieve.rotH`](#def-complexparking-sieve-roth).
+**Lean theorem** `ComplexParking.Printed.LabelCov.isLab_iff` (file `Library/Main/LabelsOnCover.lean`):
+
+```lean
+theorem ComplexParking.Printed.LabelCov.isLab_iff {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {f : Fin n → MvPolynomial (Fin n) ℂ}
+  {d : Fin n → ℕ} {θ : Fin n → Fin n → MvPolynomial (Fin n) ℂ} {ds : Fin n → ℕ} {last : Fin n} {h m : ℕ} {Y : Type}
+  [TopologicalSpace Y] {p : Y → ComplexParking.Printed.Bs (ComplexParking.Printed.Sig (m + 1))} {j : ℂ → Y}
+  (S : ComplexParking.Printed.Setting W f d θ ds last h) {c : ↥W} {v : Fin n → ℂ}
+  (hcv : (ComplexParking.mat c).mulVec v = (Complex.exp (2 * ↑Real.pi * Complex.I / ↑h))⁻¹ • v)
+  (hv : ComplexParking.Printed.Pm f v = ComplexParking.Printed.en last)
+  (H : ComplexParking.Printed.IsUCov (ComplexParking.Printed.Sig (m + 1)) p) (hj : ComplexParking.Printed.IsEnd p j)
+  {L : ℤ → ℂ → Y} (hL : ∀ (i : ℤ), ComplexParking.Printed.IsDel p j i (L i)) {ν : ℤ → ↥(deck p)}
+  (hν : ∀ (i : ℤ), ComplexParking.Printed.IsNu p L i (ν i)) (s : Fin n → ℂ) (V : Fin (m + 2) → ↥W) :
+  ComplexParking.Printed.IsLab f last h c v m s V ↔
+    ComplexParking.Printed.RtsIn W f last (ComplexParking.Printed.Sig (m + 1)) s ∧
+      ∃ (ρ : ↥(deck p) →* ↥W),
+        ComplexParking.Printed.IsRho f last h v p j s ρ ∧ ComplexParking.Printed.LabelCov.labR c m ν ρ = V
+```
+
+```text
+'ComplexParking.Printed.LabelCov.isLab_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `ComplexParking.Printed.Setting W f d θ ds last h` (named `S`)
+  - `(ComplexParking.mat c).mulVec v = (Complex.exp (2 * ↑Real.pi * Complex.I / ↑h))⁻¹ • v` (named `hcv`)
+  - `ComplexParking.Printed.Pm f v = ComplexParking.Printed.en last` (named `hv`)
+  - `ComplexParking.Printed.IsUCov (ComplexParking.Printed.Sig (m + 1)) p` (named `H`)
+  - `ComplexParking.Printed.IsEnd p j` (named `hj`)
+  - `∀ (i : ℤ), ComplexParking.Printed.IsDel p j i (L i)` (named `hL`)
+  - `∀ (i : ℤ), ComplexParking.Printed.IsNu p L i (ν i)` (named `hν`)
+
+**Definitions of the project:** [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.Apsi`](#def-complexparking-printed-apsi), [`ComplexParking.Printed.IsLab`](#def-complexparking-printed-islab), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Printed.wsc`](#def-complexparking-printed-wsc), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg), [`ComplexParking.IsRegFor`](#def-complexparking-isregfor), [`ComplexParking.Sieve.rotH`](#def-complexparking-sieve-roth), [`ComplexParking.Printed.Bs`](VERIFY.md#def-complexparking-printed-bs), [`ComplexParking.Printed.Sig`](#def-complexparking-printed-sig), [`ComplexParking.Printed.IsUCov`](VERIFY.md#def-complexparking-printed-isucov), [`ComplexParking.Printed.IsEnd`](VERIFY.md#def-complexparking-printed-isend), [`ComplexParking.Printed.IsDel`](#def-complexparking-printed-isdel), [`ComplexParking.Printed.IsNu`](#def-complexparking-printed-isnu), [`ComplexParking.Printed.RtsIn`](VERIFY.md#def-complexparking-printed-rtsin), [`ComplexParking.Printed.IsRho`](VERIFY.md#def-complexparking-printed-isrho), [`ComplexParking.Printed.LabelCov.labR`](#def-complexparking-printed-labelcov-labr).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Reader, statement against the print: SAME. In part (1) the label is defined by cuts in the `w`-plane, and in the print by `ρ_s`; `isLab_iff` (file `Library/Main/LabelsOnCover.lean`) says that the two agree.
+- Reader, statement against the print: SAME. In part (1) the label is defined by cuts in the `w`-plane, and in the print by `ρ_s`; `isLab_iff` says that the two agree, so it belongs to part (1). In it, `p` is a universal covering of the plane without the points `Sig (m + 1)`, `j` is the component at infinity, and `ρ` is `ρ_s`.
 - One Lean theorem for each of the two parts.
 
 ### 11.3, corollary
@@ -7366,7 +7462,7 @@ theorem StrongParking.Remark127.remark_12_7_determinants :
 - The step from the table to the groups with (D) is proved here (`duality_Gmp3`, `Gmp3_not_duality`, for `G(m,p,3)`). The print cites Bessis 2015, Theorem 2.4, for it. The proposition `ShephardTodd1954_rank_three` is the result of this step. It is not a cited theorem, although it is a hypothesis of the tool `remark_12_7`.
 - The four systems: `remark_12_7_systems` says for each printed map that it is a system of the printed degree, that it has a fixed point on the printed line with the eigenvalue 1 on the printed vector or plane, and that it is not reduced. Reader: SAME on these sentences. `remark_12_7_printed_maps` writes out the word "system" (SAME), and `remark_12_7_covariants` is the sentence on `H(F,F') grad F"` (STRONGER). The print reports an exact computation; here Lean checks it.
 - Only the reading of the whole file, named at the top, took all these theorems together with the print.
-- The table in Section B.7 and the text next to it report the exact computation of the paper: ranks of matrices modulo a prime, and the numbers `λ`. The ranks have no Lean statement. Lean proves by an argument of its own that 0 is the only zero of each map.
+- The table in Section B.7 and the text next to it report the exact computation of the paper: ranks of matrices modulo a prime, and the numbers `λ`. The ranks 741, 1596, 990 and 4278 have no Lean statement. Lean proves by an argument of its own that 0 is the only zero of each map. The numbers `λ` and the leading coefficients of `f_2` and `f_3` have an entry of their own, "Section B.7", in the last part of this file.
 - `Mon m q 3` is `G(m, m/q, 3)`. That `G24`, .., `G27`, with the printed generators, are the groups with these numbers in the table is a part of the hypothesis. `IsRealGp W` says that in some basis all matrices of `W` are real.
 - The sentence on `G_29`, `G_32`, `G_33` and `G_34` says what was not treated and is not a claim.
 
@@ -8097,6 +8193,39 @@ theorem StrongParking.NewMultiplicity.few_points {n : ℕ}
 
 **Status:** proved.
 
+**Lean theorem** `StrongParking.SecondDegree.second_degree` (file `StrongParking/Remarks/SecondDegree.lean`):
+
+```lean
+theorem StrongParking.SecondDegree.second_degree {n : ℕ}
+  {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : ↥W} (hW : NCCount.IsFinIrrRefl W)
+  (hc : NCCount.IsCoxeterElt W c) (hn : 3 ≤ n) (hodd : Odd (orderOf c)) :
+  (∃ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ), ComplexParking.BasicInv (P6R95.cx W) f d ∧ Monotone d) ∧
+    (∀ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ),
+        ComplexParking.BasicInv (P6R95.cx W) f d →
+          Monotone d →
+            d
+                ⟨1,
+                  Decidable.byContradiction fun (a : ¬1 < n) ↦
+                    StrongParking.SecondDegree.second_degree._proof_1 hn a⟩ =
+              3) ∧
+      ∃ (g : MvPolynomial (Fin n) ℂ),
+        g ≠ 0 ∧
+          g.IsHomogeneous 3 ∧
+            ∀ (w : ↥(P6R95.cx W)) (x : Fin n → ℂ),
+              (MvPolynomial.eval ((ComplexParking.mat w).mulVec x)) g = (MvPolynomial.eval x) g
+```
+
+```text
+'StrongParking.SecondDegree.second_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NCCount.IsFinIrrRefl W` (named `hW`)
+  - `NCCount.IsCoxeterElt W c` (named `hc`)
+  - `3 ≤ n` (named `hn`)
+  - `Odd (orderOf c)` (named `hodd`)
+
 **Lean theorem** `AppendixB.degree_three` (file `StrongParking/ShortProofs/AppendixBDegreeThree.lean`):
 
 ```lean
@@ -8143,13 +8272,14 @@ theorem AppendixB.second_degree_three {n : ℕ} {W : Subgroup (NCL.EV n ≃ₗ�
   - `∀ (i : Fin n), i ≠ D.one → D.d o ≤ D.d i` (named `hmin`)
   - `3 ≤ D.d o` (named `hd3`)
 
-**Definitions of the project:** [`NCL.EV`](#def-ncl-ev), [`NCL.Sys`](#def-ncl-sys), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCL.Dat`](#def-ncl-dat), [`NCL.matH`](#def-ncl-math), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt).
+**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`ComplexParking.BasicInv`](VERIFY.md#def-complexparking-basicinv), [`P6R95.cx`](#def-p6r95-cx), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`NCL.EV`](#def-ncl-ev), [`NCL.Sys`](#def-ncl-sys), [`NCL.Dat`](#def-ncl-dat), [`NCL.matH`](#def-ncl-math).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Reader: `degree_three` SAME. `second_degree_three` SAME.
-- `second_degree_three` has the hypothesis `3 ≤ d_2` (`hd3`). It is true for `n ≥ 3` by (R1), `StrongParking.TextFacts.facts_one`.
-- The formal text and the steps of the proof are in the entry on Section B.2.
+- Reader: `second_degree` FAITHFUL, the whole lemma in one theorem and no added hypothesis. `degree_three` SAME. `second_degree_three` SAME.
+- `second_degree` has three clauses: basic invariants with increasing degrees `d` exist; for each such system `d_2 = 3` (`d_2` is the entry with the index 1); there is an invariant that is not 0 and is homogeneous of degree 3. The invariant has complex coefficients.
+- `second_degree_three` has the hypothesis `3 ≤ d_2` (`hd3`). It is true for `n ≥ 3` by (R1), `StrongParking.TextFacts.facts_one`. `second_degree` does not have it.
+- The formal text of `degree_three` and `second_degree_three` and the steps of the proof are in the entry on Section B.2.
 
 ### B.3, proposition
 
@@ -8348,6 +8478,58 @@ theorem hyperplane_lines (hn : 3 ≤ n) (hW : IsFinIrrRefl W) (hc : IsCoxeterElt
 - In Lean the number of the elements of an infinite set is 0. The set `V^T` is finite for a system (Section 8 of the paper), so the bound has its printed meaning. The finite dimension of `C[V]/(T - id)` is a part of the theorem for Lemma 8.6.
 - `few_points` does not name the end node. It is Proposition B.1 with a bound for the number of the fixed points.
 - Reader: `hyperplane_count` is `hyperplane` with the number of the points `ω^j w y` in the bound. It is WEAKER than (3), because that this number is `bkh` with `b ≥ n` is not in it; `line_bound` has it.
+
+### 1.1, text after the theorem: a constant factor of the system multiplies the fixed points
+
+**Informal statement** (printed text):
+
+> Up to a constant factor, the bijection in (2) is explicit for one system only, the map $\Theta$ of Section 1.4. There the monodromy gives the parking function of a fixed point. A constant factor in the system only multiplies all fixed points by one number.
+
+**Status:** proved.
+
+**Lean theorem** `StrongParking.TextConstantFactor.constant_factor` (file `StrongParking/Remarks/TextConstantFactor.lean`):
+
+```lean
+theorem StrongParking.TextConstantFactor.constant_factor {n : ℕ}
+  {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : ↥W} (hW : NCCount.IsFinIrrRefl W)
+  (m : ℕ) {T : Fin n → MvPolynomial (Fin n) ℂ} (hT : PaperP.IsSys W ((m + 1) * orderOf c + 1) T) {a : ℂ}
+  (ha : a ≠ 0) :
+  PaperP.IsSys W ((m + 1) * orderOf c + 1) (a • T) ∧
+    (∃ (b : ℂ), b ^ ((m + 1) * orderOf c) = a⁻¹) ∧
+      ∀ (b : ℂ),
+        b ^ ((m + 1) * orderOf c) = a⁻¹ →
+          b ≠ 0 ∧
+            ComplexParking.VT (a • T) = (fun (x : Fin n → ℂ) ↦ b • x) '' ComplexParking.VT T ∧
+              (PaperP.Reduced (a • T) ↔ PaperP.Reduced T) ∧
+                ∀ (Φ : (Fin n → ℂ) → Set ↥W × (Fin (m + 2) → ↥W)),
+                  (Set.BijOn Φ (ComplexParking.VT T) (C86.RPark W c (m + 1)) ∧
+                      (∀ (w : ↥W), ∀ x ∈ ComplexParking.VT T, Φ ((C86.cM W w).mulVec x) = (PaperP.lact w) (Φ x)) ∧
+                        ∀ x ∈ ComplexParking.VT T, Φ (PaperP.omR c m • x) = (PaperP.rot c) (Φ x)) →
+                    Set.BijOn (fun (x : Fin n → ℂ) ↦ Φ (b⁻¹ • x)) (ComplexParking.VT (a • T))
+                        (C86.RPark W c (m + 1)) ∧
+                      (∀ (w : ↥W),
+                          ∀ x ∈ ComplexParking.VT (a • T),
+                            Φ (b⁻¹ • (C86.cM W w).mulVec x) = (PaperP.lact w) (Φ (b⁻¹ • x))) ∧
+                        ∀ x ∈ ComplexParking.VT (a • T), Φ (b⁻¹ • PaperP.omR c m • x) = (PaperP.rot c) (Φ (b⁻¹ • x))
+```
+
+```text
+'StrongParking.TextConstantFactor.constant_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NCCount.IsFinIrrRefl W` (named `hW`)
+  - `PaperP.IsSys W ((m + 1) * orderOf c + 1) T` (named `hT`)
+  - `a ≠ 0` (named `ha`)
+
+**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`PaperP.IsSys`](#def-paperp-issys), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`PaperP.Reduced`](#def-paperp-reduced), [`C86.RPark`](#def-c86-rpark), [`C86.cM`](#def-c86-cm), [`PaperP.lact`](#def-paperp-lact), [`PaperP.omR`](#def-paperp-omr), [`PaperP.rot`](#def-paperp-rot).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: FAITHFUL ON A SMALLER SCOPE than the printed text. The last sentence is there in full, for real groups: the fixed points of `aT` are the fixed points of `T`, multiplied by `b`, for each `b` with `b^(kh) = 1/a`. Of the first sentence the theorem has only that a bijection for `T` gives one for `aT`.
+- NOT STATED: "explicit for one system only". This says what the paper does; it is not a mathematical claim. Complex groups with (D) are not covered; the printed text belongs to Theorem 1.1, which is for real groups.
+- `aT` is reduced if and only if `T` is reduced; this clause is more than the print.
 
 ### 1.2, text after the theorem, and the abstract: one system
 
@@ -9219,6 +9401,101 @@ theorem StrongParking.LevelOneS4.least_number :
 - An irreducible component is a maximal irreducible subset. `L1` and `L2` are the linear forms `p + q` and `2p + q` on the space of the equivariant maps.
 - The last sentence of the print is the last clause of `components`: `T(v) = l v` and `dT(v)u = (l + 2(2p+q)) u` for all `u` orthogonal to `v`. So `dT(v)` is the multiplication by `l` on this plane exactly when `2p+q = 0`.
 - In (1) the print counts the 125 points, and then Bezout's theorem says that they are simple. Lean shows with the differential that they are simple, and then Bezout's theorem gives the number. No published theorem is a hypothesis.
+
+### Section 2, text at the end of the section: a fixed point on a line that is an intersection of mirrors
+
+**Informal statement** (printed text):
+
+> For a general system the multiplicity one on the line still says something: it singles out one parking function over the point. Indeed, let $v \ne 0$ be a fixed point on such a line, and let $H$ be the stabilizer of $v$ in $W$. Then $V^H$ is the line, and $v$ is simple there. So by Corollary 8.9 exactly one of the parking functions over $v$ is fixed by $H$.
+
+("Such a line" is in the print a line that is an intersection of mirrors.)
+
+**Status:** proved.
+
+**Lean theorem** `StrongParking.TextLinePoint.line_point` (file `StrongParking/Remarks/TextLinePoint.lean`):
+
+```lean
+theorem StrongParking.TextLinePoint.line_point {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (hW : ComplexParking.IsCRG W) {h : ℕ}
+  (hh : 1 ≤ h) (hD : ComplexParking.IsDuality W h) (m : ℕ) {ω : ℂ} (hω : IsPrimitiveRoot ω ((m + 1) * h)) {c : ↥W}
+  (hc : ComplexParking.IsRegFor W c (ω ^ (m + 1))⁻¹) {T : Fin n → MvPolynomial (Fin n) ℂ}
+  (hT : PARKDEGEN.IsSystem W ((m + 1) * h + 1) T) (R : Set ↥W) {v : Fin n → ℂ} (hv : v ∈ ComplexParking.VT T)
+  (hv0 : v ≠ 0) (hline : ∀ (x : Fin n → ℂ), (∀ r ∈ R, (ComplexParking.mat r).mulVec x = x) ↔ ∃ (z : ℂ), x = z • v) :
+  (∀ (x : Fin n → ℂ),
+      (∀ (w : ↥W), (ComplexParking.mat w).mulVec v = v → (ComplexParking.mat w).mulVec x = x) ↔
+        ∃ (z : ℂ), x = z • v) ∧
+    (∀ (z : ℂ),
+        (Matrix.of fun (i j : Fin n) ↦ (MvPolynomial.eval v) ((MvPolynomial.pderiv j) (T i))).mulVec (z • v) = z • v →
+          z • v = 0) ∧
+      (∃ (Φ : Set ↥W × (Fin (m + 2) → ↥W) → Fin n → ℂ), StrongParking.ConstructedMaps.IsProofMap c m h ω T Φ) ∧
+        ∀ (Φ : Set ↥W × (Fin (m + 2) → ↥W) → Fin n → ℂ),
+          StrongParking.ConstructedMaps.IsProofMap c m h ω T Φ →
+            ∃! a : Set ↥W × (Fin (m + 1 + 1) → ↥W),
+              a ∈ ComplexParking.LPark c (m + 1) ∧
+                Φ a = v ∧ ∀ (w : ↥W), (ComplexParking.mat w).mulVec v = v → ComplexParking.Ract w a = a
+```
+
+```text
+'StrongParking.TextLinePoint.line_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `ComplexParking.IsCRG W` (named `hW`)
+  - `1 ≤ h` (named `hh`)
+  - `ComplexParking.IsDuality W h` (named `hD`)
+  - `IsPrimitiveRoot ω ((m + 1) * h)` (named `hω`)
+  - `ComplexParking.IsRegFor W c (ω ^ (m + 1))⁻¹` (named `hc`)
+  - `PARKDEGEN.IsSystem W ((m + 1) * h + 1) T` (named `hT`)
+  - `v ∈ ComplexParking.VT T` (named `hv`)
+  - `v ≠ 0` (named `hv0`)
+  - `∀ (x : Fin n → ℂ), (∀ r ∈ R, (ComplexParking.mat r).mulVec x = x) ↔ ∃ (z : ℂ), x = z • v` (named `hline`)
+
+**Lean theorem** `StrongParking.TextLinePoint.line_point_real` (file `StrongParking/Remarks/TextLinePoint.lean`):
+
+```lean
+theorem StrongParking.TextLinePoint.line_point_real {n : ℕ}
+  {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : ↥W} (hW : NCCount.IsFinIrrRefl W)
+  (hc : NCCount.IsCoxeterElt W c) (m : ℕ) {T : Fin n → MvPolynomial (Fin n) ℂ}
+  (hT : PARKDEGEN.IsSystem (P6R95.cx W) ((m + 1) * orderOf c + 1) T) (R : Set ↥(P6R95.cx W)) {v : Fin n → ℂ}
+  (hv : v ∈ ComplexParking.VT T) (hv0 : v ≠ 0)
+  (hline : ∀ (x : Fin n → ℂ), (∀ r ∈ R, (ComplexParking.mat r).mulVec x = x) ↔ ∃ (z : ℂ), x = z • v) :
+  (∀ (x : Fin n → ℂ),
+      (∀ (w : ↥(P6R95.cx W)), (ComplexParking.mat w).mulVec v = v → (ComplexParking.mat w).mulVec x = x) ↔
+        ∃ (z : ℂ), x = z • v) ∧
+    (∀ (z : ℂ),
+        (Matrix.of fun (i j : Fin n) ↦ (MvPolynomial.eval v) ((MvPolynomial.pderiv j) (T i))).mulVec (z • v) = z • v →
+          z • v = 0) ∧
+      (∃ (Φ : Set ↥(P6R95.cx W) × (Fin (m + 2) → ↥(P6R95.cx W)) → Fin n → ℂ),
+          StrongParking.ConstructedMaps.IsProofMap ((HXP6R95Aux.e W) c) m (orderOf c) (PaperP.omR c m) T Φ) ∧
+        ∀ (Φ : Set ↥(P6R95.cx W) × (Fin (m + 2) → ↥(P6R95.cx W)) → Fin n → ℂ),
+          StrongParking.ConstructedMaps.IsProofMap ((HXP6R95Aux.e W) c) m (orderOf c) (PaperP.omR c m) T Φ →
+            ∃! a : Set ↥(P6R95.cx W) × (Fin (m + 1 + 1) → ↥(P6R95.cx W)),
+              a ∈ ComplexParking.LPark ((HXP6R95Aux.e W) c) (m + 1) ∧
+                Φ a = v ∧ ∀ (w : ↥(P6R95.cx W)), (ComplexParking.mat w).mulVec v = v → ComplexParking.Ract w a = a
+```
+
+```text
+'StrongParking.TextLinePoint.line_point_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NCCount.IsFinIrrRefl W` (named `hW`)
+  - `NCCount.IsCoxeterElt W c` (named `hc`)
+  - `PARKDEGEN.IsSystem (P6R95.cx W) ((m + 1) * orderOf c + 1) T` (named `hT`)
+  - `v ∈ ComplexParking.VT T` (named `hv`)
+  - `v ≠ 0` (named `hv0`)
+  - `∀ (x : Fin n → ℂ), (∀ r ∈ R, (ComplexParking.mat r).mulVec x = x) ↔ ∃ (z : ℂ), x = z • v` (named `hline`)
+
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsRegFor`](#def-complexparking-isregfor), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`ComplexParking.VT`](VERIFY.md#def-complexparking-vt), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`StrongParking.ConstructedMaps.IsProofMap`](#def-strongparking-constructedmaps-isproofmap), [`ComplexParking.LPark`](VERIFY.md#def-complexparking-lpark), [`ComplexParking.Ract`](VERIFY.md#def-complexparking-ract), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`P6R95.cx`](#def-p6r95-cx), [`HXP6R95Aux.e`](#def-hxp6r95aux-e), [`PaperP.omR`](#def-paperp-omr).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: `line_point` FAITHFUL, for each group with (D). `line_point_real` FAITHFUL, for each real group and each Coxeter element, without the hypothesis (D).
+- `R` is a set of elements of `W` whose common fixed space is the line `ℂv`. For the print, `R` is the set of the reflections in the mirrors through the line. The theorem does not need that the elements of `R` are reflections.
+- "`v` is simple there" is the second clause: the differential of `T` at `v` has no fixed vector on the line except 0.
+- "Over `v`" is `Φ a = v`, for a map `Φ` of the proof of Theorem 8.8 (`IsProofMap`). Such maps exist (third clause), and the last clause holds for each of them. `T` need not be reduced, and `k` is any number `≥ 1`.
+- The next printed sentence, "In the example this is the one that $S_3$ fixes", is `StrongParking.example_marks`, in the entry on Example 2.1.
 
 ### Section 3.1, text of the section: (3.1) and the quotient map
 
@@ -13883,6 +14160,80 @@ theorem StrongParking.GapMultiplicity.s_four {c : ↥PARKSTRONG.W4} (hc : NCCoun
 - Reader: each theorem alone WEAKER, the two together SAME. `four_lines` has `b = 4` and the equality with `b k h = 16`. `s_four` has the hyperplane, the 16 points of multiplicity four and the 77 fixed points.
 - That the four lines are those of `(±1,±1,±1)` is not a clause of its own. It follows from the two theorems: by `s_four` the points `ω^j w y` are all fixed points without a coordinate 0, and by `four_lines` they are on four lines.
 - The equality is `77 + 16 · 3 = 5^3`. The first simple reflection `s 0` belongs to the end node, and its vector is a multiple of `(1,1,1)`.
+
+### Section B.7, text of the section: the numbers λ of the table (not its ranks), and the leading coefficients of f_2 and f_3
+
+**Informal statement** (printed text):
+
+> The last column of the table gives the number $\lambda$ with $T(v) = \lambda v$ at the stated vector $v$, for $T$ as printed above, before this multiplication.
+>
+> The column: $G_{25}$: $12$; $G_{26}$: $-763$; $G_{24}$: $361 + 180\alpha$; $G_{27}$: $3907685673$.
+>
+> [For $G_{24}$; "in the same way" for $G_{27}$:] Let $f_2$ be the multiple of $\det H(f_1)$ with leading coefficient $1$ in the lexicographic order $x > y > z$, let $\xi_2 = H(f_1,f_1)\operatorname{grad} f_2$ and $\xi_1 = H(f_1,f_2)\operatorname{grad} f_2$, and let $f_3$ be the multiple of $(\operatorname{grad} f_2)^{\mathsf T}\xi_2$ with leading coefficient $1$.
+
+**Status:** proved.
+
+**Lean theorem** `StrongParking.TextLineValues.line_values` (file `StrongParking/Remarks/TextLineValues.lean`):
+
+```lean
+theorem StrongParking.TextLineValues.line_values :
+  (fun (i : Fin 3) ↦ (MvPolynomial.eval ![1, -1, 0]) (StrongParking.Remark127.T25 i)) = 12 • ![1, -1, 0] ∧
+    (fun (i : Fin 3) ↦ (MvPolynomial.eval ![1, 0, 0]) (StrongParking.Remark127.T26 i)) = -763 • ![1, 0, 0] ∧
+      (fun (i : Fin 3) ↦ (MvPolynomial.eval ![1, 0, 0]) (StrongParking.Remark127.T24 i)) =
+          (361 + 180 * StrongParking.Remark127.al) • ![1, 0, 0] ∧
+        (fun (i : Fin 3) ↦ (MvPolynomial.eval ![0, 0, 1]) (StrongParking.Remark127.T27 i)) = 3907685673 • ![0, 0, 1]
+```
+
+```text
+'StrongParking.TextLineValues.line_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `StrongParking.TextLeadingOne.leading_one` (file `StrongParking/Remarks/TextLeadingOne.lean`):
+
+```lean
+theorem StrongParking.TextLeadingOne.leading_one :
+  (∃ (a : ℂ),
+      StrongParking.Remark127.f24_2 =
+        MvPolynomial.C a * (StrongParking.Remark127.hess StrongParking.Remark127.f24).det) ∧
+    MonomialOrder.lex.Monic StrongParking.Remark127.f24_2 ∧
+      (∃ (a : ℂ),
+          StrongParking.Remark127.f24_3 =
+            MvPolynomial.C a *
+              StrongParking.Remark127.grad StrongParking.Remark127.f24_2 ⬝ᵥ
+                StrongParking.Remark127.xi StrongParking.Remark127.f24 StrongParking.Remark127.f24
+                  StrongParking.Remark127.f24_2) ∧
+        MonomialOrder.lex.Monic StrongParking.Remark127.f24_3 ∧
+          (∃ (a : ℂ),
+              StrongParking.Remark127.f27_2 =
+                MvPolynomial.C a * (StrongParking.Remark127.hess StrongParking.Remark127.f27).det) ∧
+            MonomialOrder.lex.Monic StrongParking.Remark127.f27_2 ∧
+              (∃ (a : ℂ),
+                  StrongParking.Remark127.f27_3 =
+                    MvPolynomial.C a *
+                      StrongParking.Remark127.grad StrongParking.Remark127.f27_2 ⬝ᵥ
+                        StrongParking.Remark127.xi StrongParking.Remark127.f27 StrongParking.Remark127.f27
+                          StrongParking.Remark127.f27_2) ∧
+                MonomialOrder.lex.Monic StrongParking.Remark127.f27_3
+```
+
+```text
+'StrongParking.TextLeadingOne.leading_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`StrongParking.Remark127.T25`](#def-strongparking-remark127-t25), [`StrongParking.Remark127.T26`](#def-strongparking-remark127-t26), [`StrongParking.Remark127.T24`](#def-strongparking-remark127-t24), [`StrongParking.Remark127.al`](#def-strongparking-remark127-al), [`StrongParking.Remark127.T27`](#def-strongparking-remark127-t27), [`StrongParking.Remark127.Po`](#def-strongparking-remark127-po), [`StrongParking.Remark127.f24_2`](#def-strongparking-remark127-f24-2), [`StrongParking.Remark127.hess`](#def-strongparking-remark127-hess), [`StrongParking.Remark127.f24`](#def-strongparking-remark127-f24), [`StrongParking.Remark127.f24_3`](#def-strongparking-remark127-f24-3), [`StrongParking.Remark127.grad`](#def-strongparking-remark127-grad), [`StrongParking.Remark127.xi`](#def-strongparking-remark127-xi), [`StrongParking.Remark127.f27_2`](#def-strongparking-remark127-f27-2), [`StrongParking.Remark127.f27`](#def-strongparking-remark127-f27), [`StrongParking.Remark127.f27_3`](#def-strongparking-remark127-f27-3).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- Reader: `line_values` FAITHFUL ON A SMALLER SCOPE than the table: it has the column `λ` only. The column with the ranks (741, 1596, 990, 4278) has NO Lean statement. The reader computed the four numbers again from the Lean definitions in exact arithmetic, but did not compare the maps and the vectors with the print; the entry on Remark 12.8 has that comparison for the maps. The vectors in the theorem, `(1,-1,0)`, `(1,0,0)`, `(1,0,0)` and `(0,0,1)`, are those of the four printed items in the entry on Remark 12.8.
+- Reader: `leading_one` FAITHFUL. The reader computed the leading coefficients again from the Lean definitions.
+- `al` is `α = (-1 + √-7)/2`. The maps `T25`, `T26`, `T24`, `T27` are those of Remark 12.8, and `X 0 > X 1 > X 2` is the order `x > y > z`. `Monic` says that the leading coefficient is 1.
+- In the file `Remarks/S12_7.lean` the constants of `f_2` and `f_3` are written down as numbers. `leading_one` says that they are the printed ones.
 
 ## The further definitions
 

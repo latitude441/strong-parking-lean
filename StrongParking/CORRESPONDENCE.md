@@ -1,6 +1,6 @@
 # Correspondence between the paper and the Lean statements
 
-Paper: *The Strong Parking Conjecture for reflection groups*, by W. J. Cahill. The numbers are the printed ones, and the printed text is that of the version of the paper that belongs to the release `strong-parking-v1.1`. Formulas can have another layout there.
+Paper: *The Strong Parking Conjecture for reflection groups*, by W. J. Cahill. The numbers are the printed ones, and the printed text is that of the version of the paper that belongs to the release `strong-parking-v1.2`. Formulas can have another layout there.
 
 For each numbered statement: the printed text, the Lean statement, and every difference between them. The full files are `Statements.lean` and `Separate.lean`
 (the numbered statements), the files `Example*.lean` (Examples 2.1, 4.7, 4.10, 5.10, 6.7, 8.2, 10.8, 11.5 and 12.7), the folder `Remarks/` (the remarks, and the claims in the text without a number) and `Challenge.lean` (Theorems 1.1 to 1.5, stated from Mathlib definitions only). `CLAIMS.tsv` is the same list as a table.
@@ -17,6 +17,7 @@ These published theorems are hypotheses; no other statement uses them:
 - in Section 5.3, for the sentence on the power of the Euler field only: Dubrovin 1998, Theorem 1 and Lemma 2.4.
 
 "Reader" is a separate AI reader. For the remarks, for the claims in the text and for 40 of the numbered statements (the entries with the words "Reader, statement against the print") this reader saw the Lean statement without its comments and without the paper; the words SAME, STRONGER, WEAKER and DIFFERENT are the result of a comparison of that reading with the print. An entry is "proved" if all its theorems together have every printed clause, also if one of them alone is WEAKER. "Reader verdict: FAITHFUL" in a comment of a Lean file says that the sentence in words next to it says what the Lean statement says. One more reader compared every entry of this file with the printed text that it quotes, and found no entry that claims more than its theorems together have. If the comparison was made with a longer text than the printed one, the entry says so and names the difference.
+The entries on the text after Theorem 1.1, on the end of Section 2 and on Section B.7, and the theorems `second_degree`, `order_ten` and `order_ten_exists`, are new in the release `strong-parking-v1.2`. That one more reading of the whole file was made before they came in. Their reader saw the Lean statements, the definitions and the printed sentences, and not the proofs; the verdicts are FAITHFUL and FAITHFUL ON A SMALLER SCOPE. The second verdict is at two entries, "Text after Theorem 1.1" and "Section B.7", and each of them names what is missing. For these two, "proved" means the smaller scope.
 
 Work of others: the files in `Library/ThirdParty/`, and some other files of `Library/` or parts of them, are changed copies from the
 Tau Ceti project and from PaperLib (Apache License 2.0); each file names its source and keeps the notice. Numbers in the names of files and theorems can
@@ -195,11 +196,11 @@ Differences and notes:
 
 Printed text after the theorem:
 
-> For the dihedral group of order $10$, $k = 1$ and $u = 2$, every system is reduced, and no system has the bijection in (1).
+> For the dihedral group of order $10$, $k = 1$ and $u = 2$, every system is reduced, and no system has the bijection in (1). Indeed, $\zeta^{-1}$ is a simple eigenvalue of $c$, so by Theorem 1.3 the element $cg$ fixes $h+1 = 6$ parking functions. But $c$ together with multiplication by $\zeta^2$ fixes only the point $0$, because $\zeta^{-2}$ is not an eigenvalue of $c$.
 >
 > Statement (1) concerns only the reduced systems. By Theorem 1.3 their fixed point sets are all isomorphic, with the actions of $W$ and of multiplication by $\omega$, so the bijection exists for all of them or for none. For real $W$ it exists for *all* systems if and only if $(W,k)$ is one of the cases of Theorem 1.2(3) and $u$ is congruent to an exponent of $W$ modulo $h$. Indeed, suppose that every system has the bijection. Then every system has $(kh+1)^n$ fixed points and is reduced. So Theorem 1.2(3) gives the first condition, on the group and the parameter, and Theorem 1.4 gives the second, on the root of unity. The converse follows from the same two theorems.
 
-Status of this text: proved. Lean: `StrongParking.Remarks.bijection_for_all_systems`, `StrongParking.Remarks.some_or_all`, `StrongParking.Remarks.dihedral_ten`, `StrongParking.Remarks.dihedral_ten_matrices` (file `Remarks/AllSystemsRoots.lean`).
+Status of this text: proved. Lean: `StrongParking.Remarks.bijection_for_all_systems`, `StrongParking.Remarks.some_or_all`, `StrongParking.Remarks.dihedral_ten`, `StrongParking.Remarks.dihedral_ten_matrices` (file `Remarks/AllSystemsRoots.lean`), `StrongParking.TextOrderTen.order_ten`, `StrongParking.TextOrderTen.order_ten_exists` (file `Remarks/TextOrderTen.lean`).
 
 Formal text:
 
@@ -241,13 +242,34 @@ theorem dihedral_ten_matrices :
         ¬ PaperP.Iso c 0 (Complex.exp (2 * Real.pi * Complex.I * (2 : ℤ) / ((0 + 1) * 5 : ℕ))) T.1
 ```
 
+Formal text:
+
+```lean
+variable {W : Subgroup (EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))}
+theorem order_ten {c : W} (hW : NCCount.IsFinIrrRefl W) (hc : NCCount.IsCoxeterElt W c) (h10 : Nat.card W = 10) {ζ : ℂ} (hζ : ζ = Complex.exp (2 * Real.pi * Complex.I / 5)) :
+    orderOf c = 5 ∧ PaperP.omR c 0 = ζ ∧ Remarks.omU c 0 2 = ζ ^ 2 ∧
+    (C86.cM W c).charpoly.rootMultiplicity ζ⁻¹ = 1 ∧
+    Set.ncard {a | a ∈ C86.RPark W c 1 ∧ PaperP.lact c (PaperP.rot c a) = a} = 6 ∧
+    (∀ x : Fin 2 → ℂ, C86.cM W c *ᵥ x = (ζ ^ 2)⁻¹ • x → x = 0) ∧
+    (∀ x : Fin 2 → ℂ, ζ ^ 2 • (C86.cM W c *ᵥ x) = x ↔ x = 0) ∧
+    ∀ T, PaperP.IsSys W 6 T → {x | x ∈ VT T ∧ ζ ^ 2 • (C86.cM W c *ᵥ x) = x} = {0}
+```
+
+Formal text:
+
+```lean
+theorem order_ten_exists : ∃ (W : Subgroup (EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2))) (c : W),
+    NCCount.IsFinIrrRefl W ∧ NCCount.IsCoxeterElt W c ∧ Nat.card W = 10
+```
+
 Differences and notes:
 
 - Reader: `bijection_for_all_systems` SAME; `some_or_all` STRONGER (one system with the bijection, reduced or not, gives it for every reduced system); `dihedral_ten` and `dihedral_ten_matrices` SAME.
 - `IsoU c m u T` is the bijection for the system `T` and `ω = e^(2πiu/(kh))`, `k = m + 1`. The number `u` is prime to `kh`, as in Theorem 1.4.
 - "The dihedral group of order 10" is every finite irreducible real reflection group of rank 2 with 10 elements; one exists. `dihedral_ten_matrices` is the same for the matrix group of Section 13.
 - That all reduced systems have isomorphic fixed point sets is Theorem 1.3; it is not a part of `some_or_all`.
-- The print gives a reason for the example: `cg` fixes 6 parking functions, and `c` with the multiplication by `ζ^2` fixes only the point 0. The number 6 is a case of Theorem 1.3; these two sentences have no theorem of their own here.
+- The two reasons of the print are `order_ten`. Reader: FAITHFUL; it holds for each such group and each Coxeter element. `order_ten_exists`: FAITHFUL; such a group exists.
+- In `order_ten`, "simple eigenvalue" is: a root of the characteristic polynomial of multiplicity 1. The number 6 comes from Theorem 1.1(3); the print cites Theorem 1.3, and the two agree for real groups. `PaperP.omR c 0` is `ω` for `u = 1`, and `Remarks.omU c 0 2` is `ω` for `u = 2`.
 
 ## Theorem 1.5
 
@@ -923,7 +945,7 @@ Printed text:
 
 > $\Lambda$ and $F$ are finite polynomial maps, $\Lambda_i$ is weighted homogeneous of weight $ih$, and $0$ is the only zero of $\Lambda$ and of $F$.
 
-Status: proved. Lean: `StrongParking.lemma_finite`.
+Status: proved. Lean: `StrongParking.lemma_finite`, `ComplexParking.Printed.ll_exists` (file `Library/ParkingSpace/RootSpeed.lean`).
 
 Formal text:
 
@@ -935,10 +957,19 @@ theorem lemma_finite (S : Setting W f d θ ds last h) (hM : IsPencil f θ last M
     (IsFinMap Λ ∧ IsFinMap (Ff f Λ)) ∧ (∀ i : Fin n, (Λ i).IsWeightedHomogeneous d (((i : ℕ) + 1) * h)) ∧ (∀ s, Pm Λ s = 0 ↔ s = 0) ∧ ∀ x, Pm (Ff f Λ) x = 0 ↔ x = 0
 ```
 
+Formal text:
+
+```lean
+variable {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)}
+variable {f : Fin n → MvPolynomial (Fin n) ℂ} {d : Fin n → ℕ} {θ : Fin n → Fin n → MvPolynomial (Fin n) ℂ} {ds : Fin n → ℕ} {last : Fin n} {h : ℕ}
+variable {M0 M1 : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) ℂ)}
+theorem ll_exists (S : Setting W f d θ ds last h) (hM : IsPencil f θ last M0 M1) : ∃! Λ : Fin n → MvPolynomial (Fin n) ℂ, IsLL last M0 M1 Λ
+```
+
 Differences and notes:
 
 - Reader, statement against the print: `lemma_finite` alone has a part of the print (PARTLY); together with `ComplexParking.Printed.ll_exists`, SAME.
-- `lemma_finite` takes the polynomials `Λ_i` as given (`hΛ`). `ComplexParking.Printed.ll_exists` (file `Library/ParkingSpace/RootSpeed.lean`) proves that exactly one such family of polynomials exists, so that `Λ` is a polynomial map. `CLAIMS.tsv` and `AXIOMS.txt` do not list this theorem.
+- `lemma_finite` takes the polynomials `Λ_i` as given (`hΛ`). `ComplexParking.Printed.ll_exists` (file `Library/ParkingSpace/RootSpeed.lean`) proves that exactly one such family of polynomials exists, so that `Λ` is a polynomial map. The two theorems together are the lemma; `CLAIMS.tsv` lists both.
 - "Finite" is written as: the ring of all polynomials is a finitely generated module over the ring that the coordinates of the map generate. The printed proof uses the word in this sense.
 
 ## Lemma 5.2
@@ -2904,7 +2935,7 @@ Printed text:
 >
 > **(2)** Let $k \ge 0$. There is a bijection $\mathrm{lab}'$ from the set of zeros of $A[\psi]$ for $\psi = t^{k+1} - 1$ onto $\mathrm{NC}^{(k)}$, and $\mathrm{lab}'(\eta_0 * s) = \hat g(\mathrm{lab}'(s))$.
 
-Status: proved. Lean: `StrongParking.proposition_tuples_label`, `StrongParking.proposition_tuples_two`.
+Status: proved. Lean: `StrongParking.proposition_tuples_label`, `StrongParking.proposition_tuples_two`, `ComplexParking.Printed.LabelCov.isLab_iff` (file `Library/Main/LabelsOnCover.lean`).
 
 Formal text:
 
@@ -2933,9 +2964,20 @@ theorem proposition_tuples_two (S : Setting W f d θ ds last h) (hM : IsPencil f
         lab' (wsc d (Complex.exp (2 * Real.pi * Complex.I / ((k + 1 : ℕ) * h))) s) = rotH c (lab' s)
 ```
 
+Formal text:
+
+```lean
+variable {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)}
+variable {f : Fin n → MvPolynomial (Fin n) ℂ} {d : Fin n → ℕ} {θ : Fin n → Fin n → MvPolynomial (Fin n) ℂ} {ds : Fin n → ℕ} {last : Fin n} {h : ℕ}
+variable {m : ℕ} {Y : Type} [TopologicalSpace Y] {p : Y → Bs (Sig (m + 1))} {j : ℂ → Y}
+theorem isLab_iff (S : Setting W f d θ ds last h) {c : W} {v : Fin n → ℂ} (hcv : mat c *ᵥ v = (Complex.exp (2 * Real.pi * Complex.I / h))⁻¹ • v) (hv : Pm f v = en last)
+    (H : IsUCov (Sig (m + 1)) p) (hj : IsEnd p j) {L : ℤ → ℂ → Y} (hL : ∀ i, IsDel p j i (L i)) {ν : ℤ → deck p} (hν : ∀ i, IsNu p L i (ν i)) (s : Fin n → ℂ) (V : Fin (m + 2) → W) :
+    IsLab f last h c v m s V ↔ RtsIn W f last (Sig (m + 1)) s ∧ ∃ ρ : deck p →* W, IsRho f last h v p j s ρ ∧ labR c m ν ρ = V
+```
+
 Differences and notes:
 
-- Reader, statement against the print: SAME. In part (1) the label is defined by cuts in the `w`-plane, and in the print by `ρ_s`; `isLab_iff` (file `Library/Main/LabelsOnCover.lean`) says that the two agree.
+- Reader, statement against the print: SAME. In part (1) the label is defined by cuts in the `w`-plane, and in the print by `ρ_s`; `isLab_iff` says that the two agree, so it belongs to part (1). In it, `p` is a universal covering of the plane without the points `Sig (m + 1)`, `j` is the component at infinity, and `ρ` is `ρ_s`.
 - One Lean theorem for each of the two parts.
 
 ## Corollary 11.3
@@ -3737,7 +3779,7 @@ Differences and notes:
 - The step from the table to the groups with (D) is proved here (`duality_Gmp3`, `Gmp3_not_duality`, for `G(m,p,3)`). The print cites Bessis 2015, Theorem 2.4, for it. The proposition `ShephardTodd1954_rank_three` is the result of this step. It is not a cited theorem, although it is a hypothesis of the tool `remark_12_7`.
 - The four systems: `remark_12_7_systems` says for each printed map that it is a system of the printed degree, that it has a fixed point on the printed line with the eigenvalue 1 on the printed vector or plane, and that it is not reduced. Reader: SAME on these sentences. `remark_12_7_printed_maps` writes out the word "system" (SAME), and `remark_12_7_covariants` is the sentence on `H(F,F') grad F"` (STRONGER). The print reports an exact computation; here Lean checks it.
 - Only the reading of the whole file, named at the top, took all these theorems together with the print.
-- The table in Section B.7 and the text next to it report the exact computation of the paper: ranks of matrices modulo a prime, and the numbers `λ`. The ranks have no Lean statement. Lean proves by an argument of its own that 0 is the only zero of each map.
+- The table in Section B.7 and the text next to it report the exact computation of the paper: ranks of matrices modulo a prime, and the numbers `λ`. The ranks 741, 1596, 990 and 4278 have no Lean statement. Lean proves by an argument of its own that 0 is the only zero of each map. The numbers `λ` and the leading coefficients of `f_2` and `f_3` have an entry of their own, "Section B.7", in the last part of this file.
 - `Mon m q 3` is `G(m, m/q, 3)`. That `G24`, .., `G27`, with the printed generators, are the groups with these numbers in the table is a part of the hypothesis. `IsRealGp W` says that in some basis all matrices of `W` are real.
 - The sentence on `G_29`, `G_32`, `G_33` and `G_34` says what was not treated and is not a claim.
 
@@ -4002,13 +4044,24 @@ Printed text:
 
 > Let $n \ge 3$. If $h$ is odd, then $d_2 = 3$, that is, $W$ has an invariant of degree $3$ that is not $0$.
 
-Status: proved. Lean: `AppendixB.degree_three`, `AppendixB.second_degree_three` (files `ShortProofs/AppendixBDegreeThree.lean`, `ShortProofs/AppendixBNotReduced.lean`).
+Status: proved. Lean: `StrongParking.SecondDegree.second_degree` (file `Remarks/SecondDegree.lean`), with `AppendixB.degree_three`, `AppendixB.second_degree_three` (files `ShortProofs/AppendixBDegreeThree.lean`, `ShortProofs/AppendixBNotReduced.lean`).
+
+Formal text:
+
+```lean
+variable {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W}
+theorem second_degree (hW : NCCount.IsFinIrrRefl W) (hc : NCCount.IsCoxeterElt W c) (hn : 3 ≤ n) (hodd : Odd (orderOf c)) :
+    (∃ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ), BasicInv (cx W) f d ∧ Monotone d) ∧
+    (∀ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ), BasicInv (cx W) f d → Monotone d → d ⟨1, by omega⟩ = 3) ∧
+    ∃ g : MvPolynomial (Fin n) ℂ, g ≠ 0 ∧ g.IsHomogeneous 3 ∧ ∀ (w : cx W) x, eval (mat w *ᵥ x) g = eval x g
+```
 
 Differences and notes:
 
-- Reader: `degree_three` SAME. `second_degree_three` SAME.
-- `second_degree_three` has the hypothesis `3 ≤ d_2` (`hd3`). It is true for `n ≥ 3` by (R1), `StrongParking.TextFacts.facts_one`.
-- The formal text and the steps of the proof are in the entry on Section B.2.
+- Reader: `second_degree` FAITHFUL, the whole lemma in one theorem and no added hypothesis. `degree_three` SAME. `second_degree_three` SAME.
+- `second_degree` has three clauses: basic invariants with increasing degrees `d` exist; for each such system `d_2 = 3` (`d_2` is the entry with the index 1); there is an invariant that is not 0 and is homogeneous of degree 3. The invariant has complex coefficients.
+- `second_degree_three` has the hypothesis `3 ≤ d_2` (`hd3`). It is true for `n ≥ 3` by (R1), `StrongParking.TextFacts.facts_one`. `second_degree` does not have it.
+- The formal text of `degree_three` and `second_degree_three` and the steps of the proof are in the entry on Section B.2.
 
 ## Proposition B.3
 
@@ -4177,6 +4230,38 @@ theorem component_dim (hn : 3 ≤ n) (hW : IsFinIrrRefl W) (hc : IsCoxeterElt W 
 # Claims in the text without a number
 
 Each entry has the printed passage, the Lean statements, the verdict of the reader for each theorem and the differences. Data that several statements share is written once, where it is first used.
+
+## Text after Theorem 1.1: a constant factor of the system
+
+Printed text:
+
+> Up to a constant factor, the bijection in (2) is explicit for one system only, the map $\Theta$ of Section 1.4. There the monodromy gives the parking function of a fixed point. A constant factor in the system only multiplies all fixed points by one number.
+
+Status: proved for the last sentence; of the first sentence only the words on the constant factor have a theorem. Lean: `StrongParking.TextConstantFactor.constant_factor` (file `Remarks/TextConstantFactor.lean`).
+
+Formal text:
+
+```lean
+variable {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))}
+theorem constant_factor {c : W} (hW : NCCount.IsFinIrrRefl W) (m : ℕ) {T : Fin n → MvPolynomial (Fin n) ℂ} (hT : PaperP.IsSys W ((m + 1) * orderOf c + 1) T)
+    {a : ℂ} (ha : a ≠ 0) :
+    PaperP.IsSys W ((m + 1) * orderOf c + 1) (a • T) ∧
+    (∃ b : ℂ, b ^ ((m + 1) * orderOf c) = a⁻¹) ∧
+    ∀ b : ℂ, b ^ ((m + 1) * orderOf c) = a⁻¹ →
+      b ≠ 0 ∧ VT (a • T) = (fun x => b • x) '' VT T ∧ (PaperP.Reduced (a • T) ↔ PaperP.Reduced T) ∧
+      ∀ Φ : (Fin n → ℂ) → Set W × (Fin (m + 2) → W),
+        (Set.BijOn Φ (VT T) (C86.RPark W c (m + 1)) ∧ (∀ w : W, ∀ x ∈ VT T, Φ (C86.cM W w *ᵥ x) = PaperP.lact w (Φ x)) ∧
+          ∀ x ∈ VT T, Φ (PaperP.omR c m • x) = PaperP.rot c (Φ x)) →
+        (Set.BijOn (fun x => Φ (b⁻¹ • x)) (VT (a • T)) (C86.RPark W c (m + 1)) ∧
+          (∀ w : W, ∀ x ∈ VT (a • T), Φ (b⁻¹ • (C86.cM W w *ᵥ x)) = PaperP.lact w (Φ (b⁻¹ • x))) ∧
+          ∀ x ∈ VT (a • T), Φ (b⁻¹ • (PaperP.omR c m • x)) = PaperP.rot c (Φ (b⁻¹ • x)))
+```
+
+Differences and notes:
+
+- Reader: FAITHFUL ON A SMALLER SCOPE than the printed text. The last sentence is there in full, for real groups: the fixed points of `aT` are the fixed points of `T`, multiplied by `b`, for each `b` with `b^(kh) = 1/a`. Of the first sentence the theorem has only that a bijection for `T` gives one for `aT`.
+- NOT STATED: "explicit for one system only". This says what the paper does; it is not a mathematical claim. Complex groups with (D) are not covered; the printed text belongs to Theorem 1.1, which is for real groups.
+- `aT` is reduced if and only if `T` is reduced; this clause is more than the print.
 
 ## Abstract, and the text after Theorem 1.2: one system
 
@@ -4497,6 +4582,51 @@ Differences and notes:
 - `T1` is the map with the coefficient 1, `Tex` is the system of Example 2.1, and `W4` is the group of the example.
 - `Bad x` says that one coordinate is 0, that the next one is not 0, and that the squares of the two others are equal. So exactly one coordinate is 0.
 - That the fixed points of the two systems with no coordinate 0 differ by a common factor is the last clause; the factor is `r`.
+
+## End of Section 2: a fixed point on a line
+
+Printed text:
+
+> For a general system the multiplicity one on the line still says something: it singles out one parking function over the point. Indeed, let $v \ne 0$ be a fixed point on such a line, and let $H$ be the stabilizer of $v$ in $W$. Then $V^H$ is the line, and $v$ is simple there. So by Corollary 8.9 exactly one of the parking functions over $v$ is fixed by $H$.
+
+("Such a line" is in the print a line that is an intersection of mirrors.)
+
+Status: proved. Lean: `StrongParking.TextLinePoint.line_point`, `StrongParking.TextLinePoint.line_point_real` (file `Remarks/TextLinePoint.lean`).
+
+Formal text:
+
+```lean
+variable {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)}
+theorem line_point (hW : IsCRG W) {h : ℕ} (hh : 1 ≤ h) (hD : IsDuality W h) (m : ℕ) {ω : ℂ} (hω : IsPrimitiveRoot ω ((m + 1) * h)) {c : W} (hc : IsRegFor W c (ω ^ (m + 1))⁻¹)
+    {T : Fin n → MvPolynomial (Fin n) ℂ} (hT : IsSystem W ((m + 1) * h + 1) T)
+    (R : Set W) {v : Fin n → ℂ} (hv : v ∈ VT T) (hv0 : v ≠ 0) (hline : ∀ x : Fin n → ℂ, (∀ r ∈ R, mat r *ᵥ x = x) ↔ ∃ z : ℂ, x = z • v) :
+    (∀ x : Fin n → ℂ, (∀ w : W, mat w *ᵥ v = v → mat w *ᵥ x = x) ↔ ∃ z : ℂ, x = z • v) ∧
+    (∀ z : ℂ, (Matrix.of fun i j => eval v (pderiv j (T i))) *ᵥ (z • v) = z • v → z • v = 0) ∧
+    (∃ Φ, IsProofMap c m h ω T Φ) ∧
+    ∀ Φ, IsProofMap c m h ω T Φ → ∃! a, a ∈ LPark c (m + 1) ∧ Φ a = v ∧ ∀ w : W, mat w *ᵥ v = v → Ract w a = a
+```
+
+Formal text:
+
+```lean
+variable {n : ℕ}
+theorem line_point_real {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W} (hW : NCCount.IsFinIrrRefl W) (hc : NCCount.IsCoxeterElt W c) (m : ℕ)
+    {T : Fin n → MvPolynomial (Fin n) ℂ} (hT : IsSystem (P6R95.cx W) ((m + 1) * orderOf c + 1) T)
+    (R : Set (P6R95.cx W)) {v : Fin n → ℂ} (hv : v ∈ VT T) (hv0 : v ≠ 0) (hline : ∀ x : Fin n → ℂ, (∀ r ∈ R, mat r *ᵥ x = x) ↔ ∃ z : ℂ, x = z • v) :
+    (∀ x : Fin n → ℂ, (∀ w : P6R95.cx W, mat w *ᵥ v = v → mat w *ᵥ x = x) ↔ ∃ z : ℂ, x = z • v) ∧
+    (∀ z : ℂ, (Matrix.of fun i j => eval v (pderiv j (T i))) *ᵥ (z • v) = z • v → z • v = 0) ∧
+    (∃ Φ, IsProofMap (HXP6R95Aux.e W c) m (orderOf c) (PaperP.omR c m) T Φ) ∧
+    ∀ Φ, IsProofMap (HXP6R95Aux.e W c) m (orderOf c) (PaperP.omR c m) T Φ →
+      ∃! a, a ∈ LPark (HXP6R95Aux.e W c) (m + 1) ∧ Φ a = v ∧ ∀ w : P6R95.cx W, mat w *ᵥ v = v → Ract w a = a
+```
+
+Differences and notes:
+
+- Reader: `line_point` FAITHFUL, for each group with (D). `line_point_real` FAITHFUL, for each real group and each Coxeter element, without the hypothesis (D).
+- `R` is a set of elements of `W` whose common fixed space is the line `ℂv`. For the print, `R` is the set of the reflections in the mirrors through the line. The theorem does not need that the elements of `R` are reflections.
+- "`v` is simple there" is the second clause: the differential of `T` at `v` has no fixed vector on the line except 0.
+- "Over `v`" is `Φ a = v`, for a map `Φ` of the proof of Theorem 8.8 (`IsProofMap`). Such maps exist (third clause), and the last clause holds for each of them. `T` need not be reduced, and `k` is any number `≥ 1`.
+- The next printed sentence, "In the example this is the one that $S_3$ fixes", is `StrongParking.example_marks`, in the entry on Example 2.1.
 
 ## Section 3.1: the rank inequality and the quotient map
 
@@ -6564,3 +6694,42 @@ Differences and notes:
 - Reader: each theorem alone WEAKER, the two together SAME. `four_lines` has `b = 4` and the equality with `b k h = 16`. `s_four` has the hyperplane, the 16 points of multiplicity four and the 77 fixed points.
 - That the four lines are those of `(±1,±1,±1)` is not a clause of its own. It follows from the two theorems: by `s_four` the points `ω^j w y` are all fixed points without a coordinate 0, and by `four_lines` they are on four lines.
 - The equality is `77 + 16 · 3 = 5^3`. The first simple reflection `s 0` belongs to the end node, and its vector is a multiple of `(1,1,1)`.
+
+## Section B.7: the numbers λ of the table, and the leading coefficients
+
+Printed text:
+
+> The last column of the table gives the number $\lambda$ with $T(v) = \lambda v$ at the stated vector $v$, for $T$ as printed above, before this multiplication.
+>
+> The column: $G_{25}$: $12$; $G_{26}$: $-763$; $G_{24}$: $361 + 180\alpha$; $G_{27}$: $3907685673$.
+>
+> [For $G_{24}$; "in the same way" for $G_{27}$:] Let $f_2$ be the multiple of $\det H(f_1)$ with leading coefficient $1$ in the lexicographic order $x > y > z$, let $\xi_2 = H(f_1,f_1)\operatorname{grad} f_2$ and $\xi_1 = H(f_1,f_2)\operatorname{grad} f_2$, and let $f_3$ be the multiple of $(\operatorname{grad} f_2)^{\mathsf T}\xi_2$ with leading coefficient $1$.
+
+Status: proved. Lean: `StrongParking.TextLineValues.line_values` (file `Remarks/TextLineValues.lean`), `StrongParking.TextLeadingOne.leading_one` (file `Remarks/TextLeadingOne.lean`).
+
+Formal text:
+
+```lean
+theorem line_values :
+    (fun i => eval ![1, -1, 0] (T25 i)) = (12 : ℂ) • ![(1 : ℂ), -1, 0] ∧
+    (fun i => eval ![1, 0, 0] (T26 i)) = (-763 : ℂ) • ![(1 : ℂ), 0, 0] ∧
+    (fun i => eval ![1, 0, 0] (T24 i)) = (361 + 180 * al) • ![(1 : ℂ), 0, 0] ∧
+    (fun i => eval ![0, 0, 1] (T27 i)) = (3907685673 : ℂ) • ![(0 : ℂ), 0, 1]
+```
+
+Formal text:
+
+```lean
+theorem leading_one :
+    (∃ a : ℂ, f24_2 = C a * (hess f24).det) ∧ MonomialOrder.lex.Monic f24_2 ∧
+    (∃ a : ℂ, f24_3 = C a * (grad f24_2 ⬝ᵥ xi f24 f24 f24_2)) ∧ MonomialOrder.lex.Monic f24_3 ∧
+    (∃ a : ℂ, f27_2 = C a * (hess f27).det) ∧ MonomialOrder.lex.Monic f27_2 ∧
+    (∃ a : ℂ, f27_3 = C a * (grad f27_2 ⬝ᵥ xi f27 f27 f27_2)) ∧ MonomialOrder.lex.Monic f27_3
+```
+
+Differences and notes:
+
+- Reader: `line_values` FAITHFUL ON A SMALLER SCOPE than the table: it has the column `λ` only. The column with the ranks (741, 1596, 990, 4278) has NO Lean statement. The reader computed the four numbers again from the Lean definitions in exact arithmetic, but did not compare the maps and the vectors with the print; the entry on Remark 12.8 has that comparison for the maps. The vectors in the theorem, `(1,-1,0)`, `(1,0,0)`, `(1,0,0)` and `(0,0,1)`, are those of the four printed items in the entry on Remark 12.8.
+- Reader: `leading_one` FAITHFUL. The reader computed the leading coefficients again from the Lean definitions.
+- `al` is `α = (-1 + √-7)/2`. The maps `T25`, `T26`, `T24`, `T27` are those of Remark 12.8, and `X 0 > X 1 > X 2` is the order `x > y > z`. `Monic` says that the leading coefficient is 1.
+- In the file `Remarks/S12_7.lean` the constants of `f_2` and `f_3` are written down as numbers. `leading_one` says that they are the printed ones.

@@ -51,6 +51,7 @@ import StrongParking.Remarks.S12_7_Table
 import StrongParking.Remarks.S12_7b
 import StrongParking.Remarks.S8_5
 import StrongParking.Remarks.S9_3
+import StrongParking.Remarks.SecondDegree
 import StrongParking.Remarks.SecondSystemLocalRing
 import StrongParking.Remarks.SecondSystemS4
 import StrongParking.Remarks.TextA2
@@ -60,6 +61,7 @@ import StrongParking.Remarks.TextBlackWhite
 import StrongParking.Remarks.TextCaseA
 import StrongParking.Remarks.TextChangeInvariants
 import StrongParking.Remarks.TextCone
+import StrongParking.Remarks.TextConstantFactor
 import StrongParking.Remarks.TextDeckClass
 import StrongParking.Remarks.TextDegrees
 import StrongParking.Remarks.TextDiagram
@@ -72,9 +74,13 @@ import StrongParking.Remarks.TextFlats
 import StrongParking.Remarks.TextGradients
 import StrongParking.Remarks.TextHarmonic
 import StrongParking.Remarks.TextIntro
+import StrongParking.Remarks.TextLeadingOne
+import StrongParking.Remarks.TextLinePoint
+import StrongParking.Remarks.TextLineValues
 import StrongParking.Remarks.TextNotFaithful
 import StrongParking.Remarks.TextOnlyMap
 import StrongParking.Remarks.TextOrbitMap
+import StrongParking.Remarks.TextOrderTen
 import StrongParking.Remarks.TextOrders
 import StrongParking.Remarks.TextPassages
 import StrongParking.Remarks.TextPsi
@@ -124,4 +130,7 @@ One more module: `AllSystemsS4` (Proposition 2.2 and the sentence after it: all 
 The modules `Text*` hold claims in the text that have no number: the abstract and Section 1 (`TextIntro`, `TextSmallest`, `TextSFour`, `TextPassages`, `TextWhichParking`), Section 3 (`TextSection3`, `TextGradients`, `TextRealGroups`, `TextApply`), Sections 4 and 5 (`TextSection45`, `TextPassages`, `TextGradients`),
 Section 6 (`TextDeckClass`, `TextSection6`, `TextPassages`), Section 7 (`TextAngles`, `TextSection`), Sections 8 and 9 (`TextSystems`), Section 10 (`TextOrders`), Section 11 (`TextRotations`, `TextRotationMaps`, `TextOrbitMap`, `TextNotFaithful`, `TextFlats`), Section 13 (`TextDihedral`, `TextDihedralCoxeter`, `TextRotationMaps`, `TextPsi`, `TextA2`, `TextOnlyMap`, `TextChangeInvariants`,
 `TextCaseA`, `TextDegrees`, `TextReducible`), Section 14 (`TextWeakForm`), Appendix A (`TextOrders`) and Appendix B (`TextFacts`, `TextFactThree`, `TextFlats`, `TextDiagram`, `TextBlackWhite`, `TextCone`, `TextEndNode`, `TextRecord`, `TextHarmonic`).
+
+Six modules are new in the release `strong-parking-v1.2`: `SecondDegree` (Lemma B.2 in one theorem), `TextConstantFactor` (the text after Theorem 1.1 on a constant factor of the system), `TextOrderTen` (the two reasons in the example after Theorem 1.4),
+`TextLinePoint` (the end of Section 2: a fixed point on a line), `TextLineValues` (the column λ of the table in Section B.7) and `TextLeadingOne` (the leading coefficients of `f_2` and `f_3` in Section B.7).
 -/

@@ -9,7 +9,7 @@
 #         The names in column 8 (`second_proof`) are looked up in a third file, which imports every module of PAPER/ShortProofs/.
 # Step 3: the list is compared with the committed PAPER/AXIOMS.txt. With --write the list replaces that file instead.
 # The script does not show that the statements are those of a release: a statement that was changed together with its proof passes. The file hashes in the VERIFY.md of the release show that.
-# Needs: elan, git, bash, and the Mathlib cache (lake exe cache get).
+# Needs: elan, git, bash, and the Mathlib cache (lake exe cache get). LEAN_NUM_THREADS=8 in front of the command limits the number of threads.
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p .lake
@@ -17,7 +17,7 @@ paper=${1:?usage: bash check.sh PAPER [--write]}
 mode=${2:-}
 [ -f "$paper/CLAIMS.tsv" ] || { echo "FAIL: there is no folder $paper with a CLAIMS.tsv"; exit 2; }
 
-echo "step 1: lake build $paper"
+echo "step 1: lake build $paper (from an empty build folder this takes 20 minutes to an hour and prints nothing here; to follow it: tail -f .lake/build-$paper.log)"
 lake build "$paper" > ".lake/build-$paper.log" 2>&1 || { grep -E '^error|✖' ".lake/build-$paper.log" | head -20; echo "FAIL: step 1 (full log: .lake/build-$paper.log)"; exit 3; }
 tail -1 ".lake/build-$paper.log"
 
@@ -56,7 +56,7 @@ together=$(cd "$paper" && ls *.lean | sed "s/\.lean$//; s/^/$paper./" | grep -vx
 } > ".lake/axioms-$paper.txt" || { cat ".lake/axioms-$paper.txt"; exit 4; }
 listed=$(wc -l < ".lake/axioms-$paper.txt")
 [ "$listed" -eq "$count" ] || { echo "FAIL: step 2 ($listed of $count theorems listed)"; exit 4; }
-bad=$(sed 's/^[^:]*: *//' ".lake/axioms-$paper.txt" | tr ',' '\n' | sed 's/^ *//' | grep -vxE 'propext|Classical\.choice|Quot\.sound|' | sort -u || true)
+bad=$(sed 's/^[^:]*: *//' ".lake/axioms-$paper.txt" | tr ',' '\n' | sed 's/^ *//' | grep -v '^$' | grep -vxE 'propext|Classical\.choice|Quot\.sound' | sort -u || true)
 [ -z "$bad" ] || { echo "FAIL: step 2 (other axioms: $bad)"; grep -F "$(printf '%s\n' "$bad" | head -1)" ".lake/axioms-$paper.txt" | head; exit 4; }
 echo "$listed theorems, only the axioms propext, Classical.choice, Quot.sound"
 

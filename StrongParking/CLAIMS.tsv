@@ -3,7 +3,7 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 1.2	intro:thm:all	theorem	StrongParking.intro_all StrongParking.intro_all_duality	StrongParking.Solution.theorem_1_2 StrongParking.Solution.theorem_1_2_D	proved	none	-
 1.3	intro:thm:duality	theorem	StrongParking.intro_duality	StrongParking.Solution.theorem_1_3	proved	none	-
 1.4	intro:thm:roots	theorem	StrongParking.intro_roots	StrongParking.Solution.theorem_1_4	proved	none	-
-1.4	intro:thm:roots	text after the theorem: the bijection for all systems, and the example	StrongParking.Remarks.bijection_for_all_systems StrongParking.Remarks.some_or_all StrongParking.Remarks.dihedral_ten StrongParking.Remarks.dihedral_ten_matrices	-	proved	none	-
+1.4	intro:thm:roots	text after the theorem: the bijection for all systems, and the example	StrongParking.Remarks.bijection_for_all_systems StrongParking.Remarks.some_or_all StrongParking.Remarks.dihedral_ten StrongParking.Remarks.dihedral_ten_matrices StrongParking.TextOrderTen.order_ten StrongParking.TextOrderTen.order_ten_exists	-	proved	none	-
 1.5	intro:thm:sieving	theorem	StrongParking.intro_sieving	StrongParking.Solution.theorem_1_5	proved	none	-
 1.6	intro:thm:reconstruction	theorem	StrongParking.proposition_triv	-	proved	none	-
 1.7	intro:thm:fibre	theorem	StrongParking.collision_printed StrongParking.ConstructedMaps.constructed_deform StrongParking.ConstructedMaps.constructed_marks	-	proved	none	-
@@ -20,7 +20,7 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 4.8	spine:lem:monodromy	lemma	StrongParking.lemma_monodromy_one StrongParking.lemma_monodromy_two StrongParking.lemma_monodromy_three StrongParking.lemma_monodromy_four	-	proved	none	ShortProofs.S4_8.lemma_monodromy_one_short ShortProofs.S4_8.lemma_monodromy_two_short ShortProofs.S4_8.lemma_monodromy_three_short ShortProofs.S4_8.lemma_monodromy_four_short
 4.9	spine:cor:diagonal	corollary	StrongParking.NewInterval.diagonalizable	-	proved	none	-
 4.10	spine:ex:roots	example	StrongParking.ExampleS3.example_roots	-	proved	none	-
-5.1	spine:lem:finite	lemma	StrongParking.lemma_finite	-	proved	none	-
+5.1	spine:lem:finite	lemma	StrongParking.lemma_finite ComplexParking.Printed.ll_exists	-	proved	none	-
 5.2	spine:lem:speed	lemma	StrongParking.lemma_speed_one StrongParking.lemma_speed_two	-	proved	none	-
 5.3	spine:prop:witt	proposition	StrongParking.NewFields.bracket StrongParking.NewFields.witt	-	proved	none	-
 5.4	spine:lem:zeros	lemma	StrongParking.lemma_zeros_one StrongParking.lemma_zeros_two	-	proved	none	ShortProofs.S5_3.lemma_zeros_one_short ShortProofs.S5_3.lemma_zeros_two_short
@@ -72,7 +72,7 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 10.8	roots:examples	example	StrongParking.ExampleGalois.example_I2 StrongParking.ExampleGalois.example_H3 StrongParking.ExampleGalois.example_H4 StrongParking.ExampleGalois.example_G312	-	proved	none	-
 10.9	roots:trace	proposition	StrongParking.roots_trace	-	proved	none	ShortProofs.S10_9.roots_trace_short
 11.1	ncp:thm:csp	theorem	StrongParking.csp_one StrongParking.csp_two StrongParking.csp_three StrongParking.csp_four	-	proved	none	ShortProofs.S11_1.csp_one_short ShortProofs.S11_1.csp_two_short ShortProofs.S11_1.csp_three_short ShortProofs.S11_1.csp_four_short
-11.2	ncp:prop:tuples	proposition	StrongParking.proposition_tuples_label StrongParking.proposition_tuples_two	-	proved	none	-
+11.2	ncp:prop:tuples	proposition	StrongParking.proposition_tuples_label StrongParking.proposition_tuples_two ComplexParking.Printed.LabelCov.isLab_iff	-	proved	none	-
 11.3	ncp:cor:orders	corollary	StrongParking.NewInterval.intervals	-	proved	none	-
 11.4	ncp:thm:types	theorem	StrongParking.types	-	proved	none	-
 11.5	ncp:ex:s3	example	StrongParking.ExampleS3.example_types	-	proved	none	-
@@ -97,8 +97,9 @@ A.3	spine:prop:chains	proposition	StrongParking.proposition_chains	-	proved	none
 B.1	strong:prop:nonreduced	proposition	StrongParking.not_reduced_exists	-	proved	none	ShortProofs.SB_1.not_reduced_exists_short
 B.1	strong:prop:nonreduced	proposition, uniform proof along Appendix B; its case n = 2 uses the library theorem PARKRANGE.fuss	StrongParking.not_reduced_exists	-	proved	none	AppendixB.not_reduced_exists AppendixB.not_reduced_three
 B.1	strong:prop:nonreduced	proposition, with a bound for the number of the fixed points	StrongParking.NewMultiplicity.few_points	-	proved	none	-
-B.2	strong:lem:cubic	lemma	AppendixB.degree_three AppendixB.second_degree_three	-	proved	none	-
+B.2	strong:lem:cubic	lemma	StrongParking.SecondDegree.second_degree AppendixB.degree_three AppendixB.second_degree_three	-	proved	none	-
 B.3	strong:prop:hyperplane	proposition	StrongParking.EndNodeLines.hyperplane_lines StrongParking.NewHyperplane.hyperplane StrongParking.GapMultiplicity.hyperplane_count	-	proved	none	-
+1.1	intro:thm:main	text after the theorem: a constant factor of the system multiplies the fixed points	StrongParking.TextConstantFactor.constant_factor	-	proved	none	-
 1.2	intro:thm:all	text after the theorem, and the abstract: one system	StrongParking.TextIntro.one_system StrongParking.TextIntro.one_system_duality	-	proved	none	-
 1.2	intro:thm:all	text after the theorem: the group of smallest rank and order	StrongParking.TextSmallest.smallest_group StrongParking.TextIntro.smallest_failure StrongParking.TextSFour.s_four_unique StrongParking.TextSFour.s_four_only StrongParking.ExampleS4.example_rank_three	-	proved	none	-
 Section 1.3	intro:eq:D	text of the section: a group with (D) is generated by n reflections	StrongParking.GapGenerated.n_reflections	-	proved	none	-
@@ -108,6 +109,7 @@ Section 1.7	intro:ss:idea	text of the section: the vector of an end node	StrongP
 2.1	strong:ex:s4	text after the example: the system with the coefficient 1	StrongParking.NewSecond.second StrongParking.GapSecond.local_ring StrongParking.GapSecond.sets_isomorphic StrongParking.GapSecond.not_determined	-	proved	none	-
 2.2	strong:prop:allfours	proposition	StrongParking.LevelOneS4.equivariant_maps StrongParking.LevelOneS4.fixed_points StrongParking.LevelOneS4.multiplicities StrongParking.LevelOneS4.components	-	proved	none	-
 2.2	strong:prop:allfours	text after the proposition: the least number of fixed points	StrongParking.LevelOneS4.least_number	-	proved	none	-
+Section 2	strong:sec:example	text at the end of the section: a fixed point on a line that is an intersection of mirrors	StrongParking.TextLinePoint.line_point StrongParking.TextLinePoint.line_point_real	-	proved	none	-
 Section 3.1	spine:ss:groups	text of the section: (3.1) and the quotient map	StrongParking.TextSection3.subadd StrongParking.TextSection3.quotient_map	-	proved	none	-
 Section 3.2	spine:ss:park	text of the section: the criterion for a system and for a reduced system	StrongParking.TextSection3.system_iff	-	proved	none	-
 Section 3.3	spine:ss:real	text of the section: the gradients are a basis of the fields	StrongParking.TextGradients.gradients_basis	-	proved	none	-
@@ -162,3 +164,4 @@ Section B.4	strong:ss:line	text of the section: (B.3), (B.4) and the invariants 
 B.3	strong:prop:hyperplane	text after the proposition: the bound with the number of the lines	StrongParking.LineBound.line_bound StrongParking.GapLines.lines_points	-	proved	none	-
 B.3	strong:prop:hyperplane	text after the proposition: a component of the set of the nonreduced systems, and the dimensions	StrongParking.ComponentDimension.nonreduced_dim StrongParking.ComponentDimension.component_dim StrongParking.GapComponent.component	-	proved	none	-
 B.3	strong:prop:hyperplane	text after the proposition: the system of Example 2.1	StrongParking.GapLines.four_lines StrongParking.GapMultiplicity.s_four	-	proved	none	-
+Section B.7	strong:ss:four	text of the section: the numbers λ of the table (not its ranks), and the leading coefficients of f_2 and f_3	StrongParking.TextLineValues.line_values StrongParking.TextLeadingOne.leading_one	-	proved	none	-
