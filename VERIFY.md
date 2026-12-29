@@ -2282,7 +2282,7 @@ cb02cf0ed6f107cefc41f4d21e23ccf2c75ea208  lakefile.toml
 a0d0169d4986bf20bef66e0137fba36e3be036d7  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
 ea623d82e23fa988d03de9bd532c1bb40983240d  Library
-b1ab92edaf32dbdc3a4fa3229d1ada195977d059  StrongParking
+60335cdef5a525d1e3c462c742415d8c6830ed59  StrongParking
 ```
 
 3. Step 2 reads the tag, not the files on your disk. So check also that your files are those of the tag. The first command must print nothing, and the second one must print only the word `unchanged`:

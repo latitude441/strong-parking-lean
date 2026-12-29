@@ -105,7 +105,7 @@ In `StrongParking/`:
 | `ShortProofs/` | second proofs of some statements, written along the proof that the paper prints |
 
 The first comment of most Lean files outside `Library/ThirdParty/` has the proof in words and a statement of the theorems in words ("Hand proof and fidelity statement"). "Reader verdict" there means that a separate AI reader compared the statement in words with the Lean statement. It is not a check by a person.
-Numbers in the names of files and theorems can differ from the printed numbers. The numbers in `CLAIMS.tsv`, in `CORRESPONDENCE.md` and in the comments are the printed ones. Namespaces such as `PARKRANGE`, `GSTRONG`, `P6R95`, `C86` or `NRK2` are names from the time of the development; they have no mathematical meaning.
+Numbers in the names of files and theorems can differ from the printed numbers. The numbers in `CLAIMS.tsv`, in `CORRESPONDENCE.md` and in the comments are the printed ones. Some comments quote an earlier wording of a sentence of the paper; `CORRESPONDENCE.md` has the present one. Namespaces such as `PARKRANGE`, `GSTRONG`, `P6R95`, `C86` or `NRK2` are names from the time of the development; they have no mathematical meaning.
 
 Status words in `CLAIMS.tsv`: `proved` (a Lean theorem without `sorry`), `proved relative to a cited hypothesis` (the Lean theorem has a published theorem as a named hypothesis). The column `assumptions` lists each such hypothesis.
 
