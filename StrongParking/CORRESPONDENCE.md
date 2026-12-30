@@ -6,18 +6,16 @@ For each numbered statement: the printed text, the Lean statement, and every dif
 (the numbered statements), the files `Example*.lean` (Examples 2.1, 4.7, 4.10, 5.10, 6.7, 8.2, 10.8, 11.5 and 12.7), the folder `Remarks/` (the remarks and claims in the text without a number), `OpenCase.lean` (Theorem 12.9, two facts used in its proof and Corollary 12.10) and `Challenge.lean` (Theorems 1.1 to 1.7 and 12.9, the two facts and Corollary 12.10, stated from Mathlib definitions only). `CLAIMS.tsv` is the same list as a table.
 "Proved" means that the theorem compiles without `sorry` and uses the axioms `propext`, `Classical.choice` and `Quot.sound` only; see `AXIOMS.txt`.
 
-All theorems, propositions, lemmas, corollaries and examples of the paper have a Lean proof, and so have all remarks with a mathematical claim. `CLAIMS.tsv` gives the six entries that use one of the published theorems below the status "proved relative to a cited hypothesis".
+All theorems, propositions, lemmas, corollaries and examples of the paper have a Lean proof, and so have all remarks with a mathematical claim. `CLAIMS.tsv` gives the four entries that use one of the published theorems below the status "proved relative to a cited hypothesis".
 The last part of this file, "Claims in the text without a number", has the passages for which this folder has a theorem, in the order of the paper; the notes of an entry name the sentences that no theorem states. The status is a statement about the sentences that the entry prints.
 These published theorems are hypotheses; no other statement uses them:
 
 - the existence of the map `ϑ` in Lemma 9.6, Corollary 9.7 and Proposition 9.8 (2) and (3) (Gordon 2003; Gordon and Griffeth 2012, Theorem 2.11); it is a hypothesis of the printed text too;
-- in the text after Proposition 12.6, for the 12 exceptional groups only: Shephard and Todd 1954, Table VII (the degrees), and Bessis, Annals of Mathematics 181 (2015), Theorem 2.4 (the condition (D));
-- in Remark 12.8, for the sentence that there are no other groups and for the last conclusion: the list of the groups of rank 3 in Shephard and Todd 1954;
-- in Section 5.3, for the sentence on the power of the Euler field only: Dubrovin 1998, Theorem 1 and Lemma 2.4.
+- in Remark 12.8, for the sentence that there are no other groups and for the last conclusion: the list of the groups of rank 3 in Shephard and Todd 1954.
 
 The three entries for [Theorem 12.9](#unitary-pair), its [two local facts](#four-local) and [Corollary 12.10](#four-groups) follow the subsection “Two unitary degrees, and the groups G₂₉, G₃₂, G₃₃ and G₃₄” of the paper for `strong-parking-v1.4`. The entry for Theorem 12.9 was new in that release. The other two are from `strong-parking-v1.3`, where the four group statements had the number 12.9. The reader comparisons of 29 December 2026 concerned the two local facts and the four group statements under their earlier numbering. On the same day an AI reader compared Theorem 12.9 with the printed theorem, definitions included: the Lean statement is neither weaker nor stronger than the print, because its hypotheses, ranges and conclusion are the printed ones and its number `h`, which (D) determines there, is the largest degree as in the paper. The earlier reader comparisons below do not cover these entries.
 
-Two readers of two model families compared Theorems 1.1 to 1.7 with the print on the same day, without the names, the comments and the proofs. [`READERS.md`](READERS.md) has their reports. The notes "Two readers" below refer to it. The statements of Theorems 1.6 and 1.7 in `Challenge.lean` are new in `strong-parking-v1.5`.
+Two readers of two model families compared Theorems 1.1 to 1.7 with the print on the same day, without the names, the comments and the proofs. [`READERS.md`](READERS.md) has their reports. The notes "Two readers" below refer to it. The statements of Theorems 1.6 and 1.7 in `Challenge.lean` are new in `strong-parking-v1.5`. One more reader compared the 15 theorems that are new or have a new form in `strong-parking-v1.5` and `strong-parking-v1.6`, and the definition of a Frobenius structure, with the print, or with a description in words where the paper prints no statement; Section 6 of `READERS.md` has the result. The words "a separate reader ... MATCH" below refer to it.
 
 "Reader" is a separate AI reader. For the remarks, for the claims in the text and for 40 of the numbered statements (the entries with the words "Reader, statement against the print") this reader saw the Lean statement without its comments and without the paper; the words SAME, STRONGER, WEAKER and DIFFERENT are the result of a comparison of that reading with the print. An entry is "proved" if all its theorems together have every printed clause, also if one of them alone is WEAKER. "Reader verdict: FAITHFUL" in a comment of a Lean file says that the sentence in words next to it says what the Lean statement says. One more reader compared every entry of this file with the printed text that it quotes, and found no entry that claims more than its theorems together have. If the comparison was made with a longer text than the printed one, the entry says so and names the difference.
 The entries on the text after Theorem 1.1, on the end of Section 2 and on Section B.7, and the theorems `second_degree`, `order_ten` and `order_ten_exists`, are new in the release `strong-parking-v1.2`. That one more reading of the whole file was made before they came in. The reader of these entries saw the Lean statements, the definitions and the printed sentences, and not the proofs; the verdicts are FAITHFUL and FAITHFUL ON A SMALLER SCOPE. The second verdict is at two entries, "Text after Theorem 1.1" and "Section B.7", and each of them names what is missing. For these two, "proved" means the smaller scope.
@@ -368,10 +366,10 @@ def Theorem_1_6_objects : Prop :=
 Differences and notes:
 
 - **The group `Π_Z`.** The introduction takes the fundamental group of `ℂ \ Z` with the base point far out. Lean takes the group `deck p` of the deck transformations of a universal covering, with a fixed component far out, as Section 6.2 of the paper does. `StrongParking.DeckGroup.deck_fundamental` proves that the two groups are the same, with the same elements, and `StrongParking.DeckGroup.reconstruction_fundamental` is Theorem 1.6 with the fundamental group.
-- `reconstruction_fundamental` and `deck_fundamental` are new, and no separate reader has read them. The base point is any point `b` with `|b| > |z|` for all `z` in `Z`; the paper takes it on the positive real axis.
+- A separate reader compared `reconstruction_fundamental` and `deck_fundamental` with the print: MATCH ([`READERS.md`](READERS.md), Section 6). The base point is any point `b` with `|b| > |z|` for all `z` in `Z`; the paper takes it on the positive real axis.
 - `P s` is `ρ_s`. The first clause says that there is exactly one normalized lift, the second one that `P s` is its monodromy and the only one. The third clause is the bijection.
 - `δ z` is any element that belongs to a small positive circle around `z`, so the statement holds for each choice in the conjugacy class.
-- `Theorem_1_6_objects` says that the covering, the component, `δ_∞`, the `δ_z`, the invariants `f`, `c` and `v` exist. No separate reader has compared it with the text.
+- `Theorem_1_6_objects` says that the covering, the component, `δ_∞`, the `δ_z`, the invariants `f`, `c` and `v` exist. A separate reader compared it with a description in words: MATCH ([`READERS.md`](READERS.md), Section 6).
 - Two readers, for `Theorem_1_6` of `Challenge.lean` and its definitions: MATCH.
 - `proposition_triv` has one more hypothesis than the print (`IsPencil`, two matrices of polynomials). Such matrices always exist, and `Theorem_1_6` does not have this hypothesis.
 - Reader, for `proposition_triv`, statement against the print: SAME. The Lean statement (that of Proposition 7.3) also has the existence and the uniqueness of each `ρ_s`, and it does not ask that `Z` is not empty; for `Z` empty both sets are empty.
@@ -421,7 +419,7 @@ Differences and notes:
 - `IsConstructed c m h ω T Φ` has the data of the proof of Theorem 8.8: the reduced system `T_1`, the number `a`, the paths of the fixed points and the isomorphism.
 - "`H` is a subgroup of `G_v`" is written as "`v` is in `V^H`" (`v ∈ fixedSpace ω H`), which is the same.
 - `mult_(V^H)(v)` is the multiplicity of the restriction of `T` to `V^H`, in any linear coordinates `e` of `V^H`. Lean also states that this restriction exists.
-- `Theorem_1_7_objects` says that `W × C_(kh)` acts on `Park_c(k)`, that there is a reduced system, and that each `T` and each reduced `T_1` give a constructed map, which is surjective. No separate reader has compared it with the text.
+- `Theorem_1_7_objects` says that `W × C_(kh)` acts on `Park_c(k)`, that there is a reduced system, and that each `T` and each reduced `T_1` give a constructed map, which is surjective. A separate reader compared it with a description in words: MATCH ([`READERS.md`](READERS.md), Section 6).
 - Two readers, for `Theorem_1_7` of `Challenge.lean` and its definitions: MATCH.
 - The paper proves this theorem as Corollary 8.9, and it prints the same words there. The Lean theorems of `Statements.lean` and `Remarks/ConstructedMaps.lean` are the same. The formal text and the notes are in the entry on that corollary.
 - The text before the theorem, on the maps `Φ`, is in the entry on the proof of Theorem 8.8.
@@ -3224,7 +3222,7 @@ theorem remark_11_5_solomon [Fintype W] [Fintype (⊤ : Subgroup W)] (hW : IsCRG
 
 Differences and notes:
 
-- Reader: `remark_11_5` WEAKER, missing "this space has finite dimension"; `remark_11_5_finite` gives this part and is STRONGER than its own sentence; `remark_11_5_solomon` SAME for its clause, with the formula of Solomon as a hypothesis. `solomon_formula` proves this hypothesis for the groups with (D), and `remark_11_6_top` is `remark_11_5_solomon` without it; these two are new and no separate reader has read them. The three together, compared with the whole printed remark: STRONGER; every sentence is there, and the coefficients of `𝒫_K` are natural numbers.
+- Reader: `remark_11_5` WEAKER, missing "this space has finite dimension"; `remark_11_5_finite` gives this part and is STRONGER than its own sentence; `remark_11_5_solomon` SAME for its clause, with the formula of Solomon as a hypothesis. `solomon_formula` proves this hypothesis for the groups with (D), and `remark_11_6_top` is `remark_11_5_solomon` without it; a separate reader compared `remark_11_6_top` with the print, and `solomon_formula` with the formula as we wrote it out: MATCH ([`READERS.md`](READERS.md), Section 6). The three together, compared with the whole printed remark: STRONGER; every sentence is there, and the coefficients of `𝒫_K` are natural numbers.
 - `PK K D` is `𝒫_K(q)`, `dt w e` is `det(1 - q^e w)`, `trPoly hT w` is the graded trace of `w⁻¹`, `piece I e` is the part of degree `e` of `ℂ[V]/I`, and `Kept K c m j` is the set of the `K`-orbits that `g^j` maps to themselves (`k = m + 1`).
 - The coefficients of `𝒫_K` are natural numbers here; the print says rational. The bijection `w ↦ w^u` is stated, but the proof does not use it.
 - The count holds for every primitive `ω` of order `kh` at once. The exponent `j` is a natural number; `g` has finite order on `Park_c(k)`, so the negative `j` give nothing new.
@@ -3568,7 +3566,7 @@ Printed text after the proof:
 >
 > For the dihedral groups with $h$ even and for the following groups every system is reduced for $k = 1$ only: $G(d,1,2)$ for $d \ge 2$ with $(d,2d)$, $G_5$ with $(6,12)$, $G_6$ with $(4,12)$, $G_9$ with $(8,24)$, $G_{10}$ with $(12,24)$, $G_{14}$ with $(6,24)$, $G_{17}$ with $(20,60)$, $G_{18}$ with $(30,60)$ and $G_{21}$ with $(12,60)$.
 
-Status of this text: proved relative to a cited hypothesis. Lean: `StrongParking.Remarks.rank_two_list` (file `Remarks/RankTwoList.lean`). Assumption: The degrees of the 12 exceptional groups and the condition (D) for them are the named hypothesis ShephardToddTable: Shephard and Todd, Canad. J. Math. 6 (1954), Table VII, for the degrees, and Bessis, Annals of Mathematics 181 (2015), Theorem 2.4, for (D).
+Status of this text: proved. Lean: `StrongParking.Remarks.rank_two_list`, `StrongParking.Remarks.table`, `StrongParking.Remarks.rank_two_orders` (file `Remarks/RankTwoList.lean`; the groups are in `Remarks/RankTwoGroups.lean`).
 
 Formal text:
 
@@ -3598,16 +3596,41 @@ def ShephardToddTable (G : ℕ → Subgroup (GL (Fin 2) ℂ)) : Prop :=
 Formal text:
 
 ```lean
+noncomputable def GST : ℕ → Subgroup (GL (Fin 2) ℂ)
+  | 4 => grp D4 (R4 * D4 * R4)
+  | 5 => grp D4 E4
+  | 6 => grp D4 R4
+  | 8 => grp D6 (R6 * D6 * R6)
+  | 9 => grp D6 R6
+  | 10 => grp D6 E6
+  | 14 => grp E6 R6
+  | 16 => grp D12 (R12 * D12 * R12)
+  | 17 => grp D12 R12
+  | 18 => grp D12 E12
+  | 20 => grp E12 (R12 * E12 * R12)
+  | 21 => grp E12 R12
+  | _ => ⊥
+```
+
+Formal text:
+
+```lean
+theorem table : ShephardToddTable GST
+```
+
+Formal text:
+
+```lean
 theorem rank_two_list :
     -- the answer depends only on the degrees
     (∀ (W W' : Subgroup (GL (Fin 2) ℂ)) (h : ℕ) (d : Fin 2 → ℕ), IsCRG W → IsCRG W' → IsDuality W h → IsDuality W' h → IsDegrees W d → IsDegrees W' d →
       ∀ k, 1 ≤ k → (AllReduced W (k * h + 1) ↔ AllReduced W' (k * h + 1))) ∧
     -- for `k ≥ 3` there is always a system that is not reduced
     (∀ (W : Subgroup (GL (Fin 2) ℂ)) (h : ℕ), IsCRG W → IsDuality W h → ∀ k, 3 ≤ k → ∃ T : EqMaps W (k * h + 1), IsSystem W (k * h + 1) T.1 ∧ T ∉ RedSys W (k * h + 1)) ∧
-    -- the exceptional groups, with the cited table
-    (∀ G : ℕ → Subgroup (GL (Fin 2) ℂ), ShephardToddTable G →
-      (∀ r ∈ listTwo, ∀ k, 1 ≤ k → (AllReduced (G r.1) (k * r.2.2 + 1) ↔ k ≤ 2)) ∧
-      ∀ r ∈ listOne, ∀ k, 1 ≤ k → (AllReduced (G r.1) (k * r.2.2 + 1) ↔ k = 1)) ∧
+    -- the exceptional groups: the table and the answer
+    (ShephardToddTable RankTwoGroups.GST ∧
+      (∀ r ∈ listTwo, ∀ k, 1 ≤ k → (AllReduced (RankTwoGroups.GST r.1) (k * r.2.2 + 1) ↔ k ≤ 2)) ∧
+      ∀ r ∈ listOne, ∀ k, 1 ≤ k → (AllReduced (RankTwoGroups.GST r.1) (k * r.2.2 + 1) ↔ k = 1)) ∧
     -- `G(d,1,2)`, `h = 2d`
     (∀ d, 2 ≤ d → IsDegrees (ComplexParking.Fam.G d) ![d, 2 * d] ∧ ∀ k, 1 ≤ k → (AllReduced (ComplexParking.Fam.G d) (k * (2 * d) + 1) ↔ k = 1)) ∧
     -- the dihedral groups, `k = m + 1`
@@ -3616,10 +3639,18 @@ theorem rank_two_list :
       (Even (orderOf c) → ((∀ T, PaperP.IsSys W ((m + 1) * orderOf c + 1) T → PaperP.Reduced T) ↔ m + 1 = 1))
 ```
 
+Formal text:
+
+```lean
+theorem rank_two_orders : ∀ r ∈ listTwo ++ listOne, Nat.card (RankTwoGroups.GST r.1) = r.2.1 * r.2.2
+```
+
 Differences and notes:
 
-- Reader: SAME, with the hypothesis for the 12 exceptional groups. The other clauses have no hypothesis from the literature.
-- The exceptional groups are not made in Lean. `G i` is any family of groups with the cited properties, and by the first clause no other property of them matters.
+- Reader: an earlier form, in which the table of the 12 exceptional groups was a hypothesis, was SAME. A separate reader compared the present form and `table` with the print, and `rank_two_orders` with a description in words: MATCH ([`READERS.md`](READERS.md), Section 6).
+- `GST i` is an explicit group with two generating reflections (`Remarks/RankTwoGroups.lean`). The table is proved: each `GST i` is a finite irreducible complex reflection group with the printed degrees, and it satisfies (D) with `h` the larger degree. No published theorem is a hypothesis.
+- That `GST i` is the group with the number `i` in the table of 1954 is a statement on names and is not stated. By the first clause the answer depends only on the degrees.
+- `rank_two_orders` (the orders of the 12 groups) is not printed.
 
 ## Example 12.7
 
@@ -5175,9 +5206,9 @@ Printed text:
 >
 > [...]
 >
-> The matrix $U = G\eta^{-1}$ is multiplication by the Euler field $h^{-1}\sum_i d_is_i\,\partial/\partial s_i$ in his Frobenius structure on the orbit space, and $\partial/\partial s_n$ is the unit field [Dubrovin 1998, Theorem 1 and Lemma 2.4].
+> The matrix $U = G\eta^{-1}$ is multiplication by the Euler field $h^{-1}\sum_i d_is_i\,\partial/\partial s_i$ in his Frobenius structure on the orbit space, and $\partial/\partial s_n$ is the unit field [Dubrovin 1998, Theorem 1 and Lemma 2.4]. Hence the system $\Theta$ is the lift to $V$ of $(-1)^kh$ times the power $k+1$ of the Euler field for the multiplication of the Frobenius structure. The criterion for a fixed point has a short form in these terms: $x$ is a fixed point of $\Theta$ if and only if the negative $\epsilon$ of the Euler field satisfies $\epsilon^{k+1} = \epsilon$ at $\pi(x)$.
 
-Status: proved relative to a cited hypothesis. Lean: `StrongParking.TextGradients.pencil_gram`, `StrongParking.TextSection45.euler_field`, `StrongParking.TextSection45.theta_lift` (files `Remarks/TextGradients.lean`, `Remarks/TextSection45.lean`). Assumption: The theorem of Dubrovin (Surv. Differ. Geom. 4 (1998), Theorem 1 and Lemma 2.4) that the multiplication by the Euler field is U and that e_n is the unit is a hypothesis of theta_lift only (hU and hunit).
+Status: proved. Lean: `StrongParking.TextGradients.pencil_gram`, `StrongParking.TextSection45.euler_field`, `StrongParking.TextSection45.theta_lift`, `StrongParking.Frobenius.orbit_frobenius`, `StrongParking.Frobenius.theta_frobenius`, `StrongParking.Frobenius.real_frobenius` (files `Remarks/TextGradients.lean`, `Remarks/TextSection45.lean`, `Remarks/FrobeniusStructure.lean`). The definition of a Frobenius structure is in `Library/FlatStructure/FrobeniusStructure.lean`.
 
 Formal text:
 
@@ -5212,11 +5243,108 @@ theorem theta_lift (S : Setting W f d θ ds last h) (hM : IsPencil f θ last M0 
       ((-1) ^ k * (h : ℂ)) • (star ((h : ℂ)⁻¹ • fun i => (d i : ℂ) * Pm f x i))^[k + 1] (en last)
 ```
 
+Formal text:
+
+```lean
+structure IsFrobenius (last : Fin n) (d : Fin n → ℕ) (h : ℕ) (η : Matrix (Fin n) (Fin n) ℂ) (c : Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ) : Prop where
+  /-- the metric is symmetric and not degenerate -/
+  symm : ηᵀ = η
+  det : η.det ≠ 0
+  /-- `c` is a symmetric tensor: the product is commutative and the metric is invariant, `⟨a · b, e⟩ = ⟨a, b · e⟩` -/
+  comm : ∀ i j k, c i j k = c j i k
+  invt : ∀ i j k, c i j k = c i k j
+  /-- the product is associative -/
+  assoc : ∀ i j k l, ∑ a, ∑ b, c i j a * C (η⁻¹ a b) * c b k l = ∑ a, ∑ b, c k j a * C (η⁻¹ a b) * c b i l
+  /-- `∂_last` is the unit -/
+  unit : ∀ i j, c last i j = C (η i j)
+  /-- the derivative `∂_l c_ijk` is symmetric in the four indices (the condition of the potential) -/
+  pot : ∀ i j k l, pderiv l (c i j k) = pderiv i (c l j k)
+  /-- the metric and the product are homogeneous for the Euler field -/
+  eulη : ∀ i j, ((d i : ℂ) + d j) * η i j = (h + 2) * η i j
+  eulc : ∀ i j k, ∑ m, C (d m : ℂ) * X m * pderiv m (c i j k) = C (2 * h + 2 - d i - d j - d k : ℂ) * c i j k
+```
+
+Formal text:
+
+```lean
+def mul (η : Matrix (Fin n) (Fin n) ℂ) (c : Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ) (t u v : Fin n → ℂ) : Fin n → ℂ :=
+  fun m => ∑ i, ∑ j, ∑ k, u i * v j * eval t (c i j k) * η⁻¹ k m
+```
+
+Formal text:
+
+```lean
+def star (τ : Fin n → MvPolynomial (Fin n) ℂ) (η : Matrix (Fin n) (Fin n) ℂ) (c : Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ) (s u v : Fin n → ℂ) : Fin n → ℂ :=
+  (Jac τ s)⁻¹ *ᵥ mul η c (Pm τ s) (Jac τ s *ᵥ u) (Jac τ s *ᵥ v)
+```
+
+Formal text:
+
+```lean
+def Eu (d : Fin n → ℕ) (h : ℕ) (s : Fin n → ℂ) : Fin n → ℂ := (h : ℂ)⁻¹ • fun i => (d i : ℂ) * s i
+```
+
+Formal text:
+
+```lean
+theorem orbit_frobenius {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W} (hW : NCCount.IsFinIrrRefl W) (hc : NCCount.IsCoxeterElt W c)
+    {f : Fin n → MvPolynomial (Fin n) ℂ} {d ds : Fin n → ℕ} {last : Fin n} {h : ℕ} {M0 M1 : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) ℂ)}
+    (S : Setting (cx W) f d (fun j s => pderiv s (f (Fin.rev j))) ds last h) (hM : IsPencil f (fun j s => pderiv s (f (Fin.rev j))) last M0 M1) :
+    ∃ (τ : Fin n → MvPolynomial (Fin n) ℂ) (η : Matrix (Fin n) (Fin n) ℂ) (a : Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ),
+      IsFrobenius last d h η a ∧ (∃ Φ : MvPolynomial (Fin n) ℂ, ∀ i j k, pderiv i (pderiv j (pderiv k Φ)) = a i j k) ∧
+      -- `τ` is a system of polynomial coordinates on the orbit space, `τ_i` has the weight `d_i`
+      Function.Bijective (aeval τ : MvPolynomial (Fin n) ℂ →ₐ[ℂ] MvPolynomial (Fin n) ℂ) ∧ (∀ s, (Jac τ s).det ≠ 0) ∧
+      (∀ s, Jac τ s *ᵥ Eu d h s = Eu d h (Pm τ s)) ∧ (∀ s, Jac τ s *ᵥ en last = en last) ∧
+      -- in the coordinates `τ` the contravariant metric `∂G/∂s_n` is the constant matrix `η⁻¹`
+      (∀ s, Jac τ s * (evm M1 s).submatrix id Fin.rev * (Jac τ s)ᵀ = η⁻¹) ∧
+      -- `U(s)` is the multiplication by the Euler field, and `e_n` is the unit
+      (∀ s u, Um last M0 M1 s *ᵥ u = star τ η a s (Eu d h s) u) ∧ ∀ s u, star τ η a s (en last) u = u
+```
+
+Formal text:
+
+```lean
+theorem theta_frobenius {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W} (hW : NCCount.IsFinIrrRefl W) (hc : NCCount.IsCoxeterElt W c)
+    {f : Fin n → MvPolynomial (Fin n) ℂ} {d ds : Fin n → ℕ} {last : Fin n} {h : ℕ} {M0 M1 : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) ℂ)}
+    (S : Setting (cx W) f d (fun j s => pderiv s (f (Fin.rev j))) ds last h) (hM : IsPencil f (fun j s => pderiv s (f (Fin.rev j))) last M0 M1) :
+    ∃ (τ : Fin n → MvPolynomial (Fin n) ℂ) (η : Matrix (Fin n) (Fin n) ℂ) (a : Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ),
+      IsFrobenius last d h η a ∧ (∃ Φ : MvPolynomial (Fin n) ℂ, ∀ i j k, pderiv i (pderiv j (pderiv k Φ)) = a i j k) ∧
+      Function.Bijective (aeval τ : MvPolynomial (Fin n) ℂ →ₐ[ℂ] MvPolynomial (Fin n) ℂ) ∧ (∀ s, (Jac τ s).det ≠ 0) ∧
+      (∀ s, Jac τ s *ᵥ Eu d h s = Eu d h (Pm τ s)) ∧ (∀ s, Jac τ s *ᵥ en last = en last) ∧
+      (∀ s, Jac τ s * (evm M1 s).submatrix id Fin.rev * (Jac τ s)ᵀ = η⁻¹) ∧
+      (∀ s u, Um last M0 M1 s *ᵥ u = star τ η a s (Eu d h s) u) ∧ (∀ s u, star τ η a s (en last) u = u) ∧
+      (∀ (k : ℕ) (x : Fin n → ℂ), Jac f x *ᵥ Theta f (fun j s => pderiv s (f (Fin.rev j))) last h M0 M1 k x =
+        ((-1) ^ k * (h : ℂ)) • (star τ η a (Pm f x) (Eu d h (Pm f x)))^[k + 1] (en last)) ∧
+      -- `x` is a fixed point of `Θ` if and only if `ε^(k+1) = ε` at `π(x)`, `ε` the negative of the Euler field
+      ∀ (k : ℕ) (x : Fin n → ℂ), Theta f (fun j s => pderiv s (f (Fin.rev j))) last h M0 M1 k x = x ↔
+        (star τ η a (Pm f x) (-Eu d h (Pm f x)))^[k + 1] (en last) = -Eu d h (Pm f x)
+```
+
+Formal text:
+
+```lean
+theorem real_frobenius {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W} (hW : NCCount.IsFinIrrRefl W) (hc : NCCount.IsCoxeterElt W c)
+    {f : Fin n → MvPolynomial (Fin n) ℂ} {d : Fin n → ℕ} (hf : BasicInv (cx W) f d) (hd : Monotone d) :
+    ∃ (last : Fin n) (M0 M1 : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) ℂ)), IsPencil f (fun j s => pderiv s (f (Fin.rev j))) last M0 M1 ∧
+    ∃ (τ : Fin n → MvPolynomial (Fin n) ℂ) (η : Matrix (Fin n) (Fin n) ℂ) (a : Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ),
+      IsFrobenius last d (orderOf c) η a ∧ (∀ s, (Jac τ s).det ≠ 0) ∧
+      (∀ s, Jac τ s * (evm M1 s).submatrix id Fin.rev * (Jac τ s)ᵀ = η⁻¹) ∧
+      (∀ s u, Um last M0 M1 s *ᵥ u = star τ η a s (Eu d (orderOf c) s) u) ∧ (∀ s u, star τ η a s (en last) u = u) ∧
+      (∀ (k : ℕ) (x : Fin n → ℂ), Jac f x *ᵥ Theta f (fun j s => pderiv s (f (Fin.rev j))) last (orderOf c) M0 M1 k x =
+        ((-1) ^ k * (orderOf c : ℂ)) • (star τ η a (Pm f x) (Eu d (orderOf c) (Pm f x)))^[k + 1] (en last)) ∧
+      -- `x` is a fixed point of `Θ` if and only if `ε^(k+1) = ε` at `π(x)`, `ε` the negative of the Euler field
+      ∀ (k : ℕ) (x : Fin n → ℂ), Theta f (fun j s => pderiv s (f (Fin.rev j))) last (orderOf c) M0 M1 k x = x ↔
+        (star τ η a (Pm f x) (-Eu d (orderOf c) (Pm f x)))^[k + 1] (en last) = -Eu d (orderOf c) (Pm f x)
+```
+
 Differences and notes:
 
-- Reader: `pencil_gram` SAME. `euler_field` WEAKER. It gives U(s) e_n = h^{-1}(d_1 s_1, .., d_n s_n) only. Missing: U is the multiplication by the Euler field in the Frobenius structure of Dubrovin. `theta_lift` WEAKER. Missing: that the multiplication of Dubrovin has the two properties hU and hunit. The paper cites this, and it is the named hypothesis here: B. Dubrovin, Geometry of the space of orbits of a Coxeter group, Surv. Differ. Geom. 4 (1998), Theorem 1 and Lemma 2.4.
-- `theta_lift` is the sentence that `Θ` is the lift of `(-1)^k h` times the power `k + 1` of the Euler field. Its hypotheses `hU` and `hunit` stand for the cited theorem of Dubrovin at one point. The proof uses only `hU`.
-- The flat metric of Saito and the flat pencil of Dubrovin are citations and are not stated.
+- Reader: `pencil_gram` SAME. `euler_field` WEAKER: it gives U(s) e_n = h^{-1}(d_1 s_1, .., d_n s_n) only. `theta_lift` WEAKER: it is about each multiplication with the two properties `hU` and `hunit` at one point. A separate reader compared the three theorems of `Remarks/FrobeniusStructure.lean` with the print, and the definition `IsFrobenius` with a description in words: MATCH ([`READERS.md`](READERS.md), Section 6).
+- `real_frobenius` has no clause of its own for the potential, and none for the sentence that the flat coordinates carry the Euler field to the Euler field; `orbit_frobenius` and `theta_frobenius` have both.
+- `orbit_frobenius` constructs the Frobenius structure for real `W`: polynomial coordinates `τ` on the orbit space, in which the metric is constant and the structure functions are polynomials with a polynomial potential. In it `U(s)` is the multiplication by the Euler field, `∂/∂s_n` is the unit field, and the contravariant metric is `∂G/∂s_n`. No published theorem is a hypothesis.
+- `theta_frobenius` is the sentence that `Θ` is the lift of `(-1)^k h` times the power `k + 1` of the Euler field, and that `x` is a fixed point of `Θ` if and only if `ε^(k+1) = ε` at `π(x)`, `ε` the negative of the Euler field. `real_frobenius` has the same conclusions with only `W` and its basic invariants as data.
+- That the structure is the one of Dubrovin is not stated as a uniqueness theorem. It has his unit field, his Euler field, his flat metric and his intersection form.
+- `theta_lift` is kept: it holds for each group with (D) and each multiplication with the two properties.
 
 ## Section 6.2: the group Π_Z
 
@@ -5256,7 +5384,7 @@ Differences and notes:
 - `deck_fundamental` says that there is exactly one isomorphism from the group of the deck transformations to the fundamental group with a base point far out that maps `δ` to the class of the image of a path from `y` to `δ y`. It sends `δ_∞`, and no other element, to the class of the large circle, and the elements `δ` that belong to `z` are exactly those whose class is a loop that goes to `z`, turns once and comes back.
 - `Pi1` has the product "first loop, then second loop". `objects_exist` says that the objects of the theorem exist.
 - `reconstruction_fundamental` in the same file is Theorem 1.6 with this fundamental group.
-- These statements are new, and no separate reader has read them.
+- A separate reader compared `deck_fundamental` and `reconstruction_fundamental` with the print, and `objects_exist` with a description in words: MATCH ([`READERS.md`](READERS.md), Section 6). The first printed sentence, that a point of the covering is a point of $\mathbb C \setminus Z$ with a class of paths, has no clause of its own: the theorem is about each universal covering.
 
 ## Section 6.2: the elements δ of a point
 
@@ -6995,7 +7123,7 @@ theorem leading_one :
 
 Differences and notes:
 
-- Reader: `line_values` FAITHFUL ON A SMALLER SCOPE than the table: it has the column `λ` only. The column with the ranks (741, 1596, 990, 4278) is in `four_ranks` (file `Remarks/FourRanks.lean`), over the complex numbers and not modulo 107; `rank_iff` is the criterion. These two are new and no separate reader has read them. The reader computed the four numbers again from the Lean definitions in exact arithmetic, but did not compare the maps and the vectors with the print; the entry on Remark 12.8 has that comparison for the maps. The vectors in the theorem, `(1,-1,0)`, `(1,0,0)`, `(1,0,0)` and `(0,0,1)`, are those of the four printed items in the entry on Remark 12.8.
+- Reader: `line_values` FAITHFUL ON A SMALLER SCOPE than the table: it has the column `λ` only. The column with the ranks (741, 1596, 990, 4278) is in `four_ranks` (file `Remarks/FourRanks.lean`), over the complex numbers and not modulo 107; `rank_iff` is the criterion. A separate reader compared these two with the print, the four maps not included: MATCH ([`READERS.md`](READERS.md), Section 6). The reader of `line_values` computed the four numbers again from the Lean definitions in exact arithmetic, but did not compare the maps and the vectors with the print; the entry on Remark 12.8 has that comparison for the maps. The vectors in the theorem, `(1,-1,0)`, `(1,0,0)`, `(1,0,0)` and `(0,0,1)`, are those of the four printed items in the entry on Remark 12.8.
 - Reader: `leading_one` FAITHFUL. The reader computed the leading coefficients again from the Lean definitions.
 - `al` is `α = (-1 + √-7)/2`. The maps `T25`, `T26`, `T24`, `T27` are those of Remark 12.8, and `X 0 > X 1 > X 2` is the order `x > y > z`. `Monic` says that the leading coefficient is 1.
 - In the file `Remarks/S12_7.lean` the constants of `f_2` and `f_3` are written down as numbers. `leading_one` says that they are the printed ones.

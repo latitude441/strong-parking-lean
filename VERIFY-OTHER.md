@@ -6066,7 +6066,7 @@ theorem StrongParking.Solomon.solomon_formula {n : ℕ} {W : Subgroup (GL (Fin n
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Reader: `remark_11_5` WEAKER, missing "this space has finite dimension"; `remark_11_5_finite` gives this part and is STRONGER than its own sentence; `remark_11_5_solomon` SAME for its clause, with the formula of Solomon as a hypothesis. `solomon_formula` proves this hypothesis for the groups with (D), and `remark_11_6_top` is `remark_11_5_solomon` without it; these two are new and no separate reader has read them. The three together, compared with the whole printed remark: STRONGER; every sentence is there, and the coefficients of `𝒫_K` are natural numbers.
+- Reader: `remark_11_5` WEAKER, missing "this space has finite dimension"; `remark_11_5_finite` gives this part and is STRONGER than its own sentence; `remark_11_5_solomon` SAME for its clause, with the formula of Solomon as a hypothesis. `solomon_formula` proves this hypothesis for the groups with (D), and `remark_11_6_top` is `remark_11_5_solomon` without it; a separate reader compared `remark_11_6_top` with the print, and `solomon_formula` with the formula as we wrote it out: MATCH ([`READERS.md`](StrongParking/READERS.md), Section 6). The three together, compared with the whole printed remark: STRONGER; every sentence is there, and the coefficients of `𝒫_K` are natural numbers.
 - `PK K D` is `𝒫_K(q)`, `dt w e` is `det(1 - q^e w)`, `trPoly hT w` is the graded trace of `w⁻¹`, `piece I e` is the part of degree `e` of `ℂ[V]/I`, and `Kept K c m j` is the set of the `K`-orbits that `g^j` maps to themselves (`k = m + 1`).
 - The coefficients of `𝒫_K` are natural numbers here; the print says rational. The bijection `w ↦ w^u` is stated, but the proof does not use it.
 - The count holds for every primitive `ω` of order `kh` at once. The exponent `j` is a natural number; `g` has finite order on `Park_c(k)`, so the negative `j` give nothing new.
@@ -6893,9 +6893,20 @@ Printed text after the proof:
 >
 > For the dihedral groups with $h$ even and for the following groups every system is reduced for $k = 1$ only: $G(d,1,2)$ for $d \ge 2$ with $(d,2d)$, $G_5$ with $(6,12)$, $G_6$ with $(4,12)$, $G_9$ with $(8,24)$, $G_{10}$ with $(12,24)$, $G_{14}$ with $(6,24)$, $G_{17}$ with $(20,60)$, $G_{18}$ with $(30,60)$ and $G_{21}$ with $(12,60)$.
 
-**Status:** proved relative to a cited hypothesis.
+**Status:** proved.
 
-**Assumption of this entry** (from `CLAIMS.tsv`): The degrees of the 12 exceptional groups and the condition (D) for them are the named hypothesis ShephardToddTable: Shephard and Todd, Canad. J. Math. 6 (1954), Table VII, for the degrees, and Bessis, Annals of Mathematics 181 (2015), Theorem 2.4, for (D).
+**Lean theorem** `StrongParking.Remarks.table` (file `StrongParking/Remarks/RankTwoList.lean`):
+
+```lean
+theorem StrongParking.Remarks.table : StrongParking.Remarks.ShephardToddTable StrongParking.RankTwoGroups.GST
+```
+
+```text
+'StrongParking.Remarks.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
 
 **Lean theorem** `StrongParking.Remarks.rank_two_list` (file `StrongParking/Remarks/RankTwoList.lean`):
 
@@ -6919,12 +6930,15 @@ theorem StrongParking.Remarks.rank_two_list :
               3 ≤ k →
                 ∃ (T : ↥(PARKDEGEN.EqMaps W (k * h + 1))),
                   PARKDEGEN.IsSystem W (k * h + 1) ↑T ∧ T ∉ PARKDEGEN.RedSys W (k * h + 1)) ∧
-      (∀ (G : ℕ → Subgroup (GL (Fin 2) ℂ)),
-          StrongParking.Remarks.ShephardToddTable G →
-            (∀ r ∈ StrongParking.Remarks.listTwo,
-                ∀ (k : ℕ), 1 ≤ k → (StrongParking.Remarks.AllReduced (G r.1) (k * r.2.2 + 1) ↔ k ≤ 2)) ∧
-              ∀ r ∈ StrongParking.Remarks.listOne,
-                ∀ (k : ℕ), 1 ≤ k → (StrongParking.Remarks.AllReduced (G r.1) (k * r.2.2 + 1) ↔ k = 1)) ∧
+      (StrongParking.Remarks.ShephardToddTable StrongParking.RankTwoGroups.GST ∧
+          (∀ r ∈ StrongParking.Remarks.listTwo,
+              ∀ (k : ℕ),
+                1 ≤ k →
+                  (StrongParking.Remarks.AllReduced (StrongParking.RankTwoGroups.GST r.1) (k * r.2.2 + 1) ↔ k ≤ 2)) ∧
+            ∀ r ∈ StrongParking.Remarks.listOne,
+              ∀ (k : ℕ),
+                1 ≤ k →
+                  (StrongParking.Remarks.AllReduced (StrongParking.RankTwoGroups.GST r.1) (k * r.2.2 + 1) ↔ k = 1)) ∧
         (∀ (d : ℕ),
             2 ≤ d →
               ComplexParking.IsDegrees (ComplexParking.Fam.G d) ![d, 2 * d] ∧
@@ -6948,15 +6962,32 @@ theorem StrongParking.Remarks.rank_two_list :
 'StrongParking.Remarks.rank_two_list' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed inside the statement and not proved here:** `StrongParking.Remarks.ShephardToddTable`. Source: G. C. Shephard and J. A. Todd, Finite unitary reflection groups, Canad. J. Math. 6 (1954), 274–304, Table VII, for the degrees; D. Bessis, Finite complex reflection arrangements are K(π,1), Ann. of Math. 181 (2015), 809–904, Theorem 2.4, for condition (D).
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`StrongParking.Remarks.AllReduced`](#def-strongparking-remarks-allreduced), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`StrongParking.Remarks.ShephardToddTable`](#def-strongparking-remarks-shephardtoddtable), [`StrongParking.Remarks.listTwo`](#def-strongparking-remarks-listtwo), [`StrongParking.Remarks.listOne`](#def-strongparking-remarks-listone), [`ComplexParking.Fam.G`](#def-complexparking-fam-g), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PaperP.IsSys`](#def-paperp-issys), [`PaperP.Reduced`](#def-paperp-reduced).
+**Lean theorem** `StrongParking.Remarks.rank_two_orders` (file `StrongParking/Remarks/RankTwoList.lean`):
+
+```lean
+theorem StrongParking.Remarks.rank_two_orders (r : ℕ × ℕ × ℕ) :
+  r ∈ StrongParking.Remarks.listTwo ++ StrongParking.Remarks.listOne →
+    Nat.card ↥(StrongParking.RankTwoGroups.GST r.1) = r.2.1 * r.2.2
+```
+
+```text
+'StrongParking.Remarks.rank_two_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself: only those that the statement shows.
+
+**Definitions of the project:** [`StrongParking.Remarks.ShephardToddTable`](#def-strongparking-remarks-shephardtoddtable), [`StrongParking.RankTwoGroups.GST`](#def-strongparking-ranktwogroups-gst), [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`StrongParking.Remarks.AllReduced`](#def-strongparking-remarks-allreduced), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`StrongParking.Remarks.listTwo`](#def-strongparking-remarks-listtwo), [`StrongParking.Remarks.listOne`](#def-strongparking-remarks-listone), [`ComplexParking.Fam.G`](#def-complexparking-fam-g), [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`PaperP.IsSys`](#def-paperp-issys), [`PaperP.Reduced`](#def-paperp-reduced).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Reader: SAME, with the hypothesis for the 12 exceptional groups. The other clauses have no hypothesis from the literature.
-- The exceptional groups are not made in Lean. `G i` is any family of groups with the cited properties, and by the first clause no other property of them matters.
+- Reader: an earlier form, in which the table of the 12 exceptional groups was a hypothesis, was SAME. A separate reader compared the present form and `table` with the print, and `rank_two_orders` with a description in words: MATCH ([`READERS.md`](StrongParking/READERS.md), Section 6).
+- `GST i` is an explicit group with two generating reflections (`Remarks/RankTwoGroups.lean`). The table is proved: each `GST i` is a finite irreducible complex reflection group with the printed degrees, and it satisfies (D) with `h` the larger degree. No published theorem is a hypothesis.
+- That `GST i` is the group with the number `i` in the table of 1954 is a statement on names and is not stated. By the first clause the answer depends only on the degrees.
+- `rank_two_orders` (the orders of the 12 groups) is not printed.
 
 ### 12.7, example
 
@@ -10325,11 +10356,9 @@ theorem StrongParking.TextSection45.field_L {n : ℕ} {W : Subgroup (GL (Fin n) 
 >
 > [...]
 >
-> The matrix $U = G\eta^{-1}$ is multiplication by the Euler field $h^{-1}\sum_i d_is_i\,\partial/\partial s_i$ in his Frobenius structure on the orbit space, and $\partial/\partial s_n$ is the unit field [Dubrovin 1998, Theorem 1 and Lemma 2.4].
+> The matrix $U = G\eta^{-1}$ is multiplication by the Euler field $h^{-1}\sum_i d_is_i\,\partial/\partial s_i$ in his Frobenius structure on the orbit space, and $\partial/\partial s_n$ is the unit field [Dubrovin 1998, Theorem 1 and Lemma 2.4]. Hence the system $\Theta$ is the lift to $V$ of $(-1)^kh$ times the power $k+1$ of the Euler field for the multiplication of the Frobenius structure. The criterion for a fixed point has a short form in these terms: $x$ is a fixed point of $\Theta$ if and only if the negative $\epsilon$ of the Euler field satisfies $\epsilon^{k+1} = \epsilon$ at $\pi(x)$.
 
-**Status:** proved relative to a cited hypothesis.
-
-**Assumption of this entry** (from `CLAIMS.tsv`): The theorem of Dubrovin (Surv. Differ. Geom. 4 (1998), Theorem 1 and Lemma 2.4) that the multiplication by the Euler field is U and that e_n is the unit is a hypothesis of theta_lift only (hU and hunit).
+**Status:** proved.
 
 **Lean theorem** `StrongParking.TextGradients.pencil_gram` (file `StrongParking/Remarks/TextGradients.lean`):
 
@@ -10348,7 +10377,7 @@ theorem StrongParking.TextGradients.pencil_gram {n : ℕ} {f : Fin n → MvPolyn
 'StrongParking.TextGradients.pencil_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: no condition of this theorem carries the name of a published theorem. If the assumption of this entry concerns this theorem, it is one of the conditions below.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `ComplexParking.Printed.IsPencil f (fun (j s : Fin n) ↦ (MvPolynomial.pderiv s) (f j.rev)) last M0 M1` (named `hM`)
 
@@ -10367,7 +10396,7 @@ theorem StrongParking.TextSection45.euler_field {n : ℕ} {W : Subgroup (GL (Fin
 'StrongParking.TextSection45.euler_field' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: no condition of this theorem carries the name of a published theorem. If the assumption of this entry concerns this theorem, it is one of the conditions below.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `ComplexParking.Printed.Setting W f d θ ds last h` (named `S`)
   - `ComplexParking.Printed.IsPencil f θ last M0 M1` (named `hM`)
@@ -10395,20 +10424,179 @@ theorem StrongParking.TextSection45.theta_lift {n : ℕ} {W : Subgroup (GL (Fin 
 'StrongParking.TextSection45.theta_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: no condition of this theorem carries the name of a published theorem. If the assumption of this entry concerns this theorem, it is one of the conditions below.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind. The conditions `hunit` and `hU` say which multiplications the theorem is about; `theta_frobenius` below has the multiplication of the Frobenius structure and does not need them.
 - Conditions of the statement itself:
   - `ComplexParking.Printed.Setting W f d θ ds last h` (named `S`)
   - `ComplexParking.Printed.IsPencil f θ last M0 M1` (named `hM`)
   - `∀ (a : Fin n → ℂ), (star a) (ComplexParking.Printed.en last) = a` (named `hunit`)
   - `∀ (a : Fin n → ℂ), (star ((↑h)⁻¹ • fun (i : Fin n) ↦ ↑(d i) * ComplexParking.Printed.Pm f x i)) a = (ComplexParking.Printed.Um last M0 M1 (ComplexParking.Printed.Pm f x)).mulVec a` (named `hU`)
 
-**Definitions of the project:** [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`ComplexParking.Printed.Um`](#def-complexparking-printed-um), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Jac`](VERIFY.md#def-complexparking-jac), [`ComplexParking.Printed.Theta`](#def-complexparking-printed-theta).
+**Lean theorem** `StrongParking.Frobenius.orbit_frobenius` (file `StrongParking/Remarks/FrobeniusStructure.lean`):
+
+```lean
+theorem StrongParking.Frobenius.orbit_frobenius {n : ℕ}
+  {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : ↥W} (hW : NCCount.IsFinIrrRefl W)
+  (hc : NCCount.IsCoxeterElt W c) {f : Fin n → MvPolynomial (Fin n) ℂ} {d ds : Fin n → ℕ} {last : Fin n} {h : ℕ}
+  {M0 M1 : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) ℂ)}
+  (S :
+    ComplexParking.Printed.Setting (P6R95.cx W) f d (fun (j s : Fin n) ↦ (MvPolynomial.pderiv s) (f j.rev)) ds last h)
+  (hM : ComplexParking.Printed.IsPencil f (fun (j s : Fin n) ↦ (MvPolynomial.pderiv s) (f j.rev)) last M0 M1) :
+  ∃ (τ : Fin n → MvPolynomial (Fin n) ℂ) (η : Matrix (Fin n) (Fin n) ℂ) (a :
+    Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ),
+    StrongParking.Frobenius.IsFrobenius last d h η a ∧
+      (∃ (Φ : MvPolynomial (Fin n) ℂ),
+          ∀ (i j k : Fin n),
+            (MvPolynomial.pderiv i) ((MvPolynomial.pderiv j) ((MvPolynomial.pderiv k) Φ)) = a i j k) ∧
+        Function.Bijective ⇑(MvPolynomial.aeval τ) ∧
+          (∀ (s : Fin n → ℂ), (ComplexParking.Jac τ s).det ≠ 0) ∧
+            (∀ (s : Fin n → ℂ),
+                (ComplexParking.Jac τ s).mulVec (StrongParking.Frobenius.Eu d h s) =
+                  StrongParking.Frobenius.Eu d h (ComplexParking.Printed.Pm τ s)) ∧
+              (∀ (s : Fin n → ℂ),
+                  (ComplexParking.Jac τ s).mulVec (ComplexParking.Printed.en last) = ComplexParking.Printed.en last) ∧
+                (∀ (s : Fin n → ℂ),
+                    ComplexParking.Jac τ s * (ComplexParking.Printed.evm M1 s).submatrix id Fin.rev *
+                        (ComplexParking.Jac τ s).transpose =
+                      η⁻¹) ∧
+                  (∀ (s u : Fin n → ℂ),
+                      (ComplexParking.Printed.Um last M0 M1 s).mulVec u =
+                        StrongParking.Frobenius.star τ η a s (StrongParking.Frobenius.Eu d h s) u) ∧
+                    ∀ (s u : Fin n → ℂ), StrongParking.Frobenius.star τ η a s (ComplexParking.Printed.en last) u = u
+```
+
+```text
+'StrongParking.Frobenius.orbit_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NCCount.IsFinIrrRefl W` (named `hW`)
+  - `NCCount.IsCoxeterElt W c` (named `hc`)
+  - `ComplexParking.Printed.Setting (P6R95.cx W) f d (fun (j s : Fin n) ↦ (MvPolynomial.pderiv s) (f j.rev)) ds last h` (named `S`)
+  - `ComplexParking.Printed.IsPencil f (fun (j s : Fin n) ↦ (MvPolynomial.pderiv s) (f j.rev)) last M0 M1` (named `hM`)
+
+**Lean theorem** `StrongParking.Frobenius.theta_frobenius` (file `StrongParking/Remarks/FrobeniusStructure.lean`):
+
+```lean
+theorem StrongParking.Frobenius.theta_frobenius {n : ℕ}
+  {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : ↥W} (hW : NCCount.IsFinIrrRefl W)
+  (hc : NCCount.IsCoxeterElt W c) {f : Fin n → MvPolynomial (Fin n) ℂ} {d ds : Fin n → ℕ} {last : Fin n} {h : ℕ}
+  {M0 M1 : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) ℂ)}
+  (S :
+    ComplexParking.Printed.Setting (P6R95.cx W) f d (fun (j s : Fin n) ↦ (MvPolynomial.pderiv s) (f j.rev)) ds last h)
+  (hM : ComplexParking.Printed.IsPencil f (fun (j s : Fin n) ↦ (MvPolynomial.pderiv s) (f j.rev)) last M0 M1) :
+  ∃ (τ : Fin n → MvPolynomial (Fin n) ℂ) (η : Matrix (Fin n) (Fin n) ℂ) (a :
+    Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ),
+    StrongParking.Frobenius.IsFrobenius last d h η a ∧
+      (∃ (Φ : MvPolynomial (Fin n) ℂ),
+          ∀ (i j k : Fin n),
+            (MvPolynomial.pderiv i) ((MvPolynomial.pderiv j) ((MvPolynomial.pderiv k) Φ)) = a i j k) ∧
+        Function.Bijective ⇑(MvPolynomial.aeval τ) ∧
+          (∀ (s : Fin n → ℂ), (ComplexParking.Jac τ s).det ≠ 0) ∧
+            (∀ (s : Fin n → ℂ),
+                (ComplexParking.Jac τ s).mulVec (StrongParking.Frobenius.Eu d h s) =
+                  StrongParking.Frobenius.Eu d h (ComplexParking.Printed.Pm τ s)) ∧
+              (∀ (s : Fin n → ℂ),
+                  (ComplexParking.Jac τ s).mulVec (ComplexParking.Printed.en last) = ComplexParking.Printed.en last) ∧
+                (∀ (s : Fin n → ℂ),
+                    ComplexParking.Jac τ s * (ComplexParking.Printed.evm M1 s).submatrix id Fin.rev *
+                        (ComplexParking.Jac τ s).transpose =
+                      η⁻¹) ∧
+                  (∀ (s u : Fin n → ℂ),
+                      (ComplexParking.Printed.Um last M0 M1 s).mulVec u =
+                        StrongParking.Frobenius.star τ η a s (StrongParking.Frobenius.Eu d h s) u) ∧
+                    (∀ (s u : Fin n → ℂ),
+                        StrongParking.Frobenius.star τ η a s (ComplexParking.Printed.en last) u = u) ∧
+                      (∀ (k : ℕ) (x : Fin n → ℂ),
+                          (ComplexParking.Jac f x).mulVec
+                              (ComplexParking.Printed.Theta f (fun (j s : Fin n) ↦ (MvPolynomial.pderiv s) (f j.rev))
+                                last h M0 M1 k x) =
+                            ((-1) ^ k * ↑h) •
+                              (StrongParking.Frobenius.star τ η a (ComplexParking.Printed.Pm f x)
+                                    (StrongParking.Frobenius.Eu d h (ComplexParking.Printed.Pm f x)))^[k + 1]
+                                (ComplexParking.Printed.en last)) ∧
+                        ∀ (k : ℕ) (x : Fin n → ℂ),
+                          ComplexParking.Printed.Theta f (fun (j s : Fin n) ↦ (MvPolynomial.pderiv s) (f j.rev)) last
+                                h M0 M1 k x =
+                              x ↔
+                            (StrongParking.Frobenius.star τ η a (ComplexParking.Printed.Pm f x)
+                                    (-StrongParking.Frobenius.Eu d h (ComplexParking.Printed.Pm f x)))^[k + 1]
+                                (ComplexParking.Printed.en last) =
+                              -StrongParking.Frobenius.Eu d h (ComplexParking.Printed.Pm f x)
+```
+
+```text
+'StrongParking.Frobenius.theta_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NCCount.IsFinIrrRefl W` (named `hW`)
+  - `NCCount.IsCoxeterElt W c` (named `hc`)
+  - `ComplexParking.Printed.Setting (P6R95.cx W) f d (fun (j s : Fin n) ↦ (MvPolynomial.pderiv s) (f j.rev)) ds last h` (named `S`)
+  - `ComplexParking.Printed.IsPencil f (fun (j s : Fin n) ↦ (MvPolynomial.pderiv s) (f j.rev)) last M0 M1` (named `hM`)
+
+**Lean theorem** `StrongParking.Frobenius.real_frobenius` (file `StrongParking/Remarks/FrobeniusStructure.lean`):
+
+```lean
+theorem StrongParking.Frobenius.real_frobenius {n : ℕ}
+  {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : ↥W} (hW : NCCount.IsFinIrrRefl W)
+  (hc : NCCount.IsCoxeterElt W c) {f : Fin n → MvPolynomial (Fin n) ℂ} {d : Fin n → ℕ}
+  (hf : ComplexParking.BasicInv (P6R95.cx W) f d) (hd : Monotone d) :
+  ∃ (last : Fin n) (M0 : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) ℂ)) (M1 :
+    Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) ℂ)),
+    ComplexParking.Printed.IsPencil f (fun (j s : Fin n) ↦ (MvPolynomial.pderiv s) (f j.rev)) last M0 M1 ∧
+      ∃ (τ : Fin n → MvPolynomial (Fin n) ℂ) (η : Matrix (Fin n) (Fin n) ℂ) (a :
+        Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ),
+        StrongParking.Frobenius.IsFrobenius last d (orderOf c) η a ∧
+          (∀ (s : Fin n → ℂ), (ComplexParking.Jac τ s).det ≠ 0) ∧
+            (∀ (s : Fin n → ℂ),
+                ComplexParking.Jac τ s * (ComplexParking.Printed.evm M1 s).submatrix id Fin.rev *
+                    (ComplexParking.Jac τ s).transpose =
+                  η⁻¹) ∧
+              (∀ (s u : Fin n → ℂ),
+                  (ComplexParking.Printed.Um last M0 M1 s).mulVec u =
+                    StrongParking.Frobenius.star τ η a s (StrongParking.Frobenius.Eu d (orderOf c) s) u) ∧
+                (∀ (s u : Fin n → ℂ), StrongParking.Frobenius.star τ η a s (ComplexParking.Printed.en last) u = u) ∧
+                  (∀ (k : ℕ) (x : Fin n → ℂ),
+                      (ComplexParking.Jac f x).mulVec
+                          (ComplexParking.Printed.Theta f (fun (j s : Fin n) ↦ (MvPolynomial.pderiv s) (f j.rev)) last
+                            (orderOf c) M0 M1 k x) =
+                        ((-1) ^ k * ↑(orderOf c)) •
+                          (StrongParking.Frobenius.star τ η a (ComplexParking.Printed.Pm f x)
+                                (StrongParking.Frobenius.Eu d (orderOf c) (ComplexParking.Printed.Pm f x)))^[k + 1]
+                            (ComplexParking.Printed.en last)) ∧
+                    ∀ (k : ℕ) (x : Fin n → ℂ),
+                      ComplexParking.Printed.Theta f (fun (j s : Fin n) ↦ (MvPolynomial.pderiv s) (f j.rev)) last
+                            (orderOf c) M0 M1 k x =
+                          x ↔
+                        (StrongParking.Frobenius.star τ η a (ComplexParking.Printed.Pm f x)
+                                (-StrongParking.Frobenius.Eu d (orderOf c) (ComplexParking.Printed.Pm f x)))^[k + 1]
+                            (ComplexParking.Printed.en last) =
+                          -StrongParking.Frobenius.Eu d (orderOf c) (ComplexParking.Printed.Pm f x)
+```
+
+```text
+'StrongParking.Frobenius.real_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `NCCount.IsFinIrrRefl W` (named `hW`)
+  - `NCCount.IsCoxeterElt W c` (named `hc`)
+  - `ComplexParking.BasicInv (P6R95.cx W) f d` (named `hf`)
+  - `Monotone d` (named `hd`)
+
+**Definitions of the project:** [`NCCount.IsFinIrrRefl`](#def-nccount-isfinirrrefl), [`NCCount.IsCoxeterElt`](#def-nccount-iscoxeterelt), [`ComplexParking.Printed.Setting`](VERIFY.md#def-complexparking-printed-setting), [`P6R95.cx`](#def-p6r95-cx), [`ComplexParking.Printed.IsPencil`](VERIFY.md#def-complexparking-printed-ispencil), [`StrongParking.Frobenius.IsFrobenius`](#def-strongparking-frobenius-isfrobenius), [`ComplexParking.Jac`](VERIFY.md#def-complexparking-jac), [`StrongParking.Frobenius.Eu`](#def-strongparking-frobenius-eu), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`ComplexParking.Printed.en`](VERIFY.md#def-complexparking-printed-en), [`ComplexParking.Printed.evm`](VERIFY.md#def-complexparking-printed-evm), [`ComplexParking.Printed.Um`](#def-complexparking-printed-um), [`StrongParking.Frobenius.star`](#def-strongparking-frobenius-star), [`ComplexParking.Printed.Theta`](#def-complexparking-printed-theta), [`ComplexParking.BasicInv`](VERIFY.md#def-complexparking-basicinv).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Reader: `pencil_gram` SAME. `euler_field` WEAKER. It gives U(s) e_n = h^{-1}(d_1 s_1, .., d_n s_n) only. Missing: U is the multiplication by the Euler field in the Frobenius structure of Dubrovin. `theta_lift` WEAKER. Missing: that the multiplication of Dubrovin has the two properties hU and hunit. The paper cites this, and it is the named hypothesis here: B. Dubrovin, Geometry of the space of orbits of a Coxeter group, Surv. Differ. Geom. 4 (1998), Theorem 1 and Lemma 2.4.
-- `theta_lift` is the sentence that `Θ` is the lift of `(-1)^k h` times the power `k + 1` of the Euler field. Its hypotheses `hU` and `hunit` stand for the cited theorem of Dubrovin at one point. The proof uses only `hU`.
-- The flat metric of Saito and the flat pencil of Dubrovin are citations and are not stated.
+- Reader: `pencil_gram` SAME. `euler_field` WEAKER: it gives U(s) e_n = h^{-1}(d_1 s_1, .., d_n s_n) only. `theta_lift` WEAKER: it is about each multiplication with the two properties `hU` and `hunit` at one point. A separate reader compared the three theorems of `Remarks/FrobeniusStructure.lean` with the print, and the definition `IsFrobenius` with a description in words: MATCH ([`READERS.md`](StrongParking/READERS.md), Section 6).
+- `real_frobenius` has no clause of its own for the potential, and none for the sentence that the flat coordinates carry the Euler field to the Euler field; `orbit_frobenius` and `theta_frobenius` have both.
+- `orbit_frobenius` constructs the Frobenius structure for real `W`: polynomial coordinates `τ` on the orbit space, in which the metric is constant and the structure functions are polynomials with a polynomial potential. In it `U(s)` is the multiplication by the Euler field, `∂/∂s_n` is the unit field, and the contravariant metric is `∂G/∂s_n`. No published theorem is a hypothesis.
+- `theta_frobenius` is the sentence that `Θ` is the lift of `(-1)^k h` times the power `k + 1` of the Euler field, and that `x` is a fixed point of `Θ` if and only if `ε^(k+1) = ε` at `π(x)`, `ε` the negative of the Euler field. `real_frobenius` has the same conclusions with only `W` and its basic invariants as data.
+- That the structure is the one of Dubrovin is not stated as a uniqueness theorem. It has his unit field, his Euler field, his flat metric and his intersection form.
+- `theta_lift` is kept: it holds for each group with (D) and each multiplication with the two properties.
 
 ### Section 6.2, text of the section: the group Π_Z is free
 
@@ -10520,7 +10708,7 @@ theorem StrongParking.DeckGroup.objects_exist (Z : Finset ℂ) (w0 : ℂ)
 - `deck_fundamental` says that there is exactly one isomorphism from the group of the deck transformations to the fundamental group with a base point far out that maps `δ` to the class of the image of a path from `y` to `δ y`. It sends `δ_∞`, and no other element, to the class of the large circle, and the elements `δ` that belong to `z` are exactly those whose class is a loop that goes to `z`, turns once and comes back.
 - `Pi1` has the product "first loop, then second loop". `objects_exist` says that the objects of the theorem exist.
 - `reconstruction_fundamental` in the same file is Theorem 1.6 with this fundamental group.
-- These statements are new, and no separate reader has read them.
+- A separate reader compared `deck_fundamental` and `reconstruction_fundamental` with the print, and `objects_exist` with a description in words: MATCH ([`READERS.md`](StrongParking/READERS.md), Section 6). The first printed sentence, that a point of the covering is a point of $\mathbb C \setminus Z$ with a class of paths, has no clause of its own: the theorem is about each universal covering.
 
 ### Section 6.2, text of the section: the elements δ of a point of Z
 
@@ -14620,7 +14808,7 @@ theorem StrongParking.FourRanks.four_ranks :
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Reader: `line_values` FAITHFUL ON A SMALLER SCOPE than the table: it has the column `λ` only. The column with the ranks (741, 1596, 990, 4278) is in `four_ranks` (file `Remarks/FourRanks.lean`), over the complex numbers and not modulo 107; `rank_iff` is the criterion. These two are new and no separate reader has read them. The reader computed the four numbers again from the Lean definitions in exact arithmetic, but did not compare the maps and the vectors with the print; the entry on Remark 12.8 has that comparison for the maps. The vectors in the theorem, `(1,-1,0)`, `(1,0,0)`, `(1,0,0)` and `(0,0,1)`, are those of the four printed items in the entry on Remark 12.8.
+- Reader: `line_values` FAITHFUL ON A SMALLER SCOPE than the table: it has the column `λ` only. The column with the ranks (741, 1596, 990, 4278) is in `four_ranks` (file `Remarks/FourRanks.lean`), over the complex numbers and not modulo 107; `rank_iff` is the criterion. A separate reader compared these two with the print, the four maps not included: MATCH ([`READERS.md`](StrongParking/READERS.md), Section 6). The reader of `line_values` computed the four numbers again from the Lean definitions in exact arithmetic, but did not compare the maps and the vectors with the print; the entry on Remark 12.8 has that comparison for the maps. The vectors in the theorem, `(1,-1,0)`, `(1,0,0)`, `(1,0,0)` and `(0,0,1)`, are those of the four printed items in the entry on Remark 12.8.
 - Reader: `leading_one` FAITHFUL. The reader computed the leading coefficients again from the Lean definitions.
 - `al` is `α = (-1 + √-7)/2`. The maps `T25`, `T26`, `T24`, `T27` are those of Remark 12.8, and `X 0 > X 1 > X 2` is the order `x > y > z`. `Monic` says that the leading coefficient is 1.
 - In the file `Remarks/S12_7.lean` the constants of `f_2` and `f_3` are written down as numbers. `leading_one` says that they are the printed ones.
@@ -15290,6 +15478,60 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (ρ : ℂ) ↦
 ```
 
 Uses: [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.IsRefl`](VERIFY.md#def-complexparking-isrefl).
+
+### File `Library/FlatStructure/FrobeniusStructure.lean`
+
+<a id="def-strongparking-frobenius-isfrobenius"></a>
+**`StrongParking.Frobenius.IsFrobenius`** (line 43). **A Frobenius structure on `ℂ^n`, in flat coordinates `t_1, .., t_n`** (Dubrovin): a constant metric `η`, and the polynomials `c_ijk(t) = ⟨∂_i · ∂_j, ∂_k⟩`. `d` and `h` give the weights: the Euler field is `E = h⁻¹ ∑ d_i t_i ∂_i`, and `∂_last` is the unit.
+
+```lean
+structure StrongParking.Frobenius.IsFrobenius {n : ℕ} (last : Fin n) (d : Fin n → ℕ) (h : ℕ)
+  (η : Matrix (Fin n) (Fin n) ℂ) (c : Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ) : Prop
+number of parameters: 6
+fields:
+  StrongParking.Frobenius.IsFrobenius.symm : η.transpose = η
+  StrongParking.Frobenius.IsFrobenius.det : η.det ≠ 0
+  StrongParking.Frobenius.IsFrobenius.comm : ∀ (i j k : Fin n), c i j k = c j i k
+  StrongParking.Frobenius.IsFrobenius.invt : ∀ (i j k : Fin n), c i j k = c i k j
+  StrongParking.Frobenius.IsFrobenius.assoc : ∀ (i j k l : Fin n),
+      ∑ a : Fin n, ∑ b : Fin n, c i j a * MvPolynomial.C (η⁻¹ a b) * c b k l =
+        ∑ a : Fin n, ∑ b : Fin n, c k j a * MvPolynomial.C (η⁻¹ a b) * c b i l
+  StrongParking.Frobenius.IsFrobenius.unit : ∀ (i j : Fin n), c last i j = MvPolynomial.C (η i j)
+  StrongParking.Frobenius.IsFrobenius.pot : ∀ (i j k l : Fin n),
+      (MvPolynomial.pderiv l) (c i j k) = (MvPolynomial.pderiv i) (c l j k)
+  StrongParking.Frobenius.IsFrobenius.eulη : ∀ (i j : Fin n), (↑(d i) + ↑(d j)) * η i j = (↑h + 2) * η i j
+  StrongParking.Frobenius.IsFrobenius.eulc : ∀ (i j k : Fin n),
+      ∑ m : Fin n, MvPolynomial.C ↑(d m) * MvPolynomial.X m * (MvPolynomial.pderiv m) (c i j k) =
+        MvPolynomial.C (2 * ↑h + 2 - ↑(d i) - ↑(d j) - ↑(d k)) * c i j k
+constructor:
+  StrongParking.Frobenius.IsFrobenius.mk {n : ℕ} {last : Fin n} {d : Fin n → ℕ} {h : ℕ} {η : Matrix (Fin n) (Fin n) ℂ}
+    {c : Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ} (symm : η.transpose = η) (det : η.det ≠ 0)
+    (comm : ∀ (i j k : Fin n), c i j k = c j i k) (invt : ∀ (i j k : Fin n), c i j k = c i k j)
+    (assoc :
+      ∀ (i j k l : Fin n),
+        ∑ a : Fin n, ∑ b : Fin n, c i j a * MvPolynomial.C (η⁻¹ a b) * c b k l =
+          ∑ a : Fin n, ∑ b : Fin n, c k j a * MvPolynomial.C (η⁻¹ a b) * c b i l)
+    (unit : ∀ (i j : Fin n), c last i j = MvPolynomial.C (η i j))
+    (pot : ∀ (i j k l : Fin n), (MvPolynomial.pderiv l) (c i j k) = (MvPolynomial.pderiv i) (c l j k))
+    (eulη : ∀ (i j : Fin n), (↑(d i) + ↑(d j)) * η i j = (↑h + 2) * η i j)
+    (eulc :
+      ∀ (i j k : Fin n),
+        ∑ m : Fin n, MvPolynomial.C ↑(d m) * MvPolynomial.X m * (MvPolynomial.pderiv m) (c i j k) =
+          MvPolynomial.C (2 * ↑h + 2 - ↑(d i) - ↑(d j) - ↑(d k)) * c i j k) :
+    StrongParking.Frobenius.IsFrobenius last d h η c
+```
+
+<a id="def-strongparking-frobenius-mul"></a>
+**`StrongParking.Frobenius.mul`** (line 62). The product of two tangent vectors at the point `t`, in the coordinates `t`.
+
+```lean
+def StrongParking.Frobenius.mul : {n : ℕ} →
+  Matrix (Fin n) (Fin n) ℂ →
+    (Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ) → (Fin n → ℂ) → (Fin n → ℂ) → (Fin n → ℂ) → Fin n → ℂ :=
+fun {n : ℕ} (η : Matrix (Fin n) (Fin n) ℂ) (c : Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ) (t u v : Fin n → ℂ)
+    (m : Fin n) ↦
+  ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n, u i * v j * (MvPolynomial.eval t) (c i j k) * η⁻¹ k m
+```
 
 ### File `Library/Koszul/Duality.lean`
 
@@ -18179,6 +18421,33 @@ fun {n : ℕ} (T : Fin n → MvPolynomial (Fin n) ℂ) (M N : ℕ) ↦
 
 Uses: [`StrongParking.FourRanks.Mon`](#def-strongparking-fourranks-mon).
 
+### File `StrongParking/Remarks/FrobeniusStructure.lean`
+
+<a id="def-strongparking-frobenius-star"></a>
+**`StrongParking.Frobenius.star`** (line 102). The product of the Frobenius structure at the point `s` of the orbit space, in the coordinates `s`: the product `mul` in the flat coordinates `τ`, moved by the derivative of `τ`.
+
+```lean
+def StrongParking.Frobenius.star : {n : ℕ} →
+  (Fin n → MvPolynomial (Fin n) ℂ) →
+    Matrix (Fin n) (Fin n) ℂ →
+      (Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ) → (Fin n → ℂ) → (Fin n → ℂ) → (Fin n → ℂ) → Fin n → ℂ :=
+fun {n : ℕ} (τ : Fin n → MvPolynomial (Fin n) ℂ) (η : Matrix (Fin n) (Fin n) ℂ)
+    (c : Fin n → Fin n → Fin n → MvPolynomial (Fin n) ℂ) (s u v : Fin n → ℂ) ↦
+  (ComplexParking.Jac τ s)⁻¹.mulVec
+    (StrongParking.Frobenius.mul η c (ComplexParking.Printed.Pm τ s) ((ComplexParking.Jac τ s).mulVec u)
+      ((ComplexParking.Jac τ s).mulVec v))
+```
+
+Uses: [`ComplexParking.Jac`](VERIFY.md#def-complexparking-jac), [`ComplexParking.Printed.Pm`](VERIFY.md#def-complexparking-printed-pm), [`StrongParking.Frobenius.mul`](#def-strongparking-frobenius-mul).
+
+<a id="def-strongparking-frobenius-eu"></a>
+**`StrongParking.Frobenius.Eu`** (line 106). The Euler field `h⁻¹ ∑ d_i s_i ∂/∂s_i`.
+
+```lean
+def StrongParking.Frobenius.Eu : {n : ℕ} → (Fin n → ℕ) → ℕ → (Fin n → ℂ) → Fin n → ℂ :=
+fun {n : ℕ} (d : Fin n → ℕ) (h : ℕ) (s : Fin n → ℂ) ↦ (↑h)⁻¹ • fun (i : Fin n) ↦ ↑(d i) * s i
+```
+
 ### File `StrongParking/Remarks/LineCountBound.lean`
 
 <a id="def-strongparking-linebound-lines"></a>
@@ -18441,10 +18710,242 @@ def StrongParking.NewRankTwo.T2 : ℕ → ℕ → ℕ → ℕ → ℂ → ℂ �
 fun (h N e δ : ℕ) (x y : ℂ) ↦ 2 * (x ^ N + y ^ N) * y + (x * y) ^ e * (x ^ h + y ^ h) ^ δ * x ^ (h - 1)
 ```
 
+### File `StrongParking/Remarks/RankTwoGroups.lean`
+
+<a id="def-strongparking-ranktwogroups-m2"></a>
+**`StrongParking.RankTwoGroups.M2`** (line 57). The complex 2 × 2 matrices.
+
+```lean
+@[reducible] def StrongParking.RankTwoGroups.M2 : Type :=
+Matrix (Fin 2) (Fin 2) ℂ
+```
+
+<a id="def-strongparking-ranktwogroups-grp"></a>
+**`StrongParking.RankTwoGroups.grp`** (line 507). The group that is generated by the matrices `A` and `B`.
+
+```lean
+def StrongParking.RankTwoGroups.grp : StrongParking.RankTwoGroups.M2 →
+  StrongParking.RankTwoGroups.M2 → Subgroup (GL (Fin 2) ℂ) :=
+fun (A B : StrongParking.RankTwoGroups.M2) ↦ Subgroup.closure {g : GL (Fin 2) ℂ | ↑g = A ∨ ↑g = B}
+```
+
+Uses: [`StrongParking.RankTwoGroups.M2`](#def-strongparking-ranktwogroups-m2).
+
+<a id="def-strongparking-ranktwogroups-rm"></a>
+**`StrongParking.RankTwoGroups.Rm`** (line 607). The reflection of order 2.
+
+```lean
+def StrongParking.RankTwoGroups.Rm : ℂ → ℂ → ℂ → StrongParking.RankTwoGroups.M2 :=
+fun (p q1 q2 : ℂ) ↦ !![-p, q1; q2, p]
+```
+
+Uses: [`StrongParking.RankTwoGroups.M2`](#def-strongparking-ranktwogroups-m2).
+
+<a id="def-strongparking-ranktwogroups-dm"></a>
+**`StrongParking.RankTwoGroups.Dm`** (line 609). The diagonal reflection.
+
+```lean
+def StrongParking.RankTwoGroups.Dm : ℂ → StrongParking.RankTwoGroups.M2 :=
+fun (z : ℂ) ↦ !![1, 0; 0, z]
+```
+
+Uses: [`StrongParking.RankTwoGroups.M2`](#def-strongparking-ranktwogroups-m2).
+
+<a id="def-strongparking-ranktwogroups-em"></a>
+**`StrongParking.RankTwoGroups.Em`** (line 611). The third reflection `r⁻¹ D R`.
+
+```lean
+def StrongParking.RankTwoGroups.Em : ℂ → ℂ → ℂ → ℂ → ℂ → StrongParking.RankTwoGroups.M2 :=
+fun (r z p q1 q2 : ℂ) ↦ r⁻¹ • (StrongParking.RankTwoGroups.Dm z * StrongParking.RankTwoGroups.Rm p q1 q2)
+```
+
+Uses: [`StrongParking.RankTwoGroups.Rm`](#def-strongparking-ranktwogroups-rm), [`StrongParking.RankTwoGroups.Dm`](#def-strongparking-ranktwogroups-dm), [`StrongParking.RankTwoGroups.M2`](#def-strongparking-ranktwogroups-m2).
+
+<a id="def-strongparking-ranktwogroups-ep"></a>
+**`StrongParking.RankTwoGroups.ep`** (line 855). `exp(2 π i / N)`.
+
+```lean
+def StrongParking.RankTwoGroups.ep : ℕ → ℂ :=
+fun (N : ℕ) ↦ Complex.exp (2 * ↑Real.pi * Complex.I / ↑N)
+```
+
+<a id="def-strongparking-ranktwogroups-k4"></a>
+**`StrongParking.RankTwoGroups.k4`** (line 860). The number `-1/√3`, written in the root of unity of order 12.
+
+```lean
+def StrongParking.RankTwoGroups.k4 : ℂ :=
+(StrongParking.RankTwoGroups.ep 12 ^ 3 - 2 * StrongParking.RankTwoGroups.ep 12) / 3
+```
+
+Uses: [`StrongParking.RankTwoGroups.ep`](#def-strongparking-ranktwogroups-ep).
+
+<a id="def-strongparking-ranktwogroups-k6"></a>
+**`StrongParking.RankTwoGroups.k6`** (line 862). The number `-1/√2`, written in the root of unity of order 24.
+
+```lean
+def StrongParking.RankTwoGroups.k6 : ℂ :=
+(StrongParking.RankTwoGroups.ep 24 ^ 5 - StrongParking.RankTwoGroups.ep 24 ^ 3 - StrongParking.RankTwoGroups.ep 24) / 2
+```
+
+Uses: [`StrongParking.RankTwoGroups.ep`](#def-strongparking-ranktwogroups-ep).
+
+<a id="def-strongparking-ranktwogroups-gold"></a>
+**`StrongParking.RankTwoGroups.gold`** (line 864). The golden ratio, written in the root of unity of order 60.
+
+```lean
+def StrongParking.RankTwoGroups.gold : ℂ :=
+-((StrongParking.RankTwoGroups.ep 60 ^ 12) ^ 2 + (StrongParking.RankTwoGroups.ep 60 ^ 12) ^ 3)
+```
+
+Uses: [`StrongParking.RankTwoGroups.ep`](#def-strongparking-ranktwogroups-ep).
+
+<a id="def-strongparking-ranktwogroups-k12"></a>
+**`StrongParking.RankTwoGroups.k12`** (line 866). A square root of `1/(gold + 2)`, written in the root of unity of order 60.
+
+```lean
+def StrongParking.RankTwoGroups.k12 : ℂ :=
+(-2 * StrongParking.RankTwoGroups.ep 60 ^ 15 + StrongParking.RankTwoGroups.ep 60 ^ 11 +
+        3 * StrongParking.RankTwoGroups.ep 60 ^ 9 -
+      4 * StrongParking.RankTwoGroups.ep 60 ^ 3 -
+    StrongParking.RankTwoGroups.ep 60) /
+  5
+```
+
+Uses: [`StrongParking.RankTwoGroups.ep`](#def-strongparking-ranktwogroups-ep).
+
+<a id="def-strongparking-ranktwogroups-r4"></a>
+**`StrongParking.RankTwoGroups.R4`** (line 869). The first reflection of the tetrahedral family, of order 2.
+
+```lean
+def StrongParking.RankTwoGroups.R4 : StrongParking.RankTwoGroups.M2 :=
+StrongParking.RankTwoGroups.Rm StrongParking.RankTwoGroups.k4 (2 * StrongParking.RankTwoGroups.k4)
+  StrongParking.RankTwoGroups.k4
+```
+
+Uses: [`StrongParking.RankTwoGroups.Rm`](#def-strongparking-ranktwogroups-rm), [`StrongParking.RankTwoGroups.k4`](#def-strongparking-ranktwogroups-k4), [`StrongParking.RankTwoGroups.M2`](#def-strongparking-ranktwogroups-m2).
+
+<a id="def-strongparking-ranktwogroups-d4"></a>
+**`StrongParking.RankTwoGroups.D4`** (line 871). The second reflection of the tetrahedral family, of order 3.
+
+```lean
+def StrongParking.RankTwoGroups.D4 : StrongParking.RankTwoGroups.M2 :=
+StrongParking.RankTwoGroups.Dm (StrongParking.RankTwoGroups.ep 12 ^ 4)
+```
+
+Uses: [`StrongParking.RankTwoGroups.ep`](#def-strongparking-ranktwogroups-ep), [`StrongParking.RankTwoGroups.Dm`](#def-strongparking-ranktwogroups-dm), [`StrongParking.RankTwoGroups.M2`](#def-strongparking-ranktwogroups-m2).
+
+<a id="def-strongparking-ranktwogroups-e4"></a>
+**`StrongParking.RankTwoGroups.E4`** (line 872). The third reflection of the tetrahedral family, of order 3.
+
+```lean
+def StrongParking.RankTwoGroups.E4 : StrongParking.RankTwoGroups.M2 :=
+StrongParking.RankTwoGroups.Em (StrongParking.RankTwoGroups.ep 12) (StrongParking.RankTwoGroups.ep 12 ^ 4)
+  StrongParking.RankTwoGroups.k4 (2 * StrongParking.RankTwoGroups.k4) StrongParking.RankTwoGroups.k4
+```
+
+Uses: [`StrongParking.RankTwoGroups.ep`](#def-strongparking-ranktwogroups-ep), [`StrongParking.RankTwoGroups.Em`](#def-strongparking-ranktwogroups-em), [`StrongParking.RankTwoGroups.k4`](#def-strongparking-ranktwogroups-k4), [`StrongParking.RankTwoGroups.M2`](#def-strongparking-ranktwogroups-m2).
+
+<a id="def-strongparking-ranktwogroups-r6"></a>
+**`StrongParking.RankTwoGroups.R6`** (line 873). The first reflection of the octahedral family, of order 2.
+
+```lean
+def StrongParking.RankTwoGroups.R6 : StrongParking.RankTwoGroups.M2 :=
+StrongParking.RankTwoGroups.Rm StrongParking.RankTwoGroups.k6 StrongParking.RankTwoGroups.k6
+  StrongParking.RankTwoGroups.k6
+```
+
+Uses: [`StrongParking.RankTwoGroups.Rm`](#def-strongparking-ranktwogroups-rm), [`StrongParking.RankTwoGroups.k6`](#def-strongparking-ranktwogroups-k6), [`StrongParking.RankTwoGroups.M2`](#def-strongparking-ranktwogroups-m2).
+
+<a id="def-strongparking-ranktwogroups-d6"></a>
+**`StrongParking.RankTwoGroups.D6`** (line 875). The second reflection of the octahedral family, of order 4.
+
+```lean
+def StrongParking.RankTwoGroups.D6 : StrongParking.RankTwoGroups.M2 :=
+StrongParking.RankTwoGroups.Dm (StrongParking.RankTwoGroups.ep 24 ^ 6)
+```
+
+Uses: [`StrongParking.RankTwoGroups.ep`](#def-strongparking-ranktwogroups-ep), [`StrongParking.RankTwoGroups.Dm`](#def-strongparking-ranktwogroups-dm), [`StrongParking.RankTwoGroups.M2`](#def-strongparking-ranktwogroups-m2).
+
+<a id="def-strongparking-ranktwogroups-e6"></a>
+**`StrongParking.RankTwoGroups.E6`** (line 876). The third reflection of the octahedral family, of order 3.
+
+```lean
+def StrongParking.RankTwoGroups.E6 : StrongParking.RankTwoGroups.M2 :=
+StrongParking.RankTwoGroups.Em (StrongParking.RankTwoGroups.ep 24) (StrongParking.RankTwoGroups.ep 24 ^ 6)
+  StrongParking.RankTwoGroups.k6 StrongParking.RankTwoGroups.k6 StrongParking.RankTwoGroups.k6
+```
+
+Uses: [`StrongParking.RankTwoGroups.ep`](#def-strongparking-ranktwogroups-ep), [`StrongParking.RankTwoGroups.k6`](#def-strongparking-ranktwogroups-k6), [`StrongParking.RankTwoGroups.Em`](#def-strongparking-ranktwogroups-em), [`StrongParking.RankTwoGroups.M2`](#def-strongparking-ranktwogroups-m2).
+
+<a id="def-strongparking-ranktwogroups-r12"></a>
+**`StrongParking.RankTwoGroups.R12`** (line 877). The first reflection of the icosahedral family, of order 2.
+
+```lean
+def StrongParking.RankTwoGroups.R12 : StrongParking.RankTwoGroups.M2 :=
+StrongParking.RankTwoGroups.Rm (StrongParking.RankTwoGroups.k12 * StrongParking.RankTwoGroups.gold)
+  StrongParking.RankTwoGroups.k12 StrongParking.RankTwoGroups.k12
+```
+
+Uses: [`StrongParking.RankTwoGroups.Rm`](#def-strongparking-ranktwogroups-rm), [`StrongParking.RankTwoGroups.k12`](#def-strongparking-ranktwogroups-k12), [`StrongParking.RankTwoGroups.gold`](#def-strongparking-ranktwogroups-gold), [`StrongParking.RankTwoGroups.M2`](#def-strongparking-ranktwogroups-m2).
+
+<a id="def-strongparking-ranktwogroups-d12"></a>
+**`StrongParking.RankTwoGroups.D12`** (line 879). The second reflection of the icosahedral family, of order 5.
+
+```lean
+def StrongParking.RankTwoGroups.D12 : StrongParking.RankTwoGroups.M2 :=
+StrongParking.RankTwoGroups.Dm (StrongParking.RankTwoGroups.ep 60 ^ 12)
+```
+
+Uses: [`StrongParking.RankTwoGroups.ep`](#def-strongparking-ranktwogroups-ep), [`StrongParking.RankTwoGroups.Dm`](#def-strongparking-ranktwogroups-dm), [`StrongParking.RankTwoGroups.M2`](#def-strongparking-ranktwogroups-m2).
+
+<a id="def-strongparking-ranktwogroups-e12"></a>
+**`StrongParking.RankTwoGroups.E12`** (line 880). The third reflection of the icosahedral family, of order 3.
+
+```lean
+def StrongParking.RankTwoGroups.E12 : StrongParking.RankTwoGroups.M2 :=
+StrongParking.RankTwoGroups.Em (StrongParking.RankTwoGroups.ep 60) (StrongParking.RankTwoGroups.ep 60 ^ 12)
+  (StrongParking.RankTwoGroups.k12 * StrongParking.RankTwoGroups.gold) StrongParking.RankTwoGroups.k12
+  StrongParking.RankTwoGroups.k12
+```
+
+Uses: [`StrongParking.RankTwoGroups.ep`](#def-strongparking-ranktwogroups-ep), [`StrongParking.RankTwoGroups.k12`](#def-strongparking-ranktwogroups-k12), [`StrongParking.RankTwoGroups.gold`](#def-strongparking-ranktwogroups-gold), [`StrongParking.RankTwoGroups.Em`](#def-strongparking-ranktwogroups-em), [`StrongParking.RankTwoGroups.M2`](#def-strongparking-ranktwogroups-m2).
+
+<a id="def-strongparking-ranktwogroups-gst"></a>
+**`StrongParking.RankTwoGroups.GST`** (line 882). **The groups `G_i` of rank two that are generated by two reflections**, `i` the number of Shephard and Todd; the trivial group for each other number.
+
+```lean
+def StrongParking.RankTwoGroups.GST : ℕ → Subgroup (GL (Fin 2) ℂ) :=
+fun (x : ℕ) ↦
+  match x with
+  | 4 =>
+    StrongParking.RankTwoGroups.grp StrongParking.RankTwoGroups.D4
+      (StrongParking.RankTwoGroups.R4 * StrongParking.RankTwoGroups.D4 * StrongParking.RankTwoGroups.R4)
+  | 5 => StrongParking.RankTwoGroups.grp StrongParking.RankTwoGroups.D4 StrongParking.RankTwoGroups.E4
+  | 6 => StrongParking.RankTwoGroups.grp StrongParking.RankTwoGroups.D4 StrongParking.RankTwoGroups.R4
+  | 8 =>
+    StrongParking.RankTwoGroups.grp StrongParking.RankTwoGroups.D6
+      (StrongParking.RankTwoGroups.R6 * StrongParking.RankTwoGroups.D6 * StrongParking.RankTwoGroups.R6)
+  | 9 => StrongParking.RankTwoGroups.grp StrongParking.RankTwoGroups.D6 StrongParking.RankTwoGroups.R6
+  | 10 => StrongParking.RankTwoGroups.grp StrongParking.RankTwoGroups.D6 StrongParking.RankTwoGroups.E6
+  | 14 => StrongParking.RankTwoGroups.grp StrongParking.RankTwoGroups.E6 StrongParking.RankTwoGroups.R6
+  | 16 =>
+    StrongParking.RankTwoGroups.grp StrongParking.RankTwoGroups.D12
+      (StrongParking.RankTwoGroups.R12 * StrongParking.RankTwoGroups.D12 * StrongParking.RankTwoGroups.R12)
+  | 17 => StrongParking.RankTwoGroups.grp StrongParking.RankTwoGroups.D12 StrongParking.RankTwoGroups.R12
+  | 18 => StrongParking.RankTwoGroups.grp StrongParking.RankTwoGroups.D12 StrongParking.RankTwoGroups.E12
+  | 20 =>
+    StrongParking.RankTwoGroups.grp StrongParking.RankTwoGroups.E12
+      (StrongParking.RankTwoGroups.R12 * StrongParking.RankTwoGroups.E12 * StrongParking.RankTwoGroups.R12)
+  | 21 => StrongParking.RankTwoGroups.grp StrongParking.RankTwoGroups.E12 StrongParking.RankTwoGroups.R12
+  | x => ⊥
+```
+
+Uses: [`StrongParking.RankTwoGroups.R4`](#def-strongparking-ranktwogroups-r4), [`StrongParking.RankTwoGroups.R12`](#def-strongparking-ranktwogroups-r12), [`StrongParking.RankTwoGroups.E6`](#def-strongparking-ranktwogroups-e6), [`StrongParking.RankTwoGroups.R6`](#def-strongparking-ranktwogroups-r6), [`StrongParking.RankTwoGroups.D6`](#def-strongparking-ranktwogroups-d6), [`StrongParking.RankTwoGroups.grp`](#def-strongparking-ranktwogroups-grp), [`StrongParking.RankTwoGroups.E12`](#def-strongparking-ranktwogroups-e12), [`StrongParking.RankTwoGroups.D4`](#def-strongparking-ranktwogroups-d4), [`StrongParking.RankTwoGroups.D12`](#def-strongparking-ranktwogroups-d12), [`StrongParking.RankTwoGroups.M2`](#def-strongparking-ranktwogroups-m2), [`StrongParking.RankTwoGroups.E4`](#def-strongparking-ranktwogroups-e4).
+
 ### File `StrongParking/Remarks/RankTwoList.lean`
 
 <a id="def-strongparking-remarks-allreduced"></a>
-**`StrongParking.Remarks.AllReduced`** (line 45). Every system of degree `D` is reduced.
+**`StrongParking.Remarks.AllReduced`** (line 44). Every system of degree `D` is reduced.
 
 ```lean
 def StrongParking.Remarks.AllReduced : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → ℕ → Prop :=
@@ -18455,7 +18956,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) ↦
 Uses: [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PARKDEGEN.RedSys`](#def-parkdegen-redsys), [`PARKDEGEN.EqMaps`](VERIFY.md#def-parkdegen-eqmaps).
 
 <a id="def-strongparking-remarks-listtwo"></a>
-**`StrongParking.Remarks.listTwo`** (line 48). The groups with `k = 2`: the number of Shephard and Todd and the two degrees.
+**`StrongParking.Remarks.listTwo`** (line 47). The groups with `k = 2`: the number of Shephard and Todd and the two degrees.
 
 ```lean
 def StrongParking.Remarks.listTwo : List (ℕ × ℕ × ℕ) :=
@@ -18463,7 +18964,7 @@ def StrongParking.Remarks.listTwo : List (ℕ × ℕ × ℕ) :=
 ```
 
 <a id="def-strongparking-remarks-listone"></a>
-**`StrongParking.Remarks.listOne`** (line 51). The groups with `k = 1` only.
+**`StrongParking.Remarks.listOne`** (line 50). The groups with `k = 1` only.
 
 ```lean
 def StrongParking.Remarks.listOne : List (ℕ × ℕ × ℕ) :=
@@ -18471,7 +18972,7 @@ def StrongParking.Remarks.listOne : List (ℕ × ℕ × ℕ) :=
 ```
 
 <a id="def-strongparking-remarks-shephardtoddtable"></a>
-**`StrongParking.Remarks.ShephardToddTable`** (line 54). **Cited hypothesis** (Shephard and Todd 1954, Table VII; Bessis 2015, Annals of Mathematics 181, Theorem 2.4): `G i` is a finite irreducible complex reflection group of rank two with the listed degrees `d₁, d₂`, and it satisfies (D) with `h = d₂`.
+**`StrongParking.Remarks.ShephardToddTable`** (line 53). The table of the 12 groups (Shephard and Todd 1954, Table VII; for (D) Bessis 2015, Annals of Mathematics 181, Theorem 2.4), as a property of a family of groups: `G i` is a finite irreducible complex reflection group of rank two with the listed degrees `d₁, d₂`, and it satisfies (D) with `h = d₂`.
 
 ```lean
 def StrongParking.Remarks.ShephardToddTable : (ℕ → Subgroup (GL (Fin 2) ℂ)) → Prop :=
@@ -19681,7 +20182,7 @@ Uses: [`StrongParking.TextSection3.lin`](#def-strongparking-textsection3-lin), [
 ### File `StrongParking/Remarks/TextSection45.lean`
 
 <a id="def-strongparking-textsection45-isfinres"></a>
-**`StrongParking.TextSection45.IsFinRes`** (line 246). The restriction of the map `G` to the zero set of the polynomial `p` is finite: the ring `ℂ[s]/(p)` is a finitely generated module over `ℂ[y_1, ..., y_n]`, `y_i ↦ G_i`.
+**`StrongParking.TextSection45.IsFinRes`** (line 247). The restriction of the map `G` to the zero set of the polynomial `p` is finite: the ring `ℂ[s]/(p)` is a finitely generated module over `ℂ[y_1, ..., y_n]`, `y_i ↦ G_i`.
 
 ```lean
 def StrongParking.TextSection45.IsFinRes : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → MvPolynomial (Fin n) ℂ → Prop :=
@@ -19690,7 +20191,7 @@ fun {n : ℕ} (G : Fin n → MvPolynomial (Fin n) ℂ) (p : MvPolynomial (Fin n)
 ```
 
 <a id="def-strongparking-textsection45-lr"></a>
-**`StrongParking.TextSection45.Lr`** (line 267). `L_r(x) = E(x) r(-U(π(x))) e_n`.
+**`StrongParking.TextSection45.Lr`** (line 268). `L_r(x) = E(x) r(-U(π(x))) e_n`.
 
 ```lean
 def StrongParking.TextSection45.Lr : {n : ℕ} →

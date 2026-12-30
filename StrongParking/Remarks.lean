@@ -18,6 +18,7 @@ import StrongParking.Remarks.FilteredDeformationsNumber
 import StrongParking.Remarks.FixedPointQuotient
 import StrongParking.Remarks.FourRanks
 import StrongParking.Remarks.GeneratedByNReflections
+import StrongParking.Remarks.FrobeniusStructure
 import StrongParking.Remarks.GradientCriticalPoints
 import StrongParking.Remarks.HilbertSeriesCounts
 import StrongParking.Remarks.HyperplanePointCount
@@ -38,6 +39,7 @@ import StrongParking.Remarks.OrbitMultiplicityExample
 import StrongParking.Remarks.ParkInducedModules
 import StrongParking.Remarks.PointsOnLines
 import StrongParking.Remarks.RankTwoFixedPoints
+import StrongParking.Remarks.RankTwoGroups
 import StrongParking.Remarks.RankTwoList
 import StrongParking.Remarks.ReducedSystemsCovering
 import StrongParking.Remarks.S10_4
@@ -139,4 +141,7 @@ Section 6 (`TextDeckClass`, `TextSection6`, `TextPassages`), Section 7 (`TextAng
 
 Six modules are new in the release `strong-parking-v1.2`: `SecondDegree` (Lemma B.2 in one theorem), `TextConstantFactor` (the text after Theorem 1.1 on a constant factor of the system), `TextOrderTen` (the two reasons in the example after Theorem 1.4),
 `TextLinePoint` (the end of Section 2: a fixed point on a line), `TextLineValues` (the column λ of the table in Section B.7) and `TextLeadingOne` (the leading coefficients of `f_2` and `f_3` in Section B.7).
+
+Two modules prove facts that earlier releases took from the literature: `RankTwoGroups` (the degrees and (D) for the 12 exceptional groups of the list after Proposition 12.6, for explicit generators) and
+`FrobeniusStructure` (the Frobenius structure on the orbit space of a real group, with the sentences of Sections 1 and 5.3 on it; the steps are in `Library/FlatStructure/`).
 -/

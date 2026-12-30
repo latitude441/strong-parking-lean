@@ -52,6 +52,7 @@ Fidelity. The reader saw the Lean statements without their comments and without 
 * field_L : SAME. The display J(x) L_r(x) = A[tr](pi(x)) before (5.8) is not in it; it is TextPassages.jac_field.
 * euler_field : WEAKER. It gives U(s) e_n = h^{-1}(d_1 s_1, .., d_n s_n) only. Missing: U is the multiplication by the Euler field in the Frobenius structure of Dubrovin.
 * theta_lift : WEAKER. Missing: that the multiplication of Dubrovin has the two properties hU and hunit. The paper cites this, and it is the named hypothesis here: B. Dubrovin, Geometry of the space of orbits of a Coxeter group, Surv. Differ. Geom. 4 (1998), Theorem 1 and Lemma 2.4.
+For real W the module FrobeniusStructure constructs a multiplication with these two properties and proves that it is a Frobenius structure, without a cited theorem (orbit_frobenius, theta_frobenius).
 -/
 
 namespace StrongParking.TextSection45

@@ -619,3 +619,4 @@ Test example. For W = {1, -1}, k = 1 and T = T_1 = x³ all T_t are x³, the fixe
 
 1. The definitions of published papers were compared through the text of this paper, not from the publications.
 2. The equality "order of the Coxeter element = largest degree" is used in No. 4. This audit did not look for a formal proof of it.
+3. The definitions behind the list of the groups of rank two (`GST`, `ShephardToddTable`) and behind the Frobenius structure (`IsFrobenius`, `mul`, `star`, `Eu`) are not in this audit. The entries "12.6" and "Section 5.3" of `VERIFY-OTHER.md` print them.

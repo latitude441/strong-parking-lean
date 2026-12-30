@@ -31,7 +31,7 @@ reconstruction_fundamental. A homomorphism on the fundamental group composed wit
 
 Differences from the print. (1) The base point is any point b with |b| > |z| for all z in Z; the paper takes it on the positive real axis (w0 real). (2) Z may be empty. (3) The loop delta_z is chosen for every complex number z; only those for z in Z occur in the sum.
 
-No published theorem is a hypothesis. There is no `sorry`, and the axioms are `propext`, `Classical.choice` and `Quot.sound`. Not yet read by a separate reader.
+No published theorem is a hypothesis. There is no `sorry`, and the axioms are `propext`, `Classical.choice` and `Quot.sound`. Reader verdict: MATCH for deck_fundamental, reconstruction_fundamental, objects_exist (`READERS.md`, Section 6).
 -/
 
 set_option autoImplicit false

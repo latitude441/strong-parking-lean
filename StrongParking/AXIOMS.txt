@@ -149,6 +149,8 @@ StrongParking.rank_two: Classical.choice, Quot.sound, propext
 StrongParking.Gm12: Classical.choice, Quot.sound, propext
 StrongParking.degrees_four_six: Classical.choice, Quot.sound, propext
 StrongParking.Remarks.rank_two_list: Classical.choice, Quot.sound, propext
+StrongParking.Remarks.table: Classical.choice, Quot.sound, propext
+StrongParking.Remarks.rank_two_orders: Classical.choice, Quot.sound, propext
 StrongParking.fam_notRed: Classical.choice, Quot.sound, propext
 StrongParking.famT_zero: Classical.choice, Quot.sound, propext
 StrongParking.famT_mult: Classical.choice, Quot.sound, propext
@@ -239,6 +241,9 @@ StrongParking.TextSection45.field_L: Classical.choice, Quot.sound, propext
 StrongParking.TextGradients.pencil_gram: Classical.choice, Quot.sound, propext
 StrongParking.TextSection45.euler_field: Classical.choice, Quot.sound, propext
 StrongParking.TextSection45.theta_lift: Classical.choice, Quot.sound, propext
+StrongParking.Frobenius.orbit_frobenius: Classical.choice, Quot.sound, propext
+StrongParking.Frobenius.theta_frobenius: Classical.choice, Quot.sound, propext
+StrongParking.Frobenius.real_frobenius: Classical.choice, Quot.sound, propext
 StrongParking.TextSection6.deck_free: Classical.choice, Quot.sound, propext
 StrongParking.DeckGroup.deck_fundamental: Classical.choice, Quot.sound, propext
 StrongParking.DeckGroup.objects_exist: Classical.choice, Quot.sound, propext

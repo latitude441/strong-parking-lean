@@ -34,7 +34,7 @@ remark_11_6_top. Put the formula into remark_11_5_solomon.
 
 Differences from the source and the print. (1) Solomon proves the formula for every finite reflection group; here W is irreducible with (D). This is the scope of the remark. (2) The proof is not Solomon's. He shows that the invariant p-forms are free over A with the products of the df_i as a basis, for every p; here only one-forms are used, together with the systems of the paper. (3) t is an element of the field C(q); two independent variables follow, because both sides are polynomials in t over an infinite field.
 
-No published theorem is a hypothesis. There is no `sorry`, and the axioms are `propext`, `Classical.choice` and `Quot.sound`. Not yet read by a separate reader.
+No published theorem is a hypothesis. There is no `sorry`, and the axioms are `propext`, `Classical.choice` and `Quot.sound`. Reader verdict: MATCH for solomon_formula, remark_11_6_top (`READERS.md`, Section 6).
 -/
 
 set_option autoImplicit false

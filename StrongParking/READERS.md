@@ -1,10 +1,12 @@
-# Reader reports: Theorems 1.1 to 1.7 against their formal statements
+# Reader reports: Theorems 1.1 to 1.7 and 15 later theorems against their formal statements
+
+Sections 1 to 5 are on Theorems 1.1 to 1.7, and Section 6 is on the theorems that are new or have a new form in `strong-parking-v1.5` and `strong-parking-v1.6`.
 
 On 29 December 2026 two AI readers of two different model families compared the seven theorems of the introduction with formal statements. Reader 1 is an OpenAI model, run through Codex. Reader 2 is a Claude model (Anthropic). This file has the reports. No person took part in the comparison, and no person has signed it.
 
 ## 1. How the comparison was made
 
-- Each reader got the same 19 items. An item has the printed theorem, a formal statement, and the definitions that the statement uses. The formal statement and the definitions were those that Lean prints from the compiled files of `strong-parking-v1.4` and, for Theorems 1.6 and 1.7, from two propositions that are new in this release.
+- Each reader got the same 19 items. An item has the printed theorem, a formal statement, and the definitions that the statement uses. The formal statement and the definitions were those that Lean prints from the compiled files of `strong-parking-v1.4` and, for Theorems 1.6 and 1.7, from two propositions that are new in `strong-parking-v1.5`.
 - The names of our definitions were replaced by D1, D2, and so on. The readers did not see the names, the comments, the proofs, or the other files of this repository.
 - Seven items are the original statements. Seven items are the same statements with additional brackets, which change nothing. Five items have an error that a script put in. The readers knew that some items were altered, and not which ones.
 - The answer to each item is MATCH or MISMATCH with a reason. The reports are used only if a reader finds at least 90 % of the planted errors and accepts at least 90 % of the unchanged statements with additional brackets, counted over the statements that the reader accepted in the original form.
@@ -21,7 +23,7 @@ Which formal statement was read:
 | 1.6 | `Theorem_1_6` of `Challenge.lean` |
 | 1.7 | `Theorem_1_7` of `Challenge.lean` |
 
-For Theorems 1.1, 1.3, 1.4 and 1.5 the readers saw the theorems of `Statements.lean`, with the definitions of `Library/`. `Solution.lean` derives the propositions of `Challenge.lean` from them. `Theorem_1_6` and `Theorem_1_7` have in this release the same text, with all their definitions, as the propositions that the readers saw; only the file and the namespace changed.
+For Theorems 1.1, 1.3, 1.4 and 1.5 the readers saw the theorems of `Statements.lean`, with the definitions of `Library/`. `Solution.lean` derives the propositions of `Challenge.lean` from them. `Theorem_1_6` and `Theorem_1_7` have in `Challenge.lean` the same text, with all their definitions, as the propositions that the readers saw; only the file and the namespace changed.
 
 ## 2. Verdicts
 
@@ -162,7 +164,53 @@ These are the tables of Reader 2 for the seven original statements. We put the n
 
 - It is a comparison by AI systems. For the main theorems, please compare Section 1 of [`VERIFY.md`](../VERIFY.md) with the paper yourself.
 - The readers saw one theorem at a time. Where a theorem refers to earlier text, for example to the map $\Phi$ in Theorem 1.7 or to $c$ and $v$ in Theorem 1.6, the readers did not have that text, and Reader 2 says so in its tables.
-- **Theorem 1.6 uses another group than the print of the introduction.** The introduction takes for $\Pi_Z$ the fundamental group of $\mathbb C \setminus Z$ with the base point far out. The formal statement takes the group of the deck transformations of a universal covering with a fixed component far out, as Section 6.2 of the paper does. Section 6.2 describes the covering also by classes of paths from a base point. Both readers saw the group of deck transformations and gave MATCH. The theorem `StrongParking.DeckGroup.deck_fundamental` proves that the two groups are the same, with the same elements $\delta_\infty$ and $\delta_z$, and `StrongParking.DeckGroup.reconstruction_fundamental` is Theorem 1.6 with the fundamental group. The readers did not see these two theorems.
-- `Theorem_1_6_objects` and `Theorem_1_7_objects`, which state that the objects of the two theorems exist, were not among the items.
+- **Theorem 1.6 uses another group than the print of the introduction.** The introduction takes for $\Pi_Z$ the fundamental group of $\mathbb C \setminus Z$ with the base point far out. The formal statement takes the group of the deck transformations of a universal covering with a fixed component far out, as Section 6.2 of the paper does. Section 6.2 describes the covering also by classes of paths from a base point. Both readers saw the group of deck transformations and gave MATCH. The theorem `StrongParking.DeckGroup.deck_fundamental` proves that the two groups are the same, with the same elements $\delta_\infty$ and $\delta_z$, and `StrongParking.DeckGroup.reconstruction_fundamental` is Theorem 1.6 with the fundamental group. These two readers did not see these two theorems; the reader of Section 6 did.
+- `Theorem_1_6_objects` and `Theorem_1_7_objects`, which state that the objects of the two theorems exist, were not among the items of this comparison. They are in Section 6.
 - The other statements of the paper were not among the items. [`CORRESPONDENCE.md`](CORRESPONDENCE.md) says for each of them which comparison was made.
 - We have no formal statement of these theorems by a separate writer who did not see ours, and no person outside the project has repeated the comparison.
+
+## 6. Fifteen later theorems and one definition
+
+On 29 December 2026 one more AI reader, a Claude model (Anthropic), compared the theorems that are new or have a new form in `strong-parking-v1.5` and `strong-parking-v1.6` with the text of the paper, or with a description in words where the paper prints no statement. It is one reader, and it is of the same model family as systems that wrote formal statements of this project. No person took part.
+
+**How it was made.** The reader got 55 items in six files. As in Section 1, an item has the text, a formal statement and the definitions that it uses, as Lean prints them, and the names of our definitions were replaced. The task was to read these files only, without the proofs, the comments, this repository, or the list of the changes. For the 16 statements of the table below, 16 items are the original statements, 12 are the same statements in other words (for example, an equation with its sides exchanged), and 27 have an error that we put in. The reader knew that some items were altered and some reworded, and not which ones. The reading counts only if the reader rejects at least 90 % of the altered items and accepts at least 90 % of the reworded items; these limits were fixed before the reading.
+
+| Kind | Items | Right answer | Share |
+|---|---|---|---|
+| altered | 27 | 26 rejected | 96 % |
+| reworded | 12 | 12 accepted | 100 % |
+| original | 16 | 16 accepted | 100 % |
+
+So the reading counts.
+
+**The one altered item that the reader accepted.** In `orbit_frobenius` we removed the clause that $\partial/\partial s_n$ is the unit field. The reader gave MATCH and wrote that the clause is missing, and that it follows from two other clauses: the change to flat coordinates carries $\partial/\partial s_n$ to the last coordinate field, and this field is the unit there. We agree that it follows, so this change did not make the statement weaker. We count the item as not found all the same.
+
+**Result for each statement.** The last column has what the reader noted at the original statement.
+
+| Statement | Text | Verdict | Reworded items, all accepted | Altered items rejected | Note of the reader |
+|---|---|---|---|---|---|
+| `StrongParking.Remarks.rank_two_list` | list after Proposition 12.6 | MATCH | 1 | 2 of 2 | the added sentence that for $k = 1$ every system is reduced in rank two is stated for the listed groups only, and not for each group |
+| `StrongParking.Remarks.table` | list after Proposition 12.6 | MATCH | 1 | 2 of 2 | none |
+| `StrongParking.Remarks.rank_two_orders` | not printed; the orders of the 12 groups | MATCH | 0 | 1 of 1 | none |
+| `StrongParking.Frobenius.orbit_frobenius` | Section 5.3 | MATCH | 1 | 1 of 2 | more than the print: a potential; the flat coordinates are a polynomial automorphism |
+| `StrongParking.Frobenius.theta_frobenius` | Section 5.3 | MATCH | 0 | 2 of 2 | more than the print: a potential; the flat coordinates are a polynomial automorphism; $k = 0$ is included |
+| `StrongParking.Frobenius.real_frobenius` | Section 5.3 | MATCH | 1 | 1 of 1 | $k = 0$ is included; that the flat coordinates carry the Euler field to the Euler field has no clause of its own |
+| `IsFrobenius` | definition from the literature, not printed | MATCH | 1 | 2 of 2 | none |
+| `StrongParking.DeckGroup.reconstruction_fundamental` | Theorem 1.6, with the fundamental group | MATCH | 1 | 2 of 2 | more than the print: $Z$ can be empty |
+| `StrongParking.DeckGroup.deck_fundamental` | Section 6.2 | MATCH | 1 | 2 of 2 | more than the print: there is only one such isomorphism. The first printed sentence is read as the description of the covering and has no clause of its own |
+| `StrongParking.DeckGroup.objects_exist` | not printed; the objects of the two theorems before exist | MATCH | 0 | 1 of 1 | more than the text: $Z$ can be empty, and $z$ can be outside $Z$ |
+| `StrongParking.Solomon.solomon_formula` | not printed; the formula that Remark 11.6 cites | MATCH | 1 | 1 of 1 | none |
+| `StrongParking.Solomon.remark_11_6_top` | Remark 11.6, last sentence | MATCH | 1 | 2 of 2 | more than the print: the coefficients are natural numbers |
+| `StrongParking.FourRanks.rank_iff` | Section B.7 | MATCH | 1 | 1 of 1 | more than the print: the converse |
+| `StrongParking.FourRanks.four_ranks` | Section B.7, table | MATCH | 0 | 2 of 2 | none |
+| `StrongParking.Solution.theorem_1_6_objects` | not printed; the objects of Theorem 1.6 exist | MATCH | 1 | 2 of 2 | none |
+| `StrongParking.Solution.theorem_1_7_objects` | not printed; the objects of Theorem 1.7 exist | MATCH | 1 | 2 of 2 | none |
+
+**What the reader was not asked.**
+
+- Some texts are not in the paper: we wrote them for the items on the existence of objects, on the orders of the 12 groups, on the formula of Solomon and on the definition of a Frobenius structure. In other items we added explanations in square brackets. There the verdict compares Lean with our words.
+- That `GST i` is the group with the number $i$ in the list of Shephard and Todd.
+- That the Frobenius structure is the one of Dubrovin, or the only one with these data.
+- That the four maps `T_G24` to `T_G27` are the printed ones, and that the ranks are the same modulo 107.
+- For Remark 11.6, the subgroups $K \ne W$.
+- That the base point of the print is on the positive real axis. The formal base point is any point far out.
