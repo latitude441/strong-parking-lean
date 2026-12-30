@@ -8,6 +8,7 @@ import StrongParking.Remarks.BundleSplitting
 import StrongParking.Remarks.CherednikNotMultiple
 import StrongParking.Remarks.ConstructedMaps
 import StrongParking.Remarks.CountsForAllRoots
+import StrongParking.Remarks.DeckGroup
 import StrongParking.Remarks.EndNodeHyperplane
 import StrongParking.Remarks.EndNodeLines
 import StrongParking.Remarks.FibresAsInducedSets
@@ -15,6 +16,7 @@ import StrongParking.Remarks.FieldBracketsAndSpectra
 import StrongParking.Remarks.FilteredDeformations
 import StrongParking.Remarks.FilteredDeformationsNumber
 import StrongParking.Remarks.FixedPointQuotient
+import StrongParking.Remarks.FourRanks
 import StrongParking.Remarks.GeneratedByNReflections
 import StrongParking.Remarks.GradientCriticalPoints
 import StrongParking.Remarks.HilbertSeriesCounts
@@ -54,6 +56,7 @@ import StrongParking.Remarks.S9_3
 import StrongParking.Remarks.SecondDegree
 import StrongParking.Remarks.SecondSystemLocalRing
 import StrongParking.Remarks.SecondSystemS4
+import StrongParking.Remarks.SolomonFormula
 import StrongParking.Remarks.TextA2
 import StrongParking.Remarks.TextAngles
 import StrongParking.Remarks.TextApply
@@ -124,6 +127,9 @@ Five modules complete text that the modules above have in part: `IsotropyOfFixed
 Seven more modules: `EndNodeLines` (Proposition B.3 in one theorem, with the number of the lines), `NonReducedComponent` and `NonReducedDimension` (the text after Proposition B.3 on the component of the set of the nonreduced systems, and the dimensions),
 `ParkInducedModules` (Remark 11.8, the sum of induced modules), `ConstructedMaps` (the maps that the proof of Theorem 8.8 constructs, with Corollary 8.9 (Theorem 1.7) and Proposition 9.4 for them),
 `OrbitMeanExample` (the text after Proposition 9.4 on the point `(s,s,s)` of Example 2.1) and `ZeroCountExample` (the next paragraph: all zeros of `G_X` in this example).
+
+Three more modules: `SolomonFormula` (the formula of Solomon in Remark 11.6, proved for the groups with (D)), `FourRanks` (the ranks in the table of Section B.7, over the complex numbers) and `DeckGroup` (Theorem 1.6 and Section 6.2:
+the group of the deck transformations is the fundamental group with a base point far out, and Theorem 1.6 with this group).
 
 One more module: `AllSystemsS4` (Proposition 2.2 and the sentence after it: all systems for `S_4` and `k = 1`).
 

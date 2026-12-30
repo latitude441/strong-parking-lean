@@ -11,6 +11,7 @@ StrongParking.TextOrderTen.order_ten: Classical.choice, Quot.sound, propext
 StrongParking.TextOrderTen.order_ten_exists: Classical.choice, Quot.sound, propext
 StrongParking.intro_sieving: Classical.choice, Quot.sound, propext
 StrongParking.proposition_triv: Classical.choice, Quot.sound, propext
+StrongParking.DeckGroup.reconstruction_fundamental: Classical.choice, Quot.sound, propext
 StrongParking.collision_printed: Classical.choice, Quot.sound, propext
 StrongParking.ConstructedMaps.constructed_deform: Classical.choice, Quot.sound, propext
 StrongParking.ConstructedMaps.constructed_marks: Classical.choice, Quot.sound, propext
@@ -123,7 +124,8 @@ StrongParking.types: Classical.choice, Quot.sound, propext
 StrongParking.ExampleS3.example_types: Classical.choice, Quot.sound, propext
 StrongParking.Remark115.remark_11_5: Classical.choice, Quot.sound, propext
 StrongParking.Remark115.remark_11_5_finite: Classical.choice, Quot.sound, propext
-StrongParking.Remark115.remark_11_5_solomon: Classical.choice, Quot.sound, propext
+StrongParking.Solomon.remark_11_6_top: Classical.choice, Quot.sound, propext
+StrongParking.Solomon.solomon_formula: Classical.choice, Quot.sound, propext
 StrongParking.NewFiltered.deformations: Classical.choice, Quot.sound, propext
 StrongParking.GapFiltered.deformations_all: Classical.choice, Quot.sound, propext
 StrongParking.Remark116.remark_11_6: Classical.choice, Quot.sound, propext
@@ -238,6 +240,8 @@ StrongParking.TextGradients.pencil_gram: Classical.choice, Quot.sound, propext
 StrongParking.TextSection45.euler_field: Classical.choice, Quot.sound, propext
 StrongParking.TextSection45.theta_lift: Classical.choice, Quot.sound, propext
 StrongParking.TextSection6.deck_free: Classical.choice, Quot.sound, propext
+StrongParking.DeckGroup.deck_fundamental: Classical.choice, Quot.sound, propext
+StrongParking.DeckGroup.objects_exist: Classical.choice, Quot.sound, propext
 StrongParking.TextDeckClass.turn_class: Classical.choice, Quot.sound, propext
 StrongParking.TextPassages.lifted_circle: Classical.choice, Quot.sound, propext
 StrongParking.TextSection6.loop_class: Classical.choice, Quot.sound, propext
@@ -336,6 +340,8 @@ StrongParking.GapLines.four_lines: Classical.choice, Quot.sound, propext
 StrongParking.GapMultiplicity.s_four: Classical.choice, Quot.sound, propext
 StrongParking.TextLineValues.line_values: Classical.choice, Quot.sound, propext
 StrongParking.TextLeadingOne.leading_one: Classical.choice, Quot.sound, propext
+StrongParking.FourRanks.rank_iff: Classical.choice, Quot.sound, propext
+StrongParking.FourRanks.four_ranks: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_1_1: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_1_2: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_1_2_D: Classical.choice, Quot.sound, propext
@@ -349,6 +355,10 @@ StrongParking.Solution.theorem_12_9_G29: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_12_9_G32: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_12_9_G33: Classical.choice, Quot.sound, propext
 StrongParking.Solution.theorem_12_9_G34: Classical.choice, Quot.sound, propext
+StrongParking.Solution.theorem_1_6: Classical.choice, Quot.sound, propext
+StrongParking.Solution.theorem_1_6_objects: Classical.choice, Quot.sound, propext
+StrongParking.Solution.theorem_1_7: Classical.choice, Quot.sound, propext
+StrongParking.Solution.theorem_1_7_objects: Classical.choice, Quot.sound, propext
 StrongParking.example_coxeter: Classical.choice, Quot.sound, propext
 StrongParking.corollary_cherednik_coxeter: Classical.choice, Quot.sound, propext
 ShortProofs.S3_1.theorem_main_short: Classical.choice, Quot.sound, propext

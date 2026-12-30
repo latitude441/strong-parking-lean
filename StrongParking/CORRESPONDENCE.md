@@ -3,20 +3,21 @@
 Paper: *The Strong Parking Conjecture for reflection groups*, by W. J. Cahill. The numbers are the printed ones, and the quotations follow the paper for `strong-parking-v1.2`, except for the three entries on Theorem 12.9 and Corollary 12.10 described below. Formulas can have another layout there. In a quotation, `[...]` marks an omission. Other words in square brackets are citations in short form or additions of ours.
 
 For each numbered statement: the printed text, the Lean statement, and every difference between them. The full files are `Statements.lean` and `Separate.lean`
-(the numbered statements), the files `Example*.lean` (Examples 2.1, 4.7, 4.10, 5.10, 6.7, 8.2, 10.8, 11.5 and 12.7), the folder `Remarks/` (the remarks and claims in the text without a number), `OpenCase.lean` (Theorem 12.9, two facts used in its proof and Corollary 12.10) and `Challenge.lean` (Theorems 1.1 to 1.5 and 12.9, the two facts and Corollary 12.10, stated from Mathlib definitions only). `CLAIMS.tsv` is the same list as a table.
+(the numbered statements), the files `Example*.lean` (Examples 2.1, 4.7, 4.10, 5.10, 6.7, 8.2, 10.8, 11.5 and 12.7), the folder `Remarks/` (the remarks and claims in the text without a number), `OpenCase.lean` (Theorem 12.9, two facts used in its proof and Corollary 12.10) and `Challenge.lean` (Theorems 1.1 to 1.7 and 12.9, the two facts and Corollary 12.10, stated from Mathlib definitions only). `CLAIMS.tsv` is the same list as a table.
 "Proved" means that the theorem compiles without `sorry` and uses the axioms `propext`, `Classical.choice` and `Quot.sound` only; see `AXIOMS.txt`.
 
-All theorems, propositions, lemmas, corollaries and examples of the paper have a Lean proof, and so have all remarks with a mathematical claim. `CLAIMS.tsv` gives the seven entries that use one of the published theorems below the status "proved relative to a cited hypothesis".
+All theorems, propositions, lemmas, corollaries and examples of the paper have a Lean proof, and so have all remarks with a mathematical claim. `CLAIMS.tsv` gives the six entries that use one of the published theorems below the status "proved relative to a cited hypothesis".
 The last part of this file, "Claims in the text without a number", has the passages for which this folder has a theorem, in the order of the paper; the notes of an entry name the sentences that no theorem states. The status is a statement about the sentences that the entry prints.
 These published theorems are hypotheses; no other statement uses them:
 
 - the existence of the map `ϑ` in Lemma 9.6, Corollary 9.7 and Proposition 9.8 (2) and (3) (Gordon 2003; Gordon and Griffeth 2012, Theorem 2.11); it is a hypothesis of the printed text too;
-- in Remark 11.6, for the case `K = W` only: Solomon 1963, formula (5);
 - in the text after Proposition 12.6, for the 12 exceptional groups only: Shephard and Todd 1954, Table VII (the degrees), and Bessis, Annals of Mathematics 181 (2015), Theorem 2.4 (the condition (D));
 - in Remark 12.8, for the sentence that there are no other groups and for the last conclusion: the list of the groups of rank 3 in Shephard and Todd 1954;
 - in Section 5.3, for the sentence on the power of the Euler field only: Dubrovin 1998, Theorem 1 and Lemma 2.4.
 
-The three entries for [Theorem 12.9](#unitary-pair), its [two local facts](#four-local) and [Corollary 12.10](#four-groups) follow the subsection “Two unitary degrees, and the groups G₂₉, G₃₂, G₃₃ and G₃₄” of the paper for `strong-parking-v1.4`. The entry for Theorem 12.9 is new in this release. The other two are from `strong-parking-v1.3`, where the four group statements had the number 12.9. The reader comparisons of 29 December 2026 concerned the two local facts and the four group statements under their earlier numbering. On the same day an AI reader compared Theorem 12.9 with the printed theorem, definitions included: the Lean statement is neither weaker nor stronger than the print, because its hypotheses, ranges and conclusion are the printed ones and its number `h`, which (D) determines there, is the largest degree as in the paper. The earlier reader comparisons below do not cover these entries.
+The three entries for [Theorem 12.9](#unitary-pair), its [two local facts](#four-local) and [Corollary 12.10](#four-groups) follow the subsection “Two unitary degrees, and the groups G₂₉, G₃₂, G₃₃ and G₃₄” of the paper for `strong-parking-v1.4`. The entry for Theorem 12.9 was new in that release. The other two are from `strong-parking-v1.3`, where the four group statements had the number 12.9. The reader comparisons of 29 December 2026 concerned the two local facts and the four group statements under their earlier numbering. On the same day an AI reader compared Theorem 12.9 with the printed theorem, definitions included: the Lean statement is neither weaker nor stronger than the print, because its hypotheses, ranges and conclusion are the printed ones and its number `h`, which (D) determines there, is the largest degree as in the paper. The earlier reader comparisons below do not cover these entries.
+
+Two readers of two model families compared Theorems 1.1 to 1.7 with the print on the same day, without the names, the comments and the proofs. [`READERS.md`](READERS.md) has their reports. The notes "Two readers" below refer to it. The statements of Theorems 1.6 and 1.7 in `Challenge.lean` are new in `strong-parking-v1.5`.
 
 "Reader" is a separate AI reader. For the remarks, for the claims in the text and for 40 of the numbered statements (the entries with the words "Reader, statement against the print") this reader saw the Lean statement without its comments and without the paper; the words SAME, STRONGER, WEAKER and DIFFERENT are the result of a comparison of that reading with the print. An entry is "proved" if all its theorems together have every printed clause, also if one of them alone is WEAKER. "Reader verdict: FAITHFUL" in a comment of a Lean file says that the sentence in words next to it says what the Lean statement says. One more reader compared every entry of this file with the printed text that it quotes, and found no entry that claims more than its theorems together have. If the comparison was made with a longer text than the printed one, the entry says so and names the difference.
 The entries on the text after Theorem 1.1, on the end of Section 2 and on Section B.7, and the theorems `second_degree`, `order_ten` and `order_ten_exists`, are new in the release `strong-parking-v1.2`. That one more reading of the whole file was made before they came in. The reader of these entries saw the Lean statements, the definitions and the printed sentences, and not the proofs; the verdicts are FAITHFUL and FAITHFUL ON A SMALLER SCOPE. The second verdict is at two entries, "Text after Theorem 1.1" and "Section B.7", and each of them names what is missing. For these two, "proved" means the smaller scope.
@@ -69,6 +70,7 @@ def Theorem_1_1 : Prop :=
 
 Differences and notes:
 
+- Two readers: one gave MATCH, the other MISMATCH because of the first clause below, which the print does not have. The formal statement has every printed clause.
 - The first clause `realLength W c = n` says that the reflection length of `c` is `n`. The printed theorem does not say it; it is a part of Theorems 1.3 and 3.1.
 - The multiplicity of an eigenvalue is its multiplicity as a root of the characteristic polynomial. For a matrix of finite order this is the dimension of the eigenspace.
 - The last clause is the sentence in brackets in (3).
@@ -121,6 +123,7 @@ def Theorem_1_2_D : Prop :=
 
 Differences and notes:
 
+- Two readers, for the two Lean theorems joined by "and": MATCH.
 - `ZariskiOpen` is defined on the vector space of the equivariant homogeneous maps: the set is the set of the points where some function of a family of polynomial functions is not 0.
 - `mult T v` is the dimension of the local ring at `v` of the equations `T(x) = x`.
 - The last sentence of the theorem, on the groups of Theorem 1.3, is the second Lean theorem.
@@ -154,6 +157,7 @@ def Theorem_1_3 : Prop :=
 
 Differences and notes:
 
+- Two readers: MATCH.
 - The number of the factorizations is an equation in `ℚ`.
 - `BraidEq` is the equivalence relation that the moves `BraidMove` generate. Its classes are the orbits. `BraidMove` is the inverse of the printed move of the braid group; the classes are the same.
 - `SatisfiesD` lists the degrees and the codegrees in an order with `d_i + ds_i = h`. The paper orders the lists and puts `h = d_n`. The Lean hypothesis is not stronger.
@@ -194,6 +198,7 @@ def Theorem_1_4 : Prop :=
 
 Differences and notes:
 
+- Two readers: one gave MATCH, the other MISMATCH, because Lean states the sentence on real groups in (3) for every integer `u`, and the print has it for `u` prime to `kh`. The formal statement has every printed clause.
 - `IsRealGroup W`: `W` is conjugate in `GL_n(ℂ)` to a group of real matrices.
 - The four statements are a list in `List.TFAE`. The two sentences on exponents and on the degree of `ℚ_W` are the second and the third clause. The degree is an equation in `ℚ`.
 
@@ -316,6 +321,7 @@ def Theorem_1_5 : Prop :=
 
 Differences and notes:
 
+- Two readers: one gave MATCH, the other MISMATCH, because Lean adds that the coefficients are natural numbers. The formal statement has every printed clause.
 - `Cat^(k)(q)` is the one polynomial `P` with natural coefficients and `P ∏ (1 - q^(d_i)) = ∏ (1 - q^(k h + d_i))`. Lean proves that it exists and is unique.
 - `rotTuple c` is the map of (2), `shiftTuple c` the map of (3).
 - Reader, for `Theorem_1_5` of `Challenge.lean` and its definitions: STRONGER. It has (1), (2) and (3) for every integer `j`; it adds that the coefficients of `Cat^(k)(q)` are natural numbers.
@@ -328,11 +334,47 @@ Printed text:
 >
 > $$\rho(\delta_\infty) = c^{-1}, \qquad \sum_{z \in Z} \operatorname{rk}(1-\rho(\delta_z)) = n .$$
 
-Status: proved. Lean: `StrongParking.proposition_triv`.
+Status: proved. Lean: `StrongParking.proposition_triv`, `StrongParking.DeckGroup.reconstruction_fundamental` (file `Remarks/DeckGroup.lean`, with the fundamental group); in `Challenge.lean`: `Theorem_1_6`, and `Theorem_1_6_objects` for the existence of the objects.
+
+In `Challenge.lean`:
+
+```lean
+def Theorem_1_6 : Prop :=
+  ∀ {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {f : Fin n → MvPolynomial (Fin n) ℂ} {d ds : Fin n → ℕ} {h : ℕ} {last : Fin n} {c : W} {v : Fin n → ℂ},
+    SatisfiesD W d ds h → IsBasicInvariants W f d → Monotone d → (∀ i, i ≤ last) → h = d last →
+    mat c *ᵥ v = Complex.exp (-(2 * Real.pi * Complex.I / h)) • v → quotientMap f v = lastVector last →
+    ∀ {Z : Finset ℂ}, Z.Nonempty →
+    ∀ {Y : Type} [TopologicalSpace Y] {p : Y → {t : ℂ // t ∉ Z}} {j : ℂ → Y} {δinf : deck p} {δ : ℂ → deck p},
+      IsUniversalCovering p → IsEnd p j → IsLargeCircle p j δinf → (∀ z ∈ Z, IsSmallCircle p z (δ z)) →
+      ∃ P : (Fin n → ℂ) → (deck p →* W),
+        (∀ s ∈ pointsWithRootsIn W f last Z, ∃! x : Y → Fin n → ℂ, IsNormalizedLift f last h v p j s x) ∧
+        (∀ s ∈ pointsWithRootsIn W f last Z, ∀ x, IsNormalizedLift f last h v p j s x → ∀ ρ : deck p →* W, HasMonodromy p x ρ ↔ ρ = P s) ∧
+        Set.BijOn P (pointsWithRootsIn W f last Z) {ρ | ρ δinf = c⁻¹ ∧ ∑ z ∈ Z, (1 - mat (ρ (δ z))).rank = n}
+```
+
+In `Challenge.lean`:
+
+```lean
+def Theorem_1_6_objects : Prop :=
+  (∀ Z : Finset ℂ, Z.Nonempty →
+    ∃ (Y : Type) (_ : TopologicalSpace Y) (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y) (δinf : deck p) (δ : ℂ → deck p),
+      IsUniversalCovering p ∧ IsEnd p j ∧ IsLargeCircle p j δinf ∧ ∀ z ∈ Z, IsSmallCircle p z (δ z)) ∧
+  ∀ {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d ds : Fin n → ℕ} {h : ℕ} {last : Fin n},
+    SatisfiesD W d ds h → Monotone d → (∀ i, i ≤ last) →
+    h = d last ∧ ∃ (f : Fin n → MvPolynomial (Fin n) ℂ) (c : W) (v : Fin n → ℂ), IsBasicInvariants W f d ∧
+      mat c *ᵥ v = Complex.exp (-(2 * Real.pi * Complex.I / h)) • v ∧ quotientMap f v = lastVector last
+```
 
 Differences and notes:
 
-- Reader, statement against the print: SAME. The Lean statement (that of Proposition 7.3) also has the existence and the uniqueness of each `ρ_s`, and it does not ask that `Z` is not empty; for `Z` empty both sets are empty.
+- **The group `Π_Z`.** The introduction takes the fundamental group of `ℂ \ Z` with the base point far out. Lean takes the group `deck p` of the deck transformations of a universal covering, with a fixed component far out, as Section 6.2 of the paper does. `StrongParking.DeckGroup.deck_fundamental` proves that the two groups are the same, with the same elements, and `StrongParking.DeckGroup.reconstruction_fundamental` is Theorem 1.6 with the fundamental group.
+- `reconstruction_fundamental` and `deck_fundamental` are new, and no separate reader has read them. The base point is any point `b` with `|b| > |z|` for all `z` in `Z`; the paper takes it on the positive real axis.
+- `P s` is `ρ_s`. The first clause says that there is exactly one normalized lift, the second one that `P s` is its monodromy and the only one. The third clause is the bijection.
+- `δ z` is any element that belongs to a small positive circle around `z`, so the statement holds for each choice in the conjugacy class.
+- `Theorem_1_6_objects` says that the covering, the component, `δ_∞`, the `δ_z`, the invariants `f`, `c` and `v` exist. No separate reader has compared it with the text.
+- Two readers, for `Theorem_1_6` of `Challenge.lean` and its definitions: MATCH.
+- `proposition_triv` has one more hypothesis than the print (`IsPencil`, two matrices of polynomials). Such matrices always exist, and `Theorem_1_6` does not have this hypothesis.
+- Reader, for `proposition_triv`, statement against the print: SAME. The Lean statement (that of Proposition 7.3) also has the existence and the uniqueness of each `ρ_s`, and it does not ask that `Z` is not empty; for `Z` empty both sets are empty.
 - The paper proves this theorem as Proposition 7.3. The formal text and the notes are in the entry on that proposition.
 
 ## Theorem 1.7
@@ -341,11 +383,47 @@ Printed text:
 
 > Let $T$ be a system of degree $kh+1$, and let $\Phi$ be a map constructed in the proof of Theorem 8.8. Let $v \in V^T$, and let $G_v$ be the stabilizer of $v$ in $W \times C_{kh}$. Then for every subgroup $H$ of $G_v$ exactly $\operatorname{mult}_{V^H}(v)$ elements of $\Phi^{-1}(v)$ are fixed by $H$. So, up to isomorphism, the $G_v$-set $\Phi^{-1}(v)$ does not depend on $T_1$, on $a$ or on the isomorphism $V^{T_a} \to \mathrm{Park}_c(k)$.
 
-Status: proved. Lean: `StrongParking.collision_printed`, with `StrongParking.ConstructedMaps.constructed_deform` and `StrongParking.ConstructedMaps.constructed_marks` (file `Remarks/ConstructedMaps.lean`).
+Status: proved. Lean: `StrongParking.collision_printed`, with `StrongParking.ConstructedMaps.constructed_deform` and `StrongParking.ConstructedMaps.constructed_marks` (file `Remarks/ConstructedMaps.lean`); in `Challenge.lean`: `Theorem_1_7`, and `Theorem_1_7_objects` for the existence of the objects.
+
+In `Challenge.lean`:
+
+```lean
+def Theorem_1_7 : Prop :=
+  ∀ {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d ds : Fin n → ℕ} {h : ℕ}, SatisfiesD W d ds h → ∀ (m : ℕ) {ω : ℂ}, IsPrimitiveRoot ω ((m + 1) * h) →
+    ∀ {c : W}, HasEigenvalue c (ω ^ (-((m + 1 : ℕ) : ℤ))) → ∀ T, IsSystem W ((m + 1) * h + 1) T →
+    ∀ Φ : Set W × (Fin (m + 2) → W) → Fin n → ℂ, IsConstructed c m h ω T Φ → ∀ v ∈ Fixed T,
+      (∀ (H : Subgroup (WC W ((m + 1) * h))) (hv : v ∈ fixedSpace ω H) (r : ℕ) (e : (Fin r → ℂ) ≃ₗ[ℂ] fixedSpace ω H),
+        (∃ S, IsRestriction T (fixedSpace ω H) e S) ∧
+        ∀ S, IsRestriction T (fixedSpace ω H) e S → {a | a ∈ fibre c Φ v ∧ ∀ x ∈ H, actPark c x a = a}.ncard = mult S (e.symm ⟨v, hv⟩)) ∧
+      ∀ Φ' : Set W × (Fin (m + 2) → W) → Fin n → ℂ, IsConstructed c m h ω T Φ' →
+        ∃ β : Set W × (Fin (m + 2) → W) → Set W × (Fin (m + 2) → W), Set.BijOn β (fibre c Φ v) (fibre c Φ' v) ∧
+          ∀ x : WC W ((m + 1) * h), actV ω x *ᵥ v = v → ∀ a ∈ fibre c Φ v, actPark c x a ∈ fibre c Φ v ∧ β (actPark c x a) = actPark c x (β a)
+```
+
+In `Challenge.lean`:
+
+```lean
+def Theorem_1_7_objects : Prop :=
+  ∀ {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d ds : Fin n → ℕ} {h : ℕ}, SatisfiesD W d ds h → ∀ (m : ℕ) {ω : ℂ}, IsPrimitiveRoot ω ((m + 1) * h) →
+    ∀ {c : W}, HasEigenvalue c (ω ^ (-((m + 1 : ℕ) : ℤ))) →
+      (∀ a ∈ Park c (m + 1), rot c a ∈ Park c (m + 1) ∧ (rot c ^ ((m + 1) * h)) a = a ∧
+        ∀ w : W, leftAct w a ∈ Park c (m + 1) ∧ rot c (leftAct w a) = leftAct w (rot c a)) ∧
+      (∃ T₁, IsSystem W ((m + 1) * h + 1) T₁ ∧ Reduced T₁) ∧
+      ∀ T, IsSystem W ((m + 1) * h + 1) T →
+        (∀ T₁, IsSystem W ((m + 1) * h + 1) T₁ → Reduced T₁ → ∃ Φ, IsConstructedFrom c m h ω T T₁ Φ) ∧
+        ∀ Φ : Set W × (Fin (m + 2) → W) → Fin n → ℂ, IsConstructed c m h ω T Φ →
+          Set.MapsTo Φ (Park c (m + 1)) (Fixed T) ∧ Set.SurjOn Φ (Park c (m + 1)) (Fixed T)
+```
 
 Differences and notes:
 
-- The paper proves this theorem as Corollary 8.9, and it prints the same words there. The Lean theorems are the same. The formal text and the notes are in the entry on that corollary.
+- `Theorem_1_7` is the whole printed theorem in one statement. It follows from `collision_printed`, which is about a wider class of maps, and from the theorem that the constructed maps belong to this class.
+- `IsConstructed c m h ω T Φ` has the data of the proof of Theorem 8.8: the reduced system `T_1`, the number `a`, the paths of the fixed points and the isomorphism.
+- "`H` is a subgroup of `G_v`" is written as "`v` is in `V^H`" (`v ∈ fixedSpace ω H`), which is the same.
+- `mult_(V^H)(v)` is the multiplicity of the restriction of `T` to `V^H`, in any linear coordinates `e` of `V^H`. Lean also states that this restriction exists.
+- `Theorem_1_7_objects` says that `W × C_(kh)` acts on `Park_c(k)`, that there is a reduced system, and that each `T` and each reduced `T_1` give a constructed map, which is surjective. No separate reader has compared it with the text.
+- Two readers, for `Theorem_1_7` of `Challenge.lean` and its definitions: MATCH.
+- The paper proves this theorem as Corollary 8.9, and it prints the same words there. The Lean theorems of `Statements.lean` and `Remarks/ConstructedMaps.lean` are the same. The formal text and the notes are in the entry on that corollary.
 - The text before the theorem, on the maps `Φ`, is in the entry on the proof of Theorem 8.8.
 
 ## Example 2.1
@@ -3096,7 +3174,7 @@ Printed text:
 >
 > if $c$ has a regular eigenvector of eigenvalue $\omega^{-k}$, this follows from Theorem 3.1(3) by the argument of [Armstrong, Reiner and Rhoades 2015, Section 3.2] and [Rhoades 2014, Theorem 3.7]. The general case reduces to this one, because the value does not depend on the choice of the primitive root of unity. We show this now. Let $\theta_1, \ldots, \theta_n$ be the coordinates of a system of degree $kh+1$. The summand of $w$ is the graded trace of $w^{-1}$ on $\mathbb C[V]/(\theta_1, \ldots, \theta_n)$, and this space has finite dimension, so $\mathcal P_K$ is a polynomial. For $u$ prime to $|W|$ the map $w \mapsto w^u$ is a bijection of $K$. Hence the coefficients of $\mathcal P_K$ are rational, and the integer $\mathcal P_K(\omega^j)$ is the same for every primitive $\omega$. For $K = W$ we have $\mathcal P_W(q) = \mathrm{Cat}^{(k)}(q)$ by a formula of Solomon [Solomon 1963, (5)], and this gives another proof of Theorem 11.1(3).
 
-Status: proved relative to a cited hypothesis. Lean: `StrongParking.Remark115.remark_11_5`, `StrongParking.Remark115.remark_11_5_finite`, `StrongParking.Remark115.remark_11_5_solomon` (files `Remarks/S11_5.lean` and `Remarks/S11_5b.lean`). Assumption: Solomon 1963 (Nagoya Math. J. 22), formula (5), is the named hypothesis SolomonFormula of remark_11_5_solomon only (the case K = W).
+Status: proved. Lean: `StrongParking.Remark115.remark_11_5`, `StrongParking.Remark115.remark_11_5_finite`, `StrongParking.Solomon.remark_11_6_top`, `StrongParking.Solomon.solomon_formula` (files `Remarks/S11_5.lean`, `Remarks/S11_5b.lean` and `Remarks/SolomonFormula.lean`).
 
 Formal text:
 
@@ -3146,7 +3224,7 @@ theorem remark_11_5_solomon [Fintype W] [Fintype (⊤ : Subgroup W)] (hW : IsCRG
 
 Differences and notes:
 
-- Reader: `remark_11_5` WEAKER, missing "this space has finite dimension"; `remark_11_5_finite` gives this part and is STRONGER than its own sentence; `remark_11_5_solomon` SAME for its clause, with the formula of Solomon as a hypothesis. The three together, compared with the whole printed remark: STRONGER; every sentence is there, and the coefficients of `𝒫_K` are natural numbers.
+- Reader: `remark_11_5` WEAKER, missing "this space has finite dimension"; `remark_11_5_finite` gives this part and is STRONGER than its own sentence; `remark_11_5_solomon` SAME for its clause, with the formula of Solomon as a hypothesis. `solomon_formula` proves this hypothesis for the groups with (D), and `remark_11_6_top` is `remark_11_5_solomon` without it; these two are new and no separate reader has read them. The three together, compared with the whole printed remark: STRONGER; every sentence is there, and the coefficients of `𝒫_K` are natural numbers.
 - `PK K D` is `𝒫_K(q)`, `dt w e` is `det(1 - q^e w)`, `trPoly hT w` is the graded trace of `w⁻¹`, `piece I e` is the part of degree `e` of `ℂ[V]/I`, and `Kept K c m j` is the set of the `K`-orbits that `g^j` maps to themselves (`k = m + 1`).
 - The coefficients of `𝒫_K` are natural numbers here; the print says rational. The bijection `w ↦ w^u` is stated, but the proof does not use it.
 - The count holds for every primitive `ω` of order `kh` at once. The exponent `j` is a natural number; `g` has finite order on `Park_c(k)`, so the negative `j` give nothing new.
@@ -3204,7 +3282,7 @@ Printed text:
 >
 > For real $W$ and $k = 1$ the first equation is [Armstrong, Reiner and Rhoades 2015, Corollary 3.3].
 
-Status: proved. Lean: `StrongParking.Remark116.remark_11_6`, `StrongParking.Remark116.remark_11_6_flats`, `StrongParking.Remark116.remark_11_6_steps`, `StrongParking.Remark116.exists_reps`, `StrongParking.Remark116.parkEquiv`, `StrongParking.Remark116.parkEquiv_smul`, `StrongParking.Remark116.ext_fix_refl` (files `Remarks/S11_6.lean` and `Remarks/S11_6b.lean`).
+Status: proved. Lean: `StrongParking.Remark116.remark_11_6`, `StrongParking.Remark116.remark_11_6_flats`, `StrongParking.Remark116.remark_11_6_steps`, `StrongParking.Remark116.exists_reps`, `StrongParking.Remark116.parkEquiv`, `StrongParking.Remark116.parkEquiv_smul`, `StrongParking.Remark116.ext_fix_refl` (files `Remarks/S11_6.lean` and `Remarks/S11_6b.lean`), `StrongParking.Remark116.indTrivialEquiv`, `StrongParking.Remark116.parkModuleEquiv`, `StrongParking.Remark116.parkModule_iso` (file `Remarks/ParkInducedModules.lean`).
 
 Formal text:
 
@@ -3553,7 +3631,7 @@ Printed text:
 >
 > is a system of degree $kh+1$ that is not reduced. Indeed, $T$ is equivariant. Let $T(x) = 0$, and let $m$ of the coordinates be different from $0$. For these, $q(N-1)x_j^d = N\sum_i x_i^d$. If $m > 0$, then the sum over them gives $q(N-1) = mN$ (the sum $\sum_i x_i^d$ is not $0$, because some $x_j$ is not $0$). This is impossible, because $N$ does not divide $q$. Now let $qs^{Nd} = 1$. The point $x = s(1, \ldots, 1, 0, \ldots, 0)$ with $q$ coordinates $s$ is fixed, and $dT(x)$ has the eigenvalue $1$ on $u = (1,-1,0,\ldots,0)$: the derivative of $\sum_i x_i^d$ in the direction $u$ is $0$, and the first coordinate of $dT(x)u$ is $s^{Nd}\bigl(((N-1)d+1)q - dq(N-1)\bigr) = qs^{Nd} = 1$. For $d = 2$ these are the groups of the types $B_n$ and $D_n$. For $G(d,d,3)$ and $k = 1$ we have $N = 2$, $q = 3$ and $T_j = x_j^{d+1}(2\sum_i x_i^d - 3x_j^d)$.
 
-Status: proved. Lean: `StrongParking.fam_notRed`, `StrongParking.famT_zero`, `StrongParking.famT_mult`, `StrongParking.Gd1n_notRed`, `StrongParking.Gddn_notRed`, `StrongParking.ExampleMonomial.example_monomial` (file `ExampleMonomialSystem.lean`).
+Status: proved. Lean: `StrongParking.fam_notRed`, `StrongParking.famT_zero`, `StrongParking.famT_mult`, `StrongParking.Gd1n_notRed`, `StrongParking.Gddn_notRed`, `StrongParking.ExampleMonomial.example_monomial` (file `ExampleMonomialSystem.lean`), `StrongParking.ExampleMonomialPoint.explicit_point`, `StrongParking.ExampleMonomialPoint.exists_s`, `StrongParking.ExampleMonomialPoint.types_B_D` (file `ExampleMonomialPoint.lean`).
 
 Formal text:
 
@@ -3786,7 +3864,7 @@ Differences and notes:
 - The step from the table to the groups with (D) is proved here (`duality_Gmp3`, `Gmp3_not_duality`, for `G(m,p,3)`). The print cites Bessis 2015, Theorem 2.4, for it. The proposition `ShephardTodd1954_rank_three` is the result of this step. It is not a cited theorem, although it is a hypothesis of the tool `remark_12_7`.
 - The four systems: `remark_12_7_systems` says for each printed map that it is a system of the printed degree, that it has a fixed point on the printed line with the eigenvalue 1 on the printed vector or plane, and that it is not reduced. Reader: SAME on these sentences. `remark_12_7_printed_maps` writes out the word "system" (SAME), and `remark_12_7_covariants` is the sentence on `H(F,F') grad F''` (STRONGER). The print reports an exact computation; here Lean checks it.
 - Only the reading of the whole file, named at the top, took all these theorems together with the print.
-- The table in Section B.7 and the text next to it report the exact computation of the paper: ranks of matrices modulo a prime, and the numbers `λ`. The ranks 741, 1596, 990 and 4278 have no Lean statement. Lean proves by an argument of its own that 0 is the only zero of each map. The numbers `λ` and the leading coefficients of `f_2` and `f_3` have an entry of their own, "Section B.7", in the last part of this file.
+- The table in Section B.7 and the text next to it report the exact computation of the paper: ranks of matrices modulo a prime, and the numbers `λ`. Lean proves by an argument of its own that 0 is the only zero of each map, and from this that the ranks over the complex numbers are 741, 1596, 990 and 4278 (`four_ranks`). That the ranks are the same modulo 107 has no Lean statement. The numbers `λ` and the leading coefficients of `f_2` and `f_3` have an entry of their own, "Section B.7", in the last part of this file.
 - `Mon m q 3` is `G(m, m/q, 3)`. That `G24`, .., `G27`, with the printed generators, are the groups with these numbers in the table is a part of the hypothesis. `IsRealGp W` says that in some basis all matrices of `W` are real.
 - The case $k = 1$ for $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$ is the subject of [Corollary 12.10](#four-groups).
 
@@ -5164,6 +5242,21 @@ Differences and notes:
 
 - Reader: `deck_free` SAME.
 - `IsUCov Z p` says that `p` is a universal covering of `ℂ - Z`, and `deck p` is its group.
+
+## Section 6.2: Π_Z is the fundamental group
+
+Printed text:
+
+> Equivalently, a point of $\mathcal Y_Z$ is a point of $\mathbb C \setminus Z$ together with the homotopy class of a path to it from a fixed base point $R > R_Z$ on the positive real axis. Then $\delta_\infty$ is one full turn on the circle through the base point. The element $\delta_z$ is a loop that goes to $z$, turns once around $z$ and comes back.
+
+Status: proved. Lean: `StrongParking.DeckGroup.deck_fundamental`, `StrongParking.DeckGroup.objects_exist` (file `Remarks/DeckGroup.lean`).
+
+Differences and notes:
+
+- `deck_fundamental` says that there is exactly one isomorphism from the group of the deck transformations to the fundamental group with a base point far out that maps `δ` to the class of the image of a path from `y` to `δ y`. It sends `δ_∞`, and no other element, to the class of the large circle, and the elements `δ` that belong to `z` are exactly those whose class is a loop that goes to `z`, turns once and comes back.
+- `Pi1` has the product "first loop, then second loop". `objects_exist` says that the objects of the theorem exist.
+- `reconstruction_fundamental` in the same file is Theorem 1.6 with this fundamental group.
+- These statements are new, and no separate reader has read them.
 
 ## Section 6.2: the elements δ of a point
 
@@ -6878,7 +6971,7 @@ Printed text:
 >
 > [For $G_{24}$; "in the same way" for $G_{27}$:] Let $f_2$ be the multiple of $\det H(f_1)$ with leading coefficient $1$ in the lexicographic order $x > y > z$, let $\xi_2 = H(f_1,f_1)\operatorname{grad} f_2$ and $\xi_1 = H(f_1,f_2)\operatorname{grad} f_2$, and let $f_3$ be the multiple of $(\operatorname{grad} f_2)^{\mathsf T}\xi_2$ with leading coefficient $1$.
 
-Status: proved. Lean: `StrongParking.TextLineValues.line_values` (file `Remarks/TextLineValues.lean`), `StrongParking.TextLeadingOne.leading_one` (file `Remarks/TextLeadingOne.lean`).
+Status: proved. Lean: `StrongParking.TextLineValues.line_values` (file `Remarks/TextLineValues.lean`), `StrongParking.TextLeadingOne.leading_one` (file `Remarks/TextLeadingOne.lean`), `StrongParking.FourRanks.rank_iff`, `StrongParking.FourRanks.four_ranks` (file `Remarks/FourRanks.lean`).
 
 Formal text:
 
@@ -6902,7 +6995,7 @@ theorem leading_one :
 
 Differences and notes:
 
-- Reader: `line_values` FAITHFUL ON A SMALLER SCOPE than the table: it has the column `λ` only. The column with the ranks (741, 1596, 990, 4278) has NO Lean statement. The reader computed the four numbers again from the Lean definitions in exact arithmetic, but did not compare the maps and the vectors with the print; the entry on Remark 12.8 has that comparison for the maps. The vectors in the theorem, `(1,-1,0)`, `(1,0,0)`, `(1,0,0)` and `(0,0,1)`, are those of the four printed items in the entry on Remark 12.8.
+- Reader: `line_values` FAITHFUL ON A SMALLER SCOPE than the table: it has the column `λ` only. The column with the ranks (741, 1596, 990, 4278) is in `four_ranks` (file `Remarks/FourRanks.lean`), over the complex numbers and not modulo 107; `rank_iff` is the criterion. These two are new and no separate reader has read them. The reader computed the four numbers again from the Lean definitions in exact arithmetic, but did not compare the maps and the vectors with the print; the entry on Remark 12.8 has that comparison for the maps. The vectors in the theorem, `(1,-1,0)`, `(1,0,0)`, `(1,0,0)` and `(0,0,1)`, are those of the four printed items in the entry on Remark 12.8.
 - Reader: `leading_one` FAITHFUL. The reader computed the leading coefficients again from the Lean definitions.
 - `al` is `α = (-1 + √-7)/2`. The maps `T25`, `T26`, `T24`, `T27` are those of Remark 12.8, and `X 0 > X 1 > X 2` is the order `x > y > z`. `Monic` says that the leading coefficient is 1.
 - In the file `Remarks/S12_7.lean` the constants of `f_2` and `f_3` are written down as numbers. `leading_one` says that they are the printed ones.

@@ -4,7 +4,7 @@ This file is Section 2 of the guide `VERIFY.md`, with the definitions that only 
 
 ## 2. The other statements of the paper
 
-There are 162 entries, one for each row of `CLAIMS.tsv` outside the seven theorem rows of Section 1, in table order. The printed text is quoted from `CORRESPONDENCE.md`; `[...]` marks an omission. Commit and toolchain: Section 4. Reproduction: Section 5.
+There are 163 entries, one for each row of `CLAIMS.tsv` outside the seven theorem rows of Section 1, in table order. The printed text is quoted from `CORRESPONDENCE.md`; `[...]` marks an omission. Commit and toolchain: Section 4. Reproduction: Section 5.
 
 The three entries for [Theorem 12.9](#unitary-pair), its [two local facts](#four-local) and [Corollary 12.10](#four-groups) also name the seven propositions of `Challenge.lean` for the comparison in Section 5 and give the axioms of their solutions.
 
@@ -5953,9 +5953,7 @@ theorem StrongParking.ExampleS3.example_types :
 >
 > if $c$ has a regular eigenvector of eigenvalue $\omega^{-k}$, this follows from Theorem 3.1(3) by the argument of [Armstrong, Reiner and Rhoades 2015, Section 3.2] and [Rhoades 2014, Theorem 3.7]. The general case reduces to this one, because the value does not depend on the choice of the primitive root of unity. We show this now. Let $\theta_1, \ldots, \theta_n$ be the coordinates of a system of degree $kh+1$. The summand of $w$ is the graded trace of $w^{-1}$ on $\mathbb C[V]/(\theta_1, \ldots, \theta_n)$, and this space has finite dimension, so $\mathcal P_K$ is a polynomial. For $u$ prime to $|W|$ the map $w \mapsto w^u$ is a bijection of $K$. Hence the coefficients of $\mathcal P_K$ are rational, and the integer $\mathcal P_K(\omega^j)$ is the same for every primitive $\omega$. For $K = W$ we have $\mathcal P_W(q) = \mathrm{Cat}^{(k)}(q)$ by a formula of Solomon [Solomon 1963, (5)], and this gives another proof of Theorem 11.1(3).
 
-**Status:** proved relative to a cited hypothesis.
-
-**Assumption of this entry** (from `CLAIMS.tsv`): Solomon 1963 (Nagoya Math. J. 22), formula (5), is the named hypothesis SolomonFormula of remark_11_5_solomon only (the case K = W).
+**Status:** proved.
 
 **Lean theorem** `StrongParking.Remark115.remark_11_5` (file `StrongParking/Remarks/S11_5.lean`):
 
@@ -5981,7 +5979,7 @@ theorem StrongParking.Remark115.remark_11_5 {n : ℕ} {W : Subgroup (GL (Fin n) 
 'StrongParking.Remark115.remark_11_5' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: no condition of this theorem carries the name of a published theorem. If the assumption of this entry concerns this theorem, it is one of the conditions below.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `ComplexParking.IsCRG W` (named `hW`)
   - `ComplexParking.IsDuality W h` (named `hD`)
@@ -6010,18 +6008,18 @@ theorem StrongParking.Remark115.remark_11_5_finite {n : ℕ} {W : Subgroup (GL (
 'StrongParking.Remark115.remark_11_5_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- Cited theorems taken as hypotheses: no condition of this theorem carries the name of a published theorem. If the assumption of this entry concerns this theorem, it is one of the conditions below.
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `Finite ↥W` (instance)
   - `ComplexParking.Printed.IsSys W (k * h + 1) T` (named `hT`)
 
-**Lean theorem** `StrongParking.Remark115.remark_11_5_solomon` (file `StrongParking/Remarks/S11_5.lean`):
+**Lean theorem** `StrongParking.Solomon.remark_11_6_top` (file `StrongParking/Remarks/SolomonFormula.lean`):
 
 ```lean
-theorem StrongParking.Remark115.remark_11_5_solomon {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} [Fintype ↥W] [Fintype ↥⊤]
+theorem StrongParking.Solomon.remark_11_6_top {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} [Fintype ↥W] [Fintype ↥⊤]
   (hW : ComplexParking.IsCRG W) {h : ℕ} (hD : ComplexParking.IsDuality W h) {d : Fin n → ℕ}
-  (hd : ComplexParking.IsDegrees W d) (solomon1963_formula5 : StrongParking.Remark115.SolomonFormula W d) {ζ : ℂ}
-  (hζ : IsPrimitiveRoot ζ h) {c : ↥W} (hc : ComplexParking.Printed.HasReg W ζ⁻¹ c) (m : ℕ) :
+  (hd : ComplexParking.IsDegrees W d) {ζ : ℂ} (hζ : IsPrimitiveRoot ζ h) {c : ↥W}
+  (hc : ComplexParking.Printed.HasReg W ζ⁻¹ c) (m : ℕ) :
   ∃ (P : Polynomial ℕ),
     (algebraMap (Polynomial ℂ) (RatFunc ℂ)) (Polynomial.map (Nat.castRingHom ℂ) P) =
         StrongParking.Remark115.PK ⊤ ((m + 1) * h + 1) ∧
@@ -6035,10 +6033,10 @@ theorem StrongParking.Remark115.remark_11_5_solomon {n : ℕ} {W : Subgroup (GL 
 ```
 
 ```text
-'StrongParking.Remark115.remark_11_5_solomon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StrongParking.Solomon.remark_11_6_top' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-- **Published theorem, assumed and not proved here:** `solomon1963_formula5 : StrongParking.Remark115.SolomonFormula W d`. Source: L. Solomon, Invariants of finite reflection groups, Nagoya Math. J. 22 (1963), 57–64, formula (5).
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions of the statement itself:
   - `ComplexParking.IsCRG W` (named `hW`)
   - `ComplexParking.IsDuality W h` (named `hD`)
@@ -6046,11 +6044,29 @@ theorem StrongParking.Remark115.remark_11_5_solomon {n : ℕ} {W : Subgroup (GL 
   - `IsPrimitiveRoot ζ h` (named `hζ`)
   - `ComplexParking.Printed.HasReg W ζ⁻¹ c` (named `hc`)
 
+**Lean theorem** `StrongParking.Solomon.solomon_formula` (file `StrongParking/Remarks/SolomonFormula.lean`):
+
+```lean
+theorem StrongParking.Solomon.solomon_formula {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} [Fintype ↥W] (hW : ComplexParking.IsCRG W)
+  {h : ℕ} (hD : ComplexParking.IsDuality W h) {d : Fin n → ℕ} (hd : ComplexParking.IsDegrees W d) :
+  StrongParking.Remark115.SolomonFormula W d
+```
+
+```text
+'StrongParking.Solomon.solomon_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `ComplexParking.IsCRG W` (named `hW`)
+  - `ComplexParking.IsDuality W h` (named `hD`)
+  - `ComplexParking.IsDegrees W d` (named `hd`)
+
 **Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`ComplexParking.Printed.HasReg`](#def-complexparking-printed-hasreg), [`ComplexParking.Printed.IsSys`](#def-complexparking-printed-issys), [`StrongParking.Remark115.dt`](#def-strongparking-remark115-dt), [`StrongParking.Remark115.trPoly`](#def-strongparking-remark115-trpoly), [`StrongParking.Remark115.PK`](#def-strongparking-remark115-pk), [`StrongParking.Remark115.Kept`](#def-strongparking-remark115-kept), [`FCKOSZ.piece`](#def-fckosz-piece), [`FCKOSZ.gtr`](#def-fckosz-gtr), [`FCKOSZ.sub`](#def-fckosz-sub), [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`StrongParking.Remark115.SolomonFormula`](#def-strongparking-remark115-solomonformula), [`ComplexParking.Sieve.IsCat`](#def-complexparking-sieve-iscat), [`ComplexParking.Sieve.NC`](#def-complexparking-sieve-nc), [`ComplexParking.Sieve.rotG`](#def-complexparking-sieve-rotg).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Reader: `remark_11_5` WEAKER, missing "this space has finite dimension"; `remark_11_5_finite` gives this part and is STRONGER than its own sentence; `remark_11_5_solomon` SAME for its clause, with the formula of Solomon as a hypothesis. The three together, compared with the whole printed remark: STRONGER; every sentence is there, and the coefficients of `𝒫_K` are natural numbers.
+- Reader: `remark_11_5` WEAKER, missing "this space has finite dimension"; `remark_11_5_finite` gives this part and is STRONGER than its own sentence; `remark_11_5_solomon` SAME for its clause, with the formula of Solomon as a hypothesis. `solomon_formula` proves this hypothesis for the groups with (D), and `remark_11_6_top` is `remark_11_5_solomon` without it; these two are new and no separate reader has read them. The three together, compared with the whole printed remark: STRONGER; every sentence is there, and the coefficients of `𝒫_K` are natural numbers.
 - `PK K D` is `𝒫_K(q)`, `dt w e` is `det(1 - q^e w)`, `trPoly hT w` is the graded trace of `w⁻¹`, `piece I e` is the part of degree `e` of `ℂ[V]/I`, and `Kept K c m j` is the set of the `K`-orbits that `g^j` maps to themselves (`k = m + 1`).
 - The coefficients of `𝒫_K` are natural numbers here; the print says rational. The bijection `w ↦ w^u` is stated, but the proof does not use it.
 - The count holds for every primitive `ω` of order `kh` at once. The exponent `j` is a natural number; `g` has finite order on `Park_c(k)`, so the negative `j` give nothing new.
@@ -7468,7 +7484,7 @@ theorem StrongParking.Remark127.remark_12_7_determinants :
 - The step from the table to the groups with (D) is proved here (`duality_Gmp3`, `Gmp3_not_duality`, for `G(m,p,3)`). The print cites Bessis 2015, Theorem 2.4, for it. The proposition `ShephardTodd1954_rank_three` is the result of this step. It is not a cited theorem, although it is a hypothesis of the tool `remark_12_7`.
 - The four systems: `remark_12_7_systems` says for each printed map that it is a system of the printed degree, that it has a fixed point on the printed line with the eigenvalue 1 on the printed vector or plane, and that it is not reduced. Reader: SAME on these sentences. `remark_12_7_printed_maps` writes out the word "system" (SAME), and `remark_12_7_covariants` is the sentence on `H(F,F') grad F''` (STRONGER). The print reports an exact computation; here Lean checks it.
 - Only the reading of the whole file, named at the top, took all these theorems together with the print.
-- The table in Section B.7 and the text next to it report the exact computation of the paper: ranks of matrices modulo a prime, and the numbers `λ`. The ranks 741, 1596, 990 and 4278 have no Lean statement. Lean proves by an argument of its own that 0 is the only zero of each map. The numbers `λ` and the leading coefficients of `f_2` and `f_3` have an entry of their own, "Section B.7", in the last part of this file.
+- The table in Section B.7 and the text next to it report the exact computation of the paper: ranks of matrices modulo a prime, and the numbers `λ`. Lean proves by an argument of its own that 0 is the only zero of each map, and from this that the ranks over the complex numbers are 741, 1596, 990 and 4278 (`four_ranks`). That the ranks are the same modulo 107 has no Lean statement. The numbers `λ` and the leading coefficients of `f_2` and `f_3` have an entry of their own, "Section B.7", in the last part of this file.
 - `Mon m q 3` is `G(m, m/q, 3)`. That `G24`, .., `G27`, with the printed generators, are the groups with these numbers in the table is a part of the hypothesis. `IsRealGp W` says that in some basis all matrices of `W` are real.
 - The case $k = 1$ for $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$ is the subject of [Corollary 12.10](#four-groups).
 
@@ -10432,6 +10448,79 @@ theorem StrongParking.TextSection6.deck_free {Z : Finset ℂ} (hZ : Z.Nonempty) 
 
 - Reader: `deck_free` SAME.
 - `IsUCov Z p` says that `p` is a universal covering of `ℂ - Z`, and `deck p` is its group.
+
+### Section 6.2, text of the section: the group Π_Z is the fundamental group
+
+**Informal statement** (printed text):
+
+> Equivalently, a point of $\mathcal Y_Z$ is a point of $\mathbb C \setminus Z$ together with the homotopy class of a path to it from a fixed base point $R > R_Z$ on the positive real axis. Then $\delta_\infty$ is one full turn on the circle through the base point. The element $\delta_z$ is a loop that goes to $z$, turns once around $z$ and comes back.
+
+**Status:** proved.
+
+**Lean theorem** `StrongParking.DeckGroup.deck_fundamental` (file `StrongParking/Remarks/DeckGroup.lean`):
+
+```lean
+theorem StrongParking.DeckGroup.deck_fundamental {Z : Finset ℂ} {Y : Type} [TopologicalSpace Y]
+  {p : Y → ComplexParking.Printed.Bs Z} (H : ComplexParking.Printed.IsUCov Z p) {j : ℂ → Y}
+  (hj : ComplexParking.Printed.IsEnd p j) (w0 : ℂ)
+  (hw : w0 ∈ ComplexParking.Printed.Out (ComplexParking.Printed.RZ Z))
+  (hb : p (j w0) = StrongParking.DeckGroup.far w0 hw) :
+  ∃! ι : ↥(deck p) ≃* StrongParking.DeckGroup.Pi1 Z (StrongParking.DeckGroup.far w0 hw),
+    (∀ (δ : ↥(deck p)) (γ : Path (j w0) (δ • j w0)),
+        ι δ =
+          StrongParking.DeckGroup.cls
+            ((γ.map (IsCoveringMap.continuous H.cov)).cast (Eq.symm hb)
+              (Eq.symm (Eq.trans (deck.proj_smul δ (j w0)) hb)))) ∧
+      (∀ (δ : ↥(deck p)),
+          ComplexParking.Printed.IsDinf p j δ ↔
+            ι δ = StrongParking.DeckGroup.cls (StrongParking.DeckGroup.large w0 hw)) ∧
+        ∀ (z : ℂ) (δ : ↥(deck p)),
+          ComplexParking.Printed.IsLoop p z δ ↔
+            ∃ (r : ℝ) (hr : StrongParking.DeckGroup.Small Z z r) (α :
+              Path (StrongParking.DeckGroup.far w0 hw) (StrongParking.DeckGroup.near hr)),
+              ι δ = StrongParking.DeckGroup.cls (StrongParking.DeckGroup.around hr α)
+```
+
+```text
+'StrongParking.DeckGroup.deck_fundamental' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `ComplexParking.Printed.IsUCov Z p` (named `H`)
+  - `ComplexParking.Printed.IsEnd p j` (named `hj`)
+  - `w0 ∈ ComplexParking.Printed.Out (ComplexParking.Printed.RZ Z)` (named `hw`)
+  - `p (j w0) = StrongParking.DeckGroup.far w0 hw` (named `hb`)
+
+**Lean theorem** `StrongParking.DeckGroup.objects_exist` (file `StrongParking/Remarks/DeckGroup.lean`):
+
+```lean
+theorem StrongParking.DeckGroup.objects_exist (Z : Finset ℂ) (w0 : ℂ)
+  (hw : w0 ∈ ComplexParking.Printed.Out (ComplexParking.Printed.RZ Z)) :
+  (∃ (Y : Type) (x : TopologicalSpace Y) (p : Y → ComplexParking.Printed.Bs Z) (j : ℂ → Y),
+      ComplexParking.Printed.IsUCov Z p ∧
+        ComplexParking.Printed.IsEnd p j ∧ p (j w0) = StrongParking.DeckGroup.far w0 hw) ∧
+    ∀ (z : ℂ),
+      ∃ (r : ℝ) (hr : StrongParking.DeckGroup.Small Z z r),
+        Nonempty (Path (StrongParking.DeckGroup.far w0 hw) (StrongParking.DeckGroup.near hr))
+```
+
+```text
+'StrongParking.DeckGroup.objects_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `w0 ∈ ComplexParking.Printed.Out (ComplexParking.Printed.RZ Z)` (named `hw`)
+
+**Definitions of the project:** [`ComplexParking.Printed.Bs`](VERIFY.md#def-complexparking-printed-bs), [`ComplexParking.Printed.IsUCov`](VERIFY.md#def-complexparking-printed-isucov), [`ComplexParking.Printed.IsEnd`](VERIFY.md#def-complexparking-printed-isend), [`ComplexParking.Printed.Out`](VERIFY.md#def-complexparking-printed-out), [`ComplexParking.Printed.RZ`](VERIFY.md#def-complexparking-printed-rz), [`StrongParking.DeckGroup.far`](VERIFY.md#def-strongparking-deckgroup-far), [`StrongParking.DeckGroup.Pi1`](VERIFY.md#def-strongparking-deckgroup-pi1), [`StrongParking.DeckGroup.cls`](VERIFY.md#def-strongparking-deckgroup-cls), [`ComplexParking.Printed.IsDinf`](VERIFY.md#def-complexparking-printed-isdinf), [`StrongParking.DeckGroup.large`](VERIFY.md#def-strongparking-deckgroup-large), [`ComplexParking.Printed.IsLoop`](VERIFY.md#def-complexparking-printed-isloop), [`StrongParking.DeckGroup.Small`](VERIFY.md#def-strongparking-deckgroup-small), [`StrongParking.DeckGroup.near`](VERIFY.md#def-strongparking-deckgroup-near), [`StrongParking.DeckGroup.around`](VERIFY.md#def-strongparking-deckgroup-around).
+
+**Differences from the print, and notes** (from `CORRESPONDENCE.md`):
+
+- `deck_fundamental` says that there is exactly one isomorphism from the group of the deck transformations to the fundamental group with a base point far out that maps `δ` to the class of the image of a path from `y` to `δ y`. It sends `δ_∞`, and no other element, to the class of the large circle, and the elements `δ` that belong to `z` are exactly those whose class is a loop that goes to `z`, turns once and comes back.
+- `Pi1` has the product "first loop, then second loop". `objects_exist` says that the objects of the theorem exist.
+- `reconstruction_fundamental` in the same file is Theorem 1.6 with this fundamental group.
+- These statements are new, and no separate reader has read them.
 
 ### Section 6.2, text of the section: the elements δ of a point of Z
 
@@ -14423,7 +14512,7 @@ theorem StrongParking.GapMultiplicity.s_four {c : ↥PARKSTRONG.W4} (hc : NCCoun
 - That the four lines are those of `(±1,±1,±1)` is not a clause of its own. It follows from the two theorems: by `s_four` the points `ω^j w y` are all fixed points without a coordinate 0, and by `four_lines` they are on four lines.
 - The equality is `77 + 16 · 3 = 5^3`. The first simple reflection `s 0` belongs to the end node, and its vector is a multiple of `(1,1,1)`.
 
-### Section B.7, text of the section: the numbers λ of the table (not its ranks), and the leading coefficients of f_2 and f_3
+### Section B.7, text of the section: the numbers λ of the table, its ranks over the complex numbers (not modulo 107), and the leading coefficients of f_2 and f_3
 
 **Informal statement** (printed text):
 
@@ -14488,11 +14577,50 @@ theorem StrongParking.TextLeadingOne.leading_one :
 - Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
 - Conditions in front of the statement: none. Lean lists none.
 
-**Definitions of the project:** [`StrongParking.Remark127.T25`](#def-strongparking-remark127-t25), [`StrongParking.Remark127.T26`](#def-strongparking-remark127-t26), [`StrongParking.Remark127.T24`](#def-strongparking-remark127-t24), [`StrongParking.Remark127.al`](#def-strongparking-remark127-al), [`StrongParking.Remark127.T27`](#def-strongparking-remark127-t27), [`StrongParking.Remark127.Po`](#def-strongparking-remark127-po), [`StrongParking.Remark127.f24_2`](#def-strongparking-remark127-f24-2), [`StrongParking.Remark127.hess`](#def-strongparking-remark127-hess), [`StrongParking.Remark127.f24`](#def-strongparking-remark127-f24), [`StrongParking.Remark127.f24_3`](#def-strongparking-remark127-f24-3), [`StrongParking.Remark127.grad`](#def-strongparking-remark127-grad), [`StrongParking.Remark127.xi`](#def-strongparking-remark127-xi), [`StrongParking.Remark127.f27_2`](#def-strongparking-remark127-f27-2), [`StrongParking.Remark127.f27`](#def-strongparking-remark127-f27), [`StrongParking.Remark127.f27_3`](#def-strongparking-remark127-f27-3).
+**Lean theorem** `StrongParking.FourRanks.rank_iff` (file `StrongParking/Remarks/FourRanks.lean`):
+
+```lean
+theorem StrongParking.FourRanks.rank_iff {T : Fin 3 → MvPolynomial (Fin 3) ℂ} {D : ℕ} (hD : 1 ≤ D)
+  (hT : ∀ (i : Fin 3), (T i).IsHomogeneous D) :
+  (∀ (x : Fin 3 → ℂ), (∀ (i : Fin 3), (MvPolynomial.eval x) (T i) = 0) → x = 0) ↔
+    (StrongParking.FourRanks.prodMatrix T (2 * D - 2) (3 * D - 2)).rank = (3 * D).choose 2
+```
+
+```text
+'StrongParking.FourRanks.rank_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `1 ≤ D` (named `hD`)
+  - `∀ (i : Fin 3), (T i).IsHomogeneous D` (named `hT`)
+
+**Lean theorem** `StrongParking.FourRanks.four_ranks` (file `StrongParking/Remarks/FourRanks.lean`):
+
+```lean
+theorem StrongParking.FourRanks.four_ranks :
+  (StrongParking.FourRanks.prodMatrix StrongParking.Remark127.T25 (2 * 13 - 2) 37).rank = 741 ∧
+    (StrongParking.FourRanks.prodMatrix StrongParking.Remark127.T26 (2 * 19 - 2) 55).rank = 1596 ∧
+      (StrongParking.FourRanks.prodMatrix (fun (i : Fin 3) ↦ MvPolynomial.C 36 * StrongParking.Remark127.T24 i)
+              (2 * 15 - 2) 43).rank =
+          990 ∧
+        (StrongParking.FourRanks.prodMatrix (fun (i : Fin 3) ↦ MvPolynomial.C 3 * StrongParking.Remark127.T27 i)
+              (2 * 31 - 2) 91).rank =
+          4278
+```
+
+```text
+'StrongParking.FourRanks.four_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Definitions of the project:** [`StrongParking.Remark127.T25`](#def-strongparking-remark127-t25), [`StrongParking.Remark127.T26`](#def-strongparking-remark127-t26), [`StrongParking.Remark127.T24`](#def-strongparking-remark127-t24), [`StrongParking.Remark127.al`](#def-strongparking-remark127-al), [`StrongParking.Remark127.T27`](#def-strongparking-remark127-t27), [`StrongParking.Remark127.Po`](#def-strongparking-remark127-po), [`StrongParking.Remark127.f24_2`](#def-strongparking-remark127-f24-2), [`StrongParking.Remark127.hess`](#def-strongparking-remark127-hess), [`StrongParking.Remark127.f24`](#def-strongparking-remark127-f24), [`StrongParking.Remark127.f24_3`](#def-strongparking-remark127-f24-3), [`StrongParking.Remark127.grad`](#def-strongparking-remark127-grad), [`StrongParking.Remark127.xi`](#def-strongparking-remark127-xi), [`StrongParking.Remark127.f27_2`](#def-strongparking-remark127-f27-2), [`StrongParking.Remark127.f27`](#def-strongparking-remark127-f27), [`StrongParking.Remark127.f27_3`](#def-strongparking-remark127-f27-3), [`StrongParking.FourRanks.prodMatrix`](#def-strongparking-fourranks-prodmatrix), [`StrongParking.FourRanks.Mon`](#def-strongparking-fourranks-mon).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- Reader: `line_values` FAITHFUL ON A SMALLER SCOPE than the table: it has the column `λ` only. The column with the ranks (741, 1596, 990, 4278) has NO Lean statement. The reader computed the four numbers again from the Lean definitions in exact arithmetic, but did not compare the maps and the vectors with the print; the entry on Remark 12.8 has that comparison for the maps. The vectors in the theorem, `(1,-1,0)`, `(1,0,0)`, `(1,0,0)` and `(0,0,1)`, are those of the four printed items in the entry on Remark 12.8.
+- Reader: `line_values` FAITHFUL ON A SMALLER SCOPE than the table: it has the column `λ` only. The column with the ranks (741, 1596, 990, 4278) is in `four_ranks` (file `Remarks/FourRanks.lean`), over the complex numbers and not modulo 107; `rank_iff` is the criterion. These two are new and no separate reader has read them. The reader computed the four numbers again from the Lean definitions in exact arithmetic, but did not compare the maps and the vectors with the print; the entry on Remark 12.8 has that comparison for the maps. The vectors in the theorem, `(1,-1,0)`, `(1,0,0)`, `(1,0,0)` and `(0,0,1)`, are those of the four printed items in the entry on Remark 12.8.
 - Reader: `leading_one` FAITHFUL. The reader computed the leading coefficients again from the Lean definitions.
 - `al` is `α = (-1 + √-7)/2`. The maps `T25`, `T26`, `T24`, `T27` are those of Remark 12.8, and `X 0 > X 1 > X 2` is the order `x > y > z`. `Monic` says that the leading coefficient is 1.
 - In the file `Remarks/S12_7.lean` the constants of `f_2` and `f_3` are written down as numbers. `leading_one` says that they are the printed ones.
@@ -18026,6 +18154,30 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (w : ↥W) (p : MvPolynomial (Fin 
 ```
 
 Uses: [`ComplexParking.mat`](VERIFY.md#def-complexparking-mat).
+
+### File `StrongParking/Remarks/FourRanks.lean`
+
+<a id="def-strongparking-fourranks-mon"></a>
+**`StrongParking.FourRanks.Mon`** (line 42). The monomials of degree `N` in `n` variables, given by their exponents
+
+```lean
+@[reducible] def StrongParking.FourRanks.Mon : ℕ → ℕ → Type :=
+fun (n N : ℕ) ↦ ↥(Finset.univ.finsuppAntidiag N)
+```
+
+<a id="def-strongparking-fourranks-prodmatrix"></a>
+**`StrongParking.FourRanks.prodMatrix`** (line 45). **the matrix of the products**: the row of `(i, u)` has the coefficients of `x^u T_i` at the monomials of degree `N`; here `u` runs over the monomials of degree `M`
+
+```lean
+def StrongParking.FourRanks.prodMatrix : {n : ℕ} →
+  (Fin n → MvPolynomial (Fin n) ℂ) →
+    (M N : ℕ) → Matrix (Fin n × StrongParking.FourRanks.Mon n M) (StrongParking.FourRanks.Mon n N) ℂ :=
+fun {n : ℕ} (T : Fin n → MvPolynomial (Fin n) ℂ) (M N : ℕ) ↦
+  Matrix.of fun (r : Fin n × StrongParking.FourRanks.Mon n M) (c : StrongParking.FourRanks.Mon n N) ↦
+    ((MvPolynomial.monomial ↑r.2) 1 * T r.1).coeff ↑c
+```
+
+Uses: [`StrongParking.FourRanks.Mon`](#def-strongparking-fourranks-mon).
 
 ### File `StrongParking/Remarks/LineCountBound.lean`
 

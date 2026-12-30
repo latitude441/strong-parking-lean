@@ -3,7 +3,7 @@
 This file compares the definitions behind the theorems with the definitions of the paper and of the literature. It is a reading of definitions. It does not check proofs; Lean
 does that. The test examples are stated here and are not run in Lean. `CORRESPONDENCE.md` compares the theorems with the printed text.
 
-The definitions are quoted from `Library/` and `StrongParking/OpenCase.lean`, and `Statements.lean` uses them. `Challenge.lean` writes out the definitions for Theorems 1.1 to 1.5 and 12.9 and Corollary 12.10 again, from Mathlib only, under the
+The definitions are quoted from `Library/` and `StrongParking/OpenCase.lean`, and `Statements.lean` uses them. `Challenge.lean` writes out the definitions for Theorems 1.1 to 1.7 and 12.9 and Corollary 12.10 again, from Mathlib only, under the
 names of the table below. `Solution.lean` proves the theorems for the definitions of `Challenge.lean`.
 
 ## 1. Result
@@ -32,6 +32,9 @@ Each definition has one of three marks.
 | 14 | Vertex and unitary degree | SAME WITH A CONVENTION | the fixed space is tested on reflections | `Vertex`, `UnitaryDegree` |
 | 15 | Invariant values and normal separation | SAME WITH A CONVENTION | existence of the invariant and field used in the proof | `Theorem_12_9_invariantValues`, `Theorem_12_9_normalSeparation`, `Scalars`, `Column` |
 | 16 | Two unitary degrees | SAME | membership and coprimality for both degrees, with the strict bound on their multiple | `Theorem_12_9` |
+| 17 | The group Π_Z, with δ_∞ and δ_z | SAME WITH A CONVENTION | deck transformations of a universal covering, as in Section 6.2; the introduction names the fundamental group | `IsUniversalCovering`, `farOut`, `IsEnd`, `IsLargeCircle`, `IsSmallCircle` |
+| 18 | Roots of a point s, the normalized lift and ρ_s | SAME WITH A CONVENTION | a point (R, φ) is written w = log R + iφ | `quotientMap`, `discriminant`, `IsRootOf`, `pointsWithRootsIn`, `IsNormalizedLift`, `HasMonodromy` |
+| 19 | The constructed maps Φ and the action of W x C_(kh) | SAME WITH A CONVENTION | C_(kh) is ℤ/(kh); a value is fixed also outside Park_c(k) | `IsConstructedFrom`, `IsConstructed`, `actV`, `actPark`, `fixedSpace`, `IsRestriction`, `fibre` |
 
 This reading found no hidden hypothesis that makes a printed theorem weaker.
 
@@ -523,6 +526,94 @@ Each proof applies Theorem 12.9 with m = 2. The challenge and solution names kee
 Each row assumes `IsCRG`, `IsDegrees` for that list and `IsDuality` for that h. The challenge uses `IsComplexReflectionGroup` and writes the two existence conditions with `IsBasicInvariants` and `IsBasicFields`. Condition (D) may be witnessed by different basic invariants. The paper identifies the degree lists by Shephard and Todd, Table VII, and uses well-generation for (D). The Lean statements apply to every W with the given data and make no identification of a matrix realization.
 
 The conclusion uses `PARKDEGEN.IsSystem` and the negation of `PaperP.Reduced`. It requires a homogeneous equivariant map with only the zero 0 and a fixed point where the derivative fixes a nonzero vector. In `Solution.lean` the group and basis records are compared field by field. The definitions of a system, reducedness and the two local conclusions agree by unfolding.
+
+### No. 17. The group Π_Z, with δ_∞ and δ_z. SAME WITH A CONVENTION
+
+These definitions are quoted from `Challenge.lean`.
+
+```lean
+structure IsUniversalCovering (p : Y → {t : ℂ // t ∉ Z}) : Prop where
+  simplyConnected : SimplyConnectedSpace Y
+  covering : IsCoveringMap p
+
+def farOut (Z : Finset ℂ) : Set ℂ := {w | ∀ z ∈ Z, ‖z‖ < Real.exp w.re}
+
+def IsEnd (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y) : Prop :=
+  ContinuousOn j (farOut Z) ∧ ∀ w ∈ farOut Z, (p (j w) : ℂ) = Complex.exp w
+
+def IsLargeCircle (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y) (δ : deck p) : Prop :=
+  ∀ w ∈ farOut Z, (δ : Y ≃ₜ Y) (j w) = j (w + 2 * Real.pi * Complex.I)
+
+def IsSmallCircle (p : Y → {t : ℂ // t ∉ Z}) (z : ℂ) (δ : deck p) : Prop :=
+  ∃ r : ℝ, 0 < r ∧ (∀ z' ∈ Z, z' ≠ z → r < ‖z' - z‖) ∧
+    ∃ l : ℝ → Y, Continuous l ∧ (∀ φ : ℝ, (p (l φ) : ℂ) = z + r * Complex.exp (φ * Complex.I)) ∧ l (2 * Real.pi) = (δ : Y ≃ₜ Y) (l 0)
+```
+
+- Section 6.2 of the paper defines Π_Z as the group of the deck transformations of a universal covering of ℂ minus Z. Lean does the same: `deck p` is the group of the homeomorphisms δ of Y with p(δ y) = p(y). The introduction calls Π_Z the fundamental group with the base point far out. `StrongParking.DeckGroup.deck_fundamental` proves that the two groups are the same, with the same elements, and `StrongParking.DeckGroup.reconstruction_fundamental` is Theorem 1.6 with the fundamental group.
+- A universal covering is a covering map with a simply connected space Y.
+- The pair (R, φ) of the paper is the number w = log R + iφ, so the pairs with R > R_Z are the w with exp(Re w) > |z| for all z in Z. `IsEnd` asks for a continuous map j from these w to Y with p(j(w)) = exp w. This fixes a component of the part of Y far out.
+- δ_∞ adds 2πi to w, which is (R, φ) ↦ (R, φ + 2π).
+- For δ_z the circle has a radius r such that no other point of Z is in the closed disc. A lift l of the circle goes from l(0) to l(2π) = δ_z l(0). The lift is any one, so δ_z is any element of the conjugacy class, as in the paper.
+
+Test example. For Z = {0} take Y = ℂ, p = exp and j(w) = w. Then δ_∞ and δ_0 are the same map w ↦ w + 2πi.
+
+### No. 18. Roots of a point s, the normalized lift and ρ_s. SAME WITH A CONVENTION
+
+```lean
+noncomputable def quotientMap (f : Fin n → MvPolynomial (Fin n) ℂ) (x : Fin n → ℂ) : Fin n → ℂ := fun i => eval x (f i)
+
+noncomputable def discriminant (W : Subgroup (GL (Fin n) ℂ)) (f : Fin n → MvPolynomial (Fin n) ℂ) : Set (Fin n → ℂ) :=
+  quotientMap f '' {x | ∃ r : W, IsReflection r ∧ mat r *ᵥ x = x}
+
+def IsRootOf (W : Subgroup (GL (Fin n) ℂ)) (f : Fin n → MvPolynomial (Fin n) ℂ) (last : Fin n) (s : Fin n → ℂ) (t : ℂ) : Prop :=
+  s + t • lastVector last ∈ discriminant W f
+
+structure IsNormalizedLift (f : Fin n → MvPolynomial (Fin n) ℂ) (last : Fin n) (h : ℕ) (v : Fin n → ℂ) (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y)
+    (s : Fin n → ℂ) (x : Y → Fin n → ℂ) : Prop where
+  continuous : Continuous x
+  lies_over : ∀ y, quotientMap f (x y) = s + (p y : ℂ) • lastVector last
+  far_out : Tendsto (fun w : ℂ => Complex.exp (-(w / h)) • x (j w)) (comap Complex.re atTop) (𝓝 v)
+
+def HasMonodromy {W : Subgroup (GL (Fin n) ℂ)} (p : Y → {t : ℂ // t ∉ Z}) (x : Y → Fin n → ℂ) (ρ : deck p →* W) : Prop :=
+  ∀ (δ : deck p) (y : Y), x ((δ : Y ≃ₜ Y) y) = mat (ρ δ) *ᵥ x y
+```
+
+- The paper calls t a root of s if s + t e_n is in the image of the mirrors. A mirror is the fixed space of a reflection, so this is the set `discriminant`.
+- The lift lies over the line: π(x(y)) = s + t(y) e_n. Far out it is t^(1/h)(v + o(1)), uniformly in φ. Lean writes this as exp(-w/h) x(j(w)) → v for Re w → ∞, with no condition on the imaginary part of w, which is the uniformity in φ.
+- ρ is the monodromy if x(δ y) = ρ(δ) x(y) for all δ and y.
+
+Test example. Take W = {1, -1} on ℂ, f = x², h = 2, c = -1, v = 1, Z = {0} and s = 0. The only root of s is 0. The lift is x(w) = exp(w/2), and x(w + 2πi) = -x(w). So ρ(δ_∞) = -1 = c^(-1), and the rank of 1 - ρ(δ_0) is 1 = n.
+
+### No. 19. The constructed maps Φ and the action of W x C_(kh). SAME WITH A CONVENTION
+
+```lean
+abbrev WC (W : Subgroup (GL (Fin n) ℂ)) (N : ℕ) : Type := W × Multiplicative (ZMod N)
+
+noncomputable def actV (ω : ℂ) {N : ℕ} (x : WC W N) : Matrix (Fin n) (Fin n) ℂ := ω ^ (Multiplicative.toAdd x.2).val • mat x.1
+
+def actPark (c : W) {m N : ℕ} (x : WC W N) (a : Set W × (Fin (m + 2) → W)) : Set W × (Fin (m + 2) → W) :=
+  leftAct x.1 ((rot c ^ (Multiplicative.toAdd x.2).val) a)
+
+def IsRestriction (T : Fin n → MvPolynomial (Fin n) ℂ) (E : Submodule ℂ (Fin n → ℂ)) {r : ℕ} (e : (Fin r → ℂ) ≃ₗ[ℂ] E)
+    (S : Fin r → MvPolynomial (Fin r) ℂ) : Prop :=
+  ∀ y : Fin r → ℂ, ((e fun i => eval y (S i) : E) : Fin n → ℂ) = fun i => eval (e y : Fin n → ℂ) (T i)
+
+def IsConstructedFrom (c : W) (m h : ℕ) (ω : ℂ) (T T₁ : Fin n → MvPolynomial (Fin n) ℂ) (Φ : Set W × (Fin (m + 2) → W) → Fin n → ℂ) : Prop :=
+  (IsSystem W ((m + 1) * h + 1) T₁ ∧ Reduced T₁) ∧
+  ∃ (a : ℝ) (b : (Fin n → ℂ) → ℝ → Fin n → ℂ) (F : (Fin n → ℂ) → Set W × (Fin (m + 2) → W)),
+    0 < a ∧ (∀ t ∈ Set.Ioc 0 a, IsSystem W ((m + 1) * h + 1) (family T T₁ t) ∧ Reduced (family T T₁ t)) ∧
+    (∀ y ∈ Fixed (family T T₁ a), b y a = y ∧ ContinuousOn (b y) (Set.Ioc 0 a) ∧ ∀ t ∈ Set.Ioc 0 a, b y t ∈ Fixed (family T T₁ t)) ∧
+    Set.BijOn F (Fixed (family T T₁ a)) (Park c (m + 1)) ∧
+    (∀ w : W, ∀ y ∈ Fixed (family T T₁ a), F (mat w *ᵥ y) = leftAct w (F y)) ∧ (∀ y ∈ Fixed (family T T₁ a), F (ω • y) = rot c (F y)) ∧
+    ∀ y ∈ Fixed (family T T₁ a), Tendsto (b y) (𝓝[>] 0) (𝓝 (Φ (F y)))
+```
+
+- The generator of C_(kh) acts on V by the multiplication by ω, and on the pairs of a coset and a tuple by the rotation g. Lean takes for a class in ℤ/(kh) its representative from 0 to kh - 1. On Park_c(k) and on V this is an action, because g^(kh) = 1 there and ω^(kh) = 1.
+- `IsConstructedFrom` lists the steps of the proof of Theorem 8.8: T_1 is a reduced system; T_t = (1-t)T + tT_1 is a reduced system for 0 < t ≤ a; b y is the path on which the fixed point y of T_a moves; F is an isomorphism from V^(T_a) to Park_c(k); and Φ(F(y)) is the limit of the path for t → 0.
+- `fixedSpace ω H` is V^H. A point v is in V^H exactly if H is contained in G_v.
+- S is the restriction of T to V^H in the coordinates e if e(S(y)) = T(e(y)) for all y.
+
+Test example. For W = {1, -1}, k = 1 and T = T_1 = x³ all T_t are x³, the fixed points are 0, 1 and -1, and the paths are constant. Then Φ is the inverse of the isomorphism F. For v = 0 the group G_v is the whole group, and exactly one parking function lies over v. The multiplicity of 0 is 1.
 
 ## 6. Points that this audit did not settle
 

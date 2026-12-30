@@ -21,7 +21,7 @@ For G_24 the constant is 1/(c^2 e) with c = -864 - 432 alpha and e = -5184 - 259
 `line_values`: T(v) = lambda v for the printed maps `T25`, `T26`, `T24`, `T27` of Remark 12.8 and the vectors (1,-1,0), (1,0,0), (1,0,0), (0,0,1), with the four printed numbers. `al` is alpha = (-1 + sqrt(-7))/2.
 
 === WHAT IT DOES NOT SAY
-It does not state the ranks 741, 1596, 990, 4278 of the same table. The equality dT(v) u = lambda u is in `remark_12_7_systems`, in the form of the eigenvalue 1 at a fixed point on the line.
+It does not state the ranks 741, 1596, 990, 4278 of the same table; `four_ranks` in `FourRanks.lean` states them over the complex numbers. The equality dT(v) u = lambda u is in `remark_12_7_systems`, in the form of the eigenvalue 1 at a fixed point on the line.
 That f_2 and f_3 have the leading coefficient 1, as printed, is `leading_one` in `TextLeadingOne.lean`; the values for G_24 and G_27 depend on it.
 These are four explicit maps, so a computation is the proof that the paper gives also.
 

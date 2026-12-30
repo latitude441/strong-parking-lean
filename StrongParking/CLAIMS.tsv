@@ -5,8 +5,8 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 1.4	intro:thm:roots	theorem	StrongParking.intro_roots	StrongParking.Solution.theorem_1_4	proved	none	-
 1.4	intro:thm:roots	text after the theorem: the bijection for all systems, and the example	StrongParking.Remarks.bijection_for_all_systems StrongParking.Remarks.some_or_all StrongParking.Remarks.dihedral_ten StrongParking.Remarks.dihedral_ten_matrices StrongParking.TextOrderTen.order_ten StrongParking.TextOrderTen.order_ten_exists	-	proved	none	-
 1.5	intro:thm:sieving	theorem	StrongParking.intro_sieving	StrongParking.Solution.theorem_1_5	proved	none	-
-1.6	intro:thm:reconstruction	theorem	StrongParking.proposition_triv	-	proved	none	-
-1.7	intro:thm:fibre	theorem	StrongParking.collision_printed StrongParking.ConstructedMaps.constructed_deform StrongParking.ConstructedMaps.constructed_marks	-	proved	none	-
+1.6	intro:thm:reconstruction	theorem	StrongParking.proposition_triv StrongParking.DeckGroup.reconstruction_fundamental	StrongParking.Solution.theorem_1_6 StrongParking.Solution.theorem_1_6_objects	proved	none	-
+1.7	intro:thm:fibre	theorem	StrongParking.collision_printed StrongParking.ConstructedMaps.constructed_deform StrongParking.ConstructedMaps.constructed_marks	StrongParking.Solution.theorem_1_7 StrongParking.Solution.theorem_1_7_objects	proved	none	-
 2.1	strong:ex:s4	example, the sentences on the point (s,s,s)	StrongParking.Tex_sys StrongParking.mult_four StrongParking.example_four StrongParking.stab_S3 StrongParking.example_marks StrongParking.example_triple	-	proved	none	-
 2.1	strong:ex:s4	example, other sentences, and the sentence after the example	StrongParking.ExampleS4.example_rank_three StrongParking.ExampleS4.example_points StrongParking.ExampleS4.example_subgroups StrongParking.ExampleS4.example_coefficient	-	proved	none	-
 3.1	spine:thm:main	theorem	StrongParking.theorem_main	-	proved	none	ShortProofs.S3_1.theorem_main_short
@@ -76,7 +76,7 @@ printed	label	kind	lean	challenge	status	assumptions	second_proof
 11.3	ncp:cor:orders	corollary	StrongParking.NewInterval.intervals	-	proved	none	-
 11.4	ncp:thm:types	theorem	StrongParking.types	-	proved	none	-
 11.5	ncp:ex:s3	example	StrongParking.ExampleS3.example_types	-	proved	none	-
-11.6	ncp:rem:orbits	remark	StrongParking.Remark115.remark_11_5 StrongParking.Remark115.remark_11_5_finite StrongParking.Remark115.remark_11_5_solomon	-	proved relative to a cited hypothesis	Solomon 1963 (Nagoya Math. J. 22), formula (5), is the named hypothesis SolomonFormula of remark_11_5_solomon only (the case K = W).	-
+11.6	ncp:rem:orbits	remark	StrongParking.Remark115.remark_11_5 StrongParking.Remark115.remark_11_5_finite StrongParking.Solomon.remark_11_6_top StrongParking.Solomon.solomon_formula	-	proved	none	-
 11.7	ncp:prop:filtered	proposition	StrongParking.NewFiltered.deformations StrongParking.GapFiltered.deformations_all	-	proved	none	-
 11.8	ncp:rem:kirkman	remark	StrongParking.Remark116.remark_11_6 StrongParking.Remark116.remark_11_6_flats StrongParking.Remark116.remark_11_6_steps StrongParking.Remark116.exists_reps StrongParking.Remark116.parkEquiv StrongParking.Remark116.parkEquiv_smul StrongParking.Remark116.ext_fix_refl StrongParking.Remark116.indTrivialEquiv StrongParking.Remark116.parkModuleEquiv StrongParking.Remark116.parkModule_iso	-	proved	none	-
 12.1	strong:thm:range	theorem	StrongParking.strong_range	-	proved	none	-
@@ -122,6 +122,7 @@ Section 4.3	spine:ss:roots	text of the section: the rules for the roots and the 
 Section 5.3	spine:ss:system	text of the section: the fields L_r	StrongParking.TextPassages.jac_field StrongParking.TextSection45.field_L	-	proved	none	-
 Section 5.3	spine:ss:system	text of the section: the objects behind the construction	StrongParking.TextGradients.pencil_gram StrongParking.TextSection45.euler_field StrongParking.TextSection45.theta_lift	-	proved relative to a cited hypothesis	The theorem of Dubrovin (Surv. Differ. Geom. 4 (1998), Theorem 1 and Lemma 2.4) that the multiplication by the Euler field is U and that e_n is the unit is a hypothesis of theta_lift only (hU and hunit).	-
 Section 6.2	spine:ss:liouville	text of the section: the group Π_Z is free	StrongParking.TextSection6.deck_free	-	proved	none	-
+Section 6.2	spine:ss:liouville	text of the section: the group Π_Z is the fundamental group	StrongParking.DeckGroup.deck_fundamental StrongParking.DeckGroup.objects_exist	-	proved	none	-
 Section 6.2	spine:ss:liouville	text of the section: the elements δ of a point of Z	StrongParking.TextDeckClass.turn_class StrongParking.TextPassages.lifted_circle StrongParking.TextSection6.loop_class	-	proved	none	-
 Section 6.4	spine:ss:sectors	text of the section: the label map is a bijection	StrongParking.TextSection6.label_bijection	-	proved	none	-
 6.6	spine:lem:limit	text after the lemma: k divides l	StrongParking.GapLabels.identity_entries	-	proved	none	-
@@ -167,4 +168,4 @@ Section B.4	strong:ss:line	text of the section: (B.3), (B.4) and the invariants 
 B.3	strong:prop:hyperplane	text after the proposition: the bound with the number of the lines	StrongParking.LineBound.line_bound StrongParking.GapLines.lines_points	-	proved	none	-
 B.3	strong:prop:hyperplane	text after the proposition: a component of the set of the nonreduced systems, and the dimensions	StrongParking.ComponentDimension.nonreduced_dim StrongParking.ComponentDimension.component_dim StrongParking.GapComponent.component	-	proved	none	-
 B.3	strong:prop:hyperplane	text after the proposition: the system of Example 2.1	StrongParking.GapLines.four_lines StrongParking.GapMultiplicity.s_four	-	proved	none	-
-Section B.7	strong:ss:four	text of the section: the numbers λ of the table (not its ranks), and the leading coefficients of f_2 and f_3	StrongParking.TextLineValues.line_values StrongParking.TextLeadingOne.leading_one	-	proved	none	-
+Section B.7	strong:ss:four	text of the section: the numbers λ of the table, its ranks over the complex numbers (not modulo 107), and the leading coefficients of f_2 and f_3	StrongParking.TextLineValues.line_values StrongParking.TextLeadingOne.leading_one StrongParking.FourRanks.rank_iff StrongParking.FourRanks.four_ranks	-	proved	none	-

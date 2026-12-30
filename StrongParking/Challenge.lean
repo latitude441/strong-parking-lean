@@ -8,11 +8,11 @@ import Mathlib
 # Hand proof and fidelity statement
 
 === HAND PROOF
-This file states Theorems 1.1 to 1.5, Theorem 12.9, two facts from its proof and Corollary 12.10 of "The Strong Parking Conjecture for reflection groups". Theorems 1.6 and 1.7 appear in `Statements.lean` as `StrongParking.proposition_triv` and `StrongParking.collision_printed` (Corollary 8.9).
+This file states Theorems 1.1 to 1.7, Theorem 12.9, two facts from its proof and Corollary 12.10 of "The Strong Parking Conjecture for reflection groups". For Theorems 1.6 and 1.7 it also states that the objects that the text before them introduces exist. The theorems in `Statements.lean` that belong to 1.6 and 1.7 are `StrongParking.proposition_triv` and `StrongParking.collision_printed` (Corollary 8.9).
 
-The file defines the objects of the theorems from the library Mathlib only: the parking functions as pairs of a coset and a tuple, the rotation, the action of W, the fixed points of a polynomial map, reduced maps, the multiplicity, real and complex reflection groups, Coxeter elements, degrees and codegrees, systems, and the bijections. In the introduction the number k of the paper is m + 1 with a natural number m.
+The file defines the objects of the theorems from the library Mathlib only: the parking functions as pairs of a coset and a tuple, the rotation, the action of W, the fixed points of a polynomial map, reduced maps, the multiplicity, real and complex reflection groups, Coxeter elements, degrees and codegrees, systems, and the bijections; for Theorem 1.6 the quotient map, the roots of a point, the universal covering, the normalized lift of a line and its monodromy; for Theorem 1.7 the action of W x C_(kh), the restriction of a map to a fixed space and the constructed maps. In the introduction the number k of the paper is m + 1 with a natural number m.
 
-The proofs in the file only show that the definitions make sense: the rotation of tuples, the rotation of pairs and the action of W are given with their inverse maps, so that their integral powers are defined, and some sets of maps are closed under addition and multiplication by scalars.
+The proofs in the file only show that the definitions make sense: the rotation of tuples, the rotation of pairs and the action of W are given with their inverse maps, so that their integral powers are defined, and some sets of maps and of vectors are closed under addition and multiplication by scalars.
 
 rightMul_one. For a set C in a group and an element x let C x be the set of the elements t x with t in C. For x = 1 an element g of C 1 is t 1 = t with t in C, so g is in C. Conversely g = g 1 for g in C. With the rule (C x) y = C (x y) (`rightMul_rightMul`, which is the associative law) this is used for the rotation of pairs: the map multiplies the coset by b^(-1) = v_0 ... v_(k-1) c^(-1) on the right, the inverse map multiplies by its inverse, and C b^(-1) b = C 1 = C.
 
@@ -20,26 +20,26 @@ rightMul_one. For a set C in a group and an element x let C x be the set of the 
 * rightMul_one : For every group G and every subset C of G: the set C 1 = {g : g = t 1 for some t in C} is C.
   Reader verdict: FAITHFUL
 
-The six propositions of the introduction, and how they differ from the print. `Solution.lean` proves each of them; the hand proofs, and the statements in words, are in its first comment. In all of them k = m + 1.
+The propositions of the introduction, and how they differ from the print. `Solution.lean` proves each of them; the hand proofs, and the statements in words, are in its first comment. In all of them k = m + 1.
 * Theorem_1_1 : the printed Theorem 1.1. It says more in one clause: the reflection length of c is n, which the print has in Theorem 1.3. The number h is the order of c. The multiplicity of an eigenvalue is its multiplicity as a root of the characteristic polynomial; for a matrix of finite order this is the dimension of the eigenspace. The last clause is the printed sentence in brackets on w^j and w^(-j).
 * Theorem_1_2 : the printed Theorem 1.2 without its last sentence. Zariski open means: the set of the points at which some function of a family of polynomial functions on the vector space of the equivariant homogeneous maps is not 0. The multiplicity `mult T v` is the dimension over C of the local ring at v of the equations T(x) = x.
 * Theorem_1_2_D : the last sentence of the printed Theorem 1.2, that is, (1) and (2) for the groups, the elements c and the numbers w of Theorem 1.3.
 * Theorem_1_3 : the printed Theorem 1.3, with (1), (2) and (3) of Theorem 1.1 written out. `SatisfiesD` has the degrees and the codegrees as lists in an order with d_i + ds_i = h; the print orders the lists and puts h = d_n, and the condition here is not stronger. The number of the factorizations is an equation in Q. `BraidEq` is the equivalence relation that `BraidMove` generates. `BraidMove` is the inverse of the printed move, so the classes are the orbits of the braid group.
 * Theorem_1_4 : the printed Theorem 1.4. The four statements are a list in `List.TFAE`. The sentence on real groups in (3) is the second clause, for each integer u; `IsRealGroup` means that a change of basis makes all matrices real. The degree of the field is the third clause, an equation in Q.
-* Theorem_1_5 : the printed Theorem 1.5. That Cat^(k)(q) is a polynomial with coefficients in the natural numbers is the clause that P exists, and `IsCat` is its equation without denominators. `rotTuple` is the rotation g of the tuples, and `shiftTuple` is the second rotation.
-These six propositions and the definitions they use were read and compared with the print: Theorem_1_1 and Theorem_1_5 STRONGER (the length of c, and the natural coefficients), the other four SAME. The verdicts for the theorems are in `Solution.lean` and `Statements.lean`. The seven further propositions state the unitary pair theorem, the existence conclusions from Steps 1 and 2 of its proof, and the four cases of the corollary with the degree lists and (D) as hypotheses.
+* Theorem_1_5 : the printed Theorem 1.5. That Cat^(k)(q) is a polynomial with coefficients in the natural numbers is the clause that P exists, and `IsCat` is its equation without denominators. `rotTuple` is the rotation g of the tuples, and `shiftTuple` is the second rotation. Theorem_1_6, Theorem_1_6_objects, Theorem_1_7 and Theorem_1_7_objects are at the end of this file. In words: Theorem_1_6 is the printed Theorem 1.6. The group Pi_Z is the group of the deck transformations of a universal covering p of C minus Z with a fixed component far out, as in Section 6.2 of the paper, in place of the fundamental group that Section 1.5 names; `StrongParking.DeckGroup.deck_fundamental` proves that the two groups are the same, with the same elements. For each s with all roots in Z there is exactly one normalized lift, and P s is its monodromy and the only one; P is the bijection. Theorem_1_6_objects: for each finite non-empty Z there are a universal covering, a component far out and the elements delta_infinity and delta_z; and for each group with (D), with the degrees in increasing order, h = d_n and there are basic invariants f, an element c and a vector v as in the theorem. Theorem_1_7 is the printed Theorem 1.7. A constructed map is a map with the data of the construction in the proof of Theorem 8.8. For each subgroup H of the stabilizer of v, in any linear coordinates of V^H, the number of the elements over v that H fixes is the multiplicity of v as a fixed point of the restriction of T to V^H; and for two constructed maps there is a bijection of the sets over v that commutes with the stabilizer. Theorem_1_7_objects: W x C_(kh) acts on Park_c(k); there is a reduced system; and each system T and each reduced system T_1 give a constructed map, which is a surjective map from Park_c(k) to V^T.
+The first six propositions and the definitions they use were read and compared with the print: Theorem_1_1 and Theorem_1_5 STRONGER (the length of c, and the natural coefficients), the other four SAME. Two further readers compared Theorem_1_1 to Theorem_1_7 with the print; `READERS.md` has their verdicts. The two propositions on the objects had no separate reader. The verdicts for the theorems are in `Solution.lean` and `Statements.lean`. The seven further propositions state the unitary pair theorem, the existence conclusions from Steps 1 and 2 of its proof, and the four cases of the corollary with the degree lists and (D) as hypotheses.
 -/
 
 /-!
-# Theorems 1.1 to 1.5 and 12.9 and Corollary 12.10, stated from Mathlib definitions only
+# Theorems 1.1 to 1.7 and 12.9 and Corollary 12.10, stated from Mathlib definitions only
 
-This file imports only Mathlib and defines every further notion here. Each of the thirteen statements
+This file imports only Mathlib and defines every further notion here. Each of the seventeen statements
 is a definition of type `Prop`. `Solution.lean` proves each of them.
 
 Conventions. In the introduction `k = m + 1`. In Theorem 12.9 `m` is the multiplier of `a`. The space `V` is `ℂ^n`, as `Fin n → ℂ`. A polynomial map `T : V → V`
 is the family of its `n` coordinates. A real reflection group is a subgroup of the linear isometries of `ℝ^n`, and it acts on `ℂ^n` by the
 same matrices. A complex reflection group is a subgroup of `GL_n(ℂ)`. The Coxeter number `h` of a real group is the order of the Coxeter
-element `c`.
+element `c`. For Theorem 1.6 see also the notes at its section.
 -/
 
 namespace StrongParking.Challenge
@@ -512,5 +512,178 @@ def Theorem_12_9_G34 : Prop :=
   ∀ {W : Subgroup (GL (Fin 6) ℂ)}, IsComplexReflectionGroup W →
     IsDegrees W ![6, 12, 18, 24, 30, 42] → IsDuality W 42 →
     ∃ F, IsSystem W 43 F ∧ ¬ Reduced F
+
+/-! ## Conventions for Theorem 1.6
+
+A point of the universal covering of `ℂ \ {0}` is a complex number `w`; it lies over `t = exp w`, so `w = log R + i φ` is the pair `(R, φ)` of the paper, and
+`t^(1/h)` is `exp (w / h)`. The group `Π_Z` is the group `deck p` of the deck transformations of a universal covering `p : Y → ℂ \ Z`, as in Section 6.2 of the
+paper; `(δ δ') y = δ (δ' y)`. -/
+
+open Topology Filter
+
+/-! ## Theorem 1.6: the orbit space, the lifts of a line and their monodromy -/
+section line
+variable {n : ℕ}
+
+/-- The quotient map `π = (f_1, .., f_n) : V → ℂ^n`. -/
+noncomputable def quotientMap (f : Fin n → MvPolynomial (Fin n) ℂ) (x : Fin n → ℂ) : Fin n → ℂ := fun i => eval x (f i)
+
+/-- The last vector `e_n` of the standard basis; `last` is the last index. -/
+noncomputable def lastVector (last : Fin n) : Fin n → ℂ := Pi.single last 1
+
+/-- The set `𝒟`: the image under `π` of the mirrors, that is, of the points that some reflection of `W` fixes. -/
+noncomputable def discriminant (W : Subgroup (GL (Fin n) ℂ)) (f : Fin n → MvPolynomial (Fin n) ℂ) : Set (Fin n → ℂ) :=
+  quotientMap f '' {x | ∃ r : W, IsReflection r ∧ mat r *ᵥ x = x}
+
+/-- `t` is a root of the point `s`: the point `s + t e_n` is in `𝒟`. -/
+def IsRootOf (W : Subgroup (GL (Fin n) ℂ)) (f : Fin n → MvPolynomial (Fin n) ℂ) (last : Fin n) (s : Fin n → ℂ) (t : ℂ) : Prop :=
+  s + t • lastVector last ∈ discriminant W f
+
+/-- The points `s` of `ℂ^n` with all roots in `Z`. -/
+def pointsWithRootsIn (W : Subgroup (GL (Fin n) ℂ)) (f : Fin n → MvPolynomial (Fin n) ℂ) (last : Fin n) (Z : Finset ℂ) : Set (Fin n → ℂ) :=
+  {s | ∀ t, IsRootOf W f last s t → t ∈ Z}
+
+variable {Z : Finset ℂ} {Y : Type} [TopologicalSpace Y]
+
+/-- `p : Y → ℂ \ Z` is a universal covering. -/
+structure IsUniversalCovering (p : Y → {t : ℂ // t ∉ Z}) : Prop where
+  simplyConnected : SimplyConnectedSpace Y
+  covering : IsCoveringMap p
+
+/-- The logarithms `w` of the points far out: `|exp w| > |z|` for all `z` in `Z`. -/
+def farOut (Z : Finset ℂ) : Set ℂ := {w | ∀ z ∈ Z, ‖z‖ < Real.exp w.re}
+
+/-- `j` identifies the pairs `(R, φ)` far out with one component of the part of `Y` far out: it is continuous, and `j w` lies over `exp w`. -/
+def IsEnd (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y) : Prop :=
+  ContinuousOn j (farOut Z) ∧ ∀ w ∈ farOut Z, (p (j w) : ℂ) = Complex.exp w
+
+/-- `δ` is the element `δ_∞`, one positive turn far out on the fixed component: `δ_∞ (R, φ) = (R, φ + 2 π)`. -/
+def IsLargeCircle (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y) (δ : deck p) : Prop :=
+  ∀ w ∈ farOut Z, (δ : Y ≃ₜ Y) (j w) = j (w + 2 * Real.pi * Complex.I)
+
+/-- `δ` is one of the elements `δ_z`: some lift of a small positive circle around `z` goes from a point `y` to `δ y`. Small means that
+no other point of `Z` is in the closed disc. -/
+def IsSmallCircle (p : Y → {t : ℂ // t ∉ Z}) (z : ℂ) (δ : deck p) : Prop :=
+  ∃ r : ℝ, 0 < r ∧ (∀ z' ∈ Z, z' ≠ z → r < ‖z' - z‖) ∧
+    ∃ l : ℝ → Y, Continuous l ∧ (∀ φ : ℝ, (p (l φ) : ℂ) = z + r * Complex.exp (φ * Complex.I)) ∧ l (2 * Real.pi) = (δ : Y ≃ₜ Y) (l 0)
+
+/-- `x` is the lift `x_s : Y → V` of the line `s + ℂ e_n` that behaves like `t^(1/h) v` far out: `π (x y) = s + t(y) e_n`, and
+`x (R, φ) = t^(1/h) (v + o(1))` for `R → ∞`, uniformly in `φ`. -/
+structure IsNormalizedLift (f : Fin n → MvPolynomial (Fin n) ℂ) (last : Fin n) (h : ℕ) (v : Fin n → ℂ) (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y)
+    (s : Fin n → ℂ) (x : Y → Fin n → ℂ) : Prop where
+  continuous : Continuous x
+  lies_over : ∀ y, quotientMap f (x y) = s + (p y : ℂ) • lastVector last
+  far_out : Tendsto (fun w : ℂ => Complex.exp (-(w / h)) • x (j w)) (comap Complex.re atTop) (𝓝 v)
+
+/-- `ρ : Π_Z → W` is the monodromy of `x`: `x (δ y) = ρ(δ) x(y)`. -/
+def HasMonodromy {W : Subgroup (GL (Fin n) ℂ)} (p : Y → {t : ℂ // t ∉ Z}) (x : Y → Fin n → ℂ) (ρ : deck p →* W) : Prop :=
+  ∀ (δ : deck p) (y : Y), x ((δ : Y ≃ₜ Y) y) = mat (ρ δ) *ᵥ x y
+
+end line
+
+/-- **Theorem 1.6.** `W` satisfies (D), `f` is a system of basic invariants of the degrees `d_1 ≤ .. ≤ d_n = h`, `c v = exp (-2 π i / h) v` and
+`π(v) = e_n`, and `Z` is a finite set that is not empty. The first clause says that `P s` is `ρ_s`: there is exactly one lift with the behaviour far
+out, and `P s` is its monodromy and the only one. The second clause is the bijection. -/
+def Theorem_1_6 : Prop :=
+  ∀ {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {f : Fin n → MvPolynomial (Fin n) ℂ} {d ds : Fin n → ℕ} {h : ℕ} {last : Fin n} {c : W} {v : Fin n → ℂ},
+    SatisfiesD W d ds h → IsBasicInvariants W f d → Monotone d → (∀ i, i ≤ last) → h = d last →
+    mat c *ᵥ v = Complex.exp (-(2 * Real.pi * Complex.I / h)) • v → quotientMap f v = lastVector last →
+    ∀ {Z : Finset ℂ}, Z.Nonempty →
+    ∀ {Y : Type} [TopologicalSpace Y] {p : Y → {t : ℂ // t ∉ Z}} {j : ℂ → Y} {δinf : deck p} {δ : ℂ → deck p},
+      IsUniversalCovering p → IsEnd p j → IsLargeCircle p j δinf → (∀ z ∈ Z, IsSmallCircle p z (δ z)) →
+      ∃ P : (Fin n → ℂ) → (deck p →* W),
+        (∀ s ∈ pointsWithRootsIn W f last Z, ∃! x : Y → Fin n → ℂ, IsNormalizedLift f last h v p j s x) ∧
+        (∀ s ∈ pointsWithRootsIn W f last Z, ∀ x, IsNormalizedLift f last h v p j s x → ∀ ρ : deck p →* W, HasMonodromy p x ρ ↔ ρ = P s) ∧
+        Set.BijOn P (pointsWithRootsIn W f last Z) {ρ | ρ δinf = c⁻¹ ∧ ∑ z ∈ Z, (1 - mat (ρ (δ z))).rank = n}
+
+/-- **The objects of Theorem 1.6 exist**, as the text before the theorem says: a universal covering of `ℂ \ Z`, a component far out, and the
+elements `δ_∞` and `δ_z`; and, for a group with (D), basic invariants `f`, an element `c` and a vector `v`. -/
+def Theorem_1_6_objects : Prop :=
+  (∀ Z : Finset ℂ, Z.Nonempty →
+    ∃ (Y : Type) (_ : TopologicalSpace Y) (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y) (δinf : deck p) (δ : ℂ → deck p),
+      IsUniversalCovering p ∧ IsEnd p j ∧ IsLargeCircle p j δinf ∧ ∀ z ∈ Z, IsSmallCircle p z (δ z)) ∧
+  ∀ {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d ds : Fin n → ℕ} {h : ℕ} {last : Fin n},
+    SatisfiesD W d ds h → Monotone d → (∀ i, i ≤ last) →
+    h = d last ∧ ∃ (f : Fin n → MvPolynomial (Fin n) ℂ) (c : W) (v : Fin n → ℂ), IsBasicInvariants W f d ∧
+      mat c *ᵥ v = Complex.exp (-(2 * Real.pi * Complex.I / h)) • v ∧ quotientMap f v = lastVector last
+
+/-! ## Theorem 1.7: the parking functions over a multiple fixed point -/
+section fibre
+variable {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)}
+
+/-- The group `W × C_N`; the cyclic group `C_N` is `ℤ / N`, written multiplicatively, and its generator is the class of `1`. -/
+abbrev WC (W : Subgroup (GL (Fin n) ℂ)) (N : ℕ) : Type := W × Multiplicative (ZMod N)
+
+/-- The matrix by which an element of `W × C_N` acts on `V`: the generator of `C_N` acts as `ω`. -/
+noncomputable def actV (ω : ℂ) {N : ℕ} (x : WC W N) : Matrix (Fin n) (Fin n) ℂ := ω ^ (Multiplicative.toAdd x.2).val • mat x.1
+
+/-- The action of an element of `W × C_N` on the pairs of a coset and a tuple: the generator of `C_N` acts as the rotation `g`. -/
+def actPark (c : W) {m N : ℕ} (x : WC W N) (a : Set W × (Fin (m + 2) → W)) : Set W × (Fin (m + 2) → W) :=
+  leftAct x.1 ((rot c ^ (Multiplicative.toAdd x.2).val) a)
+
+/-- The space `V^H` of the vectors that the subgroup `H` of `W × C_N` fixes. A point `v` is in `V^H` if and only if `H` is contained in the stabilizer `G_v`. -/
+noncomputable def fixedSpace (ω : ℂ) {N : ℕ} (H : Subgroup (WC W N)) : Submodule ℂ (Fin n → ℂ) where
+  carrier := {y | ∀ x ∈ H, actV ω x *ᵥ y = y}
+  add_mem' := fun ha hb x hx => by rw [mulVec_add, ha x hx, hb x hx]
+  zero_mem' := fun _ _ => mulVec_zero _
+  smul_mem' := fun r y hy x hx => by rw [mulVec_smul, hy x hx]
+
+/-- `S` is the restriction of `T` to the subspace `E`, written in the linear coordinates `e` of `E`: `e (S(y)) = T(e(y))`. -/
+def IsRestriction (T : Fin n → MvPolynomial (Fin n) ℂ) (E : Submodule ℂ (Fin n → ℂ)) {r : ℕ} (e : (Fin r → ℂ) ≃ₗ[ℂ] E)
+    (S : Fin r → MvPolynomial (Fin r) ℂ) : Prop :=
+  ∀ y : Fin r → ℂ, ((e fun i => eval y (S i) : E) : Fin n → ℂ) = fun i => eval (e y : Fin n → ℂ) (T i)
+
+/-- The family `T_t = (1 - t) T + t T_1`. -/
+noncomputable def family (T T₁ : Fin n → MvPolynomial (Fin n) ℂ) (t : ℝ) : Fin n → MvPolynomial (Fin n) ℂ := (1 - (t : ℂ)) • T + (t : ℂ) • T₁
+
+/-- `Φ : Park_c(k) → V^T` is constructed from the reduced system `T_1` as in the proof of Theorem 8.8: `T_t` is a reduced system for `0 < t ≤ a`; `b y` is
+the path along which the fixed point `y` of `T_a` moves; `F : V^(T_a) → Park_c(k)` is an isomorphism; and `Φ(F(y))` is the limit of `b y t` for `t → 0`. -/
+def IsConstructedFrom (c : W) (m h : ℕ) (ω : ℂ) (T T₁ : Fin n → MvPolynomial (Fin n) ℂ) (Φ : Set W × (Fin (m + 2) → W) → Fin n → ℂ) : Prop :=
+  (IsSystem W ((m + 1) * h + 1) T₁ ∧ Reduced T₁) ∧
+  ∃ (a : ℝ) (b : (Fin n → ℂ) → ℝ → Fin n → ℂ) (F : (Fin n → ℂ) → Set W × (Fin (m + 2) → W)),
+    0 < a ∧ (∀ t ∈ Set.Ioc 0 a, IsSystem W ((m + 1) * h + 1) (family T T₁ t) ∧ Reduced (family T T₁ t)) ∧
+    (∀ y ∈ Fixed (family T T₁ a), b y a = y ∧ ContinuousOn (b y) (Set.Ioc 0 a) ∧ ∀ t ∈ Set.Ioc 0 a, b y t ∈ Fixed (family T T₁ t)) ∧
+    Set.BijOn F (Fixed (family T T₁ a)) (Park c (m + 1)) ∧
+    (∀ w : W, ∀ y ∈ Fixed (family T T₁ a), F (mat w *ᵥ y) = leftAct w (F y)) ∧ (∀ y ∈ Fixed (family T T₁ a), F (ω • y) = rot c (F y)) ∧
+    ∀ y ∈ Fixed (family T T₁ a), Tendsto (b y) (𝓝[>] 0) (𝓝 (Φ (F y)))
+
+/-- `Φ` is a map constructed in the proof of Theorem 8.8, from some reduced system `T_1`. -/
+def IsConstructed (c : W) (m h : ℕ) (ω : ℂ) (T : Fin n → MvPolynomial (Fin n) ℂ) (Φ : Set W × (Fin (m + 2) → W) → Fin n → ℂ) : Prop :=
+  ∃ T₁, IsConstructedFrom c m h ω T T₁ Φ
+
+/-- The set `Φ⁻¹(v)` of the parking functions over `v`. -/
+def fibre (c : W) {m : ℕ} (Φ : Set W × (Fin (m + 2) → W) → Fin n → ℂ) (v : Fin n → ℂ) : Set (Set W × (Fin (m + 2) → W)) :=
+  {a | a ∈ Park c (m + 1) ∧ Φ a = v}
+
+end fibre
+
+/-- **Theorem 1.7**, for all `k = m + 1`. `W`, `k`, `ω`, `c` are as in Theorem 1.3, `T` is a system of degree `k h + 1`, `Φ` is a constructed map and `v` is a
+fixed point of `T`. First clause: for every subgroup `H` of `G_v`, that is, with `v` in `V^H`, and for all linear coordinates `e` of `V^H`, the map `T`
+restricts to `V^H`, and `H` fixes exactly `mult_{V^H}(v)` elements of `Φ⁻¹(v)`. Second clause: for another constructed map `Φ'` (another `T_1`, another `a`
+or another isomorphism) there is a bijection `Φ⁻¹(v) → Φ'⁻¹(v)` that commutes with `G_v`. -/
+def Theorem_1_7 : Prop :=
+  ∀ {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d ds : Fin n → ℕ} {h : ℕ}, SatisfiesD W d ds h → ∀ (m : ℕ) {ω : ℂ}, IsPrimitiveRoot ω ((m + 1) * h) →
+    ∀ {c : W}, HasEigenvalue c (ω ^ (-((m + 1 : ℕ) : ℤ))) → ∀ T, IsSystem W ((m + 1) * h + 1) T →
+    ∀ Φ : Set W × (Fin (m + 2) → W) → Fin n → ℂ, IsConstructed c m h ω T Φ → ∀ v ∈ Fixed T,
+      (∀ (H : Subgroup (WC W ((m + 1) * h))) (hv : v ∈ fixedSpace ω H) (r : ℕ) (e : (Fin r → ℂ) ≃ₗ[ℂ] fixedSpace ω H),
+        (∃ S, IsRestriction T (fixedSpace ω H) e S) ∧
+        ∀ S, IsRestriction T (fixedSpace ω H) e S → {a | a ∈ fibre c Φ v ∧ ∀ x ∈ H, actPark c x a = a}.ncard = mult S (e.symm ⟨v, hv⟩)) ∧
+      ∀ Φ' : Set W × (Fin (m + 2) → W) → Fin n → ℂ, IsConstructed c m h ω T Φ' →
+        ∃ β : Set W × (Fin (m + 2) → W) → Set W × (Fin (m + 2) → W), Set.BijOn β (fibre c Φ v) (fibre c Φ' v) ∧
+          ∀ x : WC W ((m + 1) * h), actV ω x *ᵥ v = v → ∀ a ∈ fibre c Φ v, actPark c x a ∈ fibre c Φ v ∧ β (actPark c x a) = actPark c x (β a)
+
+/-- **The objects of Theorem 1.7 exist**, as the text before the theorem says: `W × C_(kh)` acts on `Park_c(k)` (the rotation `g` maps `Park_c(k)` to itself,
+commutes with `W`, and `g^(kh) = 1` there); there is a reduced system; and every system `T` and every reduced system `T_1` give a constructed map, which is a
+surjective map `Park_c(k) → V^T`. -/
+def Theorem_1_7_objects : Prop :=
+  ∀ {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {d ds : Fin n → ℕ} {h : ℕ}, SatisfiesD W d ds h → ∀ (m : ℕ) {ω : ℂ}, IsPrimitiveRoot ω ((m + 1) * h) →
+    ∀ {c : W}, HasEigenvalue c (ω ^ (-((m + 1 : ℕ) : ℤ))) →
+      (∀ a ∈ Park c (m + 1), rot c a ∈ Park c (m + 1) ∧ (rot c ^ ((m + 1) * h)) a = a ∧
+        ∀ w : W, leftAct w a ∈ Park c (m + 1) ∧ rot c (leftAct w a) = leftAct w (rot c a)) ∧
+      (∃ T₁, IsSystem W ((m + 1) * h + 1) T₁ ∧ Reduced T₁) ∧
+      ∀ T, IsSystem W ((m + 1) * h + 1) T →
+        (∀ T₁, IsSystem W ((m + 1) * h + 1) T₁ → Reduced T₁ → ∃ Φ, IsConstructedFrom c m h ω T T₁ Φ) ∧
+        ∀ Φ : Set W × (Fin (m + 2) → W) → Fin n → ℂ, IsConstructed c m h ω T Φ →
+          Set.MapsTo Φ (Park c (m + 1)) (Fixed T) ∧ Set.SurjOn Φ (Park c (m + 1)) (Fixed T)
 
 end StrongParking.Challenge
