@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ParkingSpace.Orbits
-import Library.Strong.Fibres
-import Library.Strong.ExampleMultiplicity
+module
+
+public import Library.ParkingSpace.Orbits
+public import Library.Strong.Fibres
+public import Library.Strong.ExampleMultiplicity
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 
 /-!

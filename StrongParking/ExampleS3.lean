@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import StrongParking.Statements
+module
+
+public import StrongParking.Statements
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Examples 4.7, 4.10 and 5.10: the group S_3, its discriminant and the map Θ

@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import StrongParking.Remarks.OrbitEquationMultiplicity
-import StrongParking.Remarks.CountsForAllRoots
-import StrongParking.ExampleS4Subgroups
+module
+
+public import StrongParking.Remarks.OrbitEquationMultiplicity
+public import StrongParking.Remarks.CountsForAllRoots
+public import StrongParking.ExampleS4Subgroups
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Example 2.1 after Proposition 9.4: the stabilizer, the two orbits and the mean formula

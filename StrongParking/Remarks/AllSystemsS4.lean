@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import StrongParking.Remarks.SecondSystemS4
-import StrongParking.Remarks.NonReducedComponent
+module
+
+public import StrongParking.Remarks.SecondSystemS4
+public import StrongParking.Remarks.NonReducedComponent
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # All systems for `S_4` and `k = 1`: the fixed points, their multiplicities, and the components of the set of the systems that are not reduced

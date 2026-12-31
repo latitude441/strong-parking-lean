@@ -7,26 +7,32 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE. Authors: The Tau Ceti contributors.
 Source: github.com/TauCetiProject/TauCeti, commit cebc9b6046b14d2bd8d1c1088707109cdbac3a77, files TauCeti/GroupTheory/Coxeter/Geometric.lean and Parabolic.lean.
 -/
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.LinearAlgebra.Quotient.Defs
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import Mathlib.Data.Set.Card
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.Category.ModuleCat.Abelian
-import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
-import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
-import Library.CoxeterGroups.GeometricRepresentation
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.LinearAlgebra.Quotient.Defs
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.Data.Set.Card
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.Category.ModuleCat.Abelian
+public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
+public import Library.CoxeterGroups.GeometricRepresentation
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

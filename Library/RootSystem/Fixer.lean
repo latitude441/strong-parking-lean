@@ -2,75 +2,81 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.RootSystem.FormB
-import Mathlib.Order.Sigma
-import Mathlib.Data.Finset.Sigma
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Algebra.Group.Subgroup.Map
-import Mathlib.Algebra.Group.End
-import Mathlib.Data.Finsupp.Basic
-import Mathlib.Algebra.BigOperators.Group.List.Defs
-import Mathlib.Algebra.BigOperators.Group.Finset.Defs
-import Library.RootSystem.FormBBridge
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.LinearAlgebra.Quotient.Defs
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.Algebra.Module.Submodule.Map
-import Mathlib.Data.Finset.Sum
-import Mathlib.Order.Sum.Order
-import Mathlib.Data.Fintype.Sum
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.Logic.Relation
-import Mathlib.GroupTheory.Coxeter.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Basic.Finite.Sigma
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.GroupTheory.Coxeter.Length
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-import Mathlib.RepresentationTheory.Basic
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Finset.NoncommProd
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Maps
-import Mathlib.LinearAlgebra.Matrix.Symmetric
-import Mathlib.Algebra.Group.Conj
-import Library.CoxeterGroups.GeometricRepresentation
-import Library.RootSystem.FormABridge
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.GroupTheory.CosetCover
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.GroupTheory.DoubleCoset
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Library.CoxeterGroups.ParabolicCosets
-import Library.CoxeterGroups.ExchangeCondition
-import Library.CoxeterGroups.ParabolicMembership
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.LinearAlgebra.Determinant
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Library.RootSystem.Main
-import Library.RootSystem.Bridge
-import Mathlib.GroupTheory.NoncommPiCoprod
-import Mathlib.Algebra.Module.Submodule.Union
+module
+
+public import Library.RootSystem.FormB
+public import Mathlib.Order.Sigma
+public import Mathlib.Data.Finset.Sigma
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Algebra.Group.Subgroup.Map
+public import Mathlib.Algebra.Group.End
+public import Mathlib.Data.Finsupp.Basic
+public import Mathlib.Algebra.BigOperators.Group.List.Defs
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Library.RootSystem.FormBBridge
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.LinearAlgebra.Quotient.Defs
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Mathlib.Algebra.Module.Submodule.Map
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Order.Sum.Order
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.Logic.Relation
+public import Mathlib.GroupTheory.Coxeter.Basic
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.Basic.Finite.Sigma
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.GroupTheory.Coxeter.Length
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.RepresentationTheory.Basic
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Data.Finset.NoncommProd
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Maps
+public import Mathlib.LinearAlgebra.Matrix.Symmetric
+public import Mathlib.Algebra.Group.Conj
+public import Library.CoxeterGroups.GeometricRepresentation
+public import Library.RootSystem.FormABridge
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.GroupTheory.CosetCover
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.GroupTheory.DoubleCoset
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Library.CoxeterGroups.ParabolicCosets
+public import Library.CoxeterGroups.ExchangeCondition
+public import Library.CoxeterGroups.ParabolicMembership
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.LinearAlgebra.Determinant
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Library.RootSystem.Main
+public import Library.RootSystem.Bridge
+public import Mathlib.GroupTheory.NoncommPiCoprod
+public import Mathlib.Algebra.Module.Submodule.Union
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

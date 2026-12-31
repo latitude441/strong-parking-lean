@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.ComplexReflection.Groups
+module
+
+public import Library.ComplexReflection.Groups
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The degrees of a complex reflection group from one element and a bound for the number of its reflections

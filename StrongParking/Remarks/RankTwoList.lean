@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import StrongParking.Remarks.RankTwoGroups
-import StrongParking.Remarks.S9_3
+module
+
+public import StrongParking.Remarks.RankTwoGroups
+public import StrongParking.Remarks.S9_3
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The list of the groups of rank two

@@ -1,7 +1,8 @@
 # Verification guide: *The Strong Parking Conjecture for reflection groups*
 
-This guide says, for each theorem of the paper that this release has, what Lean has proved and how you can check it yourself. It is for release `strong-parking-v1.8`.
+This guide says, for each theorem of the paper that this release has, what Lean has proved and how you can check it yourself. It is for release `strong-parking-v1.9`.
 Sections 1 and 2 use statements and axiom lists printed by Lean from the compiled files. `CORRESPONDENCE.md` compares each statement with the printed text.
+Release `strong-parking-v1.9` has the same theorems as `strong-parking-v1.8`. Its Lean files are converted to the module system of Lean, and four files for a registry are new in the root folder. Section 5 says what was run on the converted files.
 
 What you must trust, and what you need not:
 
@@ -96,7 +97,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.8` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.8^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.9` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.9^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -203,7 +204,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.8` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.8^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.9` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.9^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -306,7 +307,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.8` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.8^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.9` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.9^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -405,7 +406,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.8` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.8^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.9` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.9^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -506,7 +507,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.8` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.8^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.9` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.9^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -605,7 +606,7 @@ The project definitions that the statement uses, with links to their Lean text i
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.8` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.8^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.9` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.9^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -838,7 +839,7 @@ For `StrongParking.DeckGroup.reconstruction_fundamental`: `Pi1 Z b` is the funda
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem and of the text before it.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.8` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.8^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.9` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.9^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1076,7 +1077,7 @@ Its project definitions:
 
 So the theorem assumes no published result. The conditions above are those of the printed theorem and of the text before it.
 
-**7. Commit and toolchain.** Release `strong-parking-v1.8` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.8^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
+**7. Commit and toolchain.** Release `strong-parking-v1.9` of <https://github.com/latitude441/strong-parking-lean>; `git rev-parse 'strong-parking-v1.9^{commit}'` prints its commit (Section 4 says how to compare it). Lean `leanprover/lean4:v4.36.0-rc1`, Mathlib `957aaac3eedba59f06dde6e25469a7a0c556097c`.
 
 **8. Reproduction.** `bash check.sh StrongParking` builds and checks everything (Section 5). For this theorem alone, after the build:
 
@@ -1109,7 +1110,7 @@ Each definition of the project that a statement above uses, directly or through 
 ### File `StrongParking/Challenge.lean`
 
 <a id="def-strongparking-challenge-rottuple"></a>
-**`StrongParking.Challenge.rotTuple`** (line 54). The rotation of tuples: `(v_0, .., v_k) ↦ (b v_0 b⁻¹, b, v_1, .., v_(k-1))` with `b = c v_k c⁻¹` and `k = m + 1`, as a permutation of all tuples.
+**`StrongParking.Challenge.rotTuple`** (line 60). The rotation of tuples: `(v_0, .., v_k) ↦ (b v_0 b⁻¹, b, v_1, .., v_(k-1))` with `b = c v_k c⁻¹` and `k = m + 1`, as a permutation of all tuples.
 
 ```lean
 def StrongParking.Challenge.rotTuple : {G : Type} → [Group G] → G → {m : ℕ} → Equiv.Perm (Fin (m + 2) → G) :=
@@ -1124,7 +1125,7 @@ fun {G : Type} [Group G] (c : G) {m : ℕ} ↦
 ```
 
 <a id="def-strongparking-challenge-rightmul"></a>
-**`StrongParking.Challenge.rightMul`** (line 76). The product `C x` of a set `C` and an element `x`.
+**`StrongParking.Challenge.rightMul`** (line 87). The product `C x` of a set `C` and an element `x`.
 
 ```lean
 def StrongParking.Challenge.rightMul : {G : Type} → [Group G] → Set G → G → Set G :=
@@ -1132,7 +1133,7 @@ fun {G : Type} [Group G] (C : Set G) (x : G) ↦ {g : G | ∃ t ∈ C, g = t * x
 ```
 
 <a id="def-strongparking-challenge-rot"></a>
-**`StrongParking.Challenge.rot`** (line 89). The rotation `g` of the paper: `(C; v_0, .., v_k) ↦ (C b⁻¹; b v_0 b⁻¹, b, v_1, .., v_(k-1))`, `b = c v_k c⁻¹`.
+**`StrongParking.Challenge.rot`** (line 100). The rotation `g` of the paper: `(C; v_0, .., v_k) ↦ (C b⁻¹; b v_0 b⁻¹, b, v_1, .., v_(k-1))`, `b = c v_k c⁻¹`.
 
 ```lean
 def StrongParking.Challenge.rot : {G : Type} → [Group G] → G → {m : ℕ} → Equiv.Perm (Set G × (Fin (m + 2) → G)) :=
@@ -1149,7 +1150,7 @@ fun {G : Type} [Group G] (c : G) {m : ℕ} ↦
 Uses: [`StrongParking.Challenge.rotTuple`](#def-strongparking-challenge-rottuple), [`StrongParking.Challenge.rightMul`](#def-strongparking-challenge-rightmul).
 
 <a id="def-strongparking-challenge-leftact"></a>
-**`StrongParking.Challenge.leftAct`** (line 103). The action of `w` on the pairs: left multiplication on the coset.
+**`StrongParking.Challenge.leftAct`** (line 114). The action of `w` on the pairs: left multiplication on the coset.
 
 ```lean
 def StrongParking.Challenge.leftAct : {G : Type} → [Group G] → G → {k : ℕ} → Equiv.Perm (Set G × (Fin k → G)) :=
@@ -1160,7 +1161,7 @@ fun {G : Type} [Group G] (w : G) {k : ℕ} ↦
 ```
 
 <a id="def-strongparking-challenge-shifttuple"></a>
-**`StrongParking.Challenge.shiftTuple`** (line 114). The second rotation of tuples, of Theorem 1.5 (3): `(v_0, .., v_k) ↦ (b, v_0, .., v_(k-1))`, `b = c v_k c⁻¹`.
+**`StrongParking.Challenge.shiftTuple`** (line 125). The second rotation of tuples, of Theorem 1.5 (3): `(v_0, .., v_k) ↦ (b, v_0, .., v_(k-1))`, `b = c v_k c⁻¹`.
 
 ```lean
 def StrongParking.Challenge.shiftTuple : {G : Type} → [Group G] → G → {k : ℕ} → Equiv.Perm (Fin (k + 1) → G) :=
@@ -1171,7 +1172,7 @@ fun {G : Type} [Group G] (c : G) {k : ℕ} ↦
 ```
 
 <a id="def-strongparking-challenge-braidmove"></a>
-**`StrongParking.Challenge.BraidMove`** (line 127). One move of the braid group on a word: `(.., a, b, ..) ↦ (.., a b a⁻¹, a, ..)`.
+**`StrongParking.Challenge.BraidMove`** (line 138). One move of the braid group on a word: `(.., a, b, ..) ↦ (.., a b a⁻¹, a, ..)`.
 
 ```lean
 def StrongParking.Challenge.BraidMove : {G : Type} → [Group G] → List G → List G → Prop :=
@@ -1180,7 +1181,7 @@ fun {G : Type} [Group G] (l l' : List G) ↦
 ```
 
 <a id="def-strongparking-challenge-braideq"></a>
-**`StrongParking.Challenge.BraidEq`** (line 131). Two words are in one orbit of the braid group: the equivalence relation that the moves generate.
+**`StrongParking.Challenge.BraidEq`** (line 142). Two words are in one orbit of the braid group: the equivalence relation that the moves generate.
 
 ```lean
 def StrongParking.Challenge.BraidEq : {G : Type} → [Group G] → List G → List G → Prop :=
@@ -1190,7 +1191,7 @@ fun {G : Type} [Group G] ↦ Relation.EqvGen BraidMove
 Uses: [`StrongParking.Challenge.BraidMove`](#def-strongparking-challenge-braidmove).
 
 <a id="def-strongparking-challenge-fixed"></a>
-**`StrongParking.Challenge.Fixed`** (line 140). The set `V^T` of the fixed points of `T`.
+**`StrongParking.Challenge.Fixed`** (line 151). The set `V^T` of the fixed points of `T`.
 
 ```lean
 def StrongParking.Challenge.Fixed : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → Set (Fin n → ℂ) :=
@@ -1198,7 +1199,7 @@ fun {n : ℕ} (T : Fin n → MvPolynomial (Fin n) ℂ) ↦ {x : Fin n → ℂ | 
 ```
 
 <a id="def-strongparking-challenge-reduced"></a>
-**`StrongParking.Challenge.Reduced`** (line 143). `T` is reduced: each fixed point is simple, that is, `1` is not an eigenvalue of the differential of `T` at a fixed point.
+**`StrongParking.Challenge.Reduced`** (line 154). `T` is reduced: each fixed point is simple, that is, `1` is not an eigenvalue of the differential of `T` at a fixed point.
 
 ```lean
 def StrongParking.Challenge.Reduced : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → Prop :=
@@ -1211,7 +1212,7 @@ fun {n : ℕ} (T : Fin n → MvPolynomial (Fin n) ℂ) ↦
 Uses: [`StrongParking.Challenge.Fixed`](#def-strongparking-challenge-fixed).
 
 <a id="def-strongparking-challenge-fixedideal"></a>
-**`StrongParking.Challenge.fixedIdeal`** (line 147). The ideal of `V^T`: the coordinates of `T(x) - x` generate it.
+**`StrongParking.Challenge.fixedIdeal`** (line 158). The ideal of `V^T`: the coordinates of `T(x) - x` generate it.
 
 ```lean
 def StrongParking.Challenge.fixedIdeal : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → Ideal (MvPolynomial (Fin n) ℂ) :=
@@ -1219,7 +1220,7 @@ fun {n : ℕ} (T : Fin n → MvPolynomial (Fin n) ℂ) ↦ Ideal.span (Set.range
 ```
 
 <a id="def-strongparking-challenge-denom"></a>
-**`StrongParking.Challenge.denom`** (line 150). The classes, modulo the ideal of `V^T`, of the polynomials that are not `0` at `v`.
+**`StrongParking.Challenge.denom`** (line 161). The classes, modulo the ideal of `V^T`, of the polynomials that are not `0` at `v`.
 
 ```lean
 def StrongParking.Challenge.denom : {n : ℕ} →
@@ -1233,7 +1234,7 @@ fun {n : ℕ} (T : Fin n → MvPolynomial (Fin n) ℂ) (v : Fin n → ℂ) ↦
 Uses: [`StrongParking.Challenge.fixedIdeal`](#def-strongparking-challenge-fixedideal).
 
 <a id="def-strongparking-challenge-mult"></a>
-**`StrongParking.Challenge.mult`** (line 161). The multiplicity of the fixed point `v` of `T`: the dimension of the local ring at `v`.
+**`StrongParking.Challenge.mult`** (line 172). The multiplicity of the fixed point `v` of `T`: the dimension of the local ring at `v`.
 
 ```lean
 def StrongParking.Challenge.mult : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → (Fin n → ℂ) → ℕ :=
@@ -1243,7 +1244,7 @@ fun {n : ℕ} (T : Fin n → MvPolynomial (Fin n) ℂ) (v : Fin n → ℂ) ↦ M
 Uses: [`StrongParking.Challenge.denom`](#def-strongparking-challenge-denom), [`StrongParking.Challenge.fixedIdeal`](#def-strongparking-challenge-fixedideal).
 
 <a id="def-strongparking-challenge-polyfun"></a>
-**`StrongParking.Challenge.PolyFun`** (line 164). The polynomial functions on a complex vector space: the algebra that the linear forms generate.
+**`StrongParking.Challenge.PolyFun`** (line 175). The polynomial functions on a complex vector space: the algebra that the linear forms generate.
 
 ```lean
 def StrongParking.Challenge.PolyFun.{u_1} : (E : Type u_1) →
@@ -1252,7 +1253,7 @@ fun (E : Type u_1) [AddCommGroup E] [_root_.Module ℂ E] ↦ Algebra.adjoin ℂ
 ```
 
 <a id="def-strongparking-challenge-zariskiopen"></a>
-**`StrongParking.Challenge.ZariskiOpen`** (line 168). `U` is Zariski open: it is the set of the points at which some function of a set of polynomial functions is not `0`.
+**`StrongParking.Challenge.ZariskiOpen`** (line 179). `U` is Zariski open: it is the set of the points at which some function of a set of polynomial functions is not `0`.
 
 ```lean
 def StrongParking.Challenge.ZariskiOpen.{u_1} : {E : Type u_1} →
@@ -1264,7 +1265,7 @@ fun {E : Type u_1} [AddCommGroup E] [_root_.Module ℂ E] (U : Set E) ↦
 Uses: [`StrongParking.Challenge.PolyFun`](#def-strongparking-challenge-polyfun).
 
 <a id="def-strongparking-challenge-isreflectionin"></a>
-**`StrongParking.Challenge.IsReflectionIn`** (line 177). `g` is the reflection in the hyperplane orthogonal to `a`.
+**`StrongParking.Challenge.IsReflectionIn`** (line 188). `g` is the reflection in the hyperplane orthogonal to `a`.
 
 ```lean
 def StrongParking.Challenge.IsReflectionIn.{u_1} : {V : Type u_1} →
@@ -1274,7 +1275,7 @@ fun {V : Type u_1} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (a : V) (g :
 ```
 
 <a id="def-strongparking-challenge-isrealreflectiongroup"></a>
-**`StrongParking.Challenge.IsRealReflectionGroup`** (line 183). `W` is a finite irreducible real reflection group of rank `n`, and `n ≥ 1`.
+**`StrongParking.Challenge.IsRealReflectionGroup`** (line 194). `W` is a finite irreducible real reflection group of rank `n`, and `n ≥ 1`.
 
 ```lean
 structure StrongParking.Challenge.IsRealReflectionGroup {n : ℕ}
@@ -1305,7 +1306,7 @@ constructor:
 Uses: [`StrongParking.Challenge.IsReflectionIn`](#def-strongparking-challenge-isreflectionin).
 
 <a id="def-strongparking-challenge-iscoxeterelement"></a>
-**`StrongParking.Challenge.IsCoxeterElement`** (line 190). `c` is a Coxeter element: the product, in some order, of the simple reflections of a simple system of `W`.
+**`StrongParking.Challenge.IsCoxeterElement`** (line 201). `c` is a Coxeter element: the product, in some order, of the simple reflections of a simple system of `W`.
 
 ```lean
 def StrongParking.Challenge.IsCoxeterElement : {n : ℕ} →
@@ -1323,7 +1324,7 @@ fun {n : ℕ} (W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] Euclidean
 Uses: [`StrongParking.Challenge.IsReflectionIn`](#def-strongparking-challenge-isreflectionin).
 
 <a id="def-strongparking-challenge-reallength"></a>
-**`StrongParking.Challenge.realLength`** (line 197). The reflection length.
+**`StrongParking.Challenge.realLength`** (line 208). The reflection length.
 
 ```lean
 def StrongParking.Challenge.realLength : {n : ℕ} →
@@ -1337,7 +1338,7 @@ fun {n : ℕ} (W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] Euclidean
 Uses: [`StrongParking.Challenge.IsReflectionIn`](#def-strongparking-challenge-isreflectionin).
 
 <a id="def-strongparking-challenge-realcoset"></a>
-**`StrongParking.Challenge.realCoset`** (line 202). The coset `u W_X`, where `X` is the set of the fixed points of `x` and `W_X` fixes `X` pointwise.
+**`StrongParking.Challenge.realCoset`** (line 213). The coset `u W_X`, where `X` is the set of the fixed points of `x` and `W_X` fixes `X` pointwise.
 
 ```lean
 def StrongParking.Challenge.realCoset : {n : ℕ} →
@@ -1347,7 +1348,7 @@ fun {n : ℕ} (W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] Euclidean
 ```
 
 <a id="def-strongparking-challenge-realpark"></a>
-**`StrongParking.Challenge.realPark`** (line 207). `Park_c(k)`: the pairs `(u W_X; v_0, .., v_k)` with `X = Fix(v_0)`, `v_0 .. v_k = c` and `ℓ(v_0) + .. + ℓ(v_k) = ℓ(c)`.
+**`StrongParking.Challenge.realPark`** (line 218). `Park_c(k)`: the pairs `(u W_X; v_0, .., v_k)` with `X = Fix(v_0)`, `v_0 .. v_k = c` and `ℓ(v_0) + .. + ℓ(v_k) = ℓ(c)`.
 
 ```lean
 def StrongParking.Challenge.realPark : {n : ℕ} →
@@ -1362,7 +1363,7 @@ fun {n : ℕ} (W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] Euclidean
 Uses: [`StrongParking.Challenge.realLength`](#def-strongparking-challenge-reallength), [`StrongParking.Challenge.realCoset`](#def-strongparking-challenge-realcoset).
 
 <a id="def-strongparking-challenge-realmat"></a>
-**`StrongParking.Challenge.realMat`** (line 211). The matrix of `w` on `V = ℂ^n`.
+**`StrongParking.Challenge.realMat`** (line 222). The matrix of `w` on `V = ℂ^n`.
 
 ```lean
 def StrongParking.Challenge.realMat : {n : ℕ} →
@@ -1372,7 +1373,7 @@ fun {n : ℕ} (W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] Euclidean
 ```
 
 <a id="def-strongparking-challenge-realmaps"></a>
-**`StrongParking.Challenge.realMaps`** (line 214). The space of the homogeneous maps `V → V` of degree `D` that commute with `W`.
+**`StrongParking.Challenge.realMaps`** (line 225). The space of the homogeneous maps `V → V` of degree `D` that commute with `W`.
 
 ```lean
 def StrongParking.Challenge.realMaps : {n : ℕ} →
@@ -1392,7 +1393,7 @@ fun {n : ℕ} (W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] Euclidean
 Uses: [`StrongParking.Challenge.realMat`](#def-strongparking-challenge-realmat).
 
 <a id="def-strongparking-challenge-isrealsystem"></a>
-**`StrongParking.Challenge.IsRealSystem`** (line 225). `T` is a system of degree `D`: a homogeneous map of degree `D` that commutes with `W` and has the only zero `0`.
+**`StrongParking.Challenge.IsRealSystem`** (line 236). `T` is a system of degree `D`: a homogeneous map of degree `D` that commutes with `W` and has the only zero `0`.
 
 ```lean
 def StrongParking.Challenge.IsRealSystem : {n : ℕ} →
@@ -1405,7 +1406,7 @@ fun {n : ℕ} (W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] Euclidean
 Uses: [`StrongParking.Challenge.realMaps`](#def-strongparking-challenge-realmaps).
 
 <a id="def-strongparking-challenge-omega"></a>
-**`StrongParking.Challenge.omega`** (line 231). `ω = exp(2 π i / (k h))` with `k = m + 1`, where `h` is the order of `c`.
+**`StrongParking.Challenge.omega`** (line 242). `ω = exp(2 π i / (k h))` with `k = m + 1`, where `h` is the order of `c`.
 
 ```lean
 def StrongParking.Challenge.omega : {n : ℕ} →
@@ -1415,7 +1416,7 @@ fun {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] Euclidean
 ```
 
 <a id="def-strongparking-challenge-hasrealbijection"></a>
-**`StrongParking.Challenge.HasRealBijection`** (line 234). There is a bijection `V^T → Park_c(k)`, `k = m + 1`, that commutes with `W` and carries the multiplication by `ω` to the rotation `g`.
+**`StrongParking.Challenge.HasRealBijection`** (line 245). There is a bijection `V^T → Park_c(k)`, `k = m + 1`, that commutes with `W` and carries the multiplication by `ω` to the rotation `g`.
 
 ```lean
 def StrongParking.Challenge.HasRealBijection : {n : ℕ} →
@@ -1432,7 +1433,7 @@ fun {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] Euclidean
 Uses: [`StrongParking.Challenge.realPark`](#def-strongparking-challenge-realpark), [`StrongParking.Challenge.omega`](#def-strongparking-challenge-omega), [`StrongParking.Challenge.leftAct`](#def-strongparking-challenge-leftact), [`StrongParking.Challenge.realMat`](#def-strongparking-challenge-realmat), [`StrongParking.Challenge.rot`](#def-strongparking-challenge-rot), [`StrongParking.Challenge.Fixed`](#def-strongparking-challenge-fixed).
 
 <a id="def-strongparking-challenge-mat"></a>
-**`StrongParking.Challenge.mat`** (line 247). The matrix of an element of the group.
+**`StrongParking.Challenge.mat`** (line 258). The matrix of an element of the group.
 
 ```lean
 @[reducible] def StrongParking.Challenge.mat : {n : ℕ} →
@@ -1441,7 +1442,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (w : ↥W) ↦ ↑↑w
 ```
 
 <a id="def-strongparking-challenge-isreflection"></a>
-**`StrongParking.Challenge.IsReflection`** (line 251). `w` is a complex reflection: `1 - w` has rank one.
+**`StrongParking.Challenge.IsReflection`** (line 262). `w` is a complex reflection: `1 - w` has rank one.
 
 ```lean
 def StrongParking.Challenge.IsReflection : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → Prop :=
@@ -1451,7 +1452,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (w : ↥W) ↦ (1 - mat w).rank = 
 Uses: [`StrongParking.Challenge.mat`](#def-strongparking-challenge-mat).
 
 <a id="def-strongparking-challenge-iscomplexreflectiongroup"></a>
-**`StrongParking.Challenge.IsComplexReflectionGroup`** (line 254). `W` is a finite irreducible group that complex reflections generate, and `W ≠ 1`.
+**`StrongParking.Challenge.IsComplexReflectionGroup`** (line 265). `W` is a finite irreducible group that complex reflections generate, and `W ≠ 1`.
 
 ```lean
 structure StrongParking.Challenge.IsComplexReflectionGroup {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) : Prop
@@ -1472,7 +1473,7 @@ constructor:
 Uses: [`StrongParking.Challenge.mat`](#def-strongparking-challenge-mat), [`StrongParking.Challenge.IsReflection`](#def-strongparking-challenge-isreflection).
 
 <a id="def-strongparking-challenge-isbasicinvariants"></a>
-**`StrongParking.Challenge.IsBasicInvariants`** (line 261). `f` is a system of basic invariants of the degrees `d`.
+**`StrongParking.Challenge.IsBasicInvariants`** (line 272). `f` is a system of basic invariants of the degrees `d`.
 
 ```lean
 structure StrongParking.Challenge.IsBasicInvariants {n : ℕ} (W : Subgroup (GL (Fin n) ℂ))
@@ -1501,7 +1502,7 @@ constructor:
 Uses: [`StrongParking.Challenge.mat`](#def-strongparking-challenge-mat).
 
 <a id="def-strongparking-challenge-isequivariant"></a>
-**`StrongParking.Challenge.IsEquivariant`** (line 267). The polynomial map `F` commutes with `W`.
+**`StrongParking.Challenge.IsEquivariant`** (line 278). The polynomial map `F` commutes with `W`.
 
 ```lean
 def StrongParking.Challenge.IsEquivariant : {n : ℕ} →
@@ -1515,7 +1516,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (F : Fin n → MvPolynomial (Fin n
 Uses: [`StrongParking.Challenge.mat`](#def-strongparking-challenge-mat).
 
 <a id="def-strongparking-challenge-isbasicfields"></a>
-**`StrongParking.Challenge.IsBasicFields`** (line 271). `θ` is a basis of the module of the equivariant maps over the invariants, and `ds` lists the codegrees: `θ_j` has the degree `ds j + 1`.
+**`StrongParking.Challenge.IsBasicFields`** (line 282). `θ` is a basis of the module of the equivariant maps over the invariants, and `ds` lists the codegrees: `θ_j` has the degree `ds j + 1`.
 
 ```lean
 structure StrongParking.Challenge.IsBasicFields {n : ℕ} (W : Subgroup (GL (Fin n) ℂ))
@@ -1543,7 +1544,7 @@ constructor:
 Uses: [`StrongParking.Challenge.IsEquivariant`](#def-strongparking-challenge-isequivariant).
 
 <a id="def-strongparking-challenge-satisfiesd"></a>
-**`StrongParking.Challenge.SatisfiesD`** (line 277). The condition (D): `W` is a finite irreducible complex reflection group, `d` lists its degrees, `ds` lists its codegrees, and `d_i + ds_i = h` for all `i`.
+**`StrongParking.Challenge.SatisfiesD`** (line 288). The condition (D): `W` is a finite irreducible complex reflection group, `d` lists its degrees, `ds` lists its codegrees, and `d_i + ds_i = h` for all `i`.
 
 ```lean
 structure StrongParking.Challenge.SatisfiesD {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (d ds : Fin n → ℕ) (h : ℕ) : Prop
@@ -1566,7 +1567,7 @@ constructor:
 Uses: [`StrongParking.Challenge.IsBasicInvariants`](#def-strongparking-challenge-isbasicinvariants), [`StrongParking.Challenge.IsComplexReflectionGroup`](#def-strongparking-challenge-iscomplexreflectiongroup), [`StrongParking.Challenge.IsBasicFields`](#def-strongparking-challenge-isbasicfields).
 
 <a id="def-strongparking-challenge-maps"></a>
-**`StrongParking.Challenge.maps`** (line 284). The space of the homogeneous maps `V → V` of degree `D` that commute with `W`.
+**`StrongParking.Challenge.maps`** (line 295). The space of the homogeneous maps `V → V` of degree `D` that commute with `W`.
 
 ```lean
 def StrongParking.Challenge.maps : {n : ℕ} →
@@ -1579,7 +1580,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) ↦
 Uses: [`StrongParking.Challenge.IsEquivariant`](#def-strongparking-challenge-isequivariant).
 
 <a id="def-strongparking-challenge-issystem"></a>
-**`StrongParking.Challenge.IsSystem`** (line 301). `T` is a system of degree `D`: a homogeneous map of degree `D` that commutes with `W` and has the only zero `0`.
+**`StrongParking.Challenge.IsSystem`** (line 312). `T` is a system of degree `D`: a homogeneous map of degree `D` that commutes with `W` and has the only zero `0`.
 
 ```lean
 def StrongParking.Challenge.IsSystem : {n : ℕ} →
@@ -1591,7 +1592,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) (T : Fin n → MvPolynom
 Uses: [`StrongParking.Challenge.maps`](#def-strongparking-challenge-maps).
 
 <a id="def-strongparking-challenge-reducedsystems"></a>
-**`StrongParking.Challenge.reducedSystems`** (line 305). The set of the reduced systems of degree `D`.
+**`StrongParking.Challenge.reducedSystems`** (line 316). The set of the reduced systems of degree `D`.
 
 ```lean
 def StrongParking.Challenge.reducedSystems : {n : ℕ} → (W : Subgroup (GL (Fin n) ℂ)) → (D : ℕ) → Set ↥(maps W D) :=
@@ -1601,7 +1602,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) ↦ {T : ↥(maps W D) |
 Uses: [`StrongParking.Challenge.Reduced`](#def-strongparking-challenge-reduced), [`StrongParking.Challenge.IsSystem`](#def-strongparking-challenge-issystem), [`StrongParking.Challenge.maps`](#def-strongparking-challenge-maps).
 
 <a id="def-strongparking-challenge-isrealgroup"></a>
-**`StrongParking.Challenge.IsRealGroup`** (line 308). `W` is real: in some basis all its matrices have real entries.
+**`StrongParking.Challenge.IsRealGroup`** (line 319). `W` is real: in some basis all its matrices have real entries.
 
 ```lean
 def StrongParking.Challenge.IsRealGroup : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → Prop :=
@@ -1612,7 +1613,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) ↦
 Uses: [`StrongParking.Challenge.mat`](#def-strongparking-challenge-mat).
 
 <a id="def-strongparking-challenge-tracefield"></a>
-**`StrongParking.Challenge.traceField`** (line 311). The field `ℚ_W` that the traces of the elements of `W` generate.
+**`StrongParking.Challenge.traceField`** (line 322). The field `ℚ_W` that the traces of the elements of `W` generate.
 
 ```lean
 def StrongParking.Challenge.traceField : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → IntermediateField ℚ ℂ :=
@@ -1622,7 +1623,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) ↦ IntermediateField.adjoin ℚ (
 Uses: [`StrongParking.Challenge.mat`](#def-strongparking-challenge-mat).
 
 <a id="def-strongparking-challenge-haseigenvalue"></a>
-**`StrongParking.Challenge.HasEigenvalue`** (line 316). `μ` is an eigenvalue of `c`.
+**`StrongParking.Challenge.HasEigenvalue`** (line 327). `μ` is an eigenvalue of `c`.
 
 ```lean
 def StrongParking.Challenge.HasEigenvalue : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → ℂ → Prop :=
@@ -1632,7 +1633,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (μ : ℂ) ↦ ∃ (x :
 Uses: [`StrongParking.Challenge.mat`](#def-strongparking-challenge-mat).
 
 <a id="def-strongparking-challenge-length"></a>
-**`StrongParking.Challenge.length`** (line 319). The reflection length, with the value `⊤` for an element that is not a product of reflections.
+**`StrongParking.Challenge.length`** (line 330). The reflection length, with the value `⊤` for an element that is not a product of reflections.
 
 ```lean
 def StrongParking.Challenge.length : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → ℕ∞ :=
@@ -1643,7 +1644,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (w : ↥W) ↦
 Uses: [`StrongParking.Challenge.IsReflection`](#def-strongparking-challenge-isreflection).
 
 <a id="def-strongparking-challenge-coset"></a>
-**`StrongParking.Challenge.coset`** (line 322). The coset `u W_X`, where `X` is the set of the fixed points of `x` and `W_X` fixes `X` pointwise.
+**`StrongParking.Challenge.coset`** (line 333). The coset `u W_X`, where `X` is the set of the fixed points of `x` and `W_X` fixes `X` pointwise.
 
 ```lean
 def StrongParking.Challenge.coset : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → ↥W → Set ↥W :=
@@ -1654,7 +1655,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (u x : ↥W) ↦
 Uses: [`StrongParking.Challenge.mat`](#def-strongparking-challenge-mat).
 
 <a id="def-strongparking-challenge-park"></a>
-**`StrongParking.Challenge.Park`** (line 325). `Park_c(k)`: the pairs `(u W_X; v_0, .., v_k)` with `X = Fix(v_0)`, `v_0 .. v_k = c` and `ℓ(v_0) + .. + ℓ(v_k) = n`.
+**`StrongParking.Challenge.Park`** (line 336). `Park_c(k)`: the pairs `(u W_X; v_0, .., v_k)` with `X = Fix(v_0)`, `v_0 .. v_k = c` and `ℓ(v_0) + .. + ℓ(v_k) = n`.
 
 ```lean
 def StrongParking.Challenge.Park : {n : ℕ} →
@@ -1667,7 +1668,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (k : ℕ) ↦
 Uses: [`StrongParking.Challenge.coset`](#def-strongparking-challenge-coset), [`StrongParking.Challenge.length`](#def-strongparking-challenge-length).
 
 <a id="def-strongparking-challenge-nc"></a>
-**`StrongParking.Challenge.NC`** (line 329). `NC^(k)`: the tuples `(v_0, .., v_k)` with `v_0 .. v_k = c` and `ℓ(v_0) + .. + ℓ(v_k) = n`.
+**`StrongParking.Challenge.NC`** (line 340). `NC^(k)`: the tuples `(v_0, .., v_k)` with `v_0 .. v_k = c` and `ℓ(v_0) + .. + ℓ(v_k) = n`.
 
 ```lean
 def StrongParking.Challenge.NC : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → (k : ℕ) → Set (Fin (k + 1) → ↥W) :=
@@ -1678,7 +1679,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (k : ℕ) ↦
 Uses: [`StrongParking.Challenge.length`](#def-strongparking-challenge-length).
 
 <a id="def-strongparking-challenge-hasbijection"></a>
-**`StrongParking.Challenge.HasBijection`** (line 332). There is a bijection `V^T → Park_c(k)`, `k = m + 1`, that commutes with `W` and carries the multiplication by `ω` to the rotation `g`.
+**`StrongParking.Challenge.HasBijection`** (line 343). There is a bijection `V^T → Park_c(k)`, `k = m + 1`, that commutes with `W` and carries the multiplication by `ω` to the rotation `g`.
 
 ```lean
 def StrongParking.Challenge.HasBijection : {n : ℕ} →
@@ -1693,7 +1694,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (m : ℕ) (ω : ℂ) (T
 Uses: [`StrongParking.Challenge.Park`](#def-strongparking-challenge-park), [`StrongParking.Challenge.mat`](#def-strongparking-challenge-mat), [`StrongParking.Challenge.leftAct`](#def-strongparking-challenge-leftact), [`StrongParking.Challenge.rot`](#def-strongparking-challenge-rot), [`StrongParking.Challenge.Fixed`](#def-strongparking-challenge-fixed).
 
 <a id="def-strongparking-challenge-cyclotomic"></a>
-**`StrongParking.Challenge.cyclotomic`** (line 337). The field `ℚ(ζ)`, `ζ = exp(2 π i / h)`, as a subfield of `ℂ`.
+**`StrongParking.Challenge.cyclotomic`** (line 348). The field `ℚ(ζ)`, `ζ = exp(2 π i / h)`, as a subfield of `ℂ`.
 
 ```lean
 def StrongParking.Challenge.cyclotomic : ℕ → IntermediateField ℚ ℂ :=
@@ -1701,7 +1702,7 @@ fun (h : ℕ) ↦ ℚ⟮Complex.exp (2 * ↑Real.pi * Complex.I / ↑h)⟯
 ```
 
 <a id="def-strongparking-challenge-zeta"></a>
-**`StrongParking.Challenge.zeta`** (line 340). `ζ` as an element of `ℚ(ζ)`.
+**`StrongParking.Challenge.zeta`** (line 351). `ζ` as an element of `ℚ(ζ)`.
 
 ```lean
 def StrongParking.Challenge.zeta : (h : ℕ) → ↥(cyclotomic h) :=
@@ -1711,7 +1712,7 @@ fun (h : ℕ) ↦ ⟨Complex.exp (2 * ↑Real.pi * Complex.I / ↑h), zeta._proo
 Uses: [`StrongParking.Challenge.cyclotomic`](#def-strongparking-challenge-cyclotomic).
 
 <a id="def-strongparking-challenge-fixestracefield"></a>
-**`StrongParking.Challenge.FixesTraceField`** (line 343). `ℚ_W` lies in `ℚ(ζ)`, and the automorphism `ζ ↦ ζ^u` of `ℚ(ζ)` fixes each element of `ℚ_W`.
+**`StrongParking.Challenge.FixesTraceField`** (line 354). `ℚ_W` lies in `ℚ(ζ)`, and the automorphism `ζ ↦ ζ^u` of `ℚ(ζ)` fixes each element of `ℚ_W`.
 
 ```lean
 def StrongParking.Challenge.FixesTraceField : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → ℕ → ℤ → Prop :=
@@ -1723,7 +1724,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (h : ℕ) (u : ℤ) ↦
 Uses: [`StrongParking.Challenge.zeta`](#def-strongparking-challenge-zeta), [`StrongParking.Challenge.traceField`](#def-strongparking-challenge-tracefield), [`StrongParking.Challenge.cyclotomic`](#def-strongparking-challenge-cyclotomic).
 
 <a id="def-strongparking-challenge-iscat"></a>
-**`StrongParking.Challenge.IsCat`** (line 347). The polynomial `P` is `Cat^(k)(q) = ∏ (1 - q^(k h + d_i)) / (1 - q^(d_i))`: it satisfies the equation without denominators.
+**`StrongParking.Challenge.IsCat`** (line 358). The polynomial `P` is `Cat^(k)(q) = ∏ (1 - q^(k h + d_i)) / (1 - q^(d_i))`: it satisfies the equation without denominators.
 
 ```lean
 def StrongParking.Challenge.IsCat : {n : ℕ} → (Fin n → ℕ) → ℕ → ℕ → Polynomial ℕ → Prop :=
@@ -1733,7 +1734,7 @@ fun {n : ℕ} (d : Fin n → ℕ) (h k : ℕ) (P : Polynomial ℕ) ↦
 ```
 
 <a id="def-strongparking-challenge-quotientmap"></a>
-**`StrongParking.Challenge.quotientMap`** (line 528). The quotient map `π = (f_1, .., f_n) : V → ℂ^n`.
+**`StrongParking.Challenge.quotientMap`** (line 539). The quotient map `π = (f_1, .., f_n) : V → ℂ^n`.
 
 ```lean
 def StrongParking.Challenge.quotientMap : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → (Fin n → ℂ) → Fin n → ℂ :=
@@ -1741,7 +1742,7 @@ fun {n : ℕ} (f : Fin n → MvPolynomial (Fin n) ℂ) (x : Fin n → ℂ) (i : 
 ```
 
 <a id="def-strongparking-challenge-lastvector"></a>
-**`StrongParking.Challenge.lastVector`** (line 531). The last vector `e_n` of the standard basis; `last` is the last index.
+**`StrongParking.Challenge.lastVector`** (line 542). The last vector `e_n` of the standard basis; `last` is the last index.
 
 ```lean
 def StrongParking.Challenge.lastVector : {n : ℕ} → Fin n → Fin n → ℂ :=
@@ -1749,7 +1750,7 @@ fun {n : ℕ} (last : Fin n) ↦ Pi.single last 1
 ```
 
 <a id="def-strongparking-challenge-discriminant"></a>
-**`StrongParking.Challenge.discriminant`** (line 534). The set `𝒟`: the image under `π` of the mirrors, that is, of the points that some reflection of `W` fixes.
+**`StrongParking.Challenge.discriminant`** (line 545). The set `𝒟`: the image under `π` of the mirrors, that is, of the points that some reflection of `W` fixes.
 
 ```lean
 def StrongParking.Challenge.discriminant : {n : ℕ} →
@@ -1761,7 +1762,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (f : Fin n → MvPolynomial (Fin n
 Uses: [`StrongParking.Challenge.quotientMap`](#def-strongparking-challenge-quotientmap), [`StrongParking.Challenge.mat`](#def-strongparking-challenge-mat), [`StrongParking.Challenge.IsReflection`](#def-strongparking-challenge-isreflection).
 
 <a id="def-strongparking-challenge-isrootof"></a>
-**`StrongParking.Challenge.IsRootOf`** (line 538). `t` is a root of the point `s`: the point `s + t e_n` is in `𝒟`.
+**`StrongParking.Challenge.IsRootOf`** (line 549). `t` is a root of the point `s`: the point `s + t e_n` is in `𝒟`.
 
 ```lean
 def StrongParking.Challenge.IsRootOf : {n : ℕ} →
@@ -1773,7 +1774,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (f : Fin n → MvPolynomial (Fin n
 Uses: [`StrongParking.Challenge.lastVector`](#def-strongparking-challenge-lastvector), [`StrongParking.Challenge.discriminant`](#def-strongparking-challenge-discriminant).
 
 <a id="def-strongparking-challenge-pointswithrootsin"></a>
-**`StrongParking.Challenge.pointsWithRootsIn`** (line 542). The points `s` of `ℂ^n` with all roots in `Z`.
+**`StrongParking.Challenge.pointsWithRootsIn`** (line 553). The points `s` of `ℂ^n` with all roots in `Z`.
 
 ```lean
 def StrongParking.Challenge.pointsWithRootsIn : {n : ℕ} →
@@ -1785,7 +1786,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (f : Fin n → MvPolynomial (Fin n
 Uses: [`StrongParking.Challenge.IsRootOf`](#def-strongparking-challenge-isrootof).
 
 <a id="def-strongparking-challenge-isuniversalcovering"></a>
-**`StrongParking.Challenge.IsUniversalCovering`** (line 548). `p : Y → ℂ \ Z` is a universal covering.
+**`StrongParking.Challenge.IsUniversalCovering`** (line 559). `p : Y → ℂ \ Z` is a universal covering.
 
 ```lean
 structure StrongParking.Challenge.IsUniversalCovering {Z : Finset ℂ} {Y : Type} [TopologicalSpace Y]
@@ -1801,7 +1802,7 @@ constructor:
 ```
 
 <a id="def-strongparking-challenge-farout"></a>
-**`StrongParking.Challenge.farOut`** (line 553). The logarithms `w` of the points far out: `|exp w| > |z|` for all `z` in `Z`.
+**`StrongParking.Challenge.farOut`** (line 564). The logarithms `w` of the points far out: `|exp w| > |z|` for all `z` in `Z`.
 
 ```lean
 def StrongParking.Challenge.farOut : Finset ℂ → Set ℂ :=
@@ -1809,7 +1810,7 @@ fun (Z : Finset ℂ) ↦ {w : ℂ | ∀ z ∈ Z, ‖z‖ < Real.exp w.re}
 ```
 
 <a id="def-strongparking-challenge-isend"></a>
-**`StrongParking.Challenge.IsEnd`** (line 556). `j` identifies the pairs `(R, φ)` far out with one component of the part of `Y` far out: it is continuous, and `j w` lies over `exp w`.
+**`StrongParking.Challenge.IsEnd`** (line 567). `j` identifies the pairs `(R, φ)` far out with one component of the part of `Y` far out: it is continuous, and `j w` lies over `exp w`.
 
 ```lean
 def StrongParking.Challenge.IsEnd : {Z : Finset ℂ} →
@@ -1821,7 +1822,7 @@ fun {Z : Finset ℂ} {Y : Type} [TopologicalSpace Y] (p : Y → { t : ℂ // t �
 Uses: [`StrongParking.Challenge.farOut`](#def-strongparking-challenge-farout).
 
 <a id="def-strongparking-challenge-islargecircle"></a>
-**`StrongParking.Challenge.IsLargeCircle`** (line 560). `δ` is the element `δ_∞`, one positive turn far out on the fixed component: `δ_∞ (R, φ) = (R, φ + 2 π)`.
+**`StrongParking.Challenge.IsLargeCircle`** (line 571). `δ` is the element `δ_∞`, one positive turn far out on the fixed component: `δ_∞ (R, φ) = (R, φ + 2 π)`.
 
 ```lean
 def StrongParking.Challenge.IsLargeCircle : {Z : Finset ℂ} →
@@ -1833,7 +1834,7 @@ fun {Z : Finset ℂ} {Y : Type} [TopologicalSpace Y] (p : Y → { t : ℂ // t �
 Uses: [`StrongParking.Challenge.farOut`](#def-strongparking-challenge-farout).
 
 <a id="def-strongparking-challenge-issmallcircle"></a>
-**`StrongParking.Challenge.IsSmallCircle`** (line 564). `δ` is one of the elements `δ_z`: some lift of a small positive circle around `z` goes from a point `y` to `δ y`. Small means that no other point of `Z` is in the closed disc.
+**`StrongParking.Challenge.IsSmallCircle`** (line 575). `δ` is one of the elements `δ_z`: some lift of a small positive circle around `z` goes from a point `y` to `δ y`. Small means that no other point of `Z` is in the closed disc.
 
 ```lean
 def StrongParking.Challenge.IsSmallCircle : {Z : Finset ℂ} →
@@ -1847,7 +1848,7 @@ fun {Z : Finset ℂ} {Y : Type} [TopologicalSpace Y] (p : Y → { t : ℂ // t �
 ```
 
 <a id="def-strongparking-challenge-isnormalizedlift"></a>
-**`StrongParking.Challenge.IsNormalizedLift`** (line 570). `x` is the lift `x_s : Y → V` of the line `s + ℂ e_n` that behaves like `t^(1/h) v` far out: `π (x y) = s + t(y) e_n`, and `x (R, φ) = t^(1/h) (v + o(1))` for `R → ∞`, uniformly in `φ`.
+**`StrongParking.Challenge.IsNormalizedLift`** (line 581). `x` is the lift `x_s : Y → V` of the line `s + ℂ e_n` that behaves like `t^(1/h) v` far out: `π (x y) = s + t(y) e_n`, and `x (R, φ) = t^(1/h) (v + o(1))` for `R → ∞`, uniformly in `φ`.
 
 ```lean
 structure StrongParking.Challenge.IsNormalizedLift {n : ℕ} {Z : Finset ℂ} {Y : Type} [TopologicalSpace Y]
@@ -1873,7 +1874,7 @@ constructor:
 Uses: [`StrongParking.Challenge.quotientMap`](#def-strongparking-challenge-quotientmap), [`StrongParking.Challenge.lastVector`](#def-strongparking-challenge-lastvector).
 
 <a id="def-strongparking-challenge-hasmonodromy"></a>
-**`StrongParking.Challenge.HasMonodromy`** (line 578). `ρ : Π_Z → W` is the monodromy of `x`: `x (δ y) = ρ(δ) x(y)`.
+**`StrongParking.Challenge.HasMonodromy`** (line 589). `ρ : Π_Z → W` is the monodromy of `x`: `x (δ y) = ρ(δ) x(y)`.
 
 ```lean
 def StrongParking.Challenge.HasMonodromy : {n : ℕ} →
@@ -1889,7 +1890,7 @@ fun {n : ℕ} {Z : Finset ℂ} {Y : Type} [TopologicalSpace Y] {W : Subgroup (GL
 Uses: [`StrongParking.Challenge.mat`](#def-strongparking-challenge-mat).
 
 <a id="def-strongparking-challenge-wc"></a>
-**`StrongParking.Challenge.WC`** (line 614). The group `W × C_N`; the cyclic group `C_N` is `ℤ / N`, written multiplicatively, and its generator is the class of `1`.
+**`StrongParking.Challenge.WC`** (line 625). The group `W × C_N`; the cyclic group `C_N` is `ℤ / N`, written multiplicatively, and its generator is the class of `1`.
 
 ```lean
 @[reducible] def StrongParking.Challenge.WC : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → ℕ → Type :=
@@ -1897,7 +1898,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (N : ℕ) ↦ ↥W × Multiplicati
 ```
 
 <a id="def-strongparking-challenge-actv"></a>
-**`StrongParking.Challenge.actV`** (line 617). The matrix by which an element of `W × C_N` acts on `V`: the generator of `C_N` acts as `ω`.
+**`StrongParking.Challenge.actV`** (line 628). The matrix by which an element of `W × C_N` acts on `V`: the generator of `C_N` acts as `ω`.
 
 ```lean
 def StrongParking.Challenge.actV : {n : ℕ} →
@@ -1908,7 +1909,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (ω : ℂ) {N : ℕ} (x : WC W N) 
 Uses: [`StrongParking.Challenge.mat`](#def-strongparking-challenge-mat), [`StrongParking.Challenge.WC`](#def-strongparking-challenge-wc).
 
 <a id="def-strongparking-challenge-actpark"></a>
-**`StrongParking.Challenge.actPark`** (line 620). The action of an element of `W × C_N` on the pairs of a coset and a tuple: the generator of `C_N` acts as the rotation `g`.
+**`StrongParking.Challenge.actPark`** (line 631). The action of an element of `W × C_N` on the pairs of a coset and a tuple: the generator of `C_N` acts as the rotation `g`.
 
 ```lean
 def StrongParking.Challenge.actPark : {n : ℕ} →
@@ -1920,7 +1921,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) {m N : ℕ} (x : WC W N
 Uses: [`StrongParking.Challenge.WC`](#def-strongparking-challenge-wc), [`StrongParking.Challenge.leftAct`](#def-strongparking-challenge-leftact), [`StrongParking.Challenge.rot`](#def-strongparking-challenge-rot).
 
 <a id="def-strongparking-challenge-fixedspace"></a>
-**`StrongParking.Challenge.fixedSpace`** (line 624). The space `V^H` of the vectors that the subgroup `H` of `W × C_N` fixes. A point `v` is in `V^H` if and only if `H` is contained in the stabilizer `G_v`.
+**`StrongParking.Challenge.fixedSpace`** (line 635). The space `V^H` of the vectors that the subgroup `H` of `W × C_N` fixes. A point `v` is in `V^H` if and only if `H` is contained in the stabilizer `G_v`.
 
 ```lean
 def StrongParking.Challenge.fixedSpace : {n : ℕ} →
@@ -1933,7 +1934,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (ω : ℂ) {N : ℕ} (H : Subgroup
 Uses: [`StrongParking.Challenge.actV`](#def-strongparking-challenge-actv), [`StrongParking.Challenge.WC`](#def-strongparking-challenge-wc).
 
 <a id="def-strongparking-challenge-isrestriction"></a>
-**`StrongParking.Challenge.IsRestriction`** (line 631). `S` is the restriction of `T` to the subspace `E`, written in the linear coordinates `e` of `E`: `e (S(y)) = T(e(y))`.
+**`StrongParking.Challenge.IsRestriction`** (line 642). `S` is the restriction of `T` to the subspace `E`, written in the linear coordinates `e` of `E`: `e (S(y)) = T(e(y))`.
 
 ```lean
 def StrongParking.Challenge.IsRestriction : {n : ℕ} →
@@ -1946,7 +1947,7 @@ fun {n : ℕ} (T : Fin n → MvPolynomial (Fin n) ℂ) (E : Submodule ℂ (Fin n
 ```
 
 <a id="def-strongparking-challenge-family"></a>
-**`StrongParking.Challenge.family`** (line 636). The family `T_t = (1 - t) T + t T_1`.
+**`StrongParking.Challenge.family`** (line 647). The family `T_t = (1 - t) T + t T_1`.
 
 ```lean
 def StrongParking.Challenge.family : {n : ℕ} →
@@ -1955,7 +1956,7 @@ fun {n : ℕ} (T T₁ : Fin n → MvPolynomial (Fin n) ℂ) (t : ℝ) ↦ (1 - �
 ```
 
 <a id="def-strongparking-challenge-isconstructedfrom"></a>
-**`StrongParking.Challenge.IsConstructedFrom`** (line 639). `Φ : Park_c(k) → V^T` is constructed from the reduced system `T_1` as in the proof of Theorem 8.8: `T_t` is a reduced system for `0 < t ≤ a`; `b y` is the path along which the fixed point `y` of `T_a` moves; `F : V^(T_a) → Park_c(k)` is an isomorphism; and `Φ(F(y))` is the limit of `b y t` for `t → 0`.
+**`StrongParking.Challenge.IsConstructedFrom`** (line 650). `Φ : Park_c(k) → V^T` is constructed from the reduced system `T_1` as in the proof of Theorem 8.8: `T_t` is a reduced system for `0 < t ≤ a`; `b y` is the path along which the fixed point `y` of `T_a` moves; `F : V^(T_a) → Park_c(k)` is an isomorphism; and `Φ(F(y))` is the limit of `b y t` for `t → 0`.
 
 ```lean
 def StrongParking.Challenge.IsConstructedFrom : {n : ℕ} →
@@ -1983,7 +1984,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (m h : ℕ) (ω : ℂ) 
 Uses: [`StrongParking.Challenge.Park`](#def-strongparking-challenge-park), [`StrongParking.Challenge.Reduced`](#def-strongparking-challenge-reduced), [`StrongParking.Challenge.family`](#def-strongparking-challenge-family), [`StrongParking.Challenge.mat`](#def-strongparking-challenge-mat), [`StrongParking.Challenge.IsSystem`](#def-strongparking-challenge-issystem), [`StrongParking.Challenge.leftAct`](#def-strongparking-challenge-leftact), [`StrongParking.Challenge.rot`](#def-strongparking-challenge-rot), [`StrongParking.Challenge.Fixed`](#def-strongparking-challenge-fixed).
 
 <a id="def-strongparking-challenge-isconstructed"></a>
-**`StrongParking.Challenge.IsConstructed`** (line 650). `Φ` is a map constructed in the proof of Theorem 8.8, from some reduced system `T_1`.
+**`StrongParking.Challenge.IsConstructed`** (line 661). `Φ` is a map constructed in the proof of Theorem 8.8, from some reduced system `T_1`.
 
 ```lean
 def StrongParking.Challenge.IsConstructed : {n : ℕ} →
@@ -1997,7 +1998,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (m h : ℕ) (ω : ℂ) 
 Uses: [`StrongParking.Challenge.IsConstructedFrom`](#def-strongparking-challenge-isconstructedfrom).
 
 <a id="def-strongparking-challenge-fibre"></a>
-**`StrongParking.Challenge.fibre`** (line 654). The set `Φ⁻¹(v)` of the parking functions over `v`.
+**`StrongParking.Challenge.fibre`** (line 665). The set `Φ⁻¹(v)` of the parking functions over `v`.
 
 ```lean
 def StrongParking.Challenge.fibre : {n : ℕ} →
@@ -2013,7 +2014,7 @@ Uses: [`StrongParking.Challenge.Park`](#def-strongparking-challenge-park).
 ### File `Library/Bundle/Cover.lean`
 
 <a id="def-complexparking-printed-bs"></a>
-**`ComplexParking.Printed.Bs`** (line 106). The base `ℂ \ Z`.
+**`ComplexParking.Printed.Bs`** (line 112). The base `ℂ \ Z`.
 
 ```lean
 @[reducible] def ComplexParking.Printed.Bs : Finset ℂ → Type :=
@@ -2021,7 +2022,7 @@ fun (Z : Finset ℂ) ↦ { t : ℂ // t ∉ Z }
 ```
 
 <a id="def-complexparking-printed-isucov"></a>
-**`ComplexParking.Printed.IsUCov`** (line 109). `p : Y → ℂ \ Z` is a universal covering.
+**`ComplexParking.Printed.IsUCov`** (line 115). `p : Y → ℂ \ Z` is a universal covering.
 
 ```lean
 structure ComplexParking.Printed.IsUCov (Z : Finset ℂ) {Y : Type} [TopologicalSpace Y]
@@ -2038,7 +2039,7 @@ constructor:
 Uses: [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs).
 
 <a id="def-complexparking-printed-lft"></a>
-**`ComplexParking.Printed.Lft`** (line 174). `g` is a continuous lift of `q` on `Ω` to the covering.
+**`ComplexParking.Printed.Lft`** (line 180). `g` is a continuous lift of `q` on `Ω` to the covering.
 
 ```lean
 def ComplexParking.Printed.Lft : {Z : Finset ℂ} →
@@ -2053,7 +2054,7 @@ fun {Z : Finset ℂ} {Y : Type} [TopologicalSpace Y] {A : Type} [TopologicalSpac
 Uses: [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs).
 
 <a id="def-complexparking-printed-rz"></a>
-**`ComplexParking.Printed.RZ`** (line 216). `R_Z`, the maximum of the numbers `|z|`, `z ∈ Z`.
+**`ComplexParking.Printed.RZ`** (line 222). `R_Z`, the maximum of the numbers `|z|`, `z ∈ Z`.
 
 ```lean
 def ComplexParking.Printed.RZ : Finset ℂ → ℝ :=
@@ -2061,7 +2062,7 @@ fun (Z : Finset ℂ) ↦ ↑(Z.sup fun (z : ℂ) ↦ ‖z‖₊)
 ```
 
 <a id="def-complexparking-printed-isend"></a>
-**`ComplexParking.Printed.IsEnd`** (line 231). `j` identifies the pairs `(R, φ)`, `R > R_Z`, `w = log R + i φ`, with a component of the part of `𝒴_Z` over `|t| > R_Z`; `ends_comp` of Library.Bundle.Infinity proves that the image is a component and that `j` is injective.
+**`ComplexParking.Printed.IsEnd`** (line 237). `j` identifies the pairs `(R, φ)`, `R > R_Z`, `w = log R + i φ`, with a component of the part of `𝒴_Z` over `|t| > R_Z`; `ends_comp` of Library.Bundle.Infinity proves that the image is a component and that `j` is injective.
 
 ```lean
 def ComplexParking.Printed.IsEnd : {Z : Finset ℂ} →
@@ -2073,7 +2074,7 @@ fun {Z : Finset ℂ} {Y : Type} [TopologicalSpace Y] (p : Y → ComplexParking.P
 Uses: [`ComplexParking.Printed.Lft`](#def-complexparking-printed-lft), [`ComplexParking.Printed.Out`](#def-complexparking-printed-out), [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs), [`ComplexParking.Printed.RZ`](#def-complexparking-printed-rz).
 
 <a id="def-complexparking-printed-isdinf"></a>
-**`ComplexParking.Printed.IsDinf`** (line 234). `δ = δ_∞`: `δ (R, φ) = (R, φ + 2π)`.
+**`ComplexParking.Printed.IsDinf`** (line 240). `δ = δ_∞`: `δ (R, φ) = (R, φ + 2π)`.
 
 ```lean
 def ComplexParking.Printed.IsDinf : {Z : Finset ℂ} →
@@ -2085,7 +2086,7 @@ fun {Z : Finset ℂ} {Y : Type} [TopologicalSpace Y] (p : Y → ComplexParking.P
 Uses: [`ComplexParking.Printed.Out`](#def-complexparking-printed-out), [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs), [`ComplexParking.Printed.RZ`](#def-complexparking-printed-rz).
 
 <a id="def-complexparking-printed-isloop"></a>
-**`ComplexParking.Printed.IsLoop`** (line 237). `δ` belongs to `z`: a lift of a small positive circle around `z` goes from a point `y` to `δ y`.
+**`ComplexParking.Printed.IsLoop`** (line 243). `δ` belongs to `z`: a lift of a small positive circle around `z` goes from a point `y` to `δ y`.
 
 ```lean
 def ComplexParking.Printed.IsLoop : {Z : Finset ℂ} →
@@ -2103,7 +2104,7 @@ Uses: [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs).
 ### File `Library/Bundle/TypeOfZero.lean`
 
 <a id="def-complexparking-printed-rtsin"></a>
-**`ComplexParking.Printed.RtsIn`** (line 76). All roots of `s` are in `Z`.
+**`ComplexParking.Printed.RtsIn`** (line 82). All roots of `s` are in `Z`.
 
 ```lean
 def ComplexParking.Printed.RtsIn : {n : ℕ} →
@@ -2116,7 +2117,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (f : Fin n → MvPolynomial (Fin n
 Uses: [`ComplexParking.Printed.IsRt`](#def-complexparking-printed-isrt).
 
 <a id="def-complexparking-printed-isxs"></a>
-**`ComplexParking.Printed.IsXs`** (line 79). The function `x_s` on `𝒴_Z`: it lies over `s + t(y) e_n`, and on the fixed component at infinity `x_s(R, φ) = t^(1/h) (v + o(1))`, uniformly in `φ`.
+**`ComplexParking.Printed.IsXs`** (line 85). The function `x_s` on `𝒴_Z`: it lies over `s + t(y) e_n`, and on the fixed component at infinity `x_s(R, φ) = t^(1/h) (v + o(1))`, uniformly in `φ`.
 
 ```lean
 structure ComplexParking.Printed.IsXs {n : ℕ} {Z : Finset ℂ} {Y : Type} [TopologicalSpace Y]
@@ -2143,7 +2144,7 @@ constructor:
 Uses: [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs), [`ComplexParking.Printed.en`](#def-complexparking-printed-en), [`ComplexParking.Printed.Pm`](#def-complexparking-printed-pm).
 
 <a id="def-complexparking-printed-isrho"></a>
-**`ComplexParking.Printed.IsRho`** (line 85). `ρ` is the homomorphism `ρ_s : Π_Z → W`, `x_s(δ y) = ρ_s(δ) x_s(y)`.
+**`ComplexParking.Printed.IsRho`** (line 91). `ρ` is the homomorphism `ρ_s : Π_Z → W`, `x_s(δ y) = ρ_s(δ) x_s(y)`.
 
 ```lean
 def ComplexParking.Printed.IsRho : {n : ℕ} →
@@ -2169,7 +2170,7 @@ Uses: [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs), [`ComplexPa
 ### File `Library/ComplexReflection/Groups.lean`
 
 <a id="def-complexparking-mat"></a>
-**`ComplexParking.mat`** (line 7136). The matrix of an element of the group.
+**`ComplexParking.mat`** (line 7142 of `Library/ComplexReflection/Groups/Part1.lean`). The matrix of an element of the group.
 
 ```lean
 @[reducible] def ComplexParking.mat : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → Matrix (Fin n) (Fin n) ℂ :=
@@ -2177,7 +2178,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (w : ↥W) ↦ ↑↑w
 ```
 
 <a id="def-complexparking-isfinirr"></a>
-**`ComplexParking.IsFinIrr`** (line 7139). A finite irreducible group of complex matrices, not trivial.
+**`ComplexParking.IsFinIrr`** (line 7145 of `Library/ComplexReflection/Groups/Part1.lean`). A finite irreducible group of complex matrices, not trivial.
 
 ```lean
 structure ComplexParking.IsFinIrr {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) : Prop
@@ -2196,7 +2197,7 @@ constructor:
 Uses: [`ComplexParking.mat`](#def-complexparking-mat).
 
 <a id="def-complexparking-basicinv"></a>
-**`ComplexParking.BasicInv`** (line 7145). `f` is a system of basic invariants of degrees `d`.
+**`ComplexParking.BasicInv`** (line 7151 of `Library/ComplexReflection/Groups/Part1.lean`). `f` is a system of basic invariants of degrees `d`.
 
 ```lean
 structure ComplexParking.BasicInv {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (f : Fin n → MvPolynomial (Fin n) ℂ)
@@ -2226,7 +2227,7 @@ constructor:
 Uses: [`ComplexParking.mat`](#def-complexparking-mat).
 
 <a id="def-complexparking-isequiv"></a>
-**`ComplexParking.IsEquiv`** (line 7151). The polynomial field `F` is equivariant: `F(w x) = w F(x)`.
+**`ComplexParking.IsEquiv`** (line 7157 of `Library/ComplexReflection/Groups/Part1.lean`). The polynomial field `F` is equivariant: `F(w x) = w F(x)`.
 
 ```lean
 def ComplexParking.IsEquiv : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → (Fin n → MvPolynomial (Fin n) ℂ) → Prop :=
@@ -2239,7 +2240,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (F : Fin n → MvPolynomial (Fin n
 Uses: [`ComplexParking.mat`](#def-complexparking-mat).
 
 <a id="def-complexparking-basicfields"></a>
-**`ComplexParking.BasicFields`** (line 7155). `θ` is a system of basic equivariant fields of codegrees `ds`: the coefficients of `θ j` have the degree `ds j + 1`.
+**`ComplexParking.BasicFields`** (line 7161 of `Library/ComplexReflection/Groups/Part1.lean`). `θ` is a system of basic equivariant fields of codegrees `ds`: the coefficients of `θ j` have the degree `ds j + 1`.
 
 ```lean
 structure ComplexParking.BasicFields {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (f : Fin n → MvPolynomial (Fin n) ℂ)
@@ -2266,7 +2267,7 @@ constructor:
 Uses: [`ComplexParking.IsEquiv`](#def-complexparking-isequiv).
 
 <a id="def-complexparking-isrefl"></a>
-**`ComplexParking.IsRefl`** (line 7314). `w` is a complex reflection: `1 - w` has rank one.
+**`ComplexParking.IsRefl`** (line 7320 of `Library/ComplexReflection/Groups/Part1.lean`). `w` is a complex reflection: `1 - w` has rank one.
 
 ```lean
 def ComplexParking.IsRefl : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → Prop :=
@@ -2276,7 +2277,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (w : ↥W) ↦ (1 - ComplexParking
 Uses: [`ComplexParking.mat`](#def-complexparking-mat).
 
 <a id="def-complexparking-cosetfix"></a>
-**`ComplexParking.cosetFix`** (line 7551). The coset `u W_X`, `X` the fixed space of `x`.
+**`ComplexParking.cosetFix`** (line 7557 of `Library/ComplexReflection/Groups/Part1.lean`). The coset `u W_X`, `X` the fixed space of `x`.
 
 ```lean
 def ComplexParking.cosetFix : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → ↥W → Set ↥W :=
@@ -2289,7 +2290,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (u x : ↥W) ↦
 Uses: [`ComplexParking.mat`](#def-complexparking-mat).
 
 <a id="def-complexparking-rgen"></a>
-**`ComplexParking.Rgen`** (line 7559). The generator of the cyclic group: `(C; v_0, ..., v_k) ↦ (C v_0 ... v_(k-1) c⁻¹; b v_0 b⁻¹, b, v_1, ..., v_(k-1))`, `b = c v_k c⁻¹`.
+**`ComplexParking.Rgen`** (line 7565 of `Library/ComplexReflection/Groups/Part1.lean`). The generator of the cyclic group: `(C; v_0, ..., v_k) ↦ (C v_0 ... v_(k-1) c⁻¹; b v_0 b⁻¹, b, v_1, ..., v_(k-1))`, `b = c v_k c⁻¹`.
 
 ```lean
 def ComplexParking.Rgen : {n : ℕ} →
@@ -2301,7 +2302,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) {m : ℕ} (a : Set ↥W
 ```
 
 <a id="def-complexparking-ract"></a>
-**`ComplexParking.Ract`** (line 7565). The action of `W` on the coset.
+**`ComplexParking.Ract`** (line 7571 of `Library/ComplexReflection/Groups/Part1.lean`). The action of `W` on the coset.
 
 ```lean
 def ComplexParking.Ract : {n : ℕ} →
@@ -2311,7 +2312,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (w : ↥W) {k : ℕ} (a : Set ↥W
 ```
 
 <a id="def-complexparking-vt"></a>
-**`ComplexParking.VT`** (line 7568). The points with `θ(x) = x`.
+**`ComplexParking.VT`** (line 7574 of `Library/ComplexReflection/Groups/Part1.lean`). The points with `θ(x) = x`.
 
 ```lean
 def ComplexParking.VT : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → Set (Fin n → ℂ) :=
@@ -2319,7 +2320,7 @@ fun {n : ℕ} (θ : Fin n → MvPolynomial (Fin n) ℂ) ↦ {x : Fin n → ℂ |
 ```
 
 <a id="def-complexparking-isgoodmap"></a>
-**`ComplexParking.IsGoodMap`** (line 7571). A homogeneous `W`-map of degree `D` with the only zero 0 and simple fixed points.
+**`ComplexParking.IsGoodMap`** (line 7577 of `Library/ComplexReflection/Groups/Part1.lean`). A homogeneous `W`-map of degree `D` with the only zero 0 and simple fixed points.
 
 ```lean
 structure ComplexParking.IsGoodMap {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) (θ : Fin n → MvPolynomial (Fin n) ℂ) :
@@ -2346,7 +2347,7 @@ constructor:
 Uses: [`ComplexParking.IsEquiv`](#def-complexparking-isequiv), [`ComplexParking.VT`](#def-complexparking-vt).
 
 <a id="def-complexparking-rlen"></a>
-**`ComplexParking.rlen`** (line 10259). The reflection length (`⊤` for an element that is not a product of reflections).
+**`ComplexParking.rlen`** (line 2178). The reflection length (`⊤` for an element that is not a product of reflections).
 
 ```lean
 def ComplexParking.rlen : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → ℕ∞ :=
@@ -2357,7 +2358,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (w : ↥W) ↦
 Uses: [`ComplexParking.IsRefl`](#def-complexparking-isrefl).
 
 <a id="def-complexparking-lpark"></a>
-**`ComplexParking.LPark`** (line 10339). The parking functions with the reflection length, as in the source.
+**`ComplexParking.LPark`** (line 2258). The parking functions with the reflection length, as in the source.
 
 ```lean
 def ComplexParking.LPark : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ↥W → (k : ℕ) → Set (Set ↥W × (Fin (k + 1) → ↥W)) :=
@@ -2370,7 +2371,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (k : ℕ) ↦
 Uses: [`ComplexParking.cosetFix`](#def-complexparking-cosetfix), [`ComplexParking.rlen`](#def-complexparking-rlen).
 
 <a id="def-complexparking-jac"></a>
-**`ComplexParking.Jac`** (line 14674). The Jacobian matrix of a system of polynomials.
+**`ComplexParking.Jac`** (line 6593). The Jacobian matrix of a system of polynomials.
 
 ```lean
 def ComplexParking.Jac : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → (Fin n → ℂ) → Matrix (Fin n) (Fin n) ℂ :=
@@ -2379,7 +2380,7 @@ fun {n : ℕ} (f : Fin n → MvPolynomial (Fin n) ℂ) (x : Fin n → ℂ) ↦
 ```
 
 <a id="def-complexparking-iscrg"></a>
-**`ComplexParking.IsCRG`** (line 14972). A finite irreducible complex reflection group, not trivial.
+**`ComplexParking.IsCRG`** (line 6891). A finite irreducible complex reflection group, not trivial.
 
 ```lean
 structure ComplexParking.IsCRG {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) : Prop
@@ -2402,7 +2403,7 @@ field notation resolution order:
 Uses: [`ComplexParking.IsFinIrr`](#def-complexparking-isfinirr), [`ComplexParking.IsRefl`](#def-complexparking-isrefl).
 
 <a id="def-complexparking-isdegrees"></a>
-**`ComplexParking.IsDegrees`** (line 14976). `d` is a list of the degrees of `W`.
+**`ComplexParking.IsDegrees`** (line 6895). `d` is a list of the degrees of `W`.
 
 ```lean
 def ComplexParking.IsDegrees : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → (Fin n → ℕ) → Prop :=
@@ -2413,7 +2414,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (d : Fin n → ℕ) ↦
 Uses: [`ComplexParking.BasicInv`](#def-complexparking-basicinv).
 
 <a id="def-complexparking-iscodegrees"></a>
-**`ComplexParking.IsCodegrees`** (line 14979). `ds` is a list of the codegrees of `W`.
+**`ComplexParking.IsCodegrees`** (line 6898). `ds` is a list of the codegrees of `W`.
 
 ```lean
 def ComplexParking.IsCodegrees : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → (Fin n → ℕ) → Prop :=
@@ -2427,7 +2428,7 @@ Uses: [`ComplexParking.BasicInv`](#def-complexparking-basicinv), [`ComplexParkin
 ### File `Library/ParkingSpace/Lifts.lean`
 
 <a id="def-complexparking-printed-out"></a>
-**`ComplexParking.Printed.Out`** (line 69). The part `R > R0` of the universal covering of `ℂ \ {0}`; the point `(R, φ)` is `w = log R + i φ`.
+**`ComplexParking.Printed.Out`** (line 75). The part `R > R0` of the universal covering of `ℂ \ {0}`; the point `(R, φ)` is `w = log R + i φ`.
 
 ```lean
 def ComplexParking.Printed.Out : ℝ → Set ℂ :=
@@ -2437,7 +2438,7 @@ fun (R0 : ℝ) ↦ {w : ℂ | R0 < Real.exp w.re}
 ### File `Library/ParkingSpace/ParkingMap.lean`
 
 <a id="def-complexparking-printed-isrt"></a>
-**`ComplexParking.Printed.IsRt`** (line 405). `t` is a root of `s`: `s + t e_n ∈ 𝒟`.
+**`ComplexParking.Printed.IsRt`** (line 411). `t` is a root of `s`: `s + t e_n ∈ 𝒟`.
 
 ```lean
 def ComplexParking.Printed.IsRt : {n : ℕ} →
@@ -2451,7 +2452,7 @@ Uses: [`ComplexParking.Printed.en`](#def-complexparking-printed-en), [`ComplexPa
 ### File `Library/ParkingSpace/Setting.lean`
 
 <a id="def-complexparking-printed-setting"></a>
-**`ComplexParking.Printed.Setting`** (line 79). The setting of the paper: `W` is a finite irreducible group that is generated by reflections, not trivial; `f` are basic invariants of the degrees `d`, `d_1 ≤ ... ≤ d_n = h`; `θ` is a homogeneous basis of the equivariant fields, the coefficients of `θ j` have the degree `ds j + 1`; condition (D) `d_i + ds_i = h`.
+**`ComplexParking.Printed.Setting`** (line 85). The setting of the paper: `W` is a finite irreducible group that is generated by reflections, not trivial; `f` are basic invariants of the degrees `d`, `d_1 ≤ ... ≤ d_n = h`; `θ` is a homogeneous basis of the equivariant fields, the coefficients of `θ j` have the degree `ds j + 1`; condition (D) `d_i + ds_i = h`.
 
 ```lean
 structure ComplexParking.Printed.Setting {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (f : Fin n → MvPolynomial (Fin n) ℂ)
@@ -2476,7 +2477,7 @@ constructor:
 Uses: [`ComplexParking.BasicInv`](#def-complexparking-basicinv), [`ComplexParking.BasicFields`](#def-complexparking-basicfields), [`ComplexParking.IsCRG`](#def-complexparking-iscrg).
 
 <a id="def-complexparking-printed-pm"></a>
-**`ComplexParking.Printed.Pm`** (line 91). The quotient map `π = (f_1, ..., f_n)`.
+**`ComplexParking.Printed.Pm`** (line 97). The quotient map `π = (f_1, ..., f_n)`.
 
 ```lean
 def ComplexParking.Printed.Pm : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → (Fin n → ℂ) → Fin n → ℂ :=
@@ -2484,7 +2485,7 @@ fun {n : ℕ} (f : Fin n → MvPolynomial (Fin n) ℂ) (x : Fin n → ℂ) (i : 
 ```
 
 <a id="def-complexparking-printed-fm"></a>
-**`ComplexParking.Printed.Fm`** (line 94). The matrix with the columns `ξ_1(x), ..., ξ_n(x)`.
+**`ComplexParking.Printed.Fm`** (line 100). The matrix with the columns `ξ_1(x), ..., ξ_n(x)`.
 
 ```lean
 def ComplexParking.Printed.Fm : {n : ℕ} →
@@ -2494,7 +2495,7 @@ fun {n : ℕ} (θ : Fin n → Fin n → MvPolynomial (Fin n) ℂ) (x : Fin n →
 ```
 
 <a id="def-complexparking-printed-en"></a>
-**`ComplexParking.Printed.en`** (line 110). The vector `e_n`.
+**`ComplexParking.Printed.en`** (line 116). The vector `e_n`.
 
 ```lean
 def ComplexParking.Printed.en : {n : ℕ} → Fin n → Fin n → ℂ :=
@@ -2502,7 +2503,7 @@ fun {n : ℕ} (last : Fin n) ↦ Pi.single last 1
 ```
 
 <a id="def-complexparking-printed-disc"></a>
-**`ComplexParking.Printed.Disc`** (line 113). The discriminant set `π({x : W_x ≠ 1})`.
+**`ComplexParking.Printed.Disc`** (line 119). The discriminant set `π({x : W_x ≠ 1})`.
 
 ```lean
 def ComplexParking.Printed.Disc : {n : ℕ} →
@@ -2514,7 +2515,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (f : Fin n → MvPolynomial (Fin n
 Uses: [`ComplexParking.mat`](#def-complexparking-mat), [`ComplexParking.Printed.Pm`](#def-complexparking-printed-pm).
 
 <a id="def-complexparking-printed-evm"></a>
-**`ComplexParking.Printed.evm`** (line 122). The value of a matrix of polynomials.
+**`ComplexParking.Printed.evm`** (line 128). The value of a matrix of polynomials.
 
 ```lean
 def ComplexParking.Printed.evm : {n : ℕ} →
@@ -2523,7 +2524,7 @@ fun {n : ℕ} (A : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) ℂ)) (s : Fin n
 ```
 
 <a id="def-complexparking-printed-nolast"></a>
-**`ComplexParking.Printed.NoLast`** (line 125). The polynomial `p` does not depend on the last variable.
+**`ComplexParking.Printed.NoLast`** (line 131). The polynomial `p` does not depend on the last variable.
 
 ```lean
 def ComplexParking.Printed.NoLast : {n : ℕ} → Fin n → MvPolynomial (Fin n) ℂ → Prop :=
@@ -2534,7 +2535,7 @@ fun {n : ℕ} (last : Fin n) (p : MvPolynomial (Fin n) ℂ) ↦
 Uses: [`ComplexParking.Printed.en`](#def-complexparking-printed-en).
 
 <a id="def-complexparking-printed-ispencil"></a>
-**`ComplexParking.Printed.IsPencil`** (line 128). The pencil `M = M_0 + s_n M_1` with `J(x) (ξ_1(x) | ... | ξ_n(x)) = M(π(x))`, where `M_0` and `M_1` do not depend on `s_n`.
+**`ComplexParking.Printed.IsPencil`** (line 134). The pencil `M = M_0 + s_n M_1` with `J(x) (ξ_1(x) | ... | ξ_n(x)) = M(π(x))`, where `M_0` and `M_1` do not depend on `s_n`.
 
 ```lean
 structure ComplexParking.Printed.IsPencil {n : ℕ} (f : Fin n → MvPolynomial (Fin n) ℂ)
@@ -2567,7 +2568,7 @@ Uses: [`ComplexParking.Jac`](#def-complexparking-jac), [`ComplexParking.Printed.
 ### File `Library/Strong/Definitions.lean`
 
 <a id="def-parkstrong-pideal"></a>
-**`PARKSTRONG.pideal`** (line 109). The ideal `(Θ - x)`.
+**`PARKSTRONG.pideal`** (line 115). The ideal `(Θ - x)`.
 
 ```lean
 def PARKSTRONG.pideal : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → Ideal (MvPolynomial (Fin n) ℂ) :=
@@ -2577,7 +2578,7 @@ fun {n : ℕ} (θ : Fin n → MvPolynomial (Fin n) ℂ) ↦ Ideal.span (Set.rang
 ### File `Library/Strong/EverySystem.lean`
 
 <a id="def-parkdegen-eqmaps"></a>
-**`PARKDEGEN.EqMaps`** (line 126). The space `𝒜` of the `W`-equivariant maps `V → V` whose coordinates are `0` or forms of degree `D`.
+**`PARKDEGEN.EqMaps`** (line 132). The space `𝒜` of the `W`-equivariant maps `V → V` whose coordinates are `0` or forms of degree `D`.
 
 ```lean
 def PARKDEGEN.EqMaps : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → ℕ → Submodule ℂ (Fin n → MvPolynomial (Fin n) ℂ) :=
@@ -2592,7 +2593,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) ↦
 Uses: [`ComplexParking.IsEquiv`](#def-complexparking-isequiv).
 
 <a id="def-parkdegen-issystem"></a>
-**`PARKDEGEN.IsSystem`** (line 143). A system of degree `D`: an element of `𝒜` with the only zero `0`.
+**`PARKDEGEN.IsSystem`** (line 149). A system of degree `D`: an element of `𝒜` with the only zero `0`.
 
 ```lean
 def PARKDEGEN.IsSystem : {n : ℕ} → Subgroup (GL (Fin n) ℂ) → ℕ → (Fin n → MvPolynomial (Fin n) ℂ) → Prop :=
@@ -2603,7 +2604,7 @@ fun {n : ℕ} (W : Subgroup (GL (Fin n) ℂ)) (D : ℕ) (T : Fin n → MvPolynom
 Uses: [`PARKDEGEN.EqMaps`](#def-parkdegen-eqmaps).
 
 <a id="def-parkdegen-denom"></a>
-**`PARKDEGEN.denom`** (line 389). The denominators of the local ring at `v`: the classes, modulo the coordinates of `T - id`, of the polynomials that are not `0` at `v`.
+**`PARKDEGEN.denom`** (line 395). The denominators of the local ring at `v`: the classes, modulo the coordinates of `T - id`, of the polynomials that are not `0` at `v`.
 
 ```lean
 def PARKDEGEN.denom : {n : ℕ} →
@@ -2617,7 +2618,7 @@ fun {n : ℕ} (T : Fin n → MvPolynomial (Fin n) ℂ) (v : Fin n → ℂ) ↦
 Uses: [`PARKSTRONG.pideal`](#def-parkstrong-pideal).
 
 <a id="def-parkdegen-mult"></a>
-**`PARKDEGEN.mult`** (line 400). **the multiplicity** of `v` as a solution of `T(v) = v`: the dimension of the local ring at `v` of the quotient of `ℂ[V]` by the coordinates of `T - id`.
+**`PARKDEGEN.mult`** (line 406). **the multiplicity** of `v` as a solution of `T(v) = v`: the dimension of the local ring at `v` of the quotient of `ℂ[V]` by the coordinates of `T - id`.
 
 ```lean
 def PARKDEGEN.mult : {n : ℕ} → (Fin n → MvPolynomial (Fin n) ℂ) → (Fin n → ℂ) → ℕ :=
@@ -2627,7 +2628,7 @@ fun {n : ℕ} (T : Fin n → MvPolynomial (Fin n) ℂ) (v : Fin n → ℂ) ↦ M
 Uses: [`PARKSTRONG.pideal`](#def-parkstrong-pideal), [`PARKDEGEN.denom`](#def-parkdegen-denom).
 
 <a id="def-parkdegen-lin"></a>
-**`PARKDEGEN.lin`** (line 872). The operations on the parking functions and the linear maps on `V`: the elements of `W`, and the generator of the cyclic group.
+**`PARKDEGEN.lin`** (line 878). The operations on the parking functions and the linear maps on `V`: the elements of `W`, and the generator of the cyclic group.
 
 ```lean
 def PARKDEGEN.lin : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ℂ → Option ↥W → Matrix (Fin n) (Fin n) ℂ :=
@@ -2640,7 +2641,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (ω : ℂ) (x : Option ↥W) ↦
 Uses: [`ComplexParking.mat`](#def-complexparking-mat).
 
 <a id="def-parkdegen-ops"></a>
-**`PARKDEGEN.ops`** (line 877). The operations on the parking functions.
+**`PARKDEGEN.ops`** (line 883). The operations on the parking functions.
 
 ```lean
 def PARKDEGEN.ops : {n : ℕ} →
@@ -2657,7 +2658,7 @@ Uses: [`ComplexParking.Rgen`](#def-complexparking-rgen), [`ComplexParking.Ract`]
 ### File `Library/Strong/FibreMarks.lean`
 
 <a id="def-plf1-rest"></a>
-**`PLF1.resT`** (line 56). The map `T` in the coordinates of a subspace: `y ↦ A T(B y)`.
+**`PLF1.resT`** (line 62). The map `T` in the coordinates of a subspace: `y ↦ A T(B y)`.
 
 ```lean
 def PLF1.resT : {n d : ℕ} →
@@ -2671,7 +2672,7 @@ fun {n d : ℕ} (B : Matrix (Fin n) (Fin d) ℂ) (A : Matrix (Fin d) (Fin n) ℂ
 ```
 
 <a id="def-plf1-iscoord"></a>
-**`PLF1.IsCoord`** (line 61). `B`, `A` are linear coordinates of the subspace `E`: `y ↦ B y` is a bijection from `ℂ^d` to `E`, and `A` is inverse to it on `E`.
+**`PLF1.IsCoord`** (line 67). `B`, `A` are linear coordinates of the subspace `E`: `y ↦ B y` is a bijection from `ℂ^d` to `E`, and `A` is inverse to it on `E`.
 
 ```lean
 def PLF1.IsCoord : {n d : ℕ} → Submodule ℂ (Fin n → ℂ) → Matrix (Fin n) (Fin d) ℂ → Matrix (Fin d) (Fin n) ℂ → Prop :=
@@ -2680,7 +2681,7 @@ fun {n d : ℕ} (E : Submodule ℂ (Fin n → ℂ)) (B : Matrix (Fin n) (Fin d) 
 ```
 
 <a id="def-plf1-islimitmap"></a>
-**`PLF1.IsLimitMap`** (line 140). `Φ` is **the limit for `t → 0`** of the fixed points of `T_t = T + t (T' - T) = (1 - t) T + t T'`: along a filter `L` of parameters `t ≠ 0` that go to `0` (a path `t ↓ 0`, a sequence, an ultrafilter) there are bijections `f t` from `P` to the fixed points of `T_t` that carry the operations `op k` to the linear maps `M k`, and `Φ a = lim f t a`.
+**`PLF1.IsLimitMap`** (line 146). `Φ` is **the limit for `t → 0`** of the fixed points of `T_t = T + t (T' - T) = (1 - t) T + t T'`: along a filter `L` of parameters `t ≠ 0` that go to `0` (a path `t ↓ 0`, a sequence, an ultrafilter) there are bijections `f t` from `P` to the fixed points of `T_t` that carry the operations `op k` to the linear maps `M k`, and `Φ a = lim f t a`.
 
 ```lean
 def PLF1.IsLimitMap : {n : ℕ} →
@@ -2705,7 +2706,7 @@ Uses: [`ComplexParking.VT`](#def-complexparking-vt).
 ### File `Library/Strong/Fibres.lean`
 
 <a id="def-plf1-pact"></a>
-**`PLF1.pact`** (line 70). The action of the pair `(w, j)` on the parking functions: `w g^j`.
+**`PLF1.pact`** (line 76). The action of the pair `(w, j)` on the parking functions: `w g^j`.
 
 ```lean
 def PLF1.pact : {n : ℕ} →
@@ -2717,7 +2718,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (c : ↥W) (m : ℕ) (g : ↥W × 
 Uses: [`ComplexParking.Rgen`](#def-complexparking-rgen), [`ComplexParking.Ract`](#def-complexparking-ract).
 
 <a id="def-plf1-pmat"></a>
-**`PLF1.pmat`** (line 73). The action of the pair `(w, j)` on `V`: `ω^j w`.
+**`PLF1.pmat`** (line 79). The action of the pair `(w, j)` on `V`: `ω^j w`.
 
 ```lean
 def PLF1.pmat : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → ℂ → ↥W × ℕ → Matrix (Fin n) (Fin n) ℂ :=
@@ -2727,7 +2728,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (ω : ℂ) (g : ↥W × ℕ) ↦ �
 Uses: [`ComplexParking.mat`](#def-complexparking-mat).
 
 <a id="def-plf1-fixs"></a>
-**`PLF1.FixS`** (line 78). The common fixed space `V^S` of a set `S` of pairs `(w, j)`.
+**`PLF1.FixS`** (line 84). The common fixed space `V^S` of a set `S` of pairs `(w, j)`.
 
 ```lean
 def PLF1.FixS : {n : ℕ} → {W : Subgroup (GL (Fin n) ℂ)} → Set (↥W × ℕ) → ℂ → Submodule ℂ (Fin n → ℂ) :=
@@ -2739,7 +2740,7 @@ fun {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} (S : Set (↥W × ℕ)) (ω : ℂ)
 Uses: [`PLF1.pmat`](#def-plf1-pmat).
 
 <a id="def-plf1-isdeformmap"></a>
-**`PLF1.IsDeformMap`** (line 87). A map with the properties of the deformation map of Theorem 8.8: `Φ` is the limit for `t → 0` of bijections `f_t` from `Park_c(k)`, `k = m + 1`, to the fixed points of `(1 - t) T + t T'` that commute with `W` and carry the generator `g` to the multiplication by `ω`.
+**`PLF1.IsDeformMap`** (line 93). A map with the properties of the deformation map of Theorem 8.8: `Φ` is the limit for `t → 0` of bijections `f_t` from `Park_c(k)`, `k = m + 1`, to the fixed points of `(1 - t) T + t T'` that commute with `W` and carry the generator `g` to the multiplication by `ω`.
 
 ```lean
 def PLF1.IsDeformMap : {n : ℕ} →
@@ -2759,7 +2760,7 @@ Uses: [`PLF1.IsLimitMap`](#def-plf1-islimitmap), [`PARKDEGEN.ops`](#def-parkdege
 ### File `StrongParking/Remarks/DeckGroup.lean`
 
 <a id="def-strongparking-deckgroup-pi1"></a>
-**`StrongParking.DeckGroup.Pi1`** (line 48). The fundamental group of `ℂ \ Z` with the base point `b`. The product `a * a'` is the class of a loop of `a` followed by a loop of `a'`; Mathlib's group `FundamentalGroup` has the other order, so this is its opposite group.
+**`StrongParking.DeckGroup.Pi1`** (line 54). The fundamental group of `ℂ \ Z` with the base point `b`. The product `a * a'` is the class of a loop of `a` followed by a loop of `a'`; Mathlib's group `FundamentalGroup` has the other order, so this is its opposite group.
 
 ```lean
 @[reducible] def StrongParking.DeckGroup.Pi1 : (Z : Finset ℂ) → ComplexParking.Printed.Bs Z → Type :=
@@ -2769,7 +2770,7 @@ fun (Z : Finset ℂ) (b : ComplexParking.Printed.Bs Z) ↦ (FundamentalGroup (Co
 Uses: [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs).
 
 <a id="def-strongparking-deckgroup-cls"></a>
-**`StrongParking.DeckGroup.cls`** (line 51). The class of a loop
+**`StrongParking.DeckGroup.cls`** (line 57). The class of a loop
 
 ```lean
 def StrongParking.DeckGroup.cls : {Z : Finset ℂ} →
@@ -2781,7 +2782,7 @@ fun {Z : Finset ℂ} {b : ComplexParking.Printed.Bs Z} (γ : Path b b) ↦
 Uses: [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs), [`StrongParking.DeckGroup.Pi1`](#def-strongparking-deckgroup-pi1).
 
 <a id="def-strongparking-deckgroup-far"></a>
-**`StrongParking.DeckGroup.far`** (line 68). The base point `e^w` far out: `|e^w| > |z|` for all `z ∈ Z`
+**`StrongParking.DeckGroup.far`** (line 74). The base point `e^w` far out: `|e^w| > |z|` for all `z ∈ Z`
 
 ```lean
 def StrongParking.DeckGroup.far : {Z : Finset ℂ} →
@@ -2793,7 +2794,7 @@ fun {Z : Finset ℂ} (w : ℂ) (hw : w ∈ ComplexParking.Printed.Out (ComplexPa
 Uses: [`ComplexParking.Printed.Out`](#def-complexparking-printed-out), [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs), [`ComplexParking.Printed.RZ`](#def-complexparking-printed-rz).
 
 <a id="def-strongparking-deckgroup-large"></a>
-**`StrongParking.DeckGroup.large`** (line 76). The large positive circle through the base point: `t ↦ e^(w + 2 π i t)`, `0 ≤ t ≤ 1`
+**`StrongParking.DeckGroup.large`** (line 82). The large positive circle through the base point: `t ↦ e^(w + 2 π i t)`, `0 ≤ t ≤ 1`
 
 ```lean
 def StrongParking.DeckGroup.large : {Z : Finset ℂ} →
@@ -2811,7 +2812,7 @@ fun {Z : Finset ℂ} (w : ℂ) (hw : w ∈ ComplexParking.Printed.Out (ComplexPa
 Uses: [`ComplexParking.Printed.Out`](#def-complexparking-printed-out), [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs), [`StrongParking.DeckGroup.far`](#def-strongparking-deckgroup-far), [`ComplexParking.Printed.RZ`](#def-complexparking-printed-rz).
 
 <a id="def-strongparking-deckgroup-small"></a>
-**`StrongParking.DeckGroup.Small`** (line 85). The closed disc around `z` with the radius `r > 0` contains no point of `Z` other than `z`
+**`StrongParking.DeckGroup.Small`** (line 91). The closed disc around `z` with the radius `r > 0` contains no point of `Z` other than `z`
 
 ```lean
 def StrongParking.DeckGroup.Small : Finset ℂ → ℂ → ℝ → Prop :=
@@ -2819,7 +2820,7 @@ fun (Z : Finset ℂ) (z : ℂ) (r : ℝ) ↦ 0 < r ∧ ∀ z' ∈ Z, z' ≠ z �
 ```
 
 <a id="def-strongparking-deckgroup-near"></a>
-**`StrongParking.DeckGroup.near`** (line 91). The point `z + r`
+**`StrongParking.DeckGroup.near`** (line 97). The point `z + r`
 
 ```lean
 def StrongParking.DeckGroup.near : {Z : Finset ℂ} →
@@ -2831,7 +2832,7 @@ fun {Z : Finset ℂ} {z : ℂ} {r : ℝ} (hr : StrongParking.DeckGroup.Small Z z
 Uses: [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs), [`StrongParking.DeckGroup.Small`](#def-strongparking-deckgroup-small).
 
 <a id="def-strongparking-deckgroup-small"></a>
-**`StrongParking.DeckGroup.small`** (line 94). The small positive circle `t ↦ z + r e^(2 π i t)`, `0 ≤ t ≤ 1`
+**`StrongParking.DeckGroup.small`** (line 100). The small positive circle `t ↦ z + r e^(2 π i t)`, `0 ≤ t ≤ 1`
 
 ```lean
 def StrongParking.DeckGroup.small : {Z : Finset ℂ} →
@@ -2850,7 +2851,7 @@ fun {Z : Finset ℂ} {z : ℂ} {r : ℝ} (hr : StrongParking.DeckGroup.Small Z z
 Uses: [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs), [`StrongParking.DeckGroup.near`](#def-strongparking-deckgroup-near), [`StrongParking.DeckGroup.Small`](#def-strongparking-deckgroup-small).
 
 <a id="def-strongparking-deckgroup-around"></a>
-**`StrongParking.DeckGroup.around`** (line 103). Go along `α` to the small circle around `z`, turn once, and come back along `α`
+**`StrongParking.DeckGroup.around`** (line 109). Go along `α` to the small circle around `z`, turn once, and come back along `α`
 
 ```lean
 def StrongParking.DeckGroup.around : {Z : Finset ℂ} →
@@ -2865,7 +2866,7 @@ fun {Z : Finset ℂ} {b : ComplexParking.Printed.Bs Z} {z : ℂ} {r : ℝ} (hr :
 Uses: [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs), [`StrongParking.DeckGroup.near`](#def-strongparking-deckgroup-near), [`StrongParking.DeckGroup.small`](#def-strongparking-deckgroup-small), [`StrongParking.DeckGroup.Small`](#def-strongparking-deckgroup-small).
 
 <a id="def-strongparking-deckgroup-ismon"></a>
-**`StrongParking.DeckGroup.IsMon`** (line 258). `ρ` is the monodromy `ρ_s` on the fundamental group: with the lift `x_s` of the line `s + ℂ e_n` that behaves like `t^(1/h) v` far out, let `γ` be a path in the covering from the point `j(w0)` over the base point to `δ j(w0)`. Then `ρ` of the class of the loop `p ∘ γ` is the element of `W` with `x_s(δ y) = ρ x_s(y)` for all `y`
+**`StrongParking.DeckGroup.IsMon`** (line 264). `ρ` is the monodromy `ρ_s` on the fundamental group: with the lift `x_s` of the line `s + ℂ e_n` that behaves like `t^(1/h) v` far out, let `γ` be a path in the covering from the point `j(w0)` over the base point to `δ j(w0)`. Then `ρ` of the class of the loop `p ∘ γ` is the element of `W` with `x_s(δ y) = ρ x_s(y)` for all `y`
 
 ```lean
 def StrongParking.DeckGroup.IsMon : {Z : Finset ℂ} →
@@ -2906,7 +2907,7 @@ Uses: [`ComplexParking.Printed.Bs`](#def-complexparking-printed-bs), [`ComplexPa
 
 | What | Value |
 |---|---|
-| Release tag | `strong-parking-v1.8` |
+| Release tag | `strong-parking-v1.9` |
 | Lean toolchain | `leanprover/lean4:v4.36.0-rc1` |
 | Mathlib | `957aaac3eedba59f06dde6e25469a7a0c556097c` |
 | Address | <https://github.com/latitude441/strong-parking-lean> |
@@ -2930,33 +2931,37 @@ All packages, from `lake-manifest.json`:
 1. Ask git for the commit of the tag. If you have the hash from another source, for example from the author or from an archive copy, compare the two:
 
 ```bash
-git rev-parse 'strong-parking-v1.8^{commit}'
+git rev-parse 'strong-parking-v1.9^{commit}'
 ```
 
 2. Compare the files with this guide. This guide lies outside the two folders of Lean files, so it can hold their hashes. The command must reproduce the hashes below.
 
 ```bash
-for f in check.sh lakefile.toml lake-manifest.json lean-toolchain Library StrongParking; do echo "$(git rev-parse "strong-parking-v1.8:$f")  $f"; done
+for f in check.sh lakefile.toml lake-manifest.json lean-toolchain comparator.json formalization.yaml Challenge.lean Solution.lean Library StrongParking; do echo "$(git rev-parse "strong-parking-v1.9:$f")  $f"; done
 ```
 
 ```text
 3fb65a9ab35e93dcf42dad40ee5619b86f197399  check.sh
-cb02cf0ed6f107cefc41f4d21e23ccf2c75ea208  lakefile.toml
+8b505a9207714c53d1da1391b8e69b1d6a73270e  lakefile.toml
 a0d0169d4986bf20bef66e0137fba36e3be036d7  lake-manifest.json
 2afd38716ad6182657562d3dac3c98461c1385f2  lean-toolchain
-1a533b9d1f7f3e26147241bf1dd26ab1544ec7ef  Library
-3af53a1a153c505342a05895178f01f784a9e5ca  StrongParking
+468eed763a5d5dde14b4a4a5bbca06f875bd0b5c  comparator.json
+181348db2c24b97cee6461aadcc739343b350219  formalization.yaml
+43fa98cbf665b2f97fc45d1019482582854b404f  Challenge.lean
+f1c5f53dc4b84550b9d5fad4f477d5cd2fa8761a  Solution.lean
+3c8e7122aea58af259a0bc1addf9c1fe9ec90646  Library
+7d975c92b477d55fd4c063ee45b35a1a7524a443  StrongParking
 ```
 
 3. Step 2 reads the tag, not the files on your disk. So check also that your files are those of the tag. The first command must print nothing, and the second one must print only the word `unchanged`:
 
 ```bash
 git status --porcelain
-git diff --exit-code strong-parking-v1.8 && echo unchanged
+git diff --exit-code strong-parking-v1.9 && echo unchanged
 ```
 
 If steps 2 and 3 agree, the Lean files, the settings and the check script are the ones that this guide describes, whatever the commit is. Run it before you build. Only the commit hash covers this guide, `README.md` and the licences.
-If only step 1 fails, the tag was moved or a different revision was cited; `git log --oneline strong-parking-v1.8` and the changes of this file show what is new. The tags `strong-parking-v1`, `strong-parking-v1.1`, `strong-parking-v1.2`, `strong-parking-v1.3`, `strong-parking-v1.4`, `strong-parking-v1.5` and `strong-parking-v1.6` are the earlier releases. A later revision gets a new tag; a published tag is not moved. The tag `strong-parking-v1.7` is not a release: it was set by mistake on the commit of `strong-parking-v1.6`, and it stays there because a published tag is not moved.
+If only step 1 fails, the tag was moved or a different revision was cited; `git log --oneline strong-parking-v1.9` and the changes of this file show what is new. The tags `strong-parking-v1`, `strong-parking-v1.1`, `strong-parking-v1.2`, `strong-parking-v1.3`, `strong-parking-v1.4`, `strong-parking-v1.5`, `strong-parking-v1.6` and `strong-parking-v1.8` are the earlier releases. A later revision gets a new tag; a published tag is not moved. The tag `strong-parking-v1.7` is not a release: it was set by mistake on the commit of `strong-parking-v1.6`, and it stays there because a published tag is not moved.
 
 ## 5. How to repeat the check
 
@@ -2967,7 +2972,7 @@ curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y   # elan; -y: no
 . "$HOME/.elan/env"                                               # puts lake on the PATH of this shell
 git clone https://github.com/latitude441/strong-parking-lean
 cd strong-parking-lean
-git checkout strong-parking-v1.8
+git checkout strong-parking-v1.9
 # compare the hashes of Section 4
 lake exe cache get                                                # compiled Mathlib
 LEAN_NUM_THREADS=8 bash check.sh StrongParking                    # choose the number of threads for your machine
@@ -2975,13 +2980,35 @@ LEAN_NUM_THREADS=8 bash check.sh StrongParking                    # choose the n
 
 The last line must be `CHECK PASS: StrongParking`. The script builds the paper and its library, lists the axioms of 414 theorems and compares the list with `StrongParking/AXIOMS.txt`.
 
-**The run of this release.** On 31 December 2026 `bash check.sh StrongParking --write` ran on this release from an empty build folder, with the compiled Mathlib in place. It compiled all 273 modules and wrote the committed list of 414 entries. Then `bash check.sh StrongParking` ended with `CHECK PASS: StrongParking`.
+**What was run for `strong-parking-v1.9`, and what was not.** All runs in this table were on 31 December 2026, on a rented Linux machine, on the Lean files of this release with the toolchain and the packages of Section 4 and the compiled Mathlib. A comparison of the hashes of all Lean files showed that the files on that machine and the files of this release are the same.
+
+| Run | Result |
+|---|---|
+| `lake build` of the two folders `Library/` and `StrongParking/` (275 files) | completed, no error (18711 jobs) |
+| after a last change of the proofs in two definitions of `StrongParking/Challenge.lean`: `lake build Challenge Solution`, which compiles this file and the only files that import it again | completed, no error (18387 jobs) |
+| `lake comparator --config` with the challenge, the solution, the theorem names and the axioms of `comparator.json`, and with the two checkers `con-ron` and `nanoda` of the toolchain named in the configuration | exit code 0: the 17 theorems of `Solution.lean` have the statements of `Challenge.lean` and use no axioms other than the three permitted ones; `con-ron`, `nanoda` and the kernel of Lean accept the proofs; last line `Your solution is okay!` |
+
+In that comparison the sandbox was on, but the machine does not let `bwrap` make a new `/proc` and a new process space. A small script stood in for `bwrap`: it makes a private process space first and then starts `bwrap` with a read-only view of its `/proc`. We did not repeat the test with a wrong statement for this release.
+
+**Not run for this release:** `check.sh`, and `leanchecker`. So no run has compared `AXIOMS.txt` with the converted files; it is the list of `strong-parking-v1.8`. The results of these programs that this section gives are for the earlier releases that it names. The statements and definitions in this guide were printed from the compiled files of `strong-parking-v1.8`. The propositions, the proofs outside two definitions and the definitions are the same text. In `rotTuple` and `leftAct` of `StrongParking/Challenge.lean` the proofs that the inverse map is an inverse are new, so the names of these proofs in the printed definitions (`rotTuple._proof_2`, for example) can differ.
+
+**Line numbers.** The conversion moved the lines of the Lean files, and the line numbers in this guide were computed again for this release. For a definition that is now in a second file, `Groups/Part1.lean` or `InvariantTheory/Part1.lean`, the guide names that file.
+
+**The two files `Challenge.lean` and `Solution.lean` in the root folder.** They are new in `strong-parking-v1.9`, with `comparator.json` and `formalization.yaml`, for the Palomar registry of formal proofs. `Challenge.lean` imports Mathlib only. It repeats the definitions and propositions of `StrongParking/Challenge.lean` and states 17 theorems (Theorems 1.1 to 1.7, Theorem 12.9, two local facts and Corollary 12.10, as in the 17 propositions) with `sorry` in the place of the proof. `Solution.lean` proves them from `StrongParking/Solution.lean`. This command compares the two; it needs `bwrap`, as below:
+
+```bash
+lake exe cache get
+lake build Challenge Solution
+lake comparator --config comparator.json
+```
+
+**The run of `strong-parking-v1.8`.** On 31 December 2026 `bash check.sh StrongParking --write` ran on that release, before the conversion, from an empty build folder, with the compiled Mathlib in place. It compiled all 273 modules and wrote the committed list of 414 entries. Then `bash check.sh StrongParking` ended with `CHECK PASS: StrongParking`.
 
 **What this does not show.** `check.sh` does not show that the statements are the released ones. If somebody changes a statement and its proof together, the script still passes; we tried it with a weaker Theorem 1.1. The hashes and the two git commands of Section 4 show that the files are the released ones.
 
-**What it costs.** The full build covers 273 Lean files. The axiom check expects 414 distinct entries, including the 17 theorems of `Solution.lean` and 38 second proofs. The toolchain, Mathlib and the build folder together use about 12 GB of disk; the [table in the README](README.md#check) gives the parts. From an empty build folder the check of `strong-parking-v1.4`, which has 243 Lean files, took 13 minutes 28 seconds with `LEAN_NUM_THREADS=8` and 51 minutes of processor time, on a server with 32 virtual processors that did other work at the same time, with all files in shared memory and not on a disk. For this release the run from an empty build folder took 41 minutes 9 seconds with `LEAN_NUM_THREADS=32`, on a server with 72 virtual processors that did other work at the same time, also in shared memory. Memory has not been measured.
+**What it costs.** The full build covers 275 Lean files. The axiom check expects 414 distinct entries, including the 17 theorems of `Solution.lean` and 38 second proofs. The toolchain, Mathlib and the build folder together use about 12 GB of disk; the [table in the README](README.md#check) gives the parts. From an empty build folder the check of `strong-parking-v1.4`, which has 243 Lean files, took 13 minutes 28 seconds with `LEAN_NUM_THREADS=8` and 51 minutes of processor time, on a server with 32 virtual processors that did other work at the same time, with all files in shared memory and not on a disk. For `strong-parking-v1.8` the run from an empty build folder took 41 minutes 9 seconds with `LEAN_NUM_THREADS=32`, on a server with 72 virtual processors that did other work at the same time, also in shared memory. Memory has not been measured.
 
-**Smaller build.** The following target covers Theorems 1.1 to 1.7, Theorem 12.9 with its two local facts, and the first form of Corollary 12.10 in 109 project files, counting the target. It omits the two large computations for Remark 12.8 and the second form of Corollary 12.10.
+**Smaller build.** The following target covers Theorems 1.1 to 1.7, Theorem 12.9 with its two local facts, and the first form of Corollary 12.10 in 111 project files, counting the target. It omits the two large computations for Remark 12.8 and the second form of Corollary 12.10.
 
 ```bash
 LEAN_NUM_THREADS=4 lake build StrongParking.Solution
@@ -3138,9 +3165,9 @@ In this Lean version `lake comparator` runs on Linux only and needs the program 
 - Run the comparison on a computer or a virtual machine where the test above prints `sandbox works`.
 - Or stay in the container and add the option `--inadvisably-no-sandbox` to the last command. Lean then prints `WARNING: Sandbox disabled, this run is not trustworthy.` The sandbox protects the verdict against hostile files that the build runs. So this way is sound only if you trust that the files do not attack the checker; you can read them.
 
-The 17 theorems, their proofs and all files that they use are the same in this release as in `strong-parking-v1.6`, so we did not run the comparison again. On 29 December 2026 the comparison of all 17 solutions of `strong-parking-v1.6` ran in a container with the default kernel, and it ended with `Your solution is okay!`. The sandbox was on. The container refuses a new `/proc` in a sandbox, so a small script stood in for `bwrap` (the variable `COMPARATOR_BWRAP` names it): it makes a private process space first, and then starts `bwrap` with the options that Lean gives, but with this private `/proc` bound read-only in place of a new one. It took about 7 minutes with both exports, on a busy server. For `strong-parking-v1.5`, with the same statements and the same proofs of these 17 theorems, the option `--paranoid` ran more checkers on the same day, without the sandbox. Each of them accepted the solution: the kernel of Lean in its default and in its paranoid form, `lean4lean`, `nanoda`, `con-leche` and `con-ron`. In that run we also put another proposition in the place of Theorem 1.6 in the first file; the comparison then refused the solution.
+The 17 theorems, their proofs and all files that they use are the same in `strong-parking-v1.8` as in `strong-parking-v1.6`, so we did not run this form of the comparison for `strong-parking-v1.8`. For `strong-parking-v1.9` we ran the comparison of the two files in the root folder, which is described above, and not the block of this paragraph. On 29 December 2026 the comparison of all 17 solutions of `strong-parking-v1.6` ran in a container with the default kernel, and it ended with `Your solution is okay!`. The sandbox was on. The container refuses a new `/proc` in a sandbox, so a small script stood in for `bwrap` (the variable `COMPARATOR_BWRAP` names it): it makes a private process space first, and then starts `bwrap` with the options that Lean gives, but with this private `/proc` bound read-only in place of a new one. It took about 7 minutes with both exports, on a busy server. For `strong-parking-v1.5`, with the same statements and the same proofs of these 17 theorems, the option `--paranoid` ran more checkers on the same day, without the sandbox. Each of them accepted the solution: the kernel of Lean in its default and in its paranoid form, `lean4lean`, `nanoda`, `con-leche` and `con-ron`. In that run we also put another proposition in the place of Theorem 1.6 in the first file; the comparison then refused the solution.
 
-The six theorems that are new or have a new form in `strong-parking-v1.6`, on the groups of rank two and on the Frobenius structure (`table`, `rank_two_list`, `rank_two_orders`, `orbit_frobenius`, `theta_frobenius`, `real_frobenius`) are not in `Challenge.lean`, because their statements use definitions of `Library/`. We compared them on 29 December 2026 in the same way: a separate file had the six statements, and the definitions of `RankTwoList.lean` and `Remarks/FrobeniusStructure.lean` that they use, with `sorry` in the place of each proof. With `--paranoid` and the sandbox on, the same six checkers accepted all six theorems. In two tests we changed one place of that file: the second degree of $G_{20}$ from 30 to 60, and the power $k+1$ in `real_frobenius` to $k$. The comparison refused both. The eight theorems that are new in this release (Corollary 12.10 for the four matrix groups, with the degrees and (D)) are not in `Challenge.lean` either, and they were not compared in this way.
+The six theorems that are new or have a new form in `strong-parking-v1.6`, on the groups of rank two and on the Frobenius structure (`table`, `rank_two_list`, `rank_two_orders`, `orbit_frobenius`, `theta_frobenius`, `real_frobenius`) are not in `Challenge.lean`, because their statements use definitions of `Library/`. We compared them on 29 December 2026 in the same way: a separate file had the six statements, and the definitions of `RankTwoList.lean` and `Remarks/FrobeniusStructure.lean` that they use, with `sorry` in the place of each proof. With `--paranoid` and the sandbox on, the same six checkers accepted all six theorems. In two tests we changed one place of that file: the second degree of $G_{20}$ from 30 to 60, and the power $k+1$ in `real_frobenius` to $k$. The comparison refused both. The eight theorems that are new in `strong-parking-v1.8` (Corollary 12.10 for the four matrix groups, with the degrees and (D)) are not in `Challenge.lean` either, and they were not compared in this way.
 
 **Optional: run the kernel again on the compiled files.**
 
@@ -3151,9 +3178,9 @@ lake env bash -c '
   echo "END: $(wc -l < .lake/modules.txt) modules"'
 ```
 
-The line `END:` must name 272 modules, and no line may start with `FAIL`. If one does, the reason is in `.lake/leanchecker-MODULE.log`. The list leaves out one module, `StrongParking.Remarks`: this file holds only imports and a comment, and `leanchecker` takes with its name also all files of `StrongParking/Remarks/`, which are in the list.
+The line `END:` must name 272 modules, and no line may start with `FAIL`. If one does, the reason is in `.lake/leanchecker-MODULE.log`. The list leaves out three modules, because `leanchecker` takes with a name also all files of the folder with this name. `StrongParking.Remarks` holds only imports and a comment. `Library.ComplexReflection.Groups` and `Library.Noncrossing.InvariantTheory` have proofs; the list has only their first parts, `Part1`. Give these two names to `leanchecker` in a further command.
 
-On 31 December 2026 the run over the 272 modules of this release, with at most 12 processes in place of four, took 786 seconds on a busy server, and the program refused none.
+On 31 December 2026 the run over the 272 modules of `strong-parking-v1.8`, with at most 12 processes in place of four, took 786 seconds on a busy server, and the program refused none.
 
 This is the same kernel, not an independent one. It finds a file in which something other than the kernel put a theorem.
 

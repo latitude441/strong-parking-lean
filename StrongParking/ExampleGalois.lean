@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import StrongParking.ExampleH3H4
-import StrongParking.ExampleExponents
+module
+
+public import StrongParking.ExampleH3H4
+public import StrongParking.ExampleExponents
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Example 10.8: the condition on the root of unity for I_2(m), H_3, H_4 and G(3,1,2)

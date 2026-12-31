@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import StrongParking.ShortProofs.AppendixBDegreeThree
-import StrongParking.ShortProofs.AppendixBLinearSpaces
-import StrongParking.Statements
+module
+
+public import StrongParking.ShortProofs.AppendixBDegreeThree
+public import StrongParking.ShortProofs.AppendixBLinearSpaces
+public import StrongParking.Statements
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # A system that is not reduced

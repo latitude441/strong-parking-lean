@@ -2,51 +2,57 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Bundle.Circuits
-import Library.Bundle.Degrees
-import Library.Bundle.FreeSectors
-import Library.Bundle.Splitting
-import Library.Bundle.Trivial
-import Library.Bundle.TypeOfZero
-import Library.Bundle.ZeroSections
-import Library.ComplexReflection.GaloisTwists
-import Library.Main.AllRoots
-import Library.Main.Bijection
-import Library.Main.Chains
-import Library.Main.DihedralPoints
-import Library.Main.EigenLines
-import Library.Main.ExplicitSystems
-import Library.Main.Introduction
-import Library.Main.LabelsOnCover
-import Library.Main.Trace
-import Library.Main.WeylGroups
-import Library.ParkingSpace.Cherednik
-import Library.ParkingSpace.Dihedral
-import Library.ParkingSpace.Discriminant
-import Library.ParkingSpace.Dunkl
-import Library.ParkingSpace.Lifts
-import Library.ParkingSpace.Monodromy
-import Library.ParkingSpace.Orbits
-import Library.ParkingSpace.ParkingMap
-import Library.ParkingSpace.RootSpeed
-import Library.ParkingSpace.RotationOfLabels
-import Library.ParkingSpace.Setting
-import Library.ParkingSpace.Tuples
-import Library.ParkingSpace.WeightedBezout
-import Library.ParkingSpace.ZerosOfSystem
-import Library.Sieving.CyclicSieving
-import Library.Sieving.OrbitTypes
-import Library.Strong.EverySystem
-import Library.Strong.ExampleMarks
-import Library.Strong.ExampleMultiplicity
-import Library.Strong.ExampleStabilizer
-import Library.Strong.Fibres
-import Library.Strong.HigherLevels
-import Library.Strong.MonomialGroups
-import Library.Strong.PrintedFormula
-import Library.Strong.Range
-import Library.Strong.RankTwo
-import StrongParking.OpenCase
+module
+
+public import Library.Bundle.Circuits
+public import Library.Bundle.Degrees
+public import Library.Bundle.FreeSectors
+public import Library.Bundle.Splitting
+public import Library.Bundle.Trivial
+public import Library.Bundle.TypeOfZero
+public import Library.Bundle.ZeroSections
+public import Library.ComplexReflection.GaloisTwists
+public import Library.Main.AllRoots
+public import Library.Main.Bijection
+public import Library.Main.Chains
+public import Library.Main.DihedralPoints
+public import Library.Main.EigenLines
+public import Library.Main.ExplicitSystems
+public import Library.Main.Introduction
+public import Library.Main.LabelsOnCover
+public import Library.Main.Trace
+public import Library.Main.WeylGroups
+public import Library.ParkingSpace.Cherednik
+public import Library.ParkingSpace.Dihedral
+public import Library.ParkingSpace.Discriminant
+public import Library.ParkingSpace.Dunkl
+public import Library.ParkingSpace.Lifts
+public import Library.ParkingSpace.Monodromy
+public import Library.ParkingSpace.Orbits
+public import Library.ParkingSpace.ParkingMap
+public import Library.ParkingSpace.RootSpeed
+public import Library.ParkingSpace.RotationOfLabels
+public import Library.ParkingSpace.Setting
+public import Library.ParkingSpace.Tuples
+public import Library.ParkingSpace.WeightedBezout
+public import Library.ParkingSpace.ZerosOfSystem
+public import Library.Sieving.CyclicSieving
+public import Library.Sieving.OrbitTypes
+public import Library.Strong.EverySystem
+public import Library.Strong.ExampleMarks
+public import Library.Strong.ExampleMultiplicity
+public import Library.Strong.ExampleStabilizer
+public import Library.Strong.Fibres
+public import Library.Strong.HigherLevels
+public import Library.Strong.MonomialGroups
+public import Library.Strong.PrintedFormula
+public import Library.Strong.Range
+public import Library.Strong.RankTwo
+public import StrongParking.OpenCase
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

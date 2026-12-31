@@ -2,45 +2,51 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.RootSystem.FormB
-import Library.RootSystem.FormABridge
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.GroupTheory.CosetCover
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.Dimension.OrzechProperty
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.LinearAlgebra.Quotient.Defs
-import Mathlib.Data.Finset.Sum
-import Mathlib.Order.Sum.Order
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Logic.Relation
-import Mathlib.GroupTheory.Coxeter.Basic
-import Mathlib.GroupTheory.Coset.Card
-import Mathlib.Basic.Finite.Sigma
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.LinearAlgebra.FreeModule.Basic
-import Mathlib.LinearAlgebra.Dimension.Finrank
-import Mathlib.RingTheory.Finiteness.Defs
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Order.Hom.Basic
-import Mathlib.Data.Finset.Preimage
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.Algebra.Module.Submodule.Map
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.GroupTheory.Coxeter.Length
-import Mathlib.Tactic.Abel
-import Mathlib.LinearAlgebra.Isomorphisms
-import Library.CoxeterGroups.GeometricRepresentation
-import Library.CoxeterGroups.ParabolicMembership
+module
+
+public import Library.RootSystem.FormB
+public import Library.RootSystem.FormABridge
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.GroupTheory.CosetCover
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.LinearAlgebra.Quotient.Defs
+public import Mathlib.Data.Finset.Sum
+public import Mathlib.Order.Sum.Order
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Logic.Relation
+public import Mathlib.GroupTheory.Coxeter.Basic
+public import Mathlib.GroupTheory.Coset.Card
+public import Mathlib.Basic.Finite.Sigma
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.LinearAlgebra.FreeModule.Basic
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Order.Hom.Basic
+public import Mathlib.Data.Finset.Preimage
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Mathlib.Algebra.Module.Submodule.Map
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.GroupTheory.Coxeter.Length
+public import Mathlib.Tactic.Abel
+public import Mathlib.LinearAlgebra.Isomorphisms
+public import Library.CoxeterGroups.GeometricRepresentation
+public import Library.CoxeterGroups.ParabolicMembership
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,26 +2,32 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.RootSystem.DihedralWords
-import Library.RootSystem.TitsLemma
-import Library.RootSystem.Faithful
-import Library.RootSystem.Interfaces
-import Library.RootSystem.Bridge
-import Library.RootSystem.PositiveDefinite
-import Library.RootSystem.Chambers
-import Mathlib.Topology.Order.Compact
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.Dual.Defs
-import Mathlib.LinearAlgebra.Quotient.Defs
-import Mathlib.LinearAlgebra.Pi
-import Mathlib.LinearAlgebra.Span.Defs
-import Mathlib.Algebra.Module.Submodule.Map
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Library.RootSystem.DihedralWords
+public import Library.RootSystem.TitsLemma
+public import Library.RootSystem.Faithful
+public import Library.RootSystem.Interfaces
+public import Library.RootSystem.Bridge
+public import Library.RootSystem.PositiveDefinite
+public import Library.RootSystem.Chambers
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.LinearAlgebra.Quotient.Defs
+public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.LinearAlgebra.Span.Defs
+public import Mathlib.Algebra.Module.Submodule.Map
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

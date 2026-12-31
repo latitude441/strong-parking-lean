@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import StrongParking.Remarks.MirrorCount
-import StrongParking.Remarks.GramGroup
-import StrongParking.Remarks.RegularFromField
-import StrongParking.Remarks.MirrorOrbits
+module
+
+public import StrongParking.Remarks.MirrorCount
+public import StrongParking.Remarks.GramGroup
+public import StrongParking.Remarks.RegularFromField
+public import StrongParking.Remarks.MirrorOrbits
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # A bound for the number of the mirrors from the root lattice modulo the prime over three

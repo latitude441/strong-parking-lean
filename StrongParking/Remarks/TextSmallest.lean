@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import StrongParking.Remarks.TextIntro
-import StrongParking.Remarks.TextSFour
-import StrongParking.Remarks.S12_3
+module
+
+public import StrongParking.Remarks.TextIntro
+public import StrongParking.Remarks.TextSFour
+public import StrongParking.Remarks.S12_3
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import StrongParking.Statements
-import StrongParking.ShortProofs.SA_2
+module
+
+public import StrongParking.Statements
+public import StrongParking.ShortProofs.SA_2
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Proposition A.3

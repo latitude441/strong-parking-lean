@@ -1,0 +1,46 @@
+version: "v0.4"
+
+project:
+  name: "The Strong Parking Conjecture for reflection groups"
+  description: "Lean 4 formalization of the paper of the same title. A finite irreducible real reflection group acts on its noncrossing parking functions, built from factorizations of a Coxeter element and carrying a rotation; Armstrong, Reiner and Rhoades conjectured that they match, with both symmetries, the complex fixed points of every admissible equivariant polynomial map. The compared statements are Theorems 1.1 to 1.7, Theorem 12.9 with two local facts from its proof, and Corollary 12.10: a map has this match when its fixed points have multiplicity one, the conjecture fails for groups of higher rank, parking functions map equivariantly onto the fixed points of every admissible map, a reconstruction theorem for factorizations, and counterexamples for unitary degrees."
+  authors:
+    - "W. J. Cahill"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "W. J. Cahill"
+
+classification:
+  arxiv: ["math.CO", "math.GR", "math.RT"]
+  msc2020: ["05E10", "20F55", "05A15", "32S25"]
+
+sources:
+  - title: "The Strong Parking Conjecture for reflection groups"
+    authors:
+      - "W. J. Cahill"
+    id: "doi:10.5281/zenodo.25704555"
+    type: "article"
+    location: "https://doi.org/10.5281/zenodo.25704555"
+    relationship: "formalizes"
+    note: "The paper of which this is the formalization; same author. The DOI was reserved when the release was made."
+    author_endorsement: "participated"
+
+status:
+  scope: "Compared: the statements of Challenge.lean (Theorems 1.1 to 1.7, Theorem 12.9 and two facts of its proof, Corollary 12.10 for given degrees). Corollary 12.10 names four groups of the Shephard-Todd list; that the groups with these degrees are those of the list is not proved in Lean. Other statements of the paper are proved elsewhere in the repository and are not part of the comparison."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)", "GPT models through Codex (OpenAI)"]
+      framework: "Claude Code and Codex"
+      tool_setup: "AI agents wrote the Lean statements and proofs; Lean 4 and Mathlib check the proofs"
+  notes: "AI systems wrote the formal statements, the formal proofs and the proofs in words, under the direction of the author. The author chose the questions and directed the work. No person has compared the formal statements with the printed text."
+
+fidelity:
+  divergences: "Two AI readers report that for Theorems 1.1, 1.4 and 1.5 one of them finds that the formal statement says more than the print. Some formal proofs take another route than the paper."
+
+review:
+  status: "agent-reviewed"
+  notes: "No person has compared the formal statements with the printed text. Two AI readers of two model families, who did not see the proofs, compared Theorems 1.1 to 1.7 with the printed text; one further AI reader compared later statements. Their reports are in StrongParking/READERS.md."

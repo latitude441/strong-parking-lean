@@ -2,7 +2,13 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -57,21 +63,26 @@ def rotTuple (c : G) {m : ℕ} : Equiv.Perm (Fin (m + 2) → G) where
     (Fin.cons (c * v (Fin.last _) * c⁻¹) (fun i : Fin m => v i.succ.castSucc))
   invFun v := Fin.cons ((v 1)⁻¹ * v 0 * v 1) (Fin.snoc (fun i : Fin m => v i.succ.succ) (c⁻¹ * v 1 * c) : Fin (m + 1) → G)
   left_inv v := by
+    have k1 : ∀ a b : G, a⁻¹ * (a * b * a⁻¹) * a = b := fun a b => by rw [mul_assoc a b, inv_mul_cancel_left, inv_mul_cancel_right]
+    have h1 : (1 : Fin (m + 2)) = Fin.succ 0 := rfl
     refine funext fun i => Fin.cases ?_ (fun i => Fin.lastCases ?_ (fun i => ?_) i) i
-    · simp only [Fin.cons_zero, show (1 : Fin (m + 2)) = Fin.succ 0 from rfl, Fin.cons_succ]
-      group
-    · simp only [show (1 : Fin (m + 2)) = Fin.succ 0 from rfl, Fin.cons_succ, Fin.cons_zero, Fin.snoc_last]
-      rw [Fin.succ_last]; group
+    · simp only [Fin.cons_zero, h1, Fin.cons_succ]
+      exact k1 _ _
+    · simp only [h1, Fin.cons_succ, Fin.cons_zero, Fin.snoc_last]
+      rw [Fin.succ_last]; exact k1 _ _
     · simp only [Fin.cons_succ, Fin.snoc_castSucc]
       rw [Fin.succ_castSucc]
   right_inv v := by
+    have k2 : ∀ a b : G, a * (a⁻¹ * b * a) * a⁻¹ = b := fun a b => by rw [mul_assoc a⁻¹ b, mul_inv_cancel_left, mul_inv_cancel_right]
+    have hl : ∀ n : ℕ, Fin.last (n + 1) = (Fin.last n).succ := fun n => (Fin.succ_last n).symm
+    have hc : ∀ {n : ℕ} (i : Fin n), i.succ.castSucc = i.castSucc.succ := fun i => (Fin.succ_castSucc i).symm
     refine funext fun i => Fin.cases ?_ (fun i => Fin.cases ?_ (fun i => ?_) i) i
-    · simp only [Fin.cons_zero, ← Fin.succ_last, Fin.cons_succ, Fin.snoc_last]
-      group
-    · simp only [Fin.cons_succ, Fin.cons_zero, ← Fin.succ_last, Fin.snoc_last]
+    · simp only [Fin.cons_zero, hl, Fin.cons_succ, Fin.snoc_last]
+      rw [k2 c (v 1), k2 (v 1) (v 0)]
+    · simp only [Fin.cons_succ, Fin.cons_zero, hl, Fin.snoc_last]
       change _ = v 1
-      group
-    · simp only [Fin.cons_succ, ← Fin.succ_castSucc, Fin.snoc_castSucc]
+      exact k2 c (v 1)
+    · simp only [Fin.cons_succ, hc, Fin.snoc_castSucc]
 
 /-- The product `C x` of a set `C` and an element `x`. -/
 def rightMul (C : Set G) (x : G) : Set G := {g | ∃ t ∈ C, g = t * x}
@@ -105,10 +116,10 @@ def leftAct (w : G) {k : ℕ} : Equiv.Perm (Set G × (Fin k → G)) where
   toFun a := ({g | ∃ t ∈ a.1, g = w * t}, a.2)
   invFun a := ({g | ∃ t ∈ a.1, g = w⁻¹ * t}, a.2)
   left_inv a := by
-    refine Prod.ext (Set.ext fun g => ⟨?_, fun h => ⟨w * g, ⟨g, h, rfl⟩, by group⟩⟩) rfl
+    refine Prod.ext (Set.ext fun g => ⟨?_, fun h => ⟨w * g, ⟨g, h, rfl⟩, (inv_mul_cancel_left w g).symm⟩⟩) rfl
     rintro ⟨_, ⟨t, ht, rfl⟩, rfl⟩; simpa using ht
   right_inv a := by
-    refine Prod.ext (Set.ext fun g => ⟨?_, fun h => ⟨w⁻¹ * g, ⟨g, h, rfl⟩, by group⟩⟩) rfl
+    refine Prod.ext (Set.ext fun g => ⟨?_, fun h => ⟨w⁻¹ * g, ⟨g, h, rfl⟩, (mul_inv_cancel_left w g).symm⟩⟩) rfl
     rintro ⟨_, ⟨t, ht, rfl⟩, rfl⟩; simpa using ht
 
 /-- The second rotation of tuples, of Theorem 1.5 (3): `(v_0, .., v_k) ↦ (b, v_0, .., v_(k-1))`, `b = c v_k c⁻¹`. -/

@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import StrongParking.ExampleS4
-import StrongParking.Remarks.OrbitMeanExample
+module
+
+public import StrongParking.ExampleS4
+public import StrongParking.Remarks.OrbitMeanExample
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Example 2.1 after Proposition 9.4: the ten zeros of `G_X` and the sum 14 of their multiplicities

@@ -2,9 +2,15 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.FlatStructure.Existence
-import StrongParking.Remarks.TextRealGroups
-import StrongParking.Remarks.TextSection45
+module
+
+public import Library.FlatStructure.Existence
+public import StrongParking.Remarks.TextRealGroups
+public import StrongParking.Remarks.TextSection45
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Section 5.3: the Frobenius structure on the orbit space of a real group

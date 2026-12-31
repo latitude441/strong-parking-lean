@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import StrongParking.Remarks.GramCriterion
-import StrongParking.Remarks.EisensteinRing
-import StrongParking.Remarks.RegularFromField
-import Mathlib.Algebra.QuadraticAlgebra.Basic
+module
+
+public import StrongParking.Remarks.GramCriterion
+public import StrongParking.Remarks.EisensteinRing
+public import StrongParking.Remarks.RegularFromField
+public import Mathlib.Algebra.QuadraticAlgebra.Basic
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The checks of a Gram matrix over the Eisenstein integers, done with pairs of integers

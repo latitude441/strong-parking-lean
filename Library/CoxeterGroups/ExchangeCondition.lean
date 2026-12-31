@@ -3,11 +3,17 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: The Tau Ceti contributors
 -/
-import Mathlib.Data.List.Chain
-import Mathlib.GroupTheory.Coxeter.Inversion
-import Library.CoxeterGroups.AlternatingWords
-import Mathlib.Data.List.GetD
-import Mathlib.Tactic.Group
+module
+
+public import Mathlib.Data.List.Chain
+public import Mathlib.GroupTheory.Coxeter.Inversion
+public import Library.CoxeterGroups.AlternatingWords
+public import Mathlib.Data.List.GetD
+public import Mathlib.Tactic.Group
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

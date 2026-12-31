@@ -7,10 +7,16 @@ Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE. Authors: The Tau Ceti contributors.
 Source: github.com/TauCetiProject/TauCeti, commit cebc9b6046b14d2bd8d1c1088707109cdbac3a77; for `reducedWord_eq_alternatingWord'` the file TauCeti/GroupTheory/Coxeter/Dihedral.lean. We did not confirm the source file of the second proof.
 -/
-import Library.RootSystem.Interfaces
-import Library.RootSystem.Bridge
-import Library.CoxeterGroups.ParabolicMembership
-import Library.RootSystem.DihedralParabolic
+module
+
+public import Library.RootSystem.Interfaces
+public import Library.RootSystem.Bridge
+public import Library.CoxeterGroups.ParabolicMembership
+public import Library.RootSystem.DihedralParabolic
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

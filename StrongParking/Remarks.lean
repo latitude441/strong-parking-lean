@@ -2,125 +2,131 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import StrongParking.Remarks.AllSystemsRoots
-import StrongParking.Remarks.AllSystemsS4
-import StrongParking.Remarks.BundleSplitting
-import StrongParking.Remarks.CherednikNotMultiple
-import StrongParking.Remarks.ConstructedMaps
-import StrongParking.Remarks.CountsForAllRoots
-import StrongParking.Remarks.DeckGroup
-import StrongParking.Remarks.EisensteinRing
-import StrongParking.Remarks.EndNodeHyperplane
-import StrongParking.Remarks.EndNodeLines
-import StrongParking.Remarks.FibresAsInducedSets
-import StrongParking.Remarks.FieldBracketsAndSpectra
-import StrongParking.Remarks.FilteredDeformations
-import StrongParking.Remarks.FilteredDeformationsNumber
-import StrongParking.Remarks.FixedPointQuotient
-import StrongParking.Remarks.FormValues
-import StrongParking.Remarks.FourRanks
-import StrongParking.Remarks.G29Corollary
-import StrongParking.Remarks.G29Matrix
-import StrongParking.Remarks.GaussMirrors
-import StrongParking.Remarks.GeneratedByNReflections
-import StrongParking.Remarks.FrobeniusStructure
-import StrongParking.Remarks.GradientCriticalPoints
-import StrongParking.Remarks.GramCheck
-import StrongParking.Remarks.GramCorollary
-import StrongParking.Remarks.GramCriterion
-import StrongParking.Remarks.GramDegree
-import StrongParking.Remarks.GramDuality
-import StrongParking.Remarks.GramGroup
-import StrongParking.Remarks.GramGroups
-import StrongParking.Remarks.HilbertSeriesCounts
-import StrongParking.Remarks.HyperplanePointCount
-import StrongParking.Remarks.IntervalOrdersAndRoots
-import StrongParking.Remarks.IsotropyOfFixedSpaces
-import StrongParking.Remarks.LabelsForMultiples
-import StrongParking.Remarks.LengthAdditivity
-import StrongParking.Remarks.LineCountBound
-import StrongParking.Remarks.LoopGradientMilnor
-import StrongParking.Remarks.LoopOfSystems
-import StrongParking.Remarks.MirrorBound
-import StrongParking.Remarks.MirrorCount
-import StrongParking.Remarks.MirrorOrbits
-import StrongParking.Remarks.MultiplicityBound
-import StrongParking.Remarks.NoContinuousChoice
-import StrongParking.Remarks.NonReducedComponent
-import StrongParking.Remarks.NonReducedDimension
-import StrongParking.Remarks.OrbitEquationMultiplicity
-import StrongParking.Remarks.OrbitMeanExample
-import StrongParking.Remarks.OrbitMultiplicityExample
-import StrongParking.Remarks.ParkInducedModules
-import StrongParking.Remarks.PointsOnLines
-import StrongParking.Remarks.RankTwoFixedPoints
-import StrongParking.Remarks.RankTwoGroups
-import StrongParking.Remarks.RankTwoList
-import StrongParking.Remarks.ReducedSystemsCovering
-import StrongParking.Remarks.RegularFromField
-import StrongParking.Remarks.S10_4
-import StrongParking.Remarks.S11_5
-import StrongParking.Remarks.S11_5b
-import StrongParking.Remarks.S11_6
-import StrongParking.Remarks.S11_6b
-import StrongParking.Remarks.S12_3
-import StrongParking.Remarks.S12_7
-import StrongParking.Remarks.S12_7_Converse
-import StrongParking.Remarks.S12_7_Determinants
-import StrongParking.Remarks.S12_7_Table
-import StrongParking.Remarks.S12_7b
-import StrongParking.Remarks.S8_5
-import StrongParking.Remarks.S9_3
-import StrongParking.Remarks.SecondDegree
-import StrongParking.Remarks.SecondSystemLocalRing
-import StrongParking.Remarks.SecondSystemS4
-import StrongParking.Remarks.SolomonFormula
-import StrongParking.Remarks.TextA2
-import StrongParking.Remarks.TextAngles
-import StrongParking.Remarks.TextApply
-import StrongParking.Remarks.TextBlackWhite
-import StrongParking.Remarks.TextCaseA
-import StrongParking.Remarks.TextChangeInvariants
-import StrongParking.Remarks.TextCone
-import StrongParking.Remarks.TextConstantFactor
-import StrongParking.Remarks.TextDeckClass
-import StrongParking.Remarks.TextDegrees
-import StrongParking.Remarks.TextDiagram
-import StrongParking.Remarks.TextDihedral
-import StrongParking.Remarks.TextDihedralCoxeter
-import StrongParking.Remarks.TextEndNode
-import StrongParking.Remarks.TextFactThree
-import StrongParking.Remarks.TextFacts
-import StrongParking.Remarks.TextFlats
-import StrongParking.Remarks.TextGradients
-import StrongParking.Remarks.TextHarmonic
-import StrongParking.Remarks.TextIntro
-import StrongParking.Remarks.TextLeadingOne
-import StrongParking.Remarks.TextLinePoint
-import StrongParking.Remarks.TextLineValues
-import StrongParking.Remarks.TextNotFaithful
-import StrongParking.Remarks.TextOnlyMap
-import StrongParking.Remarks.TextOrbitMap
-import StrongParking.Remarks.TextOrderTen
-import StrongParking.Remarks.TextOrders
-import StrongParking.Remarks.TextPassages
-import StrongParking.Remarks.TextPsi
-import StrongParking.Remarks.TextRealGroups
-import StrongParking.Remarks.TextRecord
-import StrongParking.Remarks.TextReducible
-import StrongParking.Remarks.TextRotationMaps
-import StrongParking.Remarks.TextRotations
-import StrongParking.Remarks.TextSFour
-import StrongParking.Remarks.TextSection
-import StrongParking.Remarks.TextSection3
-import StrongParking.Remarks.TextSection45
-import StrongParking.Remarks.TextSection6
-import StrongParking.Remarks.TextSmallest
-import StrongParking.Remarks.TextSystems
-import StrongParking.Remarks.TextWeakForm
-import StrongParking.Remarks.TextWhichParking
-import StrongParking.Remarks.ThetaNotGradient
-import StrongParking.Remarks.ZeroCountExample
+module
+
+public import StrongParking.Remarks.AllSystemsRoots
+public import StrongParking.Remarks.AllSystemsS4
+public import StrongParking.Remarks.BundleSplitting
+public import StrongParking.Remarks.CherednikNotMultiple
+public import StrongParking.Remarks.ConstructedMaps
+public import StrongParking.Remarks.CountsForAllRoots
+public import StrongParking.Remarks.DeckGroup
+public import StrongParking.Remarks.EisensteinRing
+public import StrongParking.Remarks.EndNodeHyperplane
+public import StrongParking.Remarks.EndNodeLines
+public import StrongParking.Remarks.FibresAsInducedSets
+public import StrongParking.Remarks.FieldBracketsAndSpectra
+public import StrongParking.Remarks.FilteredDeformations
+public import StrongParking.Remarks.FilteredDeformationsNumber
+public import StrongParking.Remarks.FixedPointQuotient
+public import StrongParking.Remarks.FormValues
+public import StrongParking.Remarks.FourRanks
+public import StrongParking.Remarks.G29Corollary
+public import StrongParking.Remarks.G29Matrix
+public import StrongParking.Remarks.GaussMirrors
+public import StrongParking.Remarks.GeneratedByNReflections
+public import StrongParking.Remarks.FrobeniusStructure
+public import StrongParking.Remarks.GradientCriticalPoints
+public import StrongParking.Remarks.GramCheck
+public import StrongParking.Remarks.GramCorollary
+public import StrongParking.Remarks.GramCriterion
+public import StrongParking.Remarks.GramDegree
+public import StrongParking.Remarks.GramDuality
+public import StrongParking.Remarks.GramGroup
+public import StrongParking.Remarks.GramGroups
+public import StrongParking.Remarks.HilbertSeriesCounts
+public import StrongParking.Remarks.HyperplanePointCount
+public import StrongParking.Remarks.IntervalOrdersAndRoots
+public import StrongParking.Remarks.IsotropyOfFixedSpaces
+public import StrongParking.Remarks.LabelsForMultiples
+public import StrongParking.Remarks.LengthAdditivity
+public import StrongParking.Remarks.LineCountBound
+public import StrongParking.Remarks.LoopGradientMilnor
+public import StrongParking.Remarks.LoopOfSystems
+public import StrongParking.Remarks.MirrorBound
+public import StrongParking.Remarks.MirrorCount
+public import StrongParking.Remarks.MirrorOrbits
+public import StrongParking.Remarks.MultiplicityBound
+public import StrongParking.Remarks.NoContinuousChoice
+public import StrongParking.Remarks.NonReducedComponent
+public import StrongParking.Remarks.NonReducedDimension
+public import StrongParking.Remarks.OrbitEquationMultiplicity
+public import StrongParking.Remarks.OrbitMeanExample
+public import StrongParking.Remarks.OrbitMultiplicityExample
+public import StrongParking.Remarks.ParkInducedModules
+public import StrongParking.Remarks.PointsOnLines
+public import StrongParking.Remarks.RankTwoFixedPoints
+public import StrongParking.Remarks.RankTwoGroups
+public import StrongParking.Remarks.RankTwoList
+public import StrongParking.Remarks.ReducedSystemsCovering
+public import StrongParking.Remarks.RegularFromField
+public import StrongParking.Remarks.S10_4
+public import StrongParking.Remarks.S11_5
+public import StrongParking.Remarks.S11_5b
+public import StrongParking.Remarks.S11_6
+public import StrongParking.Remarks.S11_6b
+public import StrongParking.Remarks.S12_3
+public import StrongParking.Remarks.S12_7
+public import StrongParking.Remarks.S12_7_Converse
+public import StrongParking.Remarks.S12_7_Determinants
+public import StrongParking.Remarks.S12_7_Table
+public import StrongParking.Remarks.S12_7b
+public import StrongParking.Remarks.S8_5
+public import StrongParking.Remarks.S9_3
+public import StrongParking.Remarks.SecondDegree
+public import StrongParking.Remarks.SecondSystemLocalRing
+public import StrongParking.Remarks.SecondSystemS4
+public import StrongParking.Remarks.SolomonFormula
+public import StrongParking.Remarks.TextA2
+public import StrongParking.Remarks.TextAngles
+public import StrongParking.Remarks.TextApply
+public import StrongParking.Remarks.TextBlackWhite
+public import StrongParking.Remarks.TextCaseA
+public import StrongParking.Remarks.TextChangeInvariants
+public import StrongParking.Remarks.TextCone
+public import StrongParking.Remarks.TextConstantFactor
+public import StrongParking.Remarks.TextDeckClass
+public import StrongParking.Remarks.TextDegrees
+public import StrongParking.Remarks.TextDiagram
+public import StrongParking.Remarks.TextDihedral
+public import StrongParking.Remarks.TextDihedralCoxeter
+public import StrongParking.Remarks.TextEndNode
+public import StrongParking.Remarks.TextFactThree
+public import StrongParking.Remarks.TextFacts
+public import StrongParking.Remarks.TextFlats
+public import StrongParking.Remarks.TextGradients
+public import StrongParking.Remarks.TextHarmonic
+public import StrongParking.Remarks.TextIntro
+public import StrongParking.Remarks.TextLeadingOne
+public import StrongParking.Remarks.TextLinePoint
+public import StrongParking.Remarks.TextLineValues
+public import StrongParking.Remarks.TextNotFaithful
+public import StrongParking.Remarks.TextOnlyMap
+public import StrongParking.Remarks.TextOrbitMap
+public import StrongParking.Remarks.TextOrderTen
+public import StrongParking.Remarks.TextOrders
+public import StrongParking.Remarks.TextPassages
+public import StrongParking.Remarks.TextPsi
+public import StrongParking.Remarks.TextRealGroups
+public import StrongParking.Remarks.TextRecord
+public import StrongParking.Remarks.TextReducible
+public import StrongParking.Remarks.TextRotationMaps
+public import StrongParking.Remarks.TextRotations
+public import StrongParking.Remarks.TextSFour
+public import StrongParking.Remarks.TextSection
+public import StrongParking.Remarks.TextSection3
+public import StrongParking.Remarks.TextSection45
+public import StrongParking.Remarks.TextSection6
+public import StrongParking.Remarks.TextSmallest
+public import StrongParking.Remarks.TextSystems
+public import StrongParking.Remarks.TextWeakForm
+public import StrongParking.Remarks.TextWhichParking
+public import StrongParking.Remarks.ThetaNotGradient
+public import StrongParking.Remarks.ZeroCountExample
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # The remarks of the paper and the claims in the text

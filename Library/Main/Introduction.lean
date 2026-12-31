@@ -2,13 +2,19 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Strong.EverySystem
-import Library.ComplexReflection.GaloisTwists
-import Library.Strong.Bijection
-import Library.Sieving.CyclicSieving
-import Library.Strong.Generic
-import Library.ComplexReflection.ParkingOrbit
-import Library.ParkingSpace.ParkingMap
+module
+
+public import Library.Strong.EverySystem
+public import Library.ComplexReflection.GaloisTwists
+public import Library.Strong.Bijection
+public import Library.Sieving.CyclicSieving
+public import Library.Strong.Generic
+public import Library.ComplexReflection.ParkingOrbit
+public import Library.ParkingSpace.ParkingMap
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

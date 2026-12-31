@@ -2,8 +2,14 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import StrongParking.Remarks.GramDuality
-import StrongParking.OpenCase
+module
+
+public import StrongParking.Remarks.GramDuality
+public import StrongParking.OpenCase
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Corollary 12.10 for three groups that are given by one matrix each

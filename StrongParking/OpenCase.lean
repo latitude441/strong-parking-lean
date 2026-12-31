@@ -2,10 +2,16 @@
 Copyright (c) 2026 W. J. Cahill. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Library.Main.Introduction
-import Library.Strong.Intermediate
-import Library.ParkingSpace.Monodromy
-import Library.ParkingSpace.RootSpeed
+module
+
+public import Library.Main.Introduction
+public import Library.Strong.Intermediate
+public import Library.ParkingSpace.Monodromy
+public import Library.ParkingSpace.RootSpeed
+
+@[expose] public section
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 
 /-!
 # Two unitary degrees and a system of degree h + 1 that is not reduced

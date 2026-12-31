@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Palomar.theorem_1_1",
+    "Palomar.theorem_1_2",
+    "Palomar.theorem_1_2_D",
+    "Palomar.theorem_1_3",
+    "Palomar.theorem_1_4",
+    "Palomar.theorem_1_5",
+    "Palomar.theorem_12_9_invariantValues",
+    "Palomar.theorem_12_9_normalSeparation",
+    "Palomar.theorem_12_9",
+    "Palomar.theorem_12_9_G29",
+    "Palomar.theorem_12_9_G32",
+    "Palomar.theorem_12_9_G33",
+    "Palomar.theorem_12_9_G34",
+    "Palomar.theorem_1_6",
+    "Palomar.theorem_1_6_objects",
+    "Palomar.theorem_1_7",
+    "Palomar.theorem_1_7_objects"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
