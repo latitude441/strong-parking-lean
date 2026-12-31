@@ -3,7 +3,7 @@
 Paper: *The Strong Parking Conjecture for reflection groups*, by W. J. Cahill. The numbers are the printed ones, and the quotations follow the paper for `strong-parking-v1.2`, except for the three entries on Theorem 12.9 and Corollary 12.10 described below. Formulas can have another layout there. In a quotation, `[...]` marks an omission. Other words in square brackets are citations in short form or additions of ours.
 
 For each numbered statement: the printed text, the Lean statement, and every difference between them. The full files are `Statements.lean` and `Separate.lean`
-(the numbered statements), the files `Example*.lean` (Examples 2.1, 4.7, 4.10, 5.10, 6.7, 8.2, 10.8, 11.5 and 12.7), the folder `Remarks/` (the remarks and claims in the text without a number), `OpenCase.lean` (Theorem 12.9, two facts used in its proof and Corollary 12.10) and `Challenge.lean` (Theorems 1.1 to 1.7 and 12.9, the two facts and Corollary 12.10, stated from Mathlib definitions only). `CLAIMS.tsv` is the same list as a table.
+(the numbered statements), the files `Example*.lean` (Examples 2.1, 4.7, 4.10, 5.10, 6.7, 8.2, 10.8, 11.5 and 12.7), the folder `Remarks/` (the remarks and claims in the text without a number), `OpenCase.lean` (Theorem 12.9, two facts used in its proof and Corollary 12.10; the second form of the corollary is in `Remarks/`) and `Challenge.lean` (Theorems 1.1 to 1.7 and 12.9, the two facts and Corollary 12.10, stated from Mathlib definitions only). `CLAIMS.tsv` is the same list as a table.
 "Proved" means that the theorem compiles without `sorry` and uses the axioms `propext`, `Classical.choice` and `Quot.sound` only; see `AXIOMS.txt`.
 
 All theorems, propositions, lemmas, corollaries and examples of the paper have a Lean proof, and so have all remarks with a mathematical claim. `CLAIMS.tsv` gives the four entries that use one of the published theorems below the status "proved relative to a cited hypothesis".
@@ -13,7 +13,9 @@ These published theorems are hypotheses; no other statement uses them:
 - the existence of the map `ϑ` in Lemma 9.6, Corollary 9.7 and Proposition 9.8 (2) and (3) (Gordon 2003; Gordon and Griffeth 2012, Theorem 2.11); it is a hypothesis of the printed text too;
 - in Remark 12.8, for the sentence that there are no other groups and for the last conclusion: the list of the groups of rank 3 in Shephard and Todd 1954.
 
-The three entries for [Theorem 12.9](#unitary-pair), its [two local facts](#four-local) and [Corollary 12.10](#four-groups) follow the subsection “Two unitary degrees, and the groups G₂₉, G₃₂, G₃₃ and G₃₄” of the paper for `strong-parking-v1.4`. The entry for Theorem 12.9 was new in that release. The other two are from `strong-parking-v1.3`, where the four group statements had the number 12.9. The reader comparisons of 29 December 2026 concerned the two local facts and the four group statements under their earlier numbering. On the same day an AI reader compared Theorem 12.9 with the printed theorem, definitions included: the Lean statement is neither weaker nor stronger than the print, because its hypotheses, ranges and conclusion are the printed ones and its number `h`, which (D) determines there, is the largest degree as in the paper. The earlier reader comparisons below do not cover these entries.
+So two published results are hypotheses. The list of Shephard and Todd has one more use, which is not a hypothesis of a Lean theorem: it gives the names of the groups. Lean proves [Corollary 12.10](#four-groups) for the groups of four explicit matrices, and the statements on the four systems of Section B.7 for the groups with the printed generators. That these are the groups with the names $G_{29}$, $G_{32}$, $G_{33}$, $G_{34}$ and $G_{24}$ to $G_{27}$ is not proved in Lean.
+
+The three entries for [Theorem 12.9](#unitary-pair), its [two local facts](#four-local) and [Corollary 12.10](#four-groups) follow the subsection “Two unitary degrees, and the groups G₂₉, G₃₂, G₃₃ and G₃₄” of the paper for `strong-parking-v1.4`. The entry for Theorem 12.9 was new in that release. The other two are from `strong-parking-v1.3`, where the four group statements had the number 12.9. The second form of Corollary 12.10, for four explicit matrix groups, is new in `strong-parking-v1.8`; Section 7 of [`READERS.md`](READERS.md) has the reading of it. The reader comparisons of 29 December 2026 concerned the two local facts and the four group statements under their earlier numbering. On the same day an AI reader compared Theorem 12.9 with the printed theorem, definitions included: the Lean statement is neither weaker nor stronger than the print, because its hypotheses, ranges and conclusion are the printed ones and its number `h`, which (D) determines there, is the largest degree as in the paper. The earlier reader comparisons below do not cover these entries.
 
 Two readers of two model families compared Theorems 1.1 to 1.7 with the print on the same day, without the names, the comments and the proofs. [`READERS.md`](READERS.md) has their reports. The notes "Two readers" below refer to it. The statements of Theorems 1.6 and 1.7 in `Challenge.lean` are new in `strong-parking-v1.5`. One more reader compared the 15 theorems that are new or have a new form in `strong-parking-v1.5` and `strong-parking-v1.6`, and the definition of a Frobenius structure, with the print, or with a description in words where the paper prints no statement; Section 6 of `READERS.md` has the result. The words "a separate reader ... MATCH" below refer to it.
 
@@ -3936,7 +3938,9 @@ Printed text (`strong:nr:four`):
 
 > Let $W$ be $G_{29}$, $G_{32}$, $G_{33}$ or $G_{34}$. Then there is a system of degree $h+1$ that is not reduced.
 
-Status: proved. Lean: `StrongParking.G29`, `StrongParking.G32`, `StrongParking.G33`, `StrongParking.G34` in `Statements.lean`, from the theorems of the same names in `StrongParking.OpenCase` (`OpenCase.lean`).
+Status: proved. Lean: `StrongParking.G29`, `StrongParking.G32`, `StrongParking.G33`, `StrongParking.G34` in `Statements.lean`, from the theorems of the same names in `StrongParking.OpenCase` (`OpenCase.lean`). Second form, for the groups of four explicit matrices and without the conditions on the degrees and (D): `StrongParking.G29Corollary.corollary` (`Remarks/G29Corollary.lean`), `StrongParking.GramCorollary.corollary32`, `StrongParking.GramCorollary.corollary33`, `StrongParking.GramCorollary.corollary34` (`Remarks/GramCorollary.lean`), with `StrongParking.G29Matrix.main` (`Remarks/G29Matrix.lean`) and `StrongParking.GramDuality.duality32`, `StrongParking.GramDuality.duality33`, `StrongParking.GramDuality.duality34` (`Remarks/GramDuality.lean`).
+
+The step from the matrix groups to the names $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$ is not proved in Lean. It uses the list of Shephard and Todd (Canad. J. Math. 6 (1954), Table VII).
 
 | Proof in `OpenCase.lean` | Proposition in `StrongParking.Challenge` | Theorem in `StrongParking.Solution` |
 |---|---|---|
@@ -3977,12 +3981,57 @@ theorem G34 {W : Subgroup (GL (Fin 6) ℂ)} (hW : IsCRG W)
     ∃ F, IsSystem W 43 F ∧ ¬ PaperP.Reduced F
 ```
 
+Formal text of the second form. First the groups:
+
+```lean
+def sr (A : Matrix (Fin n) (Fin n) ℂ) (i : Fin n) : Matrix (Fin n) (Fin n) ℂ := 1 - vecMulVec (Pi.single i 1) (A i)
+
+def grp (A : Matrix (Fin n) (Fin n) ℂ) : Subgroup (GL (Fin n) ℂ) := Subgroup.closure {g | ∃ i, (g : Matrix (Fin n) (Fin n) ℂ) = sr A i}
+
+def H29 : Matrix (Fin 4) (Fin 4) ℂ := !![2, -1, 0, 0; -1, 2, -1, 1 - Complex.I; 0, -1, 2, -1; 0, 1 + Complex.I, -1, 2]
+
+def W29 : Subgroup (GL (Fin 4) ℂ) := grp H29
+
+def M32 (ω : ℂ) : Matrix (Fin 4) (Fin 4) ℂ := !![1 - ω, -1 - ω, 0, 0; 1 + ω, 1 - ω, 1 + ω, 0; 0, -1 - ω, 1 - ω, -1 - ω; 0, 0, 1 + ω, 1 - ω]
+
+def M33 (ω : ℂ) : Matrix (Fin 5) (Fin 5) ℂ := !![2, -1, 0, 0, 0; -1, 2, -1, -1, 0; 0, -1, 2, 1 + ω, -1 - ω; 0, -1, -ω, 2, 0; 0, 0, ω, 0, 2]
+
+def M34 (ω : ℂ) : Matrix (Fin 6) (Fin 6) ℂ := !![2, -1, 0, 0, 0, 0; -1, 2, -1, -1, 0, 0; 0, -1, 2, 1 + ω, -1 - ω, 0; 0, -1, -ω, 2, 0, 0; 0, 0, ω, 0, 2, 1 + ω; 0, 0, 0, 0, -ω, 2]
+```
+
+The degrees and (D) for these groups:
+
+```lean
+theorem G29Matrix.main : IsCRG W29 ∧ IsDuality W29 20 ∧ IsDegrees W29 ![4, 8, 12, 20]
+
+theorem duality32 {ω : ℂ} (hω : IsPrimitiveRoot ω 3) : IsCRG (grp (M32 ω)) ∧ IsDuality (grp (M32 ω)) 30 ∧ IsDegrees (grp (M32 ω)) ![12, 18, 24, 30]
+
+theorem duality33 {ω : ℂ} (hω : IsPrimitiveRoot ω 3) : IsCRG (grp (M33 ω)) ∧ IsDuality (grp (M33 ω)) 18 ∧ IsDegrees (grp (M33 ω)) ![4, 6, 10, 12, 18]
+
+theorem duality34 {ω : ℂ} (hω : IsPrimitiveRoot ω 3) : IsCRG (grp (M34 ω)) ∧ IsDuality (grp (M34 ω)) 42 ∧ IsDegrees (grp (M34 ω)) ![6, 12, 18, 24, 30, 42]
+```
+
+The four cases:
+
+```lean
+theorem G29Corollary.corollary : ∃ F, IsSystem W29 21 F ∧ ¬ PaperP.Reduced F
+
+theorem corollary32 {ω : ℂ} (hω : IsPrimitiveRoot ω 3) : ∃ F, PARKDEGEN.IsSystem (grp (M32 ω)) 31 F ∧ ¬ PaperP.Reduced F
+
+theorem corollary33 {ω : ℂ} (hω : IsPrimitiveRoot ω 3) : ∃ F, PARKDEGEN.IsSystem (grp (M33 ω)) 19 F ∧ ¬ PaperP.Reduced F
+
+theorem corollary34 {ω : ℂ} (hω : IsPrimitiveRoot ω 3) : ∃ F, PARKDEGEN.IsSystem (grp (M34 ω)) 43 F ∧ ¬ PaperP.Reduced F
+```
+
 Differences and notes:
 
-- The four statements quantify over every nontrivial finite irreducible complex reflection group with the indicated degrees and (D). The group names refer to the table in the proof of the corollary. The paper takes its degrees from Shephard and Todd (1954), Table VII, and uses well-generation for (D). Lean takes the degree list and (D) as conditions on `W`. It does not identify particular matrix groups or derive the table from the classification.
-- Reader, given only the Lean statements: it named the groups G29, G32, G33 and G34 from the hypotheses and reported no hypothesis that weakens a statement. Reader, given the earlier printed theorem and the Lean statements: DIFFERENT for each of the four, because the text in front of it did not show that the degree list and (D) single out the named group, or that the named group has (D). These two facts are classical (Shephard and Todd 1954; Bessis 2015) and are not proved in Lean.
+- First form (`G29`, `G32`, `G33`, `G34`): the four statements quantify over every nontrivial finite irreducible complex reflection group with the indicated degrees and (D). The group names refer to the table in the proof of the corollary. The paper takes its degrees from Shephard and Todd (1954), Table VII, and uses well-generation for (D). Lean takes the degree list and (D) as conditions on `W`.
+- Second form: `grp A` is the group that the matrices of the maps $x \mapsto x - (A_i x)\,e_i$ generate, where $A_i$ is the row $i$ of $A$. For the matrices `H29`, `M32 ω`, `M33 ω` and `M34 ω`, with each primitive third root of unity `ω`, Lean proves that this group is a nontrivial finite irreducible reflection group with the printed degrees and with (D). The proof uses finite checks on the one matrix of size 4, 5 or 6 that defines the group, and no list of the elements, no group order and no published theorem.
+- The names. No Lean theorem says that the four matrix groups are $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$. For this step we use the classification of Shephard and Todd, which Lean does not prove: in their list the group of rank 4 with the degrees 4, 8, 12, 20 is $G_{29}$, the group of rank 4 with the degrees 12, 18, 24, 30 is $G_{32}$, the group of rank 5 with the degrees 4, 6, 10, 12, 18 is $G_{33}$, the group of rank 6 with the degrees 6, 12, 18, 24, 30, 42 is $G_{34}$, and no other group in the list has one of these four sets of degrees.
+- Reader of the second form, given the Lean statements with their definitions first and the printed text after that: SAME for each of the four. It notes that the print gives a name and Lean the group of explicit matrices, and that the step between them is outside of Lean; that the theorems on the degrees and (D) say more than the corollary; and that Lean covers both primitive third roots of unity ([`READERS.md`](READERS.md), Section 7).
+- Reader of the first form, given only the Lean statements: it named the groups G29, G32, G33 and G34 from the hypotheses and reported no hypothesis that weakens a statement. Reader, given the earlier printed theorem and the Lean statements: DIFFERENT for each of the four, because the text in front of it did not show that the degree list and (D) single out the named group, or that the named group has (D). These two facts are classical (Shephard and Todd 1954; Bessis 2015) and are not proved in Lean for the names. For the four matrix groups the second form has a proof of (D).
 - `PARKDEGEN.IsSystem` requires equivariance, homogeneity and no zero other than the origin. The negation of `PaperP.Reduced` says that at some fixed point the derivative fixes a nonzero vector.
-- The four proofs apply [Theorem 12.9](#unitary-pair) with $m=2$ and the respective pairs $(4,8)$, $(12,24)$, $(6,12)$ and $(6,12)$. The proposition and solution names retain `12_9` from the earlier numbering of the four cases.
+- The four proofs apply [Theorem 12.9](#unitary-pair) with $m=2$ and the respective pairs $(4,8)$, $(12,24)$, $(6,12)$ and $(6,12)$. The proposition and solution names retain `12_9` from the earlier numbering of the four cases. The second form applies the first form to the matrix groups; it is not in `Challenge.lean`, because it uses the definitions `grp` and the matrices of `Remarks/`.
 
 ## Proposition 13.1
 

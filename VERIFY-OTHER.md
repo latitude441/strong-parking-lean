@@ -7571,7 +7571,9 @@ theorem StrongParking.unitary_pair_general {n h a m : ℕ} {W : Subgroup (GL (Fi
 
 > Let $W$ be $G_{29}$, $G_{32}$, $G_{33}$ or $G_{34}$. Then there is a system of degree $h+1$ that is not reduced.
 
-**Status:** proved. The proof in words is in [`OpenCase.lean`](StrongParking/OpenCase.lean).
+**Status:** proved, in two forms. The proof in words is in [`OpenCase.lean`](StrongParking/OpenCase.lean) and, for the second form, in the first comments of [`G29Corollary.lean`](StrongParking/Remarks/G29Corollary.lean), of [`GramCorollary.lean`](StrongParking/Remarks/GramCorollary.lean) and of the modules that they import.
+
+**First form: every group with the respective degrees and (D).**
 
 **Lean theorem** `StrongParking.G29` (file `StrongParking/Statements.lean`):
 
@@ -7653,15 +7655,149 @@ theorem StrongParking.G34 {W : Subgroup (GL (Fin 6) ℂ)} (hW : ComplexParking.I
   - `ComplexParking.IsDegrees W ![6, 12, 18, 24, 30, 42]` (named `hd`)
   - `ComplexParking.IsDuality W 42` (named `hD`)
 
-**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PaperP.Reduced`](#def-paperp-reduced).
+**Second form: the groups of four explicit matrices.** The first four theorems below are the four cases, without a condition on the degrees or on (D). The other four are the degrees and (D) for the same groups. That the groups have the names $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$ is not proved in Lean; it uses the list of Shephard and Todd.
+
+**Lean theorem** `StrongParking.G29Corollary.corollary` (file `StrongParking/Remarks/G29Corollary.lean`):
+
+```lean
+theorem StrongParking.G29Corollary.corollary : ∃ (F : Fin 4 → MvPolynomial (Fin 4) ℂ),
+  PARKDEGEN.IsSystem StrongParking.G29Matrix.W29 21 F ∧ ¬PaperP.Reduced F
+```
+
+```text
+'StrongParking.G29Corollary.corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `StrongParking.GramCorollary.corollary32` (file `StrongParking/Remarks/GramCorollary.lean`):
+
+```lean
+theorem StrongParking.GramCorollary.corollary32 {ω : ℂ} (hω : IsPrimitiveRoot ω 3) :
+  ∃ (F : Fin 4 → MvPolynomial (Fin 4) ℂ),
+    PARKDEGEN.IsSystem (StrongParking.GramGroup.grp (StrongParking.GramDuality.M32 ω)) 31 F ∧ ¬PaperP.Reduced F
+```
+
+```text
+'StrongParking.GramCorollary.corollary32' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `IsPrimitiveRoot ω 3` (named `hω`)
+
+**Lean theorem** `StrongParking.GramCorollary.corollary33` (file `StrongParking/Remarks/GramCorollary.lean`):
+
+```lean
+theorem StrongParking.GramCorollary.corollary33 {ω : ℂ} (hω : IsPrimitiveRoot ω 3) :
+  ∃ (F : Fin 5 → MvPolynomial (Fin 5) ℂ),
+    PARKDEGEN.IsSystem (StrongParking.GramGroup.grp (StrongParking.GramDuality.M33 ω)) 19 F ∧ ¬PaperP.Reduced F
+```
+
+```text
+'StrongParking.GramCorollary.corollary33' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `IsPrimitiveRoot ω 3` (named `hω`)
+
+**Lean theorem** `StrongParking.GramCorollary.corollary34` (file `StrongParking/Remarks/GramCorollary.lean`):
+
+```lean
+theorem StrongParking.GramCorollary.corollary34 {ω : ℂ} (hω : IsPrimitiveRoot ω 3) :
+  ∃ (F : Fin 6 → MvPolynomial (Fin 6) ℂ),
+    PARKDEGEN.IsSystem (StrongParking.GramGroup.grp (StrongParking.GramDuality.M34 ω)) 43 F ∧ ¬PaperP.Reduced F
+```
+
+```text
+'StrongParking.GramCorollary.corollary34' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `IsPrimitiveRoot ω 3` (named `hω`)
+
+**Lean theorem** `StrongParking.G29Matrix.main` (file `StrongParking/Remarks/G29Matrix.lean`):
+
+```lean
+theorem StrongParking.G29Matrix.main : ComplexParking.IsCRG StrongParking.G29Matrix.W29 ∧
+  ComplexParking.IsDuality StrongParking.G29Matrix.W29 20 ∧
+    ComplexParking.IsDegrees StrongParking.G29Matrix.W29 ![4, 8, 12, 20]
+```
+
+```text
+'StrongParking.G29Matrix.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions in front of the statement: none. Lean lists none.
+
+**Lean theorem** `StrongParking.GramDuality.duality32` (file `StrongParking/Remarks/GramDuality.lean`):
+
+```lean
+theorem StrongParking.GramDuality.duality32 {ω : ℂ} (hω : IsPrimitiveRoot ω 3) :
+  ComplexParking.IsCRG (StrongParking.GramGroup.grp (StrongParking.GramDuality.M32 ω)) ∧
+    ComplexParking.IsDuality (StrongParking.GramGroup.grp (StrongParking.GramDuality.M32 ω)) 30 ∧
+      ComplexParking.IsDegrees (StrongParking.GramGroup.grp (StrongParking.GramDuality.M32 ω)) ![12, 18, 24, 30]
+```
+
+```text
+'StrongParking.GramDuality.duality32' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `IsPrimitiveRoot ω 3` (named `hω`)
+
+**Lean theorem** `StrongParking.GramDuality.duality33` (file `StrongParking/Remarks/GramDuality.lean`):
+
+```lean
+theorem StrongParking.GramDuality.duality33 {ω : ℂ} (hω : IsPrimitiveRoot ω 3) :
+  ComplexParking.IsCRG (StrongParking.GramGroup.grp (StrongParking.GramDuality.M33 ω)) ∧
+    ComplexParking.IsDuality (StrongParking.GramGroup.grp (StrongParking.GramDuality.M33 ω)) 18 ∧
+      ComplexParking.IsDegrees (StrongParking.GramGroup.grp (StrongParking.GramDuality.M33 ω)) ![4, 6, 10, 12, 18]
+```
+
+```text
+'StrongParking.GramDuality.duality33' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `IsPrimitiveRoot ω 3` (named `hω`)
+
+**Lean theorem** `StrongParking.GramDuality.duality34` (file `StrongParking/Remarks/GramDuality.lean`):
+
+```lean
+theorem StrongParking.GramDuality.duality34 {ω : ℂ} (hω : IsPrimitiveRoot ω 3) :
+  ComplexParking.IsCRG (StrongParking.GramGroup.grp (StrongParking.GramDuality.M34 ω)) ∧
+    ComplexParking.IsDuality (StrongParking.GramGroup.grp (StrongParking.GramDuality.M34 ω)) 42 ∧
+      ComplexParking.IsDegrees (StrongParking.GramGroup.grp (StrongParking.GramDuality.M34 ω)) ![6, 12, 18, 24, 30, 42]
+```
+
+```text
+'StrongParking.GramDuality.duality34' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+- Cited theorems taken as hypotheses: **none**. Lean lists no hypothesis of this kind.
+- Conditions of the statement itself:
+  - `IsPrimitiveRoot ω 3` (named `hω`)
+
+**Definitions of the project:** [`ComplexParking.IsCRG`](VERIFY.md#def-complexparking-iscrg), [`ComplexParking.IsDegrees`](VERIFY.md#def-complexparking-isdegrees), [`ComplexParking.IsDuality`](#def-complexparking-isduality), [`PARKDEGEN.IsSystem`](VERIFY.md#def-parkdegen-issystem), [`PaperP.Reduced`](#def-paperp-reduced), [`StrongParking.GramGroup.sr`](#def-strongparking-gramgroup-sr), [`StrongParking.GramGroup.grp`](#def-strongparking-gramgroup-grp), [`StrongParking.G29Matrix.H29`](#def-strongparking-g29matrix-h29), [`StrongParking.G29Matrix.W29`](#def-strongparking-g29matrix-w29), [`StrongParking.GramDuality.M32`](#def-strongparking-gramduality-m32), [`StrongParking.GramDuality.M33`](#def-strongparking-gramduality-m33), [`StrongParking.GramDuality.M34`](#def-strongparking-gramduality-m34).
 
 **Definitions in the challenge:** [`StrongParking.Challenge.IsComplexReflectionGroup`](VERIFY.md#def-strongparking-challenge-iscomplexreflectiongroup), [`StrongParking.Challenge.IsDegrees`](#def-strongparking-challenge-isdegrees), [`StrongParking.Challenge.IsDuality`](#def-strongparking-challenge-isduality), [`StrongParking.Challenge.IsSystem`](VERIFY.md#def-strongparking-challenge-issystem), [`StrongParking.Challenge.Reduced`](VERIFY.md#def-strongparking-challenge-reduced).
 
 **Differences from the print, and notes** (from `CORRESPONDENCE.md`):
 
-- The four statements quantify over every nontrivial finite irreducible complex reflection group with the indicated degrees and (D). The group names refer to the table in the proof of the corollary. The paper takes its degrees from Shephard and Todd (1954), Table VII, and uses well-generation for (D). Lean takes the degree list and (D) as conditions on `W`. It does not identify particular matrix groups or derive the table from the classification.
+- First form (`G29`, `G32`, `G33`, `G34`): the four statements quantify over every nontrivial finite irreducible complex reflection group with the indicated degrees and (D). The group names refer to the table in the proof of the corollary. The paper takes its degrees from Shephard and Todd (1954), Table VII, and uses well-generation for (D). Lean takes the degree list and (D) as conditions on `W`.
+- Second form: `grp A` is the group that the matrices of the maps $x \mapsto x - (A_i x)\,e_i$ generate, where $A_i$ is the row $i$ of $A$. For the matrices `H29`, `M32 ω`, `M33 ω` and `M34 ω`, with each primitive third root of unity `ω`, Lean proves that this group is a nontrivial finite irreducible reflection group with the printed degrees and with (D). The proof uses finite checks on the one matrix of size 4, 5 or 6 that defines the group, and no list of the elements, no group order and no published theorem.
+- The names. No Lean theorem says that the four matrix groups are $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$. For this step we use the classification of Shephard and Todd, which Lean does not prove: in their list the group of rank 4 with the degrees 4, 8, 12, 20 is $G_{29}$, the group of rank 4 with the degrees 12, 18, 24, 30 is $G_{32}$, the group of rank 5 with the degrees 4, 6, 10, 12, 18 is $G_{33}$, the group of rank 6 with the degrees 6, 12, 18, 24, 30, 42 is $G_{34}$, and no other group in the list has one of these four sets of degrees.
+- Reader of the second form, given the Lean statements with their definitions first and the printed text after that: SAME for each of the four. It notes that the print gives a name and Lean the group of explicit matrices, and that the step between them is outside of Lean; that the theorems on the degrees and (D) say more than the corollary; and that Lean covers both primitive third roots of unity ([`READERS.md`](StrongParking/READERS.md), Section 7).
+- Reader of the first form, given only the Lean statements: it named the groups G29, G32, G33 and G34 from the hypotheses and reported no hypothesis that weakens a statement. Reader, given the earlier printed theorem and the Lean statements: DIFFERENT for each of the four, because the text in front of it did not show that the degree list and (D) single out the named group, or that the named group has (D). These two facts are classical (Shephard and Todd 1954; Bessis 2015) and are not proved in Lean for the names. For the four matrix groups the second form has a proof of (D).
 - `PARKDEGEN.IsSystem` requires equivariance, homogeneity and no zero other than the origin. The negation of `PaperP.Reduced` says that at some fixed point the derivative fixes a nonzero vector.
-- The four proofs apply [Theorem 12.9](#unitary-pair) with $m=2$ and the respective pairs $(4,8)$, $(12,24)$, $(6,12)$ and $(6,12)$. The proposition and solution names retain `12_9` from the earlier numbering of the four cases.
+- The four proofs apply [Theorem 12.9](#unitary-pair) with $m=2$ and the respective pairs $(4,8)$, $(12,24)$, $(6,12)$ and $(6,12)$. The proposition and solution names retain `12_9` from the earlier numbering of the four cases. The second form applies the first form to the matrix groups; it is not in `Challenge.lean`, because it uses the definitions `grp` and the matrices of `Remarks/`.
 
 ### 13.1, proposition
 
@@ -18447,6 +18583,79 @@ Uses: [`ComplexParking.Jac`](VERIFY.md#def-complexparking-jac), [`ComplexParking
 def StrongParking.Frobenius.Eu : {n : ℕ} → (Fin n → ℕ) → ℕ → (Fin n → ℂ) → Fin n → ℂ :=
 fun {n : ℕ} (d : Fin n → ℕ) (h : ℕ) (s : Fin n → ℂ) ↦ (↑h)⁻¹ • fun (i : Fin n) ↦ ↑(d i) * s i
 ```
+
+### File `StrongParking/Remarks/G29Matrix.lean`
+
+<a id="def-strongparking-g29matrix-h29"></a>
+**`StrongParking.G29Matrix.H29`** (line 44). The Gram matrix.
+
+```lean
+def StrongParking.G29Matrix.H29 : Matrix (Fin 4) (Fin 4) ℂ :=
+!![2, -1, 0, 0; -1, 2, -1, 1 - Complex.I; 0, -1, 2, -1; 0, 1 + Complex.I, -1, 2]
+```
+
+<a id="def-strongparking-g29matrix-w29"></a>
+**`StrongParking.G29Matrix.W29`** (line 47). The group that is generated by the four reflections `x ↦ x - (H29_j x) e_j`.
+
+```lean
+def StrongParking.G29Matrix.W29 : Subgroup (GL (Fin 4) ℂ) :=
+StrongParking.GramGroup.grp StrongParking.G29Matrix.H29
+```
+
+Uses: [`StrongParking.GramGroup.grp`](#def-strongparking-gramgroup-grp), [`StrongParking.G29Matrix.H29`](#def-strongparking-g29matrix-h29).
+
+### File `StrongParking/Remarks/GramDuality.lean`
+
+<a id="def-strongparking-gramduality-m32"></a>
+**`StrongParking.GramDuality.M32`** (line 50). The matrix `A` of the generators `x ↦ x - (A_i x) e_i` for the case with the name G_32.
+
+```lean
+def StrongParking.GramDuality.M32 : ℂ → Matrix (Fin 4) (Fin 4) ℂ :=
+fun (ω : ℂ) => !![1 - ω, -1 - ω, 0, 0; 1 + ω, 1 - ω, 1 + ω, 0; 0, -1 - ω, 1 - ω, -1 - ω; 0, 0, 1 + ω, 1 - ω]
+```
+
+<a id="def-strongparking-gramduality-m33"></a>
+**`StrongParking.GramDuality.M33`** (line 57). The matrix `A` of the generators `x ↦ x - (A_i x) e_i` for the case with the name G_33.
+
+```lean
+def StrongParking.GramDuality.M33 : ℂ → Matrix (Fin 5) (Fin 5) ℂ :=
+fun (ω : ℂ) => !![2, -1, 0, 0, 0; -1, 2, -1, -1, 0; 0, -1, 2, 1 + ω, -1 - ω; 0, -1, -ω, 2, 0; 0, 0, ω, 0, 2]
+```
+
+<a id="def-strongparking-gramduality-m34"></a>
+**`StrongParking.GramDuality.M34`** (line 64). The matrix `A` of the generators `x ↦ x - (A_i x) e_i` for the case with the name G_34.
+
+```lean
+def StrongParking.GramDuality.M34 : ℂ → Matrix (Fin 6) (Fin 6) ℂ :=
+fun (ω : ℂ) =>
+  !![2, -1, 0, 0, 0, 0;
+    -1, 2, -1, -1, 0, 0;
+    0, -1, 2, 1 + ω, -1 - ω, 0;
+    0, -1, -ω, 2, 0, 0;
+    0, 0, ω, 0, 2, 1 + ω;
+    0, 0, 0, 0, -ω, 2]
+```
+
+### File `StrongParking/Remarks/GramGroup.lean`
+
+<a id="def-strongparking-gramgroup-sr"></a>
+**`StrongParking.GramGroup.sr`** (line 80). The matrix `x ↦ x - (A_i x) e_i`.
+
+```lean
+def StrongParking.GramGroup.sr : {n : ℕ} → Matrix (Fin n) (Fin n) ℂ → Fin n → Matrix (Fin n) (Fin n) ℂ :=
+fun {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (i : Fin n) => 1 - Matrix.vecMulVec (Pi.single i 1) (A i)
+```
+
+<a id="def-strongparking-gramgroup-grp"></a>
+**`StrongParking.GramGroup.grp`** (line 83). The group that is generated by the matrices `x ↦ x - (A_i x) e_i`.
+
+```lean
+def StrongParking.GramGroup.grp : {n : ℕ} → Matrix (Fin n) (Fin n) ℂ → Subgroup (GL (Fin n) ℂ) :=
+fun {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) =>
+  Subgroup.closure {g : GL (Fin n) ℂ | ∃ (i : Fin n), ↑g = StrongParking.GramGroup.sr A i}
+```
+
+Uses: [`StrongParking.GramGroup.sr`](#def-strongparking-gramgroup-sr).
 
 ### File `StrongParking/Remarks/LineCountBound.lean`
 

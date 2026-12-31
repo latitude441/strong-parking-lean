@@ -1,6 +1,6 @@
-# Reader reports: Theorems 1.1 to 1.7 and 15 later theorems against their formal statements
+# Reader reports: Theorems 1.1 to 1.7, 15 later theorems and Corollary 12.10 against their formal statements
 
-Sections 1 to 5 are on Theorems 1.1 to 1.7, and Section 6 is on the theorems that are new or have a new form in `strong-parking-v1.5` and `strong-parking-v1.6`.
+Sections 1 to 5 are on Theorems 1.1 to 1.7, Section 6 is on the theorems that are new or have a new form in `strong-parking-v1.5` and `strong-parking-v1.6`, and Section 7 is on the second form of Corollary 12.10, which is new in `strong-parking-v1.8`.
 
 On 29 December 2026 two AI readers of two different model families compared the seven theorems of the introduction with formal statements. Reader 1 is an OpenAI model, run through Codex. Reader 2 is a Claude model (Anthropic). This file has the reports. No person took part in the comparison, and no person has signed it.
 
@@ -214,3 +214,26 @@ So the reading counts.
 - That the four maps `T_G24` to `T_G27` are the printed ones, and that the ranks are the same modulo 107.
 - For Remark 11.6, the subgroups $K \ne W$.
 - That the base point of the print is on the positive real axis. The formal base point is any point far out.
+
+## 7. Corollary 12.10 for four explicit matrix groups
+
+On 31 December 2026 an AI reader, a Claude model (Anthropic), compared the four cases of the second form of Corollary 12.10 with the printed corollary. It is one reader, and it is of the same model family as systems that wrote formal statements of this project. No person took part.
+
+**How it was made.** The reader got four items, one for each group. An item has the formal statement with all definitions of the project that it uses, and, in a second file, the printed corollary with the definitions of the paper in words. The reader first wrote down what the formal statement says, and only then opened the second file. It did not see the proofs or the comments. The Lean names were not replaced, so the reader saw them. The items had no planted errors. So this reading, unlike those of Sections 1 and 6, has no test of the reader.
+
+| Statement | Group | Degree of the system | Verdict |
+|---|---|---|---|
+| `StrongParking.G29Corollary.corollary` | `W29`, for $G_{29}$ | 21 | SAME |
+| `StrongParking.GramCorollary.corollary32` | `grp (M32 ω)`, for $G_{32}$ | 31 | SAME |
+| `StrongParking.GramCorollary.corollary33` | `grp (M33 ω)`, for $G_{33}$ | 19 | SAME |
+| `StrongParking.GramCorollary.corollary34` | `grp (M34 ω)`, for $G_{34}$ | 43 | SAME |
+
+**Differences that the reader noted.** None of them changes a verdict.
+
+- The paper gives a name. Lean gives the group that explicit matrices generate, and never says $G_{29}$, $G_{32}$, $G_{33}$ or $G_{34}$. The step from the matrices to the name is outside of Lean. It uses the rank, the degrees and the list of Shephard and Todd.
+- The theorems `G29Matrix.main`, `duality32`, `duality33` and `duality34`, which were in the items, prove (D) and the degrees for the matrix groups. The paper takes them from the classification and from Table VII of Shephard and Todd.
+- For a reflection $r$ Lean asks only that $1 - r$ has rank 1. The paper also asks for finite order. For the elements of a finite group the two agree.
+- In (D) Lean asks for some common order of the degrees and the codegrees with $d_i + d^*_i = h$. The paper fixes the order. The two agree.
+- For $G_{32}$, $G_{33}$ and $G_{34}$ Lean covers both primitive third roots of unity. The paper prints no generators.
+
+**What the reader was not asked.** The statements of the other new modules in `Remarks/`, which are steps of the proof, had no separate reader.

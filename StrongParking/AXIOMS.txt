@@ -175,6 +175,14 @@ StrongParking.G29: Classical.choice, Quot.sound, propext
 StrongParking.G32: Classical.choice, Quot.sound, propext
 StrongParking.G33: Classical.choice, Quot.sound, propext
 StrongParking.G34: Classical.choice, Quot.sound, propext
+StrongParking.G29Corollary.corollary: Classical.choice, Quot.sound, propext
+StrongParking.GramCorollary.corollary32: Classical.choice, Quot.sound, propext
+StrongParking.GramCorollary.corollary33: Classical.choice, Quot.sound, propext
+StrongParking.GramCorollary.corollary34: Classical.choice, Quot.sound, propext
+StrongParking.G29Matrix.main: Classical.choice, Quot.sound, propext
+StrongParking.GramDuality.duality32: Classical.choice, Quot.sound, propext
+StrongParking.GramDuality.duality33: Classical.choice, Quot.sound, propext
+StrongParking.GramDuality.duality34: Classical.choice, Quot.sound, propext
 StrongParking.proposition_dihedral: Classical.choice, Quot.sound, propext
 StrongParking.proposition_points: Classical.choice, Quot.sound, propext
 StrongParking.table_roots: Classical.choice, Quot.sound, propext

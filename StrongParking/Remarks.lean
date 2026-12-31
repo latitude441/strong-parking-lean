@@ -9,6 +9,7 @@ import StrongParking.Remarks.CherednikNotMultiple
 import StrongParking.Remarks.ConstructedMaps
 import StrongParking.Remarks.CountsForAllRoots
 import StrongParking.Remarks.DeckGroup
+import StrongParking.Remarks.EisensteinRing
 import StrongParking.Remarks.EndNodeHyperplane
 import StrongParking.Remarks.EndNodeLines
 import StrongParking.Remarks.FibresAsInducedSets
@@ -16,10 +17,21 @@ import StrongParking.Remarks.FieldBracketsAndSpectra
 import StrongParking.Remarks.FilteredDeformations
 import StrongParking.Remarks.FilteredDeformationsNumber
 import StrongParking.Remarks.FixedPointQuotient
+import StrongParking.Remarks.FormValues
 import StrongParking.Remarks.FourRanks
+import StrongParking.Remarks.G29Corollary
+import StrongParking.Remarks.G29Matrix
+import StrongParking.Remarks.GaussMirrors
 import StrongParking.Remarks.GeneratedByNReflections
 import StrongParking.Remarks.FrobeniusStructure
 import StrongParking.Remarks.GradientCriticalPoints
+import StrongParking.Remarks.GramCheck
+import StrongParking.Remarks.GramCorollary
+import StrongParking.Remarks.GramCriterion
+import StrongParking.Remarks.GramDegree
+import StrongParking.Remarks.GramDuality
+import StrongParking.Remarks.GramGroup
+import StrongParking.Remarks.GramGroups
 import StrongParking.Remarks.HilbertSeriesCounts
 import StrongParking.Remarks.HyperplanePointCount
 import StrongParking.Remarks.IntervalOrdersAndRoots
@@ -29,6 +41,9 @@ import StrongParking.Remarks.LengthAdditivity
 import StrongParking.Remarks.LineCountBound
 import StrongParking.Remarks.LoopGradientMilnor
 import StrongParking.Remarks.LoopOfSystems
+import StrongParking.Remarks.MirrorBound
+import StrongParking.Remarks.MirrorCount
+import StrongParking.Remarks.MirrorOrbits
 import StrongParking.Remarks.MultiplicityBound
 import StrongParking.Remarks.NoContinuousChoice
 import StrongParking.Remarks.NonReducedComponent
@@ -42,6 +57,7 @@ import StrongParking.Remarks.RankTwoFixedPoints
 import StrongParking.Remarks.RankTwoGroups
 import StrongParking.Remarks.RankTwoList
 import StrongParking.Remarks.ReducedSystemsCovering
+import StrongParking.Remarks.RegularFromField
 import StrongParking.Remarks.S10_4
 import StrongParking.Remarks.S11_5
 import StrongParking.Remarks.S11_5b
@@ -144,4 +160,9 @@ Six modules are new in the release `strong-parking-v1.2`: `SecondDegree` (Lemma 
 
 Two modules prove facts that earlier releases took from the literature: `RankTwoGroups` (the degrees and (D) for the 12 exceptional groups of the list after Proposition 12.6, for explicit generators) and
 `FrobeniusStructure` (the Frobenius structure on the orbit space of a real group, with the sentences of Sections 1 and 5.3 on it; the steps are in `Library/FlatStructure/`).
+
+Sixteen modules belong to Corollary 12.10. They prove the degrees and (D) for four groups that are given by explicit matrices, so that the four cases hold for these groups without a premise. `G29Corollary` and `GramCorollary` have the four cases;
+`G29Matrix` and `GramDuality` have the matrices, the degrees and (D). Steps for every rank: `GramGroup` (a finite irreducible reflection group from a positive definite matrix), `RegularFromField` (an eigenvector on no mirror), `MirrorCount` (the degrees from a bound on the number of the reflections),
+`MirrorOrbits` and `MirrorBound` (a bound on the number of the mirrors), `FormValues` (the number of the values of a form over the field with three elements), `GramCriterion` and `EisensteinRing` (the criterion over the ring that a third root of unity generates) and `GaussMirrors` (the criterion over the Gaussian integers).
+The checks on the matrices of size 4, 5 and 6: `GramCheck`, `GramDegree` and `GramGroups`. That the four groups have the numbers 29, 32, 33 and 34 in the list of Shephard and Todd is not a Lean statement.
 -/
