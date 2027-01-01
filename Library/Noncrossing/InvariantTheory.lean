@@ -4,17 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 
 Third-party parts of this file (Section 4 (b) of the licence: they are changed copies, and only the declarations that are used are kept).
 
-1. The declarations in the namespaces `ContinuousLinearMap`, `TauCeti` and the other parts from the Tau Ceti project (Cauchy kernel, integrals of powers of the norm, matrix
-exponential, smooth transition, and others):
-Copyright (c) 2026 The Tau Ceti contributors. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE. Authors: The Tau Ceti contributors.
-Source: github.com/TauCetiProject/TauCeti, commit cebc9b6046b14d2bd8d1c1088707109cdbac3a77.
-
-2. The declarations on the Cartan splitting, the approximation on discs and the Birkhoff factorization:
+The declarations on the Birkhoff factorization and on the approximation by matrix functions on an annulus, in the namespace
+`TauCeti.RiemannSurface.MeromorphicFunction` (PaperLib uses this name):
 Copyright (c) 2026 The PaperLib contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE. Authors: The PaperLib contributors.
-Source: github.com/google-deepmind/formal-papers, folder PaperLib/Analysis/MeromorphicDifference, commit 91adefe6461210c45db016e24d90cbff62062886.
-Changed: import lines, private lemmas made public, heartbeat limits, some calls and lemma names, and the call of the theorem of Runge.
+Source: github.com/google-deepmind/formal-papers, folder PaperLib/Analysis/MeromorphicDifference
+(files BirkhoffReduction, BirkhoffFactorization, StripSolution), commit 91adefe6461210c45db016e24d90cbff62062886.
+Changed: import lines, private lemmas made public, heartbeat limits, some calls and lemma names,
+and the call of the theorem of Runge.
+
+The third-party parts on the Cartan splitting, the approximation on discs, the Cauchy kernel and the matrix exponential are in
+`InvariantTheory/Part1.lean`; the first comment there has their notices.
 -/
 module
 

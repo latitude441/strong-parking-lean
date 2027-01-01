@@ -1,7 +1,7 @@
 # The library of the paper and the shared proofs that it needs.
 # Toolchain: lean-toolchain. Mathlib: the revision below, also pinned in lake-manifest.json.
 name = "StrongParkingLean"
-defaultTargets = ["StrongParking"]
+defaultTargets = ["Library", "StrongParking", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true

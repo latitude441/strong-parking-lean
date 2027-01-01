@@ -1,0 +1,282 @@
+/-
+Copyright (c) 2026 W. J. Cahill. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import Mathlib
+
+@[expose] public section
+
+/-!
+# The definitions that the main theorems of the short paper need, from Mathlib only
+
+`Challenge.lean` in the root folder has the same definitions, word for word and in the same order.
+Lean shares helper constants for proofs inside one file, so the two files must have the same definitions in one file each.
+-/
+
+namespace StrongParking.ShortPaper.Challenge
+
+open MvPolynomial Module Matrix
+open scoped RealInnerProductSpace
+
+/-! ## Pairs of a coset and a tuple, and the rotation -/
+section pairs
+variable {G : Type} [Group G]
+
+/-- The rotation of tuples: `(v_0, .., v_k) ↦ (b v_0 b⁻¹, b, v_1, .., v_(k-1))` with `b = c v_k c⁻¹` and `k = m + 1`, as a permutation of all tuples. -/
+def rotTuple (c : G) {m : ℕ} : Equiv.Perm (Fin (m + 2) → G) where
+  toFun v := Fin.cons (c * v (Fin.last _) * c⁻¹ * v 0 * (c * v (Fin.last _) * c⁻¹)⁻¹)
+    (Fin.cons (c * v (Fin.last _) * c⁻¹) (fun i : Fin m => v i.succ.castSucc))
+  invFun v := Fin.cons ((v 1)⁻¹ * v 0 * v 1) (Fin.snoc (fun i : Fin m => v i.succ.succ) (c⁻¹ * v 1 * c) : Fin (m + 1) → G)
+  left_inv v := by
+    have k1 : ∀ a b : G, a⁻¹ * (a * b * a⁻¹) * a = b := fun a b => by rw [mul_assoc a b, inv_mul_cancel_left, inv_mul_cancel_right]
+    have h1 : (1 : Fin (m + 2)) = Fin.succ 0 := rfl
+    refine funext fun i => Fin.cases ?_ (fun i => Fin.lastCases ?_ (fun i => ?_) i) i
+    · simp only [Fin.cons_zero, h1, Fin.cons_succ]
+      exact k1 _ _
+    · simp only [h1, Fin.cons_succ, Fin.cons_zero, Fin.snoc_last]
+      rw [Fin.succ_last]; exact k1 _ _
+    · simp only [Fin.cons_succ, Fin.snoc_castSucc]
+      rw [Fin.succ_castSucc]
+  right_inv v := by
+    have k2 : ∀ a b : G, a * (a⁻¹ * b * a) * a⁻¹ = b := fun a b => by rw [mul_assoc a⁻¹ b, mul_inv_cancel_left, mul_inv_cancel_right]
+    have hl : ∀ n : ℕ, Fin.last (n + 1) = (Fin.last n).succ := fun n => (Fin.succ_last n).symm
+    have hc : ∀ {n : ℕ} (i : Fin n), i.succ.castSucc = i.castSucc.succ := fun i => (Fin.succ_castSucc i).symm
+    refine funext fun i => Fin.cases ?_ (fun i => Fin.cases ?_ (fun i => ?_) i) i
+    · simp only [Fin.cons_zero, hl, Fin.cons_succ, Fin.snoc_last]
+      rw [k2 c (v 1), k2 (v 1) (v 0)]
+    · simp only [Fin.cons_succ, Fin.cons_zero, hl, Fin.snoc_last]
+      change _ = v 1
+      exact k2 c (v 1)
+    · simp only [Fin.cons_succ, hc, Fin.snoc_castSucc]
+
+/-- The product `C x` of a set `C` and an element `x`. -/
+def rightMul (C : Set G) (x : G) : Set G := {g | ∃ t ∈ C, g = t * x}
+
+theorem rightMul_rightMul (C : Set G) (x y : G) : rightMul (rightMul C x) y = rightMul C (x * y) := by
+  ext g; constructor
+  · rintro ⟨_, ⟨t, ht, rfl⟩, rfl⟩; exact ⟨t, ht, mul_assoc _ _ _⟩
+  · rintro ⟨t, ht, rfl⟩; exact ⟨t * x, ⟨t, ht, rfl⟩, (mul_assoc _ _ _).symm⟩
+
+theorem rightMul_one (C : Set G) : rightMul C 1 = C := by
+  ext g; constructor
+  · rintro ⟨t, ht, rfl⟩; rwa [mul_one]
+  · intro h; exact ⟨g, h, (mul_one g).symm⟩
+
+/-- The rotation `g` of the paper: `(C; v_0, .., v_k) ↦ (C b⁻¹; b v_0 b⁻¹, b, v_1, .., v_(k-1))`, `b = c v_k c⁻¹`. The factor of the coset is written
+`v_0 .. v_(k-1) c⁻¹`, which is `b⁻¹` when `v_0 .. v_k = c`. It is a permutation of all pairs, so `g ^ j` has a meaning for each integer `j`. -/
+def rot (c : G) {m : ℕ} : Equiv.Perm (Set G × (Fin (m + 2) → G)) where
+  toFun a := (rightMul a.1 ((List.ofFn (Fin.init a.2)).prod * c⁻¹), rotTuple c a.2)
+  invFun a := (rightMul a.1 ((List.ofFn (Fin.init ((rotTuple c).symm a.2))).prod * c⁻¹)⁻¹, (rotTuple c).symm a.2)
+  left_inv a := by
+    refine Prod.ext ?_ ((rotTuple c).symm_apply_apply a.2)
+    change rightMul (rightMul a.1 _) ((List.ofFn (Fin.init ((rotTuple c).symm (rotTuple c a.2)))).prod * c⁻¹)⁻¹ = a.1
+    rw [(rotTuple c).symm_apply_apply, rightMul_rightMul, mul_inv_cancel, rightMul_one]
+  right_inv a := by
+    refine Prod.ext ?_ ((rotTuple c).apply_symm_apply a.2)
+    change rightMul (rightMul a.1 _) _ = a.1
+    rw [rightMul_rightMul, inv_mul_cancel, rightMul_one]
+
+/-- The action of `w` on the pairs: left multiplication on the coset. -/
+def leftAct (w : G) {k : ℕ} : Equiv.Perm (Set G × (Fin k → G)) where
+  toFun a := ({g | ∃ t ∈ a.1, g = w * t}, a.2)
+  invFun a := ({g | ∃ t ∈ a.1, g = w⁻¹ * t}, a.2)
+  left_inv a := by
+    refine Prod.ext (Set.ext fun g => ⟨?_, fun h => ⟨w * g, ⟨g, h, rfl⟩, (inv_mul_cancel_left w g).symm⟩⟩) rfl
+    rintro ⟨_, ⟨t, ht, rfl⟩, rfl⟩; simpa using ht
+  right_inv a := by
+    refine Prod.ext (Set.ext fun g => ⟨?_, fun h => ⟨w⁻¹ * g, ⟨g, h, rfl⟩, (mul_inv_cancel_left w g).symm⟩⟩) rfl
+    rintro ⟨_, ⟨t, ht, rfl⟩, rfl⟩; simpa using ht
+
+end pairs
+
+/-! ## Polynomial maps -/
+section maps
+variable {n : ℕ}
+
+/-- The set `V^T` of the fixed points of `T`. -/
+def Fixed (T : Fin n → MvPolynomial (Fin n) ℂ) : Set (Fin n → ℂ) := {x | ∀ i, eval x (T i) = x i}
+
+/-- `T` is reduced: each fixed point is simple, that is, `1` is not an eigenvalue of the differential of `T` at a fixed point. -/
+def Reduced (T : Fin n → MvPolynomial (Fin n) ℂ) : Prop :=
+  ∀ x ∈ Fixed T, ∀ u : Fin n → ℂ, (Matrix.of fun i j => eval x (pderiv j (T i))) *ᵥ u = u → u = 0
+
+/-- The ideal of `V^T`: the coordinates of `T(x) - x` generate it. -/
+noncomputable def fixedIdeal (T : Fin n → MvPolynomial (Fin n) ℂ) : Ideal (MvPolynomial (Fin n) ℂ) := Ideal.span (Set.range fun i => T i - X i)
+
+/-- The classes, modulo the ideal of `V^T`, of the polynomials that are not `0` at `v`. -/
+noncomputable def denom (T : Fin n → MvPolynomial (Fin n) ℂ) (v : Fin n → ℂ) : Submonoid (MvPolynomial (Fin n) ℂ ⧸ fixedIdeal T) :=
+  Submonoid.map (Ideal.Quotient.mk (fixedIdeal T))
+    { carrier := {p | eval v p ≠ 0}
+      mul_mem' := fun {a b} ha hb => by
+        change eval v (a * b) ≠ 0
+        rw [map_mul]; exact mul_ne_zero ha hb
+      one_mem' := by
+        change eval v 1 ≠ 0
+        rw [map_one]; exact one_ne_zero }
+
+/-- The multiplicity of the fixed point `v` of `T`: the dimension of the local ring at `v`. -/
+noncomputable def mult (T : Fin n → MvPolynomial (Fin n) ℂ) (v : Fin n → ℂ) : ℕ := finrank ℂ (Localization (denom T v))
+
+/-- The polynomial functions on a complex vector space: the algebra that the linear forms generate. -/
+noncomputable def PolyFun (E : Type*) [AddCommGroup E] [Module ℂ E] : Subalgebra ℂ (E → ℂ) :=
+  Algebra.adjoin ℂ (Set.range fun φ : Module.Dual ℂ E => (φ : E → ℂ))
+
+/-- `U` is Zariski open: it is the set of the points at which some function of a set of polynomial functions is not `0`. -/
+def ZariskiOpen {E : Type*} [AddCommGroup E] [Module ℂ E] (U : Set E) : Prop :=
+  ∃ S : Set (E → ℂ), (∀ f ∈ S, f ∈ PolyFun E) ∧ U = {v | ∃ f ∈ S, f v ≠ 0}
+
+end maps
+
+/-! ## Finite real reflection groups -/
+section real
+
+/-- `g` is the reflection in the hyperplane orthogonal to `a`. -/
+def IsReflectionIn {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] (a : V) (g : V ≃ₗᵢ[ℝ] V) : Prop :=
+  a ≠ 0 ∧ ∀ x, g x = x - (2 * ⟪a, x⟫ / ⟪a, a⟫) • a
+
+variable {n : ℕ} (W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)))
+
+/-- `W` is a finite irreducible real reflection group of rank `n`, and `n ≥ 1`. -/
+structure IsRealReflectionGroup : Prop where
+  finite : Finite W
+  generated : Subgroup.closure {g | g ∈ W ∧ ∃ a, IsReflectionIn a g} = W
+  nontrivial : Nontrivial (EuclideanSpace ℝ (Fin n))
+  irreducible : ∀ E : Submodule ℝ (EuclideanSpace ℝ (Fin n)), (∀ g ∈ W, ∀ x ∈ E, g x ∈ E) → E = ⊥ ∨ E = ⊤
+
+/-- `c` is a Coxeter element: the product, in some order, of the simple reflections of a simple system of `W`. -/
+def IsCoxeterElement (c : W) : Prop :=
+  ∃ (α : Basis (Fin (finrank ℝ (EuclideanSpace ℝ (Fin n)))) ℝ (EuclideanSpace ℝ (Fin n))) (s : Fin (finrank ℝ (EuclideanSpace ℝ (Fin n))) → W),
+    (∀ i, ‖α i‖ = 1) ∧ (∀ i, IsReflectionIn (α i) (s i : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))) ∧
+    (∀ i j, i ≠ j → ⟪α i, α j⟫ = -Real.cos (Real.pi / orderOf (s i * s j))) ∧
+    Subgroup.closure (Set.range s) = ⊤ ∧ c = (List.ofFn s).prod
+
+/-- The reflection length. -/
+noncomputable def realLength (g : W) : ℕ :=
+  sInf {k | ∃ l : List W, l.length = k ∧
+    (∀ t ∈ l, ∃ a, IsReflectionIn a (t : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))) ∧ l.prod = g}
+
+/-- The coset `u W_X`, where `X` is the set of the fixed points of `x` and `W_X` fixes `X` pointwise. -/
+def realCoset (u x : W) : Set W :=
+  {g | ∃ t : W, (∀ v : EuclideanSpace ℝ (Fin n), (x : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) v = v →
+    (t : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) v = v) ∧ g = u * t}
+
+/-- The matrix of `w` on `V = ℂ^n`. -/
+noncomputable def realMat (w : W) : Matrix (Fin n) (Fin n) ℂ := Matrix.of fun i j => (((w.1 (EuclideanSpace.single j 1)) i : ℝ) : ℂ)
+
+/-- The space of the homogeneous maps `V → V` of degree `D` that commute with `W`. -/
+noncomputable def realMaps (D : ℕ) : Submodule ℂ (Fin n → MvPolynomial (Fin n) ℂ) where
+  carrier := {θ | (∀ i, (θ i).IsHomogeneous D) ∧
+    ∀ (w : W) (x : Fin n → ℂ) (i : Fin n), eval (realMat W w *ᵥ x) (θ i) = ∑ j, realMat W w i j * eval x (θ j)}
+  add_mem' := fun {a b} ha hb => ⟨fun i => (ha.1 i).add (hb.1 i), fun w x i => by
+    simp only [Pi.add_apply, map_add, ha.2, hb.2, mul_add, Finset.sum_add_distrib]⟩
+  zero_mem' := ⟨fun i => isHomogeneous_zero _ _ _, fun w x i => by simp⟩
+  smul_mem' := fun a θ h => ⟨fun i => by
+      rw [Pi.smul_apply, smul_eq_C_mul]; simpa using (isHomogeneous_C (Fin n) a).mul (h.1 i), fun w x i => by
+    simp only [Pi.smul_apply, smul_eval, h.2, Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by ring⟩
+
+/-- `T` is a system of degree `D`: a homogeneous map of degree `D` that commutes with `W` and has the only zero `0`. -/
+def IsRealSystem (D : ℕ) (T : Fin n → MvPolynomial (Fin n) ℂ) : Prop :=
+  T ∈ realMaps W D ∧ ∀ x : Fin n → ℂ, (∀ i, eval x (T i) = 0) → x = 0
+
+variable {W}
+
+/-- `ω = exp(2 π i / (k h))` with `k = m + 1`, where `h` is the order of `c`. -/
+noncomputable def omega (c : W) (m : ℕ) : ℂ := Complex.exp (2 * Real.pi * Complex.I / (((m + 1 : ℕ) : ℂ) * orderOf c))
+
+end real
+
+open Topology Filter
+
+/-! ## Lines in the orbit space and their lifts (Theorem 1.3) -/
+section line
+variable {n : ℕ}
+
+/-- The quotient map `π = (f_1, .., f_n) : V → ℂ^n`. -/
+noncomputable def quotientMap (f : Fin n → MvPolynomial (Fin n) ℂ) (x : Fin n → ℂ) : Fin n → ℂ := fun i => eval x (f i)
+
+/-- The last vector `e_n` of the standard basis; `last` is the last index. -/
+noncomputable def lastVector (last : Fin n) : Fin n → ℂ := Pi.single last 1
+
+variable {Z : Finset ℂ} {Y : Type} [TopologicalSpace Y]
+
+/-- `p : Y → ℂ \ Z` is a universal covering. -/
+structure IsUniversalCovering (p : Y → {t : ℂ // t ∉ Z}) : Prop where
+  simplyConnected : SimplyConnectedSpace Y
+  covering : IsCoveringMap p
+
+/-- The logarithms `w` of the points far out: `|exp w| > |z|` for all `z` in `Z`. -/
+def farOut (Z : Finset ℂ) : Set ℂ := {w | ∀ z ∈ Z, ‖z‖ < Real.exp w.re}
+
+/-- `j` identifies the pairs `(R, φ)` far out with one component of the part of `Y` far out: it is continuous, and `j w` lies over `exp w`. -/
+def IsEnd (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y) : Prop :=
+  ContinuousOn j (farOut Z) ∧ ∀ w ∈ farOut Z, (p (j w) : ℂ) = Complex.exp w
+
+/-- `δ` is the element `δ_∞`, one positive turn far out on the fixed component: `δ_∞ (R, φ) = (R, φ + 2 π)`. -/
+def IsLargeCircle (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y) (δ : deck p) : Prop :=
+  ∀ w ∈ farOut Z, (δ : Y ≃ₜ Y) (j w) = j (w + 2 * Real.pi * Complex.I)
+
+/-- `δ` is one of the elements `δ_z`: some lift of a small positive circle around `z` goes from a point `y` to `δ y`. Small means that
+no other point of `Z` is in the closed disc. -/
+def IsSmallCircle (p : Y → {t : ℂ // t ∉ Z}) (z : ℂ) (δ : deck p) : Prop :=
+  ∃ r : ℝ, 0 < r ∧ (∀ z' ∈ Z, z' ≠ z → r < ‖z' - z‖) ∧
+    ∃ l : ℝ → Y, Continuous l ∧ (∀ φ : ℝ, (p (l φ) : ℂ) = z + r * Complex.exp (φ * Complex.I)) ∧ l (2 * Real.pi) = (δ : Y ≃ₜ Y) (l 0)
+
+/-- `x` is the lift `x_s : Y → V` of the line `s + ℂ e_n` that behaves like `t^(1/h) v` far out: `π (x y) = s + t(y) e_n`, and
+`x (R, φ) = t^(1/h) (v + o(1))` for `R → ∞`, uniformly in `φ`. -/
+structure IsNormalizedLift (f : Fin n → MvPolynomial (Fin n) ℂ) (last : Fin n) (h : ℕ) (v : Fin n → ℂ) (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y)
+    (s : Fin n → ℂ) (x : Y → Fin n → ℂ) : Prop where
+  continuous : Continuous x
+  lies_over : ∀ y, quotientMap f (x y) = s + (p y : ℂ) • lastVector last
+  far_out : Tendsto (fun w : ℂ => Complex.exp (-(w / h)) • x (j w)) (comap Complex.re atTop) (𝓝 v)
+
+end line
+
+/-! ## The definitions of this paper for a real reflection group -/
+section real
+variable {n : ℕ} (W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)))
+
+/-- `Park_c(k)`: the pairs `(C; v_0, .., v_k)` with `v_0 ⋯ v_k = c`, `ℓ(v_0) + .. + ℓ(v_k) = n` and `C` a coset of `W_X`, `X = Fix(v_0)`. -/
+noncomputable def parkingFunctions (c : W) (k : ℕ) : Set (Set W × (Fin (k + 1) → W)) :=
+  {a | (∃ u, a.1 = realCoset W u (a.2 0)) ∧ (List.ofFn a.2).prod = c ∧ ∑ i, realLength W (a.2 i) = n}
+
+variable {W} in
+/-- There is a bijection `V^T → Park_c(k)`, `k = m + 1`, that commutes with `W` and carries the multiplication by `ω` to the rotation `g`. -/
+def HasParkingBijection (c : W) (m : ℕ) (T : Fin n → MvPolynomial (Fin n) ℂ) : Prop :=
+  ∃ Φ : (Fin n → ℂ) → Set W × (Fin (m + 2) → W), Set.BijOn Φ (Fixed T) (parkingFunctions W c (m + 1)) ∧
+    (∀ w : W, ∀ x ∈ Fixed T, realMat W w *ᵥ x ∈ Fixed T ∧ Φ (realMat W w *ᵥ x) = leftAct w (Φ x)) ∧
+    ∀ x ∈ Fixed T, omega c m • x ∈ Fixed T ∧ Φ (omega c m • x) = rot c (Φ x)
+
+/-- `f` is a system of basic invariants of `W` on `V = ℂ^n`, of the degrees `d`. -/
+structure IsRealBasicInvariants (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) : Prop where
+  homogeneous : ∀ i, (f i).IsHomogeneous (d i)
+  invariant : ∀ i (w : W) x, eval (realMat W w *ᵥ x) (f i) = eval x (f i)
+  generate : ∀ p : MvPolynomial (Fin n) ℂ, (∀ (w : W) x, eval (realMat W w *ᵥ x) p = eval x p) → ∃ q : MvPolynomial (Fin n) ℂ, p = aeval f q
+
+/-- The set `𝒟`: the image under `π` of the mirrors, that is, of the points of `V` that some reflection of `W` fixes. -/
+noncomputable def realDiscriminant (f : Fin n → MvPolynomial (Fin n) ℂ) : Set (Fin n → ℂ) :=
+  quotientMap f '' {x | ∃ r : W, (∃ a, IsReflectionIn a (r : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))) ∧ realMat W r *ᵥ x = x}
+
+/-- The points `s` of `ℂ^n` with all roots in `Z`. A number `t` is a root of `s` if the point `s + t e_n` is in `𝒟`. -/
+def realPointsWithRootsIn (f : Fin n → MvPolynomial (Fin n) ℂ) (last : Fin n) (Z : Finset ℂ) : Set (Fin n → ℂ) :=
+  {s | ∀ t : ℂ, s + t • lastVector last ∈ realDiscriminant W f → t ∈ Z}
+
+variable {W} in
+/-- `ρ : Π_Z → W` is the monodromy of `x`: `x (δ y) = ρ(δ) x(y)`. -/
+def HasRealMonodromy {Z : Finset ℂ} {Y : Type} [TopologicalSpace Y] (p : Y → {t : ℂ // t ∉ Z}) (x : Y → Fin n → ℂ) (ρ : deck p →* W) : Prop :=
+  ∀ (δ : deck p) (y : Y), x ((δ : Y ≃ₜ Y) y) = realMat W (ρ δ) *ᵥ x y
+
+end real
+
+/-! ## The example of rank three -/
+
+/-- The group of the permutations and the even sign changes of the coordinates of `ℝ^3`. -/
+noncomputable def evenSignedPermutations : Subgroup (EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)) :=
+  Subgroup.closure {g | ∃ (σ : Equiv.Perm (Fin 3)) (ε : Fin 3 → ℝ), (∀ i, ε i = 1 ∨ ε i = -1) ∧ ∏ i, ε i = 1 ∧ ∀ x i, g x i = ε i * x (σ i)}
+
+/-- The map `T(x, y, z) = (x^5 + 2 x y^2 z^2, y^5 + 2 y x^2 z^2, z^5 + 2 z x^2 y^2)`. -/
+noncomputable def exampleMap : Fin 3 → MvPolynomial (Fin 3) ℂ :=
+  ![X 0 ^ 5 + 2 * X 0 * X 1 ^ 2 * X 2 ^ 2, X 1 ^ 5 + 2 * X 1 * X 0 ^ 2 * X 2 ^ 2, X 2 ^ 5 + 2 * X 2 * X 0 ^ 2 * X 1 ^ 2]
+
+end StrongParking.ShortPaper.Challenge

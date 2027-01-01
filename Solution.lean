@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import StrongParking.Solution
+public import StrongParking.ShortPaper.MainTheorems
 
 @[expose] public section
 
@@ -12,40 +12,72 @@ public import StrongParking.Solution
 
 namespace Palomar
 
-open StrongParking.Challenge
+open MvPolynomial Module Matrix StrongParking.ShortPaper.Challenge
 
-theorem theorem_1_1 : Theorem_1_1 := StrongParking.Solution.theorem_1_1
+/-- **Theorem 1.1**, for all `k = m + 1`; `h = orderOf c`. (1) There is a reduced system of degree `k h + 1`. (2) For every reduced system the bijection exists.
+(3) `w g^j` fixes exactly `(k h + 1)^e` parking functions, `e` the multiplicity of the eigenvalue `ω^j` of `w`. -/
+theorem theorem_1_1 {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W}
+    (hW : IsRealReflectionGroup W) (hc : IsCoxeterElement W c) (m : ℕ) :
+    (∃ T, IsRealSystem W ((m + 1) * orderOf c + 1) T ∧ Reduced T) ∧
+    (∀ T, IsRealSystem W ((m + 1) * orderOf c + 1) T → Reduced T → HasParkingBijection c m T) ∧
+    ∀ (w : W) (j : ℤ), Set.ncard {a | a ∈ parkingFunctions W c (m + 1) ∧ leftAct w ((rot c ^ j) a) = a} =
+      ((m + 1) * orderOf c + 1) ^ (realMat W w).charpoly.rootMultiplicity (omega c m ^ j) :=
+  StrongParking.ShortPaper.theorem_1_1 hW hc m
 
-theorem theorem_1_2 : Theorem_1_2 := StrongParking.Solution.theorem_1_2
+/-- **Theorem 1.2**, for all `k = m + 1`. (1) The reduced systems are a non-empty Zariski open subset of the equivariant maps of degree `k h + 1`. (2) For every system
+there is a surjective map from the parking functions to the fixed points, and the number of elements over a point is its multiplicity. (3) The range of the two statements. -/
+theorem theorem_1_2 {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W}
+    (hW : IsRealReflectionGroup W) (hc : IsCoxeterElement W c) (m : ℕ) :
+    (ZariskiOpen {T : realMaps W ((m + 1) * orderOf c + 1) | IsRealSystem W ((m + 1) * orderOf c + 1) T.1 ∧ Reduced T.1} ∧
+      {T : realMaps W ((m + 1) * orderOf c + 1) | IsRealSystem W ((m + 1) * orderOf c + 1) T.1 ∧ Reduced T.1}.Nonempty) ∧
+    (∀ T, IsRealSystem W ((m + 1) * orderOf c + 1) T →
+      ∃ Φ : Set W × (Fin (m + 2) → W) → Fin n → ℂ,
+        Set.MapsTo Φ (parkingFunctions W c (m + 1)) (Fixed T) ∧ Set.SurjOn Φ (parkingFunctions W c (m + 1)) (Fixed T) ∧
+        (∀ w : W, ∀ a ∈ parkingFunctions W c (m + 1), Φ (leftAct w a) = realMat W w *ᵥ Φ a) ∧
+        (∀ a ∈ parkingFunctions W c (m + 1), Φ (rot c a) = omega c m • Φ a) ∧
+        ∀ v ∈ Fixed T, {a | a ∈ parkingFunctions W c (m + 1) ∧ Φ a = v}.ncard = mult T v) ∧
+    ((∀ T, IsRealSystem W ((m + 1) * orderOf c + 1) T → HasParkingBijection c m T) ↔
+      n = 1 ∨ (n = 2 ∧ m + 1 = 1) ∨ (n = 2 ∧ m + 1 = 2 ∧ Odd (orderOf c))) ∧
+    ((∀ T, IsRealSystem W ((m + 1) * orderOf c + 1) T → Reduced T) ↔
+      n = 1 ∨ (n = 2 ∧ m + 1 = 1) ∨ (n = 2 ∧ m + 1 = 2 ∧ Odd (orderOf c))) :=
+  StrongParking.ShortPaper.theorem_1_2 hW hc m
 
-theorem theorem_1_2_D : Theorem_1_2_D := StrongParking.Solution.theorem_1_2_D
+/-- **Theorem 1.3.** `f` are basic invariants of the degrees `d_1 ≤ .. ≤ d_n`, `c v = exp (-2 π i / h) v` and `π(v) = e_n`. For each `s` with all roots in `Z` there is exactly one
+lift of the line `s + ℂ e_n` with the behaviour `t^(1/h) v` far out, and `P s` is its monodromy `ρ_s`. The map `s ↦ ρ_s` is a bijection onto the homomorphisms `ρ : Π_Z → W` with
+`ρ(δ_∞) = c⁻¹` and `∑ rk (1 - ρ(δ_z)) = n`. `Π_Z` is the group `deck p` of the deck transformations of a universal covering `p` of `ℂ \ Z`. -/
+theorem theorem_1_3 {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W}
+    (hW : IsRealReflectionGroup W) (hc : IsCoxeterElement W c)
+    {f : Fin n → MvPolynomial (Fin n) ℂ} {d : Fin n → ℕ} (hf : IsRealBasicInvariants W f d) (hd : Monotone d) {last : Fin n} (hl : ∀ i, i ≤ last)
+    {v : Fin n → ℂ} (hcv : realMat W c *ᵥ v = Complex.exp (-(2 * Real.pi * Complex.I / orderOf c)) • v) (hv : quotientMap f v = lastVector last)
+    {Z : Finset ℂ} (hZ : Z.Nonempty) {Y : Type} [TopologicalSpace Y] {p : Y → {t : ℂ // t ∉ Z}} {j : ℂ → Y} {δinf : deck p} {δ : ℂ → deck p}
+    (hp : IsUniversalCovering p) (hj : IsEnd p j) (hinf : IsLargeCircle p j δinf) (hδ : ∀ z ∈ Z, IsSmallCircle p z (δ z)) :
+    ∃ P : (Fin n → ℂ) → (deck p →* W),
+      (∀ s ∈ realPointsWithRootsIn W f last Z, ∃! x : Y → Fin n → ℂ, IsNormalizedLift f last (orderOf c) v p j s x) ∧
+      (∀ s ∈ realPointsWithRootsIn W f last Z, ∀ x, IsNormalizedLift f last (orderOf c) v p j s x → ∀ ρ : deck p →* W, HasRealMonodromy p x ρ ↔ ρ = P s) ∧
+      Set.BijOn P (realPointsWithRootsIn W f last Z) {ρ | ρ δinf = c⁻¹ ∧ ∑ z ∈ Z, (1 - realMat W (ρ (δ z))).rank = n} :=
+  StrongParking.ShortPaper.theorem_1_3 hW hc hf hd hl hcv hv hZ hp hj hinf hδ
 
-theorem theorem_1_3 : Theorem_1_3 := StrongParking.Solution.theorem_1_3
+/-- **The objects of Theorem 1.3 exist.** For each finite non-empty `Z` there are a universal covering of `ℂ \ Z`, a component far out and the elements `δ_∞` and `δ_z`; and
+for each `W` and `c` there are basic invariants with degrees in increasing order, `d_n = h`, and a vector `v`. -/
+theorem theorem_1_3_objects :
+    (∀ Z : Finset ℂ, Z.Nonempty →
+      ∃ (Y : Type) (_ : TopologicalSpace Y) (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y) (δinf : deck p) (δ : ℂ → deck p),
+        IsUniversalCovering p ∧ IsEnd p j ∧ IsLargeCircle p j δinf ∧ ∀ z ∈ Z, IsSmallCircle p z (δ z)) ∧
+    ∀ {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W}, IsRealReflectionGroup W → IsCoxeterElement W c →
+      ∃ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) (last : Fin n) (v : Fin n → ℂ),
+        IsRealBasicInvariants W f d ∧ Monotone d ∧ (∀ i, i ≤ last) ∧ d last = orderOf c ∧
+        realMat W c *ᵥ v = Complex.exp (-(2 * Real.pi * Complex.I / orderOf c)) • v ∧ quotientMap f v = lastVector last :=
+  StrongParking.ShortPaper.theorem_1_3_objects
 
-theorem theorem_1_4 : Theorem_1_4 := StrongParking.Solution.theorem_1_4
-
-theorem theorem_1_5 : Theorem_1_5 := StrongParking.Solution.theorem_1_5
-
-theorem theorem_12_9_invariantValues : Theorem_12_9_invariantValues := StrongParking.Solution.theorem_12_9_invariantValues
-
-theorem theorem_12_9_normalSeparation : Theorem_12_9_normalSeparation := StrongParking.Solution.theorem_12_9_normalSeparation
-
-theorem theorem_12_9 : Theorem_12_9 := StrongParking.Solution.theorem_12_9
-
-theorem theorem_12_9_G29 : Theorem_12_9_G29 := StrongParking.Solution.theorem_12_9_G29
-
-theorem theorem_12_9_G32 : Theorem_12_9_G32 := StrongParking.Solution.theorem_12_9_G32
-
-theorem theorem_12_9_G33 : Theorem_12_9_G33 := StrongParking.Solution.theorem_12_9_G33
-
-theorem theorem_12_9_G34 : Theorem_12_9_G34 := StrongParking.Solution.theorem_12_9_G34
-
-theorem theorem_1_6 : Theorem_1_6 := StrongParking.Solution.theorem_1_6
-
-theorem theorem_1_6_objects : Theorem_1_6_objects := StrongParking.Solution.theorem_1_6_objects
-
-theorem theorem_1_7 : Theorem_1_7 := StrongParking.Solution.theorem_1_7
-
-theorem theorem_1_7_objects : Theorem_1_7_objects := StrongParking.Solution.theorem_1_7_objects
+/-- **The numbers of Example 2.2** and of the example in the introduction, `k = 1`; the other sentences of Example 2.2 are not part of this statement.
+The group of the permutations and the even sign changes of three coordinates is a real reflection group, isomorphic to `S_4`, with `h = 4`. The map `T` is a system of degree `5`
+with `77` fixed points, `61` of multiplicity `1` and `16` of multiplicity `4`; there are `125` parking functions. -/
+theorem example_2_2 :
+    IsRealReflectionGroup evenSignedPermutations ∧ Nonempty (evenSignedPermutations ≃* Equiv.Perm (Fin 4)) ∧
+    (∃ c, IsCoxeterElement evenSignedPermutations c) ∧
+    (∀ c, IsCoxeterElement evenSignedPermutations c → orderOf c = 4 ∧ (parkingFunctions evenSignedPermutations c 1).ncard = 125) ∧
+    IsRealSystem evenSignedPermutations 5 exampleMap ∧ (Fixed exampleMap).ncard = 77 ∧
+    {x | x ∈ Fixed exampleMap ∧ mult exampleMap x = 1}.ncard = 61 ∧ {x | x ∈ Fixed exampleMap ∧ mult exampleMap x = 4}.ncard = 16 :=
+  StrongParking.ShortPaper.example_2_2
 
 end Palomar
