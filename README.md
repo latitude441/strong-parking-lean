@@ -1,6 +1,6 @@
 # Lean proofs for "Parking functions and fixed points for real reflection groups"
 
-Lean 4 proofs of the theorems of the paper *Parking functions and fixed points for real reflection groups* by W. J. Cahill (January 2027). This is the release `strong-parking-v1.15`.
+Lean 4 proofs of the theorems of the paper *Parking functions and fixed points for real reflection groups* by W. J. Cahill (January 2027). This is the release `strong-parking-v1.16`.
 
 **Start with [`Challenge.lean`](Challenge.lean).** It uses Mathlib definitions only. It defines each further notion and states the main theorems. The proofs are left out there on purpose: each theorem has `sorry` in the place of its proof. [`Solution.lean`](Solution.lean) proves the same statements under the same names.
 
@@ -16,6 +16,8 @@ Let `W` be a finite irreducible real reflection group of rank `n` with the Coxet
 - **Example 2.2.** For the symmetric group on four letters and `k = 1` a system has 77 fixed points, and there are 125 parking functions.
 
 Before, the correspondence was known for some system in the types B, C and D (Armstrong, Reiner and Rhoades; Rhoades), for the dihedral groups and for type A (Rhoades), and Etingof had proved that reduced systems exist. Some cases of the count in Theorem 1.1 were known too, among them `k = 1` for the exceptional types, by computer or in a preprint of P. Graham of 2026. Section 1.4 of the paper has the details. We know of no earlier formal proof of these theorems. On 1 January 2027 we searched an index of public libraries of formal proofs, made on 10 December 2026, and found none; such a search cannot exclude one.
+
+The conjecture for every system is the strong version of the Main Conjecture of Armstrong, Reiner and Rhoades, which Rhoades stated for every `k`. Theorem 1.2 and Example 2.2 contradict published statements on it. Footnote 9 of *Parking spaces* announces the strong version for the type `A_3` and `k = 1`; Example 2.2 excludes it. Table 1 of Rhoades, *Evidence for parking conjectures* (2017), lists the strong version for the type `A_2` and all `k ≥ 1`; by Theorem 1.2 it holds for `k ≤ 2` only. The last sentence of Proposition 2.13 of *Parking spaces* and the first sentence of Proposition 4.4 of *Parking structures: Fuss analogs* say that the fixed points on lines that are intersections of mirrors have multiplicity one; Example 2.2 of the paper shows that the multiplicity can be four. Section 1.4 of the paper has the details.
 
 ## Printed statements and Lean names
 

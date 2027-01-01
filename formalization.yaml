@@ -26,7 +26,7 @@ sources:
       - "W. J. Cahill"
     type: "paper"
     relationship: "background"
-    note: "An earlier, longer text of the same author on a larger class of groups. The modules of this project were first written for it."
+    note: "An earlier, longer text of the same author on a larger class of groups. The modules of this project were first written for it. It is not published and has no public identifier."
     author_endorsement: "participated"
   - title: "Parking spaces"
     authors:
@@ -55,7 +55,7 @@ sources:
     type: "paper"
     location: "https://doi.org/10.1016/j.jcta.2016.09.007"
     relationship: "background"
-    note: "J. Combin. Theory Ser. A 146 (2017), 201-238. States the generic form of the conjecture, which Theorem 1.1 (2) and Theorem 1.2 (1) prove, and proves the bijection for type A. No compared theorem uses it."
+    note: "J. Combin. Theory Ser. A 146 (2017), 201-238. States the generic form of the conjecture, which Theorem 1.1 (2) and Theorem 1.2 (1) prove, and proves the bijection for type A. Table 1 lists the strong version for the type A_2 and every k; Theorem 1.2 (3) shows that it holds for k <= 2 only. No compared theorem uses it."
     author_endorsement: "not-contacted"
   - title: "Finite complex reflection arrangements are K(pi,1)"
     authors:
@@ -63,7 +63,7 @@ sources:
     id: "arXiv:math/0610777"
     type: "paper"
     location: "https://arxiv.org/abs/math/0610777"
-    relationship: "background"
+    relationship: "independently-proves"
     note: "Ann. of Math. 181 (2015), 809-904. Theorem 1.3 is a form of the trivialization theorem there (Theorem 7.20), with another proof. No compared theorem uses it."
     author_endorsement: "not-contacted"
   - title: "The weak parking-space conjecture"
@@ -99,7 +99,7 @@ automation:
   notes: "Most of the mathematical work, in the paper and in this repository, was done by AI systems under the direction of the author: they searched the literature, found the proofs, wrote the formal statements and the formal proofs, and drafted the text. The author chose the questions, directed the work and takes full responsibility for it. No person has compared the formal statements with the printed text."
 
 fidelity:
-  divergences: "k is written m + 1 with a natural number m. Theorem 1.3 uses the deck group of a universal covering in place of the fundamental group with a base point far out. Example 2.2: the compared statement has the group, h = 4, the system, the numbers 77, 61 and 16 with the multiplicities, and 125; most of the other sentences of the example have separate theorems, which are not compared, and the remark that the line C v is an intersection of mirrors has no Lean statement. The compared statement on the objects of Theorem 1.3 does not say that the vector v is regular, as (3.2) of the paper does; this follows, and a theorem that is not compared states it. Some formal proofs take another route than the paper."
+  divergences: "k is written m + 1 with a natural number m. The k-noncrossing parking functions are written, as in the paper, as a coset with a factorization v_0 ... v_k = c of the Coxeter element with lengths of sum n; Rhoades defines them by chains of noncrossing partitions and cosets. StrongParking/SpecificationAudit.md compares the two forms (No. 10), and Proposition 3.4 of the paper is the bijection between them; it is proved here (StrongParking.ShortPaper.chains_real) and not compared. Theorem 1.3 uses the deck group of a universal covering in place of the fundamental group with a base point far out. Example 2.2: the compared statement has the group, h = 4, the system, the numbers 77, 61 and 16 with the multiplicities, and 125; most of the other sentences of the example have separate theorems, which are not compared, and the remark that the line C v is an intersection of mirrors has no Lean statement. The compared statement on the objects of Theorem 1.3 does not say that the vector v is regular, as (3.2) of the paper does; this follows, and a theorem that is not compared states it. The formal proofs of Theorems 1.1, 1.2 and 1.3 are derived from Theorems 1.1, 1.2 and 1.6 of the longer text (StrongParking/ShortPaper/MainTheorems.lean); we do not claim that they follow the printed proofs step by step."
 
 review:
   status: "agent-reviewed"
