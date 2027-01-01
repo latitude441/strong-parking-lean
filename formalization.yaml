@@ -19,7 +19,7 @@ sources:
       - "W. J. Cahill"
     type: "paper"
     relationship: "formalizes"
-    note: "The paper of which this is the formalization; same author, December 2026. It has no public identifier at the time of this file."
+    note: "The paper of which this is the formalization; same author, January 2027. It had no public identifier when this file was written."
     author_endorsement: "participated"
   - title: "The Strong Parking Conjecture for reflection groups"
     authors:
