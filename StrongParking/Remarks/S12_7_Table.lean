@@ -48,6 +48,8 @@ Printed text (Remark 12.8, start and end): "Let $n = 3$, and let $W$ be not real
 * remark_12_7_table : Suppose the table below. Let W be a finite irreducible complex reflection group on C^3 with (D) for h that is not real, and let k >= 1. Then there is a system for W of degree kh + 1 that is not reduced.
   AI reader verdict: WEAKER. The conclusion is the printed one. Missing: it has the table as a hypothesis for every k; the paper cites the classification for k = 1 only. For k >= 2 the theorem remark_12_7_higher in S12_7 has no hypothesis from the literature.
 
+Since `strong-parking-v1.14` the theorem `RankThree.rank_three` (`StrongParking/RankThree/Statement.lean`) gives the conclusion of remark_12_7_table for k = 1 without a list, and `StrongParking.Statement.remark_12_8` has it for every k >= 1. The table stays here for the sentence on the classification.
+
 Published theorem that enters as a hypothesis, for k = 1.
 * ShephardTodd1954_table_VII_rank_three : G. C. Shephard, J. A. Todd, Finite unitary reflection groups, Canad. J. Math. 6 (1954), 274-304, DOI 10.4153/CJM-1954-028-3: section 2 (the irreducible imprimitive groups are the groups G(m,p,n)), section 3 (n = 3) and Table VII (the list with the degrees). Each finite irreducible complex reflection group on C^3 is conjugate in GL_3(C) to G(m,p,3) with m >= 2 and p a divisor of m, or to one of G_23, G_24, G_25, G_26, G_27; the degrees of the last four are 4, 6, 14; 6, 9, 12; 6, 12, 18; 6, 12, 30.
 

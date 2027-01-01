@@ -8,6 +8,7 @@ public import StrongParking.Remarks.G29Corollary
 public import StrongParking.Remarks.GramCorollary
 public import StrongParking.Remarks.S12_7_Converse
 public import StrongParking.Remarks.S12_7b
+public import StrongParking.RankThree.NotReduced
 
 @[expose] public section
 set_option autoImplicit false
@@ -29,7 +30,7 @@ Remark 12.8: "Let `n = 3`, and let `W` be not real. For `k ≥ 2` Proposition 12
 So `W` is an irreducible reflection group with the degrees and with (D) for the same `h` if `G` is one (`crg_of_conj`, `degrees_of_conj`, `duality_of_conj`).
 (2) `corollary_12_10`. The modules `G29Matrix` and `GramDuality` prove for the four groups of matrices that they are irreducible reflection groups with (D) for `h = 20, 30, 18, 42` and with the degrees of the printed table. By (1) this holds for the conjugates. Now use Theorem 12.9 with
 `(a, b) = (4, 8), (12, 24), (6, 12), (6, 12)`.
-(3) `remark_12_8_higher` is Proposition 12.5 for `n = 3`, `k ≥ 2`. `remark_12_8_groups`: for `k = 1` Example 12.7 and the four systems of Section B.7, carried to the conjugates. `remark_12_8`: the list of the groups of rank three.
+(3) `remark_12_8_higher` is Proposition 12.5 for `n = 3`, `k ≥ 2`. `remark_12_8_groups`: for `k = 1` Example 12.7 and the four systems of Section B.7, carried to the conjugates. `remark_12_8`: for `k = 1` the theorem of `RankThree/` on all groups of rank three, for `k ≥ 2` Proposition 12.5.
 
 ## Fidelity
 
@@ -37,7 +38,7 @@ So `W` is an irreducible reflection group with the degrees and with (D) for the 
 That the definitions give the groups with these names is a question about the definitions and not a theorem. `facts_29` to `facts_34` prove that the degrees are those of the table in the printed proof, which quotes Table VII of Shephard and Todd. The library theorems `OpenCase.G29` to `OpenCase.G34` give the same conclusion for each irreducible reflection group of the rank that has these degrees and satisfies (D), without these definitions. With these definitions the statement is the printed one, and it has no hypothesis.
 * `remark_12_8_higher` : SAME for the sentence on `k ≥ 2`; real groups are included, and no list is used.
 * `remark_12_8_groups` : each group of the printed list, each `k ≥ 1`, no hypothesis. `ConjTo` is conjugation in `GL_3(ℂ)`.
-* `remark_12_8` : the last sentence of the remark. WEAKER than the print in one point: the list of the irreducible reflection groups of rank three is a hypothesis, `ShephardTodd1954_table_VII_rank_three` (Shephard and Todd, Canad. J. Math. 6 (1954), 274-304, Table VII). The paper cites the same list. It is used for `k = 1` only.
+* `remark_12_8` : SAME as the last sentence of the remark. No list of groups is used. Until `strong-parking-v1.13` the list of Shephard and Todd for rank three was a hypothesis here.
 
 There is no `sorry`, and the axioms are `propext`, `Classical.choice` and `Quot.sound`.
 -/
@@ -285,9 +286,13 @@ theorem remark_12_8_groups {k : ℕ} (hk : 1 ≤ k) :
   · have := NONREAL.Gd1n_notRed d 3 1 le_rfl (Or.inl le_rfl); rwa [one_mul] at this
   · have := NONREAL.Gddn_notRed d 3 1 le_rfl (Or.inl le_rfl); rwa [one_mul] at this
 
-/-- **Remark 12.8, last sentence**, under the cited list of the groups of rank three. HAND PROOF: (3). FIDELITY: WEAKER in one point, the list is a hypothesis; the paper cites it. -/
-theorem remark_12_8 (shephardTodd1954 : Remark127.ShephardTodd1954_table_VII_rank_three) {W : Subgroup (GL (Fin 3) ℂ)} {h : ℕ} (hW : IsCRG W) (hD : IsDuality W h) (hR : ¬ IsRealGp W) {k : ℕ} (hk : 1 ≤ k) :
-    HasNonreduced W (k * h + 1) :=
-  (hasNonreduced_iff _ _).mpr (Remark127.remark_12_7_table shephardTodd1954 hW hD hR hk)
+/-- **Remark 12.8, last sentence**, with no list of groups. HAND PROOF: for `k = 1` see `RankThree/Statement.lean`, for `k ≥ 2` Proposition 12.5. FIDELITY: SAME; the proof does not use that `W` is not real. -/
+theorem remark_12_8 {W : Subgroup (GL (Fin 3) ℂ)} {h : ℕ} (hW : IsCRG W) (hD : IsDuality W h) (_hR : ¬ IsRealGp W) {k : ℕ} (hk : 1 ≤ k) :
+    HasNonreduced W (k * h + 1) := by
+  by_cases hk2 : 2 ≤ k
+  · exact remark_12_8_higher hW hD hk2
+  · obtain rfl : k = 1 := by omega
+    rw [one_mul]
+    exact (hasNonreduced_iff _ _).mpr (RankThree.rank_three_notRed hW hD)
 
 end StrongParking.NamedGroups

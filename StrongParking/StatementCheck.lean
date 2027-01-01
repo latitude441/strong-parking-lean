@@ -6,6 +6,7 @@ module
 
 public import StrongParking.Remarks.CherednikSystem
 public import StrongParking.Remarks.NamedGroups
+public import StrongParking.RankThree.Statement
 
 @[expose] public section
 set_option autoImplicit false
@@ -102,20 +103,19 @@ theorem data_exist (hR : RealW W) : (∃ α : W → Fin n → ℂ, IsRoots α) �
 
 /-- **Remark 12.8.** Printed: "Let `n = 3`, and let `W` be not real. For `k ≥ 2` Proposition 12.5 gives a nonreduced system. For `k = 1` there is one also. By the classification […] these groups are `G(d,1,3)` and `G(d,d,3)` with `d ≥ 3`, […] and `G_24`, `G_25`, `G_26` and `G_27`. […] So for `n = 3` there is a
 nonreduced system for every `W` with (D) that is not real and every `k ≥ 1`."
-HAND PROOF. First part: Proposition 12.5. Second part: Example 12.7 and the four systems of Section B.7, carried to the conjugates. Third part: the list of the groups of rank three. Last part: each group of the list satisfies (D) and is not real, by its basic invariants and basic fields and by one trace that is not real.
-FIDELITY. WEAKER than the print in one point: in the third part the list of Shephard and Todd for rank three is a hypothesis. The paper cites it at the same place. The other parts have no hypothesis from the literature. `Mon d d 3` is `G(d,1,3)`, and `Mon d 1 3` is `G(d,d,3)`. The last sentence of the remark, on `G_29`, `G_32`, `G_33` and `G_34`, is `corollary_12_10`. -/
+HAND PROOF. First part: Proposition 12.5. Second part: Example 12.7 and the four systems of Section B.7, carried to the conjugates. Third part: `RankThree/Statement.lean` for `k = 1`, and the first part for `k ≥ 2`. Last part: each group of the list satisfies (D) and is not real, by its basic invariants and basic fields and by one trace that is not real.
+FIDELITY. SAME, except for one sentence of the print, the classification itself: that there are no other groups is not a part of this theorem, and no part uses it. No part has a hypothesis from the literature. `Mon d d 3` is `G(d,1,3)`, and `Mon d 1 3` is `G(d,d,3)`. The last sentence of the remark, on `G_29`, `G_32`, `G_33` and `G_34`, is `corollary_12_10`. -/
 theorem remark_12_8 {k : ℕ} (hk : 1 ≤ k) :
     (∀ (W : Subgroup (GL (Fin 3) ℂ)) (h : ℕ), IsCRG W → IsDuality W h → 2 ≤ k → HasNonreduced W (k * h + 1)) ∧
     ((∀ (d : ℕ) [NeZero d], 3 ≤ d → (∀ W, ConjTo W (NONREAL.Mon d d 3) → HasNonreduced W (k * (3 * d) + 1)) ∧ ∀ W, ConjTo W (NONREAL.Mon d 1 3) → HasNonreduced W (k * (2 * d) + 1)) ∧
       (∀ W, ConjTo W G24 → HasNonreduced W (k * 14 + 1)) ∧ (∀ W, ConjTo W G25 → HasNonreduced W (k * 12 + 1)) ∧
       (∀ W, ConjTo W G26 → HasNonreduced W (k * 18 + 1)) ∧ ∀ W, ConjTo W G27 → HasNonreduced W (k * 30 + 1)) ∧
-    (Remark127.ShephardTodd1954_table_VII_rank_three →
-      ∀ (W : Subgroup (GL (Fin 3) ℂ)) (h : ℕ), IsCRG W → IsDuality W h → ¬ IsRealGp W → HasNonreduced W (k * h + 1)) ∧
+    (∀ (W : Subgroup (GL (Fin 3) ℂ)) (h : ℕ), IsCRG W → IsDuality W h → ¬ IsRealGp W → HasNonreduced W (k * h + 1)) ∧
     (∀ (d : ℕ) [NeZero d], 3 ≤ d → (IsCRG (NONREAL.Mon d d 3) ∧ IsDuality (NONREAL.Mon d d 3) (3 * d) ∧ ¬ IsRealGp (NONREAL.Mon d d 3)) ∧
       (IsCRG (NONREAL.Mon d 1 3) ∧ IsDuality (NONREAL.Mon d 1 3) (2 * d) ∧ ¬ IsRealGp (NONREAL.Mon d 1 3))) ∧
     (IsCRG G24 ∧ IsDuality G24 14 ∧ ¬ IsRealGp G24) ∧ (IsCRG G25 ∧ IsDuality G25 12 ∧ ¬ IsRealGp G25) ∧
     (IsCRG G26 ∧ IsDuality G26 18 ∧ ¬ IsRealGp G26) ∧ (IsCRG G27 ∧ IsDuality G27 30 ∧ ¬ IsRealGp G27) :=
-  ⟨fun _ _ hW hD hk2 => NamedGroups.remark_12_8_higher hW hD hk2, NamedGroups.remark_12_8_groups hk, fun H _ _ hW hD hR => NamedGroups.remark_12_8 H hW hD hR hk, Remark127.remark_12_7_converse⟩
+  ⟨fun _ _ hW hD hk2 => NamedGroups.remark_12_8_higher hW hD hk2, NamedGroups.remark_12_8_groups hk, fun _ _ hW hD hR => NamedGroups.remark_12_8 hW hD hR hk, Remark127.remark_12_7_converse⟩
 
 /-- **Corollary 12.10.** Printed: "Let `W` be `G_29`, `G_32`, `G_33` or `G_34`. Then there is a system of degree `h + 1` that is not reduced."
 HAND PROOF. Each of the four groups satisfies (D), with `h = 20, 30, 18, 42` and with the degrees of the printed table, and Theorem 12.9 applies with `(a, b) = (4, 8), (12, 24), (6, 12), (6, 12)`. (D) and the degrees go over to conjugate groups.

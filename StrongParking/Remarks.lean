@@ -127,6 +127,7 @@ public import StrongParking.Remarks.TextWeakForm
 public import StrongParking.Remarks.TextWhichParking
 public import StrongParking.Remarks.ThetaNotGradient
 public import StrongParking.Remarks.ZeroCountExample
+public import StrongParking.RankThree.Examples
 
 @[expose] public section
 
@@ -134,7 +135,7 @@ public import StrongParking.Remarks.ZeroCountExample
 # The remarks of the paper and the claims in the text
 
 This file imports the modules of `Remarks/`: Remarks 8.5, 9.5, 10.4, 11.6, 11.8, 12.4 and 12.8, the paragraph after Theorem 1.4 (`AllSystemsRoots`) and the list of the groups of rank two after Proposition 12.6
-(`RankTwoList`). The numbers in the names of the files and of the theorems can differ from the printed numbers; `CLAIMS.tsv` has the printed ones. Each module has its hand proof and its fidelity statement in the first comment. `S11_5b` and `S11_6b` add steps to `S11_5` and `S11_6`. For Remark 12.8 the main theorems are `remark_12_7_table` (`S12_7_Table`),
+(`RankTwoList`). The numbers in the names of the files and of the theorems can differ from the printed numbers; `CLAIMS.tsv` has the printed ones. Each module has its hand proof and its fidelity statement in the first comment. `S11_5b` and `S11_6b` add steps to `S11_5` and `S11_6`. For Remark 12.8 the main theorems are `RankThree.rank_three` (`StrongParking/RankThree/Statement.lean`), `remark_12_7_table` (`S12_7_Table`, with the list of Shephard and Todd as a hypothesis),
 `remark_12_7_converse` (`S12_7_Converse`), `remark_12_7_systems` (`S12_7b`) and `remark_12_7_determinants` (`S12_7_Determinants`).
 
 More numbered statements: `IntervalOrdersAndRoots` (Corollaries 4.9, 5.8 and 11.3), `FieldBracketsAndSpectra` (Propositions 5.3 and 9.8), `CherednikNotMultiple` (Proposition 9.8), `BundleSplitting` (Corollary 7.4), `MultiplicityBound` (Lemma 8.6 and Appendix B), `LoopGradientMilnor` (Remark 8.10 and Section B.3),
@@ -176,4 +177,6 @@ The checks on the matrices of size 4, 5 and 6: `GramCheck`, `GramDegree` and `Gr
 
 Four modules are new in the release `strong-parking-v1.13`: `DunklSystemExists` (the map `ϑ` before Lemma 9.6 exists), `CherednikZeros` (0 is the only zero of `T_ϑ`), `CherednikSystem` (the image of `ϑ` generates an ideal of finite codimension; Lemma 9.6, Corollary 9.7 and
 Proposition 9.8 without a cited theorem) and `NamedGroups` (Corollary 12.10 for the four groups with their names, and Remark 12.8). `StrongParking/StatementCheck.lean` has one theorem for each of these printed statements.
+
+The folder `StrongParking/RankThree/` is new in the release `strong-parking-v1.14`: for `k = 1` each irreducible reflection group of rank three with (D) has a system that is not reduced. The proof uses no list of groups, and with it Remark 12.8 has no cited theorem as a hypothesis.
 -/

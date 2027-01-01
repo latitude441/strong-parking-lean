@@ -3,7 +3,7 @@
 #   bash check.sh            all four steps
 #   bash check.sh files      file hashes and the form of the files; needs no Lean
 #   bash check.sh build      lake build
-#   bash check.sh axioms     the axioms of 72 theorems and definitions, among them all that the two tables of README.md name
+#   bash check.sh axioms     the axioms of 74 theorems and definitions, among them all that the two tables of README.md name
 #   bash check.sh compare    lake comparator: Challenge.lean against Solution.lean
 #   bash check.sh StrongParking    a longer list: build that folder, and compare the axioms of the theorems in its CLAIMS.tsv with its AXIOMS.txt
 # The script cannot show that a statement says what the paper says. Read Challenge.lean for that.
@@ -99,7 +99,8 @@ axioms() {
     StrongParking.ShortPaper.TwoExamples.four_and_one StrongParking.ShortPaper.TwoExamples.branch_exists
     StrongParking.ShortPaper.TwoExamples.branch_count StrongParking.ShortPaper.vector_exists StrongParking.ExampleS3.example_U
     StrongParking.Statement.text_before_9_6 StrongParking.Statement.lemma_9_6 StrongParking.Statement.corollary_9_7 StrongParking.Statement.proposition_9_8
-    StrongParking.Statement.data_exist StrongParking.Statement.remark_12_8 StrongParking.Statement.corollary_12_10 StrongParking.Statement.named_groups_exist"
+    StrongParking.Statement.data_exist StrongParking.Statement.remark_12_8 StrongParking.Statement.corollary_12_10 StrongParking.Statement.named_groups_exist
+    StrongParking.RankThree.rank_three StrongParking.RankThree.rank_three_notRed"
 }
 
 compare() {
