@@ -1,6 +1,6 @@
 # How to check this release
 
-Lean proofs for the paper *Parking functions and fixed points for real reflection groups* by W. J. Cahill (December 2026), release `strong-parking-v1.14`.
+Lean proofs for the paper *Parking functions and fixed points for real reflection groups* by W. J. Cahill (December 2026), release `strong-parking-v1.15`.
 
 ## 1. What is proved, and what is compared
 
@@ -57,7 +57,7 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 
 | Command | Run on these files | Result |
 |---|---|---|
-| `lake build`, from an empty build folder | yes, 1 January 2027 | pass, 18769 jobs, no error, 14 minutes |
+| `lake build`, from an empty build folder | yes, 1 January 2027 | pass, 18769 jobs, no error, 35 minutes with 10 threads, beside other builds |
 | `bash check.sh`, all four steps in one call | yes, 1 January 2027 | pass: 14 hashes, 303 Lean files, 18769 and 18459 jobs, 74 names, the comparison |
 | `bash check.sh StrongParking` | yes, 1 January 2027 | pass, 424 theorems |
 | `lake comparator` with the kernels con-ron and NanoDa added to `comparator.json` | yes, 1 January 2027 | pass: both accept (con-ron 83658 declarations), and the Lean kernel accepts |
@@ -69,9 +69,9 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 | `#print axioms` for a statement of `Challenge.lean` | no, on earlier files: 31 December 2026 | `sorryAx`, as it must be |
 | the comparison with a changed `Challenge.lean` (the sign in the exponent of the eigenvalue in `theorem_1_3_objects`) | no, on the files of `strong-parking-v1.12`: 1 January 2027 | refused, as it must be |
 
-The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. For the build from an empty folder only the compiled files of Mathlib and its packages were there, as `lake exe cache get` fetches them, and the build had 16 threads. The steps of `check.sh` started from the compiled files of that build. After these runs only this page changed, and `bash check.sh files` was run again.
+The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. For the build from an empty folder only the compiled files of Mathlib and its packages were there, as `lake exe cache get` fetches them, and the build had 10 threads. The steps of `check.sh` started from the compiled files of that build. After these runs only this page changed, and `bash check.sh files` was run again.
 
-The release `strong-parking-v1.13` has the same five compared statements with the same proofs. New since then are the 13 modules of `StrongParking/RankThree/`. In `StrongParking/Remarks/NamedGroups.lean` and `StrongParking/StatementCheck.lean` the theorem `remark_12_8` lost its hypothesis, `StrongParking/Remarks.lean` imports the new modules, and in `StrongParking/Remarks/S12_7_Table.lean` a comment changed. The text pages changed with them. No other Lean file changed.
+The Lean files, the settings and `check.sh` are those of `strong-parking-v1.14`, byte for byte. Only the licence text (the comments inside the `.lean` files are now under the Apache License 2.0, as the code is), the release name, `CITATION.cff` and this page changed. The release `strong-parking-v1.13` has the same five compared statements with the same proofs. New since then are the 13 modules of `StrongParking/RankThree/`. In `StrongParking/Remarks/NamedGroups.lean` and `StrongParking/StatementCheck.lean` the theorem `remark_12_8` lost its hypothesis, `StrongParking/Remarks.lean` imports the new modules, and in `StrongParking/Remarks/S12_7_Table.lean` a comment changed. The text pages changed with them. No other Lean file changed.
 
 ## 5. File hashes
 
@@ -85,13 +85,13 @@ The list has every file and folder of the release except this page.
 
 ```text
 e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
-2de0bd88b9b8144567d47579b9702c39a5031b06638f8623413eb5155b481455  CITATION.cff
+c200384a7e1c580295c6494a82087b563050ad8da68b9e3f9018a4f8abdc2e1f  CITATION.cff
 e64143a29cee71d5e724ddb5fe9db95a3806dd226792aa7b3a45b48ca5898de5  Challenge.lean
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
 05eff959e3c643ca37848064ce0c78a6a12bdc181272cf59874cf9a2f8c2929b  Library/
-fcd27880d3f60b57dc06f5b11584acf8a51cca6891875bb514b829015adcc654  README.md
+e70a58093665b36d528a735f6e62ba36e0d4b34f5fbd04601d2fe286ea87d537  README.md
 11f3f13e0c8b70267408a96ebb7f4ce1241dd3f88c655e75b2a23c33ae3c95d0  Solution.lean
-6b1a6e7d5205cbf33714816e320365efa04be81186d2e42b716b88f56c3ea520  StrongParking/
+6bb2ca7477d25466a1b21105591117fe6a85fb7d7b60ceaa1f15bdb43da3e8e1  StrongParking/
 3eeaa5f20fa930b41399ce487283a66a0c4343b2d48c420f7a2480b63d249b27  check.sh
 10912337adb243bbc566c78b27cc9a9057b3178441495d892b599cd88ca3139a  comparator.json
 ada3a76921bc8a54e8cc3989f172ecab83c103d1ebda1807b41468f4e681378b  formalization.yaml

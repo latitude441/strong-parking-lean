@@ -1,6 +1,6 @@
 # Lean proofs for "Parking functions and fixed points for real reflection groups"
 
-Lean 4 proofs of the theorems of the paper *Parking functions and fixed points for real reflection groups* by W. J. Cahill (December 2026). This is the release `strong-parking-v1.14`.
+Lean 4 proofs of the theorems of the paper *Parking functions and fixed points for real reflection groups* by W. J. Cahill (December 2026). This is the release `strong-parking-v1.15`.
 
 **Start with [`Challenge.lean`](Challenge.lean).** It uses Mathlib definitions only. It defines each further notion and states the main theorems. The proofs are left out there on purpose: each theorem has `sorry` in the place of its proof. [`Solution.lean`](Solution.lean) proves the same statements under the same names.
 
@@ -109,7 +109,7 @@ The files `StrongParking/CLAIMS.tsv`, `CORRESPONDENCE.md`, `READERS.md`, `Specif
 
 ## Licence
 
-The Lean code and the scripts have the Apache License 2.0 (`LICENSE`). The text has the Creative Commons Attribution 4.0 International licence (`StrongParking/LICENSE-TEXT.md`).
+The Lean code and the scripts have the Apache License 2.0 (`LICENSE`). The text has the Creative Commons Attribution 4.0 International licence (`StrongParking/LICENSE-TEXT.md`). The comments inside the `.lean` files are under the Apache License 2.0 too, as the code is.
 
 20 files of `Library/` are, or contain, changed copies of the work of others, under the Apache License 2.0. The first comments of each of these files name the authors and the source.
 
