@@ -7,8 +7,6 @@ module
 public import Library.Strong.MonomialGroups
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Example 12.7: the printed map is a system that is not reduced

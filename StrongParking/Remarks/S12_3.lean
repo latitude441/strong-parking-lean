@@ -7,8 +7,6 @@ module
 public import StrongParking.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -22,9 +20,9 @@ type_A3. Let W be the symmetric group on four letters in its reflection represen
 
 === STATEMENTS
 * type_A2 : Let W be a real reflection group on R^2, c a Coxeter element of W of order 3, and k = m + 1. The following are equivalent: (a) for every system T of degree 3k + 1 there is a bijection between V^T and Park_c(k) that commutes with W and the cyclic group; (b) k <= 2.
-  Reader verdict: SAME (compared with this clause of the remark only).
+  AI reader verdict: SAME (compared with this clause of the remark only).
 * type_A3 : Let W be the symmetric group on four letters in its reflection representation and c a Coxeter element. Then c has the order 4, the map T of Example 2.1 is a system of degree 5 = 1 * 4 + 1, Park_c(1) has 125 elements, V^T has less than 125 elements, there is no bijection from V^T to Park_c(1), and it is false that for every system of degree 5 the bijection of the strong form exists.
-  Reader verdict: SAME (compared with this clause of the remark only).
+  AI reader verdict: SAME (compared with this clause of the remark only).
 
 Differences from the printed text. (1) The type A_2 is stated as a real reflection group of rank 2 whose Coxeter elements have the order 3. (2) What the cited papers assert (the entry "Strong" in Table 1 of Rhoades 2017, footnote 9 of Armstrong, Reiner and Rhoades 2015) is a fact about the literature and is not stated. The theorems give the mathematical part: the exact range for A_2 and the failure for A_3 with k = 1. (3) type_A3 is stronger than the printed sentence: there is no bijection at all, also without the group actions.
 -/

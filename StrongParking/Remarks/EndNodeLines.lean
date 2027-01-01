@@ -8,8 +8,6 @@ public import StrongParking.Remarks.EndNodeHyperplane
 public import StrongParking.Remarks.LineCountBound
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Proposition B.3 in one theorem

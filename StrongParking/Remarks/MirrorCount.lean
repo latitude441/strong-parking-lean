@@ -7,8 +7,6 @@ module
 public import Library.ComplexReflection.Groups
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The degrees of a complex reflection group from one element and a bound for the number of its reflections

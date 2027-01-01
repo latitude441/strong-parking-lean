@@ -7,8 +7,6 @@ module
 public import Library.FlatStructure.StarProduct
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The equation `∂_u g = c u ⋆ g` for the gradient fields

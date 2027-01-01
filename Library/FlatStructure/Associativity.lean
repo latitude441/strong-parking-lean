@@ -8,8 +8,6 @@ public import Library.FlatStructure.Coordinates
 public import Library.ComplexReflection.ParkingOrbit
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The product `⋆` is associative, and the Casimir identity

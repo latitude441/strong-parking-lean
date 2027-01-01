@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.ParkingSpace.RotationOfLabels
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,9 +25,9 @@ Part (2). For Re w < 0 the point s + e^w*e_n is not in the discriminant, because
 
 === STATEMENTS
 * count_eq : In the setting above, let M_0, M_1 be the pencil, and let D be a datum of W with the same invariants, degrees, last index and h, such that the last field of the setting is mu times the identity field with mu not 0 and the other fields of D are those of the setting. Let s, y in C^n and t in C with pi(y) = s + t*e_n. Then the multiplicity of t in the multiset of the zeros of det(U(s) + X) (a polynomial in X) is n - dim F, where F is the space of the vectors that are fixed by every element of W that fixes y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_limit : In the setting above, let M_0, M_1 be the pencil, c in W and v in C^n with c v = exp(2 pi i/h)^-1*v and pi(v) = e_n. Let m be a natural number, k = m+1, let (a,x) be a sheet over s for c, v and k, and let (v_0; v_1, ..., v_k) be its label. Put sg_0 = 0 and sg_j = exp(2 pi i*j/k) for j = 1, ..., k. (1) For each i = 0, ..., k, the reflection length of v_i is rank(1 - v_i), and this rank is the multiplicity of sg_i in the multiset of the zeros of det(U(s) + X). (2) The reflection lengths of v_0, ..., v_k add up to n. (3) There are a map g: C -> C^n that is continuous on the half-plane Re w < 0 and a point P in C^n such that pi(g(w)) = s + e^w*e_n for Re w < 0; g(w) = x(w) for Re w < 0 and 0 < Im w < 2 pi/k; g(w) tends to P for Re w -> -infinity, uniformly in Im w; pi(P) = s; and an element w of W fixes P if and only if it fixes every vector that v_0 fixes.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The limit of labels

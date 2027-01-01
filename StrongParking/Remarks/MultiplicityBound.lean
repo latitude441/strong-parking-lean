@@ -8,8 +8,6 @@ public import StrongParking.ShortProofs.AppendixBNotReduced
 public import StrongParking.Remarks.TextOnlyMap
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

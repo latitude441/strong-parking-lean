@@ -9,8 +9,6 @@ public import Library.Bundle.Degrees
 public import Library.Bundle.Circuits
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -34,11 +32,11 @@ HolAt.smul: a multiple of F o p is (a F) o p. HolAt.cont: g is locally F o p wit
 
 === STATEMENTS
 * HolAt.smul : For any map p : Y -> C minus Z (Z finite): if g : Y -> C^n is holomorphic at y (near y, g = F o p with F analytic at p(y)) and a is a complex number, then y -> a g(y) is holomorphic at y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HolAt.cont : Let p be the universal covering of C minus Z. If g : Y -> C^n is holomorphic at every point of Y, then g is continuous.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proposition_triv : Let W, f, d, theta, d*, last, h be a Setting (W a finite irreducible non-trivial complex reflection group on C^n, basic invariants f with degrees d in increasing order, basic equivariant fields theta, h = d_last, d_i + d*_i = h for all i) and (M0, M1) a pencil for f, theta. Let c in W and v in C^n satisfy c v = (e^{2 pi i / h})^{-1} v and pi(v) = e_last. Let Z be a finite set of complex numbers (it may be empty), p the universal covering of C minus Z, j an end of p, d_inf its deck transformation, and d_z a loop transformation for each z in Z. Then (1) for each s in C^n with all roots in Z there is exactly one homomorphism rho from the deck group to W with IsRho s rho; (2) for every function R from C^n to such homomorphisms with IsRho s R(s) for all s with all roots in Z, R is a bijection from {s : all roots of s are in Z} onto {rho : rho(d_inf) = c^{-1} and the sum over z in Z of rank(1 - rho(d_z)) is n}.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The bundle is trivial

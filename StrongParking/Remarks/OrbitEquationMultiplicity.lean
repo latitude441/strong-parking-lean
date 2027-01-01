@@ -9,8 +9,6 @@ public import Library.Strong.Fibres
 public import Library.Strong.ExampleMultiplicity
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 
 /-!

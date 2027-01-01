@@ -9,8 +9,6 @@ public import StrongParking.ExampleS4
 public import StrongParking.Remarks.S9_3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

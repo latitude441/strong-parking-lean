@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.ParkingSpace.ParkingMap
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -39,23 +37,23 @@ Let m be the maximal ideal at the origin. First, q(a chi^j) is in m^N for j >= n
 
 === STATEMENTS
 * sym_ex : For each symmetric polynomial p in n variables over C there is a polynomial q in n variables with p = q(e_1,...,e_n), where e_i are the elementary symmetric polynomials.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eval_sym : For each polynomial q in n variables over C and each t in C^n: the value of q(e_1,...,e_n) at t is the value of q at the point esv(t) = (e_1(t),...,e_n(t)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pext_esv : If two polynomials p, q in n variables over C satisfy p(esv(t)) = q(esv(t)) for all t in C^n, then p = q.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bf_exists : For each polynomial psi in one variable over C there is exactly one n-tuple B of polynomials in n variables with B_i(esv(t)) = sum over j of psi(t_j) (d e_i / d t_j)(t) for all t in C^n and all i = 1,...,n. (In Lean the index i runs from 0 to n-1 and stands for e_(i+1).)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eval_PS : For each polynomial phi in one variable over C and each t in C^n: PS(phi) has the value phi(t_1) + ... + phi(t_n) at esv(t).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bf_PS : Let B be the field B_psi. For each polynomial phi in one variable and each y in C^n: the sum over i of B_i(y) (d PS(phi) / d y_i)(y) is the value of PS(phi' psi) at y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_speed_one : Let B be the field B_psi and let t be in C^n. Then B is 0 at esv(t) if and only if psi(t_j) = 0 for each j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_zeros_one : Let B be the field B_psi, let G be an n-tuple of polynomials in n variables over C that is a finite map, let A be an n-tuple of polynomials with dG_x A(x) = B(G(x)) for all x, and let x, t be in C^n with esv(t) = G(x). Then A(x) = 0 if and only if psi(t_j) = 0 for each j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_zeros_two : With B, G, A, x, t as in lemma_zeros_one: if psi(t_j) = 0 and psi'(t_j) = 1 for each j, then the matrix of the first derivatives of A at x is invertible.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Zeros of the discriminant and symmetric functions of the roots

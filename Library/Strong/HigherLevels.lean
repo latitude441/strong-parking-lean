@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Strong.MonomialGroups
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,15 +34,15 @@ fuss_notRed. For the group W of the statement a datum exists (exists_regular, ex
 
 === STATEMENTS
 * fuT_hom : For a datum D of a finite group W, every k >= 1, every natural number m and every coordinate i: the polynomial T_i, where T(x) = k*S(x)*Th_(k-1)(x) - m*(k-1)*Th_k(x), is homogeneous of degree k*h + 1. Here S(x) = trace U(pi(x)) and Th_k(x) = F(x)*U(pi(x))^k*e_n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fuT_act : For a datum D of W, all natural numbers m, k, every w in W and every x in C^n: T(w x) = w T(x), for the same map T (with k-1 read as 0 for k = 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fuT_zero : For a datum D of W, k >= 2 and a natural number m that is not divisible by k: if T(x) = 0 for the same map T, then x = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fuT_mult : For a datum D of W on C^n, k >= 2 and 2 <= m <= n: there are x in C^n with T(x) = x and v in C^n, v not 0, such that the derivative of T at x in the direction v is v. (Here k may divide m.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fuss_notRed : Let W be a finite irreducible subgroup of GL_n(C), W not 1, with basic invariants of degrees d_i and a basis of the equivariant polynomial fields of codegrees d*_i such that d_i + d*_i = h for all i. Let k >= 2 and n >= 2, and let k >= 3 or n >= 3. Then there is a W-equivariant map T: C^n -> C^n with homogeneous polynomial coordinates of degree k*h+1 and the only zero 0 that is not reduced: at some fixed point x of T the differential dT(x) has the eigenvalue 1. (The case n = k = 2 is excluded; the statement says nothing about it.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # A system that is not reduced for every group and k at least two

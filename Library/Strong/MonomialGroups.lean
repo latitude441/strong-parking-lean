@@ -9,8 +9,6 @@ public import Library.Strong.EverySystem
 public import Library.Sieving.CyclicSieving
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -37,21 +35,21 @@ Gddn_notRed. Take M = k(n-1). By the hypothesis M >= 2. If M >= 3, take q = 2. I
 
 === STATEMENTS
 * famT_zero : Let d != 0 and M >= 2 be natural numbers, and let q be a natural number that M does not divide. If x in C^n and T_i(x) = 0 for each i, then x = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * de_pow : For x, u in C^n, a polynomial f in n variables and a natural number k: the derivative of f^(k+1) at x in the direction u is (k+1) f(x)^k times the derivative of f at x in the direction u.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * de_X : For x, u in C^n and each i, the derivative of the coordinate function X_i at x in the direction u is u_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * jac_de : For a family T of n polynomials and x, u in C^n: the Jacobian matrix of T at x applied to u is the vector whose coordinate i is the derivative of T_i at x in the direction u.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * famT_mult : Let d != 0, M >= 2 and 2 <= q <= n. Then there are x in C^n with T(x) = x and u != 0 in C^n such that the Jacobian matrix of T at x sends u to u. (Here M may divide q.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fam_notRed : Let d != 0, M >= 2, 2 <= q <= n, let M not divide q, and let e be any natural number. Then the group Mon d e n has a system of degree Md + 1 that is not reduced.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Gd1n_notRed : Let d != 0 and k >= 1, and let n >= 3, or n = 2 and k >= 2. Then the group Mon d d n, that is G(d,1,n), has a system of degree k(nd) + 1 that is not reduced. The statement does not say that nd is the Coxeter number or that the group is irreducible.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Gddn_notRed : Let d != 0 and k >= 1, and let n >= 3, or n = 2 and k >= 3. Then the group Mon d 1 n, that is G(d,d,n), has a system of degree k((n-1)d) + 1 that is not reduced. The statement does not say that (n-1)d is the Coxeter number or that the group is irreducible.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Systems that are not reduced for the groups G(d,1,n) and G(d,d,n)

@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -24,7 +22,7 @@ rightMul_one. For a set C in a group and an element x let C x be the set of the 
 
 === STATEMENTS
 * rightMul_one : For every group G and every subset C of G: the set C 1 = {g : g = t 1 for some t in C} is C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 
 The propositions of the introduction, and how they differ from the print. `Solution.lean` proves each of them; the hand proofs, and the statements in words, are in its first comment. In all of them k = m + 1.
 * Theorem_1_1 : the printed Theorem 1.1. It says more in one clause: the reflection length of c is n, which the print has in Theorem 1.3. The number h is the order of c. The multiplicity of an eigenvalue is its multiplicity as a root of the characteristic polynomial; for a matrix of finite order this is the dimension of the eigenspace. The last clause is the printed sentence in brackets on w^j and w^(-j).

@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Bundle.Sectors
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -38,9 +36,9 @@ Second part. Take the radius e/2 and u = log(e/2) - a_i*sqrt(-1), so that z_i*e^
 
 === STATEMENTS
 * nx : Let k be a natural number and e a real number with 0 < e, e <= 1/2 and |log(1 + x)| < 2 pi/k for all complex x with |x| < e (principal logarithm). Let u be a complex number with Re u < log e. Then |exp(u)| < e. (Only 0 < e is used.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * circ_ray : Let k >= 1, let Sigma be the set of 0 and the k-th roots of unity, let p : Y -> C \ Sigma be a universal covering and j a continuous lift of exp on Out(R_Sigma), that is, on Re w > 0. For every integer m let L_m be the lift of exp on the strip 2 pi m/k < Im w < 2 pi (m+1)/k that is equal to j for Re w > 0. Let i be any integer, a_i = 2 pi i/k and z_i = exp(a_i sqrt(-1)), and let nu be a deck element such that some lift of exp on the set Re w < 0, a_(i-1) < Im w < a_(i+1) is equal to L_(i-1)(w) for Im w < a_i and to nu L_i(w) for Im w > a_i. Then two statements hold. (1) There is a number r0 > 0 such that for every w0 with a_(i-1) < Im w0 < a_i, Re w0 < 0 and |w0 - a_i sqrt(-1)| < r0 there is a continuous map l from the real line to Y with p(l(phi)) = z_i + (exp(w0) - z_i) exp(phi sqrt(-1)) for all real phi, l(0) = L_(i-1)(w0) and l(2 pi) = nu^(-1) L_(i-1)(w0). (2) The deck element nu^(-1) belongs to z_i: there are a radius r > 0, smaller than the distance from z_i to every other point of Sigma, and a continuous map l from the real line to Y over the positive circle phi -> z_i + r exp(phi sqrt(-1)) with l(2 pi) = nu^(-1) l(0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Rays and their lifts

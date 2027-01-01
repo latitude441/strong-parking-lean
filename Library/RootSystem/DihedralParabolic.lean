@@ -27,7 +27,7 @@ Step 3 (eq_alternatingWord_or_of_isReduced). A reduced word has no two adjacent 
 
 === STATEMENTS
 * eq_alternatingWord_or_of_isReduced : Let (W, S) be a Coxeter system, i and i' two indices, and u a reduced word all of whose letters are i or i'. Then u is the alternating word in i, i' of its length that ends with i', or the alternating word of its length that ends with i. The indices i, i' are not assumed to be different, and W may be infinite. The two cases do not exclude each other: for the empty word both hold.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Standard parabolic subgroups of rank two

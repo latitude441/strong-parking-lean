@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.ParkingSpace.Orbits
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,11 +29,11 @@ proposition_tuples_two. Let psi = t^{k+1} - 1. By proposition_zeros_one, A_psi(s
 
 === STATEMENTS
 * rt_twist : Let W be a finite group of complex n x n matrices with a package D of invariant data (basic invariants p, degrees d with the last degree h, and a dual basis of equivariant fields), whose representation is the given one by matrices. Let l be a complex number, l not 0, with l^h = -1. Then for each s in C^n and each t in C: s + t*e_n is in the discriminant (t is a root of s) if and only if l*s - t*e_n is not in the complement Q of the discriminant, where l*s = (l^{d_i}*s_i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ZZ_iff : Let D be a package of invariant data of a finite group W of complex n x n matrices, M a natural number and z in C^n. Then z is in the zero set ZZ(D, M) (all n coordinates of the maps G_M and G_0 on the orbit space agree at z) if and only if each complex u for which z - u*e_n is not in the complement Q of the discriminant satisfies u*(u^M - 1) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proposition_tuples_two : Let W be a finite irreducible complex reflection group on C^n in the setting of the paper (degrees d_1 <= ... <= d_n = h, codegrees with d_i + d*_i = h), let M_0 + s_n*M_1 be its pencil, let k >= 0 be a natural number, and let c in W have an eigenvector with trivial stabilizer for the eigenvalue exp(2*pi*i/h)^{-1}. Then there is a map lab' that is a bijection from the set of the zeros of A_psi, psi = t^{k+1} - 1, onto the set NC^(k) of the tuples (v_0, ..., v_k) of elements of W with the product c and with the sum of the reflection lengths equal to n, such that for each zero s of A_psi: lab'(eta*s) = (c*v_k*c^{-1}, v_0, ..., v_{k-1}) if lab'(s) = (v_0, ..., v_k), where eta = exp(2*pi*i/((k+1)*h)) and eta*s = (eta^{d_i}*s_i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Tuples of zeros and chains of noncrossing partitions

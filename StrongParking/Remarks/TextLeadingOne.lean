@@ -7,8 +7,6 @@ module
 public import StrongParking.Remarks.S12_7b
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The leading coefficients of f_2 and f_3 in Section B.7
@@ -30,7 +28,7 @@ Nothing on the groups or on the systems.
 
 === READER
 A separate AI reader read the Lean statements and their definitions, not the proofs, and compared them with the printed sentences. This is not a check by a person.
-Reader verdict, `leading_one`: FAITHFUL. The reader computed the leading coefficients again from the Lean definitions.
+AI reader verdict, `leading_one`: FAITHFUL. The reader computed the leading coefficients again from the Lean definitions.
 -/
 
 namespace StrongParking.TextLeadingOne

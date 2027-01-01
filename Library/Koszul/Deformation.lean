@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Koszul.Duality
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -38,15 +36,15 @@ Hence P/(g) is the quotient of the polynomials of degree < M by those in (g), an
 
 === STATEMENTS
 * avoid : Let I be an ideal of C[X_1, ..., X_n] whose set of common zeros is stable under multiplication by all complex numbers, and let f be a polynomial with f(0) = 0 such that x = 0 for each common zero x of I with f(x) = 0. Then there is a vector a of C^n such that each common zero x of I with sum a_i x_i = 0 is 0. (I and f need not be homogeneous, and I can be the whole ring.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hsop_reg : Let D >= 1 and let f_1, ..., f_n be homogeneous polynomials of degree D in C[X_1, ..., X_n], as many as there are variables, whose only common zero is 0. Then f_1, ..., f_n is a regular sequence: for each i, f_i x in (f_1, ..., f_(i-1)) implies x in (f_1, ..., f_(i-1)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * quot_finite : Let I be an ideal of C[X_1, ..., X_n] that contains the homogeneous components of its members, and let M be a natural number such that the part of degree d of the quotient is 0 for all d > M. Then the quotient by I has finite dimension over C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * trace_graded : Let I be an ideal of P = C[X_1, ..., X_n] that contains the homogeneous components of its members, M a natural number such that the part of degree d of P/I is 0 for all d > M, T a linear map of P/I to itself, phi a graded algebra map of P to itself over C with phi(I) in I, and c_0, c_1, ... complex numbers, such that T maps the class of p to c_d times the class of phi(p) for all d and all homogeneous p of degree d. Then the trace of T is the sum over d from 0 to M of c_d times the trace of phi on the part of degree d of P/I.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * deform_finrank : Let t >= 1, let f_1, ..., f_n be homogeneous polynomials of degree t in C[X_1, ..., X_n] that are a regular sequence and whose only common zero is 0, and let g_i = f_i + r_i, where each r_i has a total degree less than t. Then the quotient by the ideal (g_1, ..., g_n) has finite dimension over C, and this dimension is equal to that of the quotient by (f_1, ..., f_n).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The dimension of a deformed quotient

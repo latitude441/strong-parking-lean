@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.ParkingSpace.RootSpeed
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -34,17 +32,17 @@ Number of zeros. P has a top part and a lower part for the weights d_i of the co
 
 === STATEMENTS
 * lemma_monodromy_one : Let W be a finite irreducible complex reflection group on C^n in the setting of the paper, with pencil M_0 + s_n*M_1. Let s be in C^n, t in C, and x in C^n with (f_1(x), ..., f_n(x)) = s + t*e_n. Then n - dim V^{W_x}, where V^{W_x} is the space of the vectors that all elements of W with w x = x fix, is the multiplicity of t in the multiset of the zeros of the polynomial det(U(s) + t). (If t is not a zero, the multiplicity is 0; the subtraction is in the natural numbers.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * isRt_iff_mem : Let W be a finite irreducible complex reflection group in the setting of the paper, with pencil M_0 + s_n*M_1. For all s in C^n and t in C: s + t*e_n is in the discriminant if and only if t is a zero of the polynomial det(U(s) + t) in t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * apsi_ex : Let W be a finite irreducible complex reflection group in the setting of the paper, with pencil M_0 + s_n*M_1. For each polynomial psi in one variable with complex coefficients there is exactly one vector P of n polynomials with P(s) = A_psi(s) for all s in C^n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proposition_zeros_one : Let W be a finite irreducible complex reflection group in the setting of the paper, with pencil M_0 + s_n*M_1. (1) For each polynomial psi in one variable and each s in C^n: A_psi(s) = 0 if and only if psi(t) = 0 for each root t of s (t with s + t*e_n in the discriminant). (2) For each natural number m >= 1 and each s in C^n: A_m(s) = 0 if and only if s = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Am_scale : Let W be a finite irreducible complex reflection group in the setting of the paper, with pencil M_0 + s_n*M_1. For each natural number m >= 0, each complex l not 0, each s in C^n and each i: l^h*A_m(l*s)_i = l^{m*h + d_i}*A_m(s)_i, where l*s = (l^{d_i}*s_i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proposition_zeros_two : Let W be a finite irreducible complex reflection group in the setting of the paper, with pencil M_0 + s_n*M_1. Let k >= 0, let psi be a polynomial in one variable of the degree k+1 whose set of zeros has k+1 elements, and let P be a vector of n polynomials with P(s) = A_psi(s) for all s. Then the set of the zeros of P is finite, its number of elements is the product over i of (k*h + d_i)/d_i (as a rational number), and at each zero the matrix of the partial derivatives of P has a determinant that is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The zeros of the parking system

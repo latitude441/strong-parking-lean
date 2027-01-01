@@ -7,8 +7,6 @@ module
 public import StrongParking.Remarks.AllSystemsRoots
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The dihedral group of order 10: the two reasons
@@ -33,7 +31,7 @@ The conclusion of the example is `StrongParking.Remarks.dihedral_ten` and is not
 
 === READER
 A separate AI reader read the Lean statements and their definitions, not the proofs, and compared them with the printed sentences. This is not a check by a person.
-Reader verdict, `order_ten`: FAITHFUL. It holds for each such W and each Coxeter element. `order_ten_exists`: FAITHFUL; so `order_ten` is not empty.
+AI reader verdict, `order_ten`: FAITHFUL. It holds for each such W and each Coxeter element. `order_ten_exists`: FAITHFUL; so `order_ten` is not empty.
 -/
 
 namespace StrongParking.TextOrderTen

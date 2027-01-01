@@ -7,8 +7,6 @@ module
 public import StrongParking.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Example 2.1: the system on C^3 with 77 fixed points
@@ -85,10 +83,10 @@ No published theorem is a hypothesis. There is no `sorry`, and the axioms are `p
 
 === STATEMENTS
 * example_rank_three : Example 2.1 without the sentences on the parking functions over the 16 points.
-  Reader verdict: the sentences on the group, the system, the 77 fixed points, the multiplicities, the plane and the line are the SAME; alone the theorem is WEAKER than the whole example,
+  AI reader verdict: the sentences on the group, the system, the 77 fixed points, the multiplicities, the plane and the line are the SAME; alone the theorem is WEAKER than the whole example,
   because the sentences on the parking functions are the theorems `example_points`, `example_four`, `stab_S3`, `example_marks` and `example_triple`
 * example_coefficient : the sentence after Example 2.1.
-  Reader verdict: SAME as the printed sentence
+  AI reader verdict: SAME as the printed sentence
 -/
 
 open MvPolynomial Module Matrix

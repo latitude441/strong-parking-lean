@@ -13,8 +13,6 @@ public import Library.ComplexReflection.ParkingOrbit
 public import Library.ParkingSpace.ParkingMap
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -52,35 +50,35 @@ strong_ranktwo. These are the cases n = 1 and n = 2 of strongRed_iff.
 
 === STATEMENTS
 * mult_eq : Let A be a complex n x n matrix with A^N = 1 for a natural number N >= 1, and mu a complex number. Then the multiplicity of mu as a zero of the characteristic polynomial of A is the dimension of the eigenspace of A for mu.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * DualData.isDual : Let W be a group of complex n x n matrices that is a finite irreducible complex reflection group with the degrees d_i and the codegrees d*_i and with d_i + d*_i = h for all i. Then W has the property (D) for h in the form with basic invariants and basic fields (there are basic invariants and a basis of the equivariant fields with degree plus codegree equal to h for each index).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * DualData.fin : Let W satisfy (D) with the lists d, d* and the number h. Then W is a finite irreducible group and is not trivial.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * DualData.pos : Let W satisfy (D) with the lists d, d* and the number h. Then h > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * DualData.reg : Let W satisfy (D) with the lists d, d* and the number h, let rho be a primitive root of unity of the order h, and let c in W have the eigenvalue rho. Then c has an eigenvector v for rho such that only 1 in W fixes v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * intro_duality : Let W satisfy (D) with the lists d, d* and the number h, let k = m+1 with m >= 0, and let omega be a primitive root of unity of the order k*h. Then there is a c in W with the eigenvalue omega^{-k}, any two such elements are conjugate in W, and for each such c: the reflection length of c is n; there is a reduced system of the degree k*h+1; for each reduced system T of this degree there is a bijection from V^T onto Park_c(k) that commutes with W and carries the multiplication by omega to g; for each w in W and each integer j the number of the elements of Park_c(k) that w*g^j fixes is (k*h+1)^e, where e is the multiplicity of omega^{-j} as a zero of the characteristic polynomial of w; the number of the n-tuples of reflections with the product c is n!*h^n/|W| (as a rational number); and any two such n-tuples are equivalent under the braid moves.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * intro_all_duality : Let W satisfy (D) with the lists d, d* and the number h, and let k = m+1 with m >= 0. (1) The reduced systems of the degree k*h+1 are a non-empty subset of the space of the equivariant maps that are homogeneous of this degree, and this subset is the set of the points at which one of a family of polynomial functions is not 0. (2) For each primitive root of unity omega of the order k*h, each c in W with the eigenvalue omega^{-k}, and each system T of the degree k*h+1 there is a map from Park_c(k) onto V^T that commutes with W, carries g to the multiplication by omega, and has over each v in V^T as many elements of Park_c(k) as the multiplicity of v (the dimension of the local ring of the equations T(x) = x at v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * intro_sieving : Let W satisfy (D) with the lists d, d* and the number h, let c in W have the eigenvalue exp(2*pi*i/h)^{-1}, and let k = m+1 with m >= 0. Then there is a polynomial P with natural number coefficients that is the only polynomial with natural number coefficients equal to the product over i of (1 - q^{k*h+d_i})/(1 - q^{d_i}); the number of the tuples (v_0, ..., v_k) in W with the product c and with lengths that add up to n is P(1); for each integer j the power j of (v_0, ..., v_k) -> (b*v_0*b^{-1}, b, v_1, ..., v_{k-1}), b = c*v_k*c^{-1}, fixes P(exp(2*pi*i/(k*h))^j) of these tuples; and for each integer j the power j of (v_0, ..., v_k) -> (b, v_0, ..., v_{k-1}) fixes P(exp(2*pi*i/((k+1)*h))^j) of them.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * count_eq : Let mu_1, ..., mu_n and nu_1, ..., nu_n be complex numbers such that the polynomials prod (X - mu_l) and prod (X - nu_l) are equal. Then for each complex a the number of the l with a = mu_l is the number of the l with a = nu_l.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * intro_roots : Let W satisfy (D) with the lists d, d* and the number h. (a) For each c in W with the eigenvalue exp(2*pi*i/h)^{-1}, each m >= 0 with k = m+1, and each integer u prime to k*h these are equivalent: (1) for each reduced system T of the degree k*h+1 there is a bijection from V^T onto Park_c(k) that commutes with W and carries the multiplication by exp(2*pi*i*u/(k*h)) to g; (2) c and c^u are conjugate in W; (3) u = d*_i + 1 modulo h for some i; (4) the field Q_W that the traces of W generate is contained in Q(zeta), zeta = exp(2*pi*i/h), and the automorphism zeta -> zeta^u fixes it. (b) If W is conjugate in GL_n(C) to a group of real matrices, then for each integer u: u = d*_i + 1 modulo h for some i if and only if u = d_i - 1 modulo h for some i. (c) The degree of Q_W over Q is phi(h) divided by the number of the indices i with d_i - 1 prime to h.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * two_le : Let W be a finite irreducible real reflection group, c in W with the order h, and m >= 0 a natural number. Then 2 <= (m+1)*h + 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * intro_main : Let W be a finite irreducible real reflection group on R^n, c a Coxeter element of the order h, k = m+1 with m >= 0, and omega = exp(2*pi*i/(k*h)). Then the reflection length of c is n; there is a reduced system of the degree k*h+1; for each reduced system T of this degree there is a bijection from V^T onto Park_c(k) that commutes with W and carries the multiplication by omega to g; for each w in W and each integer j the number of the elements of Park_c(k) that w*g^j fixes is (k*h+1)^e with e the multiplicity of omega^j as a zero of the characteristic polynomial of w; and the multiplicities of omega^j and omega^{-j} are equal.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * intro_all : Let W be a finite irreducible real reflection group on R^n, c a Coxeter element of the order h, k = m+1 with m >= 0, and omega = exp(2*pi*i/(k*h)). (1) The reduced systems of the degree k*h+1 are a non-empty subset of the space of the equivariant maps that are homogeneous of this degree, and it is the set of the points at which one of a family of polynomial functions is not 0. (2) For each system T of this degree there is a map from Park_c(k) onto V^T that commutes with W, carries g to the multiplication by omega, and has over each v in V^T as many elements as the multiplicity of v (the dimension of the local ring of T(x) = x at v). (3) Each system T has a bijection from V^T onto Park_c(k) that commutes with W and carries the multiplication by omega to g, if and only if n = 1, or n = 2 and k = 1, or n = 2, k = 2 and h is odd. Each system is reduced if and only if the same condition holds.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * strong_range : Let W be a finite irreducible real reflection group on R^n, c a Coxeter element of the order h, and k = m+1 with m >= 0. The statement "for each system T of the degree k*h+1 there is a bijection from V^T onto Park_c(k) that commutes with W and carries the multiplication by exp(2*pi*i/(k*h)) to g" is equivalent to the statement "each system of the degree k*h+1 is reduced", and it holds if and only if n = 1, or n = 2 and k = 1, or n = 2, k = 2 and h is odd.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * strong_ranktwo : Let W be a finite irreducible real reflection group on R^n, c a Coxeter element of the order h, and k = m+1 with m >= 0. If n = 1, each system of the degree k*h+1 is reduced. If n = 2, each system of the degree k*h+1 is reduced if and only if k = 1, or k = 2 and h is odd.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The theorems of the introduction

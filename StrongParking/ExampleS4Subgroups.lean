@@ -7,8 +7,6 @@ module
 public import Library.Strong.ExampleStabilizer
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Example 2.1: the subgroups of S_3 and the four parking functions over (s, s, s)

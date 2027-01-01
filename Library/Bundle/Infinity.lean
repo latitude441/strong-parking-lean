@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Bundle.Glue
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,11 +25,11 @@ dinf_zpow. Let delta . j(w) = j(w + 2 pi i) on Out(R_Z). Membership in Out(R_Z) 
 
 === STATEMENTS
 * par_nhds : Let Z be a finite set of complex numbers, Y simply connected and p : Y -> C \ Z a covering map. Let Omega be an open subset of C, and let l : C -> Y be continuous on Omega with p(l(u)) = q(u) for u in Omega, where q : C -> C has at each u in Omega a local right inverse g that is analytic at q(u) with g(q(u)) = u and q(g(t)) = t for all t near q(u). Then for every deck transformation delta of p and every u in Omega, all points y' of some neighbourhood of delta . l(u) in Y have the form y' = delta . l(u') with u' in Omega.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * par_exp : Let p : Y -> C \ Z be any map from a topological space Y, Omega an open subset of C, and l : C -> Y a lift of w -> e^w on Omega (l is continuous on Omega and p(l(w)) = e^w there). Then (Omega, exp, l) is a parametrized piece: Omega is open, l is a lift of exp on Omega, and for each u in Omega there is g : C -> C, analytic at e^u, with g(e^u) = u and e^(g(t)) = t for all t near e^u.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dinf_zpow : Let p : Y -> C \ Z be any map from a topological space Y, j : C -> Y any function, and delta a deck transformation of p with delta . j(w) = j(w + 2 pi i) for all w with R_Z < e^(Re w). Then for every integer m and every w with R_Z < e^(Re w), j(w + m (2 pi i)) = delta^m . j(w). Here R_Z is the maximum of the absolute values of the elements of Z, and 0 if Z is empty.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The end at infinity

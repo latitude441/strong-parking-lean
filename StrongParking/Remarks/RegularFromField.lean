@@ -7,8 +7,6 @@ module
 public import Library.ComplexReflection.Groups
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Regular eigenvectors from the degree of the eigenvalue, and minimal vectors modulo a prime

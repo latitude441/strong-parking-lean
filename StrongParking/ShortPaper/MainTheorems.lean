@@ -25,6 +25,11 @@ Theorem 1.3 is Theorem 1.6 of `StrongParking/Solution.lean` for the group `cx W`
 invariants are a basis of the equivariant fields (`setting_real`). The map `e : W → cx W` is an isomorphism, and `w` is a reflection of `W` if and only if `1 - e w` has rank one, because the
 reflection length is the rank of `1 - w` (`len_eq`). So the discriminants agree, and `ρ ↦ e ∘ ρ` carries the homomorphisms to `W` to those to `cx W`, with the same ranks.
 
+The objects of Theorem 1.3 exist. The covering, the component far out and the loops are those of `theorem_1_6_objects` of `StrongParking/Solution.lean`. Basic invariants exist, and we put them in the order of their
+degrees (`sorted_invariants`). Now take any basic invariants in this order. The Coxeter number is the last degree, by the duality of the degrees and codegrees (`duality_real`). The eigenvectors of `c` for the eigenvalue
+`exp(-2πi/h)` form a line on which every basic invariant of a degree that is not divisible by `h` vanishes, and only the last degree is divisible by `h`. The last invariant is not zero on this line, because the basic invariants
+have only the common zero `0`. As it is homogeneous of degree `h`, some multiple `v` of an eigenvector has the value 1 under it, and then `π(v) = e_n` (`vector_exists`).
+
 The example is `ExampleS4.example_rank_three` with `TextSmallest.smallest_group`. The set of the isometries `x ↦ (ε_i x_σ(i))` with signs of product 1 is the set of the elements of the group `W4` there,
 so it generates `W4`. A fixed point has the multiplicity 1 if some coordinate is 0 and the multiplicity 4 if not.
 
@@ -203,24 +208,30 @@ theorem theorem_1_3 (hW : IsRealReflectionGroup W) (hc : IsCoxeterElement W c)
 
 end real
 
+/-- **The objects of Theorem 1.3 exist**, so its hypotheses can be satisfied. For each finite non-empty `Z` there are a universal covering of `ℂ \ Z`, a component far out and the elements `δ_∞` and `δ_z`. For each
+`W` and `c` there are basic invariants with degrees in increasing order; and for each choice of them the last degree is `h` and there is a vector `v` with `c v = exp (-2 π i / h) v` and `π(v) = e_n`. -/
 theorem theorem_1_3_objects :
     (∀ Z : Finset ℂ, Z.Nonempty →
       ∃ (Y : Type) (_ : TopologicalSpace Y) (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y) (δinf : deck p) (δ : ℂ → deck p),
         IsUniversalCovering p ∧ IsEnd p j ∧ IsLargeCircle p j δinf ∧ ∀ z ∈ Z, IsSmallCircle p z (δ z)) ∧
     ∀ {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W}, IsRealReflectionGroup W → IsCoxeterElement W c →
-      ∃ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) (last : Fin n) (v : Fin n → ℂ),
-        IsRealBasicInvariants W f d ∧ Monotone d ∧ (∀ i, i ≤ last) ∧ d last = orderOf c ∧
-        realMat W c *ᵥ v = Complex.exp (-(2 * Real.pi * Complex.I / orderOf c)) • v ∧ quotientMap f v = lastVector last := by
+      (∃ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) (last : Fin n), IsRealBasicInvariants W f d ∧ Monotone d ∧ ∀ i, i ≤ last) ∧
+      ∀ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) (last : Fin n), IsRealBasicInvariants W f d → Monotone d → (∀ i, i ≤ last) →
+        d last = orderOf c ∧
+        ∃ v : Fin n → ℂ, realMat W c *ᵥ v = Complex.exp (-(2 * Real.pi * Complex.I / orderOf c)) • v ∧ quotientMap f v = lastVector last := by
   refine ⟨fun Z hZ => ?_, fun {n W c} hW hc => ?_⟩
   · obtain ⟨Y, tY, p, j, δi, δ, h1, h2, h3, h4⟩ := Solution.theorem_1_6_objects.1 Z hZ
     exact ⟨Y, tY, p, j, δi, δ, ⟨h1.1, h1.2⟩, h2, h3, h4⟩
   have hW' := Solution.realGroup_of (group_of hW)
-  obtain ⟨f, d, hf, hd⟩ := SecondDegree.sorted_invariants hW' hc
-  have hn := HXP6R95Aux.n_pos hW'
-  have hl : ∀ i : Fin n, i ≤ ⟨n - 1, by omega⟩ := fun i => Fin.mk_le_mk.mpr (by omega)
-  have hf' : IsBasicInvariants (P6R95.cx W) f d := ⟨hf.hom, hf.inv, hf.gen⟩
-  obtain ⟨v, h1, -, h2⟩ := vector_exists hW' hc hf hd hl
-  refine ⟨f, d, _, v, invariants_iff.mpr hf', hd, hl, (duality_real hW hc hf' hd hl).2.symm, ?_, h2⟩
+  refine ⟨?_, fun f d last hf hd hl => ?_⟩
+  · obtain ⟨f, d, hf, hd⟩ := SecondDegree.sorted_invariants hW' hc
+    have hn := HXP6R95Aux.n_pos hW'
+    have hl : ∀ i : Fin n, i ≤ ⟨n - 1, by omega⟩ := fun i => Fin.mk_le_mk.mpr (by omega)
+    have hf' : IsBasicInvariants (P6R95.cx W) f d := ⟨hf.hom, hf.inv, hf.gen⟩
+    exact ⟨f, d, _, invariants_iff.mpr hf', hd, hl⟩
+  have hf' : IsBasicInvariants (P6R95.cx W) f d := invariants_iff.mp hf
+  obtain ⟨v, h1, -, h2⟩ := vector_exists hW' hc (Solution.invariants_of hf') hd hl
+  refine ⟨(duality_real hW hc hf' hd hl).2.symm, v, ?_, h2⟩
   rw [Complex.exp_neg]
   exact h1
 

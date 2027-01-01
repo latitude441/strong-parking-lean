@@ -26,8 +26,6 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -55,17 +53,17 @@ OBJECTS. (W, S) is a Coxeter system with the Coxeter matrix M on the index set B
 
 === STATEMENTS
 * root_nonneg_or_nonpos : For each Coxeter system (W finite or infinite, any index set) and each root b: b has all coefficients in the simple roots >= 0, or b has all coefficients <= 0; and not both.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_injective : For each Coxeter system, finite or infinite, the geometric representation is injective as a map from W to the linear endomorphisms of the real space with the basis of the simple roots.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_conj_apply : For each Coxeter system, each w in W, each index i and each vector v: with b = w alpha_i, the element w s_i w^(-1) sends v to v - 2 B(b,v) b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricForm_pos : Let W be finite. For each vector v different from 0 in the space of the simple roots, B(v,v) > 0. Here B(alpha_i, alpha_j) = -cos(pi/M(i,j)), with the value -1 for the entry 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_mem_closedChamber : Let W be finite. For each vector x there is a w in W such that B(alpha_i, w x) >= 0 for all i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fix_iff_mem_parabolic : Let W be finite, let x satisfy B(alpha_i, x) >= 0 for all i, and let w be in W. Then w x = x if and only if w is in the subgroup that the simple reflections s_i with B(alpha_i, x) = 0 generate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The main facts on roots and chambers

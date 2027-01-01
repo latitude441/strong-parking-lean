@@ -150,8 +150,6 @@ public import Mathlib.Analysis.InnerProductSpace.Defs
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 section
 
 set_option linter.unusedSectionVars false

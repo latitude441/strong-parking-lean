@@ -7,8 +7,6 @@ module
 public import StrongParking.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Exponents from the Gram matrix of the simple roots

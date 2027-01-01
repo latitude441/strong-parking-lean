@@ -7,8 +7,6 @@ module
 public import StrongParking.Remarks.S11_6
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The permutation module of `Park_c(k)` as a sum of induced modules

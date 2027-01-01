@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Bundle.TypeOfZero
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -46,43 +44,43 @@ lemma_inj: let all roots of s and s' be in Z and let rho = rho_s = rho_(s') be t
 
 === STATEMENTS
 * HolAt.eval : If g : Y -> C^n is holomorphic at y (that is, g = F o p near y with F analytic at p(y)) and q is a polynomial in n variables over C, then y' -> q(g(y')) is holomorphic at y. Here p : Y -> C \ Z is any map from a topological space Y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HolAt.sub : If g, g' : Y -> C^n are holomorphic at y, then g - g' is holomorphic at y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HolAt.lft : Let E be a complex normed space, g : Y -> E, Omega an open subset of C, u in Omega, q : C -> C analytic at u, and l : C -> Y continuous on Omega with p(l(u')) = q(u') for u' in Omega. If g is holomorphic at l(u), then u' -> g(l(u')) is analytic at u.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ydesc : Let p : Y -> C \ Z be a universal covering and G : Y -> C holomorphic at every point, with G(delta y) = G(y) for every deck transformation delta and every y. For every z in Z let there be a constant C such that |G(y)| <= C for all t != z near z and all y over t. Then there is an entire function Phi with G(y) = Phi(p(y)) for all y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_bd : For a representation D of a finite group G by n x n complex matrices there is K > 0 with |D(g) x| <= K |x| for all g in G and x in C^n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inv_desc : Let p be a universal covering of C \ Z, D a matrix representation of a finite group G on C^n, rho a homomorphism from the deck group to G, and g : Y -> C^n holomorphic at every point with g(delta y) = D(rho(delta)) g(y), bounded near every point of Z (one bound for all points over a punctured neighbourhood). Let q be a polynomial with q(D(w) x) = q(x) for all w in G and x. Then there is an entire function Phi with q(g(y)) = Phi(p(y)) for all y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * zero_one : With p, D, rho and g as in inv_desc: if for every eps > 0 there is a neighbourhood of infinity in C such that |g(y)| < eps for all y over it, then g(y) = 0 for every y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * per_int : Let psi be a function on C with values in any type and R0 a real number with psi(w + 2 pi i) = psi(w) for all w with Re w > R0. Then psi(w + m * 2 pi i) = psi(w) for every integer m and every w with Re w > R0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * crd_eq : If the determinant of the n x n complex matrix C is a unit, then C (C^(-1) x) = x for every x in C^n (crd C x is defined as C^(-1) x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inf_form : Let p be a universal covering of C \ Z with the lift j at infinity and the deck transformation delta_infinity, D a representation of a finite group G, rho a homomorphism from the deck group to G, and g : Y -> C^n. Let R1, K be real numbers such that every w with Re w > R1 is in the domain of j, g is holomorphic at j(w), and g(delta_infinity j(w)) = D(rho(delta_infinity)) g(j(w)). Let C be a matrix with unit determinant and b_1, ..., b_n real with D(rho(delta_infinity)) C = C diag(e^(2 pi i b_k)). Let k be an index with |(C^(-1) g(j(w)))_k| <= K e^(b_k Re w) for all w with Re w > R1 and 0 <= Im w <= 2 pi. Then there is a function P analytic at 0 with (C^(-1) g(j(w)))_k = e^(b_k w) P(e^(-w)) for all w with Re w > R1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inf_small : Let p be a universal covering of C \ Z with the lift j at infinity, D a representation of a finite group G, rho a homomorphism from the deck group to G, and g : Y -> C^n with g(delta y) = D(rho(delta)) g(y) for all delta and y. If g(j(w)) tends to 0 for Re w -> infinity (uniformly in Im w), then for every eps > 0 there is a neighbourhood of infinity in C such that |g(y)| < eps for all y over it.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * zero_two : Let p be a universal covering of C \ Z with the lift j at infinity and the deck transformation delta_infinity, and let D, G, rho, g be as in inv_desc (g holomorphic, equivariant, bounded near Z). Let h be a natural number, C a matrix with unit determinant and t_1, ..., t_n real with D(rho(delta_infinity)) C = C diag(e^(2 pi i t_k)) and 1/h <= t_k < 1 for every k (h = 0 is allowed, with the convention 1/0 = 0). If for every eps > 0 there is R1 with |g(j(w))| <= eps e^(Re w/h) for all w with Re w > R1 and 0 <= Im w <= 2 pi, then g(y) = 0 for every y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rpG_act : For a finite subgroup Gamma of GL_n(C), w in Gamma and x in C^n, the action of w on x in the representation rpG(Gamma) is the product of the matrix w and x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rpG_R : For a finite subgroup Gamma of GL_n(C) and w in Gamma, the matrix of w in the representation rpG(Gamma) is the matrix w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * IsRF.toEqv : Let Gamma be a finite subgroup of GL_n(C) and rho a homomorphism from the deck group of p to Gamma. If g is a rho-function on the set of all t not in Z, then g is holomorphic at every point of Y and g(delta y) = rho(delta) g(y) for all delta and y, that is, g satisfies the condition IsEqv for the representation rpG(Gamma).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bdd_of : If g : Y -> C^n is bounded near every z in Z in the sense that for some C and all t != z near z, all y over t and all w in Gamma, |w g(y)| <= C, then for every z in Z there is C with |g(y)| <= C for all t != z near z and all y over t. Gamma is any subgroup of GL_n(C).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inv_ang : Let W, f, d, theta, ds, last, h be a setting (W a nontrivial finite irreducible complex reflection group with basic invariants f of weakly increasing degrees d and basic fields theta of codegrees ds, h = d(last), d_i + ds_i = h). Let c in W and v satisfy c v = e^(-2 pi i/h) v and pi(v) = e_last. Let C be a matrix with unit determinant and t_1, ..., t_n real numbers with 0 <= t_k < 1 and c^(-1) C = C diag(e^(2 pi i t_k)). Then 1/h <= t_k for every k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_zero : Let p : Y -> C \ Z be a universal covering for a finite set Z (Z may be empty), Gamma a finite subgroup of GL_n(C), rho a homomorphism from the deck group to Gamma, and g a rho-function on C \ Z that is bounded near every point of Z. (1) If for every eps > 0 there is a neighbourhood of infinity such that |w g(y)| < eps for all w in Gamma and all y over it, then g = 0. (2) For every setting W, f, d, theta, ds, last, h in the same dimension n, every c in W and v with c v = e^(-2 pi i/h) v and pi(v) = e_last, every lift j at infinity and its deck transformation delta_infinity: if rho(delta_infinity) = c^(-1) in GL_n(C), and for every eps > 0 there is R1 with |g(j(w))| <= eps e^(Re w/h) for all w with Re w > R1 and 0 <= Im w <= 2 pi, then g = 0. The group W need not be Gamma.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_inj : Let W, f, d, theta, ds, last, h be a setting, c in W and v with c v = e^(-2 pi i/h) v and pi(v) = e_last, p a universal covering of C \ Z for a finite set Z, and j a lift at infinity. Let s, s' be points of C^n with all roots in Z, and let rho be a homomorphism from the deck group to W. Assume that rho is the homomorphism of s and also of s': for s there is a continuous x : Y -> C^n with pi(x(y)) = s + p(y) e_last, with e^(-w/h) x(j(w)) -> v for Re w -> infinity, and with x(delta y) = rho(delta) x(y) for all delta and y, and the same holds for s'. Then s = s'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Zeros and bounded sections

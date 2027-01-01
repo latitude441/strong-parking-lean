@@ -8,8 +8,6 @@ public import StrongParking.Remarks.MirrorBound
 public import StrongParking.Remarks.FormValues
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Degrees and the condition (D) from a Gram matrix over the Eisenstein integers

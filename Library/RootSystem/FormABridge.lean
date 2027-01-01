@@ -47,8 +47,6 @@ public import Library.RootSystem.Main
 public import Library.RootSystem.Bridge
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -66,23 +64,23 @@ geometricRepresentation_conj_apply: put b = w a_i. Then w s_i w^(-1) v = w (w^(-
 
 === STATEMENTS
 * geometricForm_simpleRoot_simpleRoot : For every Coxeter matrix M and all indices i, j: B(a_i, a_j) = -cos(pi / M(i, j)). For M(i, j) = 0, which stands for infinity, the quotient is 0 by convention and the value is -1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_simple_apply : For every Coxeter system, every index i and every v in V: the generator s_i acts by s_i v = v - 2 B(a_i, v) a_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricForm_geometricRepresentation : For every Coxeter system, every w in W and all u, v in V: B(w u, w v) = B(u, v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_mul_apply : For every Coxeter system, all w, w' in W and every v in V: (w w') v = w (w' v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_one_apply : For every Coxeter system and every v in V: 1 v = v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_inv_apply_apply : For every Coxeter system, every w in W and every v in V: w^(-1) (w v) = v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_apply_inv_apply : For every Coxeter system, every w in W and every v in V: w (w^(-1) v) = v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_injective : For every Coxeter system (W finite or infinite, any index set) the geometric representation, as a map from W to the linear endomorphisms of V, is injective.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_conj_apply : For every Coxeter system, every w in W, every index i and every v in V, with b = w a_i: (w s_i w^(-1)) v = v - 2 B(b, v) b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The second copy of the definitions agrees with the first one

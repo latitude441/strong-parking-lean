@@ -8,8 +8,6 @@ public import StrongParking.Remarks.RankTwoGroups
 public import StrongParking.Remarks.S9_3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The list of the groups of rank two
@@ -120,6 +118,3 @@ theorem rank_two_orders : ∀ r ∈ listTwo ++ listOne, Nat.card (RankTwoGroups.
 
 end StrongParking.Remarks
 
-#print axioms StrongParking.Remarks.rank_two_list
-#print axioms StrongParking.Remarks.rank_two_orders
-#print axioms StrongParking.Remarks.table

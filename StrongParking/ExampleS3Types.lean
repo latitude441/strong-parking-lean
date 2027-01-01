@@ -7,8 +7,6 @@ module
 public import StrongParking.ExampleS3Labels
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Example 11.5: the types of the noncrossing partitions of S_3
@@ -63,7 +61,7 @@ No published theorem is a hypothesis. There is no `sorry`, and the axioms are `p
 
 === STATEMENTS
 * example_types : Example 11.5, for c = diag(ζ^(-1), ζ), the Coxeter element of Example 6.7. The conjugate element c^(-1) has no separate statement.
-  Reader verdict: SAME as the printed example
+  AI reader verdict: SAME as the printed example
 -/
 
 open Module Matrix

@@ -7,8 +7,6 @@ module
 public import StrongParking.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -34,9 +32,9 @@ remark_11_5_solomon. For K = W the formula of Solomon with t = -q^(kh+1) gives P
 
 === STATEMENTS
 * remark_11_5 : Let W be a finite irreducible complex reflection group with (D) for h, let zeta be a primitive root of unity of order h, let c have a regular eigenvector for zeta^(-1), let k = m + 1, and let K be a subgroup of W. (1) For each system T of degree kh + 1 and each w in W, the graded trace of w^(-1) on C[V]/(theta_1, .., theta_n) is a polynomial, and it is equal to det(1 - q^(kh+1) w)/det(1 - q w). (2) There is a polynomial P with natural numbers as coefficients that is equal to P_K(q), the average over K of these quotients, and for each primitive root of unity omega of order kh and each natural number j the number of the K-orbits in Park_c(k) that g^j maps to themselves is P(omega^j). (3) For each u prime to |W| the map w -> w^u is a bijection of K.
-  Reader verdict: WEAKER. Missing: "this space has finite dimension". The trace identity has the degrees 0 to nkh and does not say that the higher parts are 0. The missing part is remark_11_5_finite in S11_5b. The theorems of the two files together: STRONGER than the whole remark, with the formula of Solomon as a hypothesis.
+  AI reader verdict: WEAKER. Missing: "this space has finite dimension". The trace identity has the degrees 0 to nkh and does not say that the higher parts are 0. The missing part is remark_11_5_finite in S11_5b. The theorems of the two files together: STRONGER than the whole remark, with the formula of Solomon as a hypothesis.
 * remark_11_5_solomon : Let W, h, zeta, c, k be as before, let d_1, .., d_n be the degrees of W, and suppose the formula of Solomon for W. Then there is a polynomial P with natural numbers as coefficients that is equal to P_W(q) and to Cat^(k)(q), and for each primitive root of unity omega of order kh and each j the number of the tuples in NC^(k)(c) that the j-th power of the rotation fixes is P(omega^j).
-  Reader verdict: SAME (compared with this clause of the remark only), with the formula of Solomon as a hypothesis; the paper cites it too.
+  AI reader verdict: SAME (compared with this clause of the remark only), with the formula of Solomon as a hypothesis; the paper cites it too.
 
 Published theorem that enters as a hypothesis, in remark_11_5_solomon only. `SolomonFormula.lean` proves it for the groups with (D) (`solomon_formula`) and gives the same conclusion without the hypothesis (`remark_11_6_top`).
 * SolomonFormula : L. Solomon, Invariants of finite reflection groups, Nagoya Math. J. 22 (1963), 57-64, formula (5), DOI 10.1017/S0027763000011028. The average over w in W of det(1 + t w)/det(1 - q w) is the product of the (1 + t q^(d_i - 1))/(1 - q^(d_i)). Here t is any element of the field C(q). The formula is taken in the form in which the remark uses it. It was not compared with the article. remark_11_5 does not use it.

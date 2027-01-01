@@ -7,8 +7,6 @@ module
 public import StrongParking.Remarks.GramGroups
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Degrees and the condition (D) for three groups that are given by one matrix each

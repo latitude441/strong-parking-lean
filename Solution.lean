@@ -14,8 +14,9 @@ namespace Palomar
 
 open MvPolynomial Module Matrix StrongParking.ShortPaper.Challenge
 
-/-- **Theorem 1.1**, for all `k = m + 1`; `h = orderOf c`. (1) There is a reduced system of degree `k h + 1`. (2) For every reduced system the bijection exists.
-(3) `w g^j` fixes exactly `(k h + 1)^e` parking functions, `e` the multiplicity of the eigenvalue `ω^j` of `w`. -/
+/-- **Theorem 1.1**, for all `k = m + 1`; `h = orderOf c` and `ω = exp(2 π i / (k h))`. (1) There is a reduced system of degree `k h + 1`. (2) For every reduced system `T` of this degree there is a
+bijection from the fixed points of `T` to the `k`-noncrossing parking functions that commutes with `W` and carries the multiplication by `ω` to the rotation `g`. (3) For `w` in `W` and each integer `j`, the
+element `w g^j` fixes exactly `(k h + 1)^e` parking functions, where `e` is the multiplicity of the eigenvalue `ω^j` of `w` on `V`; `e = 0` if `ω^j` is not an eigenvalue. -/
 theorem theorem_1_1 {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W}
     (hW : IsRealReflectionGroup W) (hc : IsCoxeterElement W c) (m : ℕ) :
     (∃ T, IsRealSystem W ((m + 1) * orderOf c + 1) T ∧ Reduced T) ∧
@@ -24,8 +25,11 @@ theorem theorem_1_1 {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗ�
       ((m + 1) * orderOf c + 1) ^ (realMat W w).charpoly.rootMultiplicity (omega c m ^ j) :=
   StrongParking.ShortPaper.theorem_1_1 hW hc m
 
-/-- **Theorem 1.2**, for all `k = m + 1`. (1) The reduced systems are a non-empty Zariski open subset of the equivariant maps of degree `k h + 1`. (2) For every system
-there is a surjective map from the parking functions to the fixed points, and the number of elements over a point is its multiplicity. (3) The range of the two statements. -/
+/-- **Theorem 1.2**, for all `k = m + 1`; `h = orderOf c` and `ω = exp(2 π i / (k h))`. (1) The reduced systems are a non-empty Zariski open subset of the space of the homogeneous equivariant maps of degree
+`k h + 1`. (2) For every system `T` of this degree, reduced or not, there is a surjective map from the parking functions to the fixed points of `T` that commutes with `W` and carries the rotation `g` to the
+multiplication by `ω`. The number of parking functions over a fixed point is the multiplicity of the point. (3) The statement "for every system there is a bijection as in Theorem 1.1 (2)" is true if and only if
+`n = 1`, or `n = 2` and `k = 1`, or `n = 2`, `k = 2` and `h` is odd. The statement "every system is reduced" is true in the same cases and in no other case. So the conjecture for every system is false for each group
+of rank at least three. -/
 theorem theorem_1_2 {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W}
     (hW : IsRealReflectionGroup W) (hc : IsCoxeterElement W c) (m : ℕ) :
     (ZariskiOpen {T : realMaps W ((m + 1) * orderOf c + 1) | IsRealSystem W ((m + 1) * orderOf c + 1) T.1 ∧ Reduced T.1} ∧
@@ -57,21 +61,22 @@ theorem theorem_1_3 {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗ�
       Set.BijOn P (realPointsWithRootsIn W f last Z) {ρ | ρ δinf = c⁻¹ ∧ ∑ z ∈ Z, (1 - realMat W (ρ (δ z))).rank = n} :=
   StrongParking.ShortPaper.theorem_1_3 hW hc hf hd hl hcv hv hZ hp hj hinf hδ
 
-/-- **The objects of Theorem 1.3 exist.** For each finite non-empty `Z` there are a universal covering of `ℂ \ Z`, a component far out and the elements `δ_∞` and `δ_z`; and
-for each `W` and `c` there are basic invariants with degrees in increasing order, `d_n = h`, and a vector `v`. -/
+/-- **The objects of Theorem 1.3 exist**, so its hypotheses can be satisfied. For each finite non-empty `Z` there are a universal covering of `ℂ \ Z`, a component far out and the elements `δ_∞` and `δ_z`. For each
+`W` and `c` there are basic invariants with degrees in increasing order; and for each choice of them the last degree is `h` and there is a vector `v` with `c v = exp (-2 π i / h) v` and `π(v) = e_n`. -/
 theorem theorem_1_3_objects :
     (∀ Z : Finset ℂ, Z.Nonempty →
       ∃ (Y : Type) (_ : TopologicalSpace Y) (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y) (δinf : deck p) (δ : ℂ → deck p),
         IsUniversalCovering p ∧ IsEnd p j ∧ IsLargeCircle p j δinf ∧ ∀ z ∈ Z, IsSmallCircle p z (δ z)) ∧
     ∀ {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W}, IsRealReflectionGroup W → IsCoxeterElement W c →
-      ∃ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) (last : Fin n) (v : Fin n → ℂ),
-        IsRealBasicInvariants W f d ∧ Monotone d ∧ (∀ i, i ≤ last) ∧ d last = orderOf c ∧
-        realMat W c *ᵥ v = Complex.exp (-(2 * Real.pi * Complex.I / orderOf c)) • v ∧ quotientMap f v = lastVector last :=
+      (∃ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) (last : Fin n), IsRealBasicInvariants W f d ∧ Monotone d ∧ ∀ i, i ≤ last) ∧
+      ∀ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) (last : Fin n), IsRealBasicInvariants W f d → Monotone d → (∀ i, i ≤ last) →
+        d last = orderOf c ∧
+        ∃ v : Fin n → ℂ, realMat W c *ᵥ v = Complex.exp (-(2 * Real.pi * Complex.I / orderOf c)) • v ∧ quotientMap f v = lastVector last :=
   StrongParking.ShortPaper.theorem_1_3_objects
 
 /-- **The numbers of Example 2.2** and of the example in the introduction, `k = 1`; the other sentences of Example 2.2 are not part of this statement.
 The group of the permutations and the even sign changes of three coordinates is a real reflection group, isomorphic to `S_4`, with `h = 4`. The map `T` is a system of degree `5`
-with `77` fixed points, `61` of multiplicity `1` and `16` of multiplicity `4`; there are `125` parking functions. -/
+with `77` fixed points, `61` of multiplicity `1` and `16` of multiplicity `4`; there are `125 = 61 + 16 · 4` parking functions, so no bijection exists for this `T`. -/
 theorem example_2_2 :
     IsRealReflectionGroup evenSignedPermutations ∧ Nonempty (evenSignedPermutations ≃* Equiv.Perm (Fin 4)) ∧
     (∃ c, IsCoxeterElement evenSignedPermutations c) ∧

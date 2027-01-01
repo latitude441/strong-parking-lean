@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Bundle.ZeroSections
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,27 +31,27 @@ In this file BGSplit is a hypothesis. It is proved in another file of the librar
 
 === STATEMENTS
 * HolM.mul : Let p : Y -> C minus Z be any map from a topological space Y (Z finite) and Phi, Psi maps from Y to the complex n x n matrices. If both are holomorphic at y (each is F o p near y with all entries of F analytic at p(y)), then y -> Phi(y) Psi(y) is holomorphic at y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HolM.inv : If Phi is holomorphic at y and det Phi(y) is a unit (not 0), then y -> Phi(y)^{-1} is holomorphic at y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HolM.bs : If F is a map from C to the n x n matrices with all entries analytic at the point p(y), then F o p is holomorphic at y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HolM.congr : If Phi is holomorphic at y and Phi = Psi on a neighbourhood of y, then Psi is holomorphic at y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HolM.col : If Phi is holomorphic at y, then for each index m the vector-valued map y -> (column m of Phi(y)) is holomorphic at y in the sense HolAt.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HolM.det : If Phi is holomorphic at y, then the scalar function y -> det Phi(y) is holomorphic at y in the sense HolAt.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pcont : If p : Y -> C minus Z is the universal covering (Y simply connected, p a covering map), then y -> p(y), as a map to C, is continuous.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * push : Let p be the universal covering of C minus Z, phi : C -> matrices, Phi : Y -> matrices, and y in Y. If Phi is holomorphic at y and phi(p(y')) = Phi(y') for all y' near y, then all entries of phi are analytic at p(y).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * IsDisc.cov : Let p be the universal covering of C minus Z and let (z, delta, r, g) satisfy IsDisc: r > 0 separates z from the other points of Z, g lifts w -> z + r e^w on Re w < 0, and g(w + 2 pi i) = delta g(w). If y in Y has p(y) in the open ball of radius r about z and p(y) is not z, then there are a deck transformation delta' and a complex number w with Re w < 0, delta' g(w) = y and z + r e^w = p(y).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chart : Let p be the universal covering of C minus Z, rho a homomorphism from its deck group to a finite group G with representation R on C^n. For each z in Z let d_z be a loop transformation at z, Ce_z a matrix with determinant not 0 and te_z real numbers with R(rho(d_z)) Ce_z = Ce_z diag(e^{2 pi i te_z(k)}). Then for every complex z (in Z or not) there are r, Phi : Y -> matrices and g : C -> Y such that r > 0; each point of Z in the open ball of radius r about z is equal to z; Phi is an equivariant holomorphic invertible frame over that ball (at the points of Y above it); and, if z is in Z, then IsDisc p z d_z r g holds and Phi(g(w)) = Ce_z diag(e^{te_z(k) w}) for all w with Re w < 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * yglue : Assume the splitting statement BGSplit (Birkhoff and Grothendieck), as a hypothesis. Let p be the universal covering of C minus Z with an end j at infinity and d_inf the deck transformation of that end (d_inf j(w) = j(w + 2 pi i)); for each z in Z let d_z be a loop transformation, Ce_z a matrix with determinant not 0 and te_z real numbers with R(rho(d_z)) Ce_z = Ce_z diag(e^{2 pi i te_z(k)}); let Cc be a matrix with determinant not 0 and b real numbers with R(rho(d_inf)) Cc = Cc diag(e^{2 pi i b_k}). Then there are integers e_1..e_n, a map F : Y -> matrices, matrix functions phi_z and K on C and a real R1 such that: F is an equivariant holomorphic invertible frame over the complement of Z; for each z in Z there are r and g with IsDisc p z d_z r g, phi_z has analytic entries at z, det phi_z(z) is not 0, and F(g(w)) = Ce_z diag(e^{te_z(k) w}) phi_z(z + r e^w) for Re w < 0; K has analytic entries at 0 and det K(0) is not 0; each w with Re w > R1 lies in the region where e^{Re w} is greater than max of |z| over Z; and F(j(w)) = Cc diag(e^{b_k w}) K(e^{-w}) diag(e^{e_k w}) for Re w > R1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Gluing holomorphic frames

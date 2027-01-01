@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Bundle.Homomorphism
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,7 +34,7 @@ It is left to show that D = nu_1*...*nu_k*d belongs to 0. By disc_zero there is 
 
 === STATEMENTS
 * lemma_sectors : Here i is the imaginary unit and the index of a sector or ray is an integer m. Let k >= 1, let Y be a topological space, let p : Y -> C minus Sig be a covering map with Y simply connected, where Sig consists of 0 and the k-th roots of unity, let j be a continuous lift of exp on the set of the w with e^(Re w) > R, where R is the maximum of |z| for z in Sig, and let d be a deck transformation with d*j(w) = j(w + 2 pi i) for all w in this set. Then the following holds. (I) For every m there is a sheet L for m: a continuous function on the open sector S_m = {w : 2 pi m/k < Im w < 2 pi (m+1)/k} with p(L(w)) = exp w there and with L(w) = j(w) if w is in S_m and Re w > 0. (II) For every family (L_m), m in Z, of sheets: L_(m+k)(w + 2 pi i) = d*L_m(w) for all m and all w in S_m; each L_m is injective on S_m and the image L_m(S_m) is open; for every m there is exactly one deck transformation nu that is a crossing element for m, that is, some continuous lift of exp on {w : Re w < 0, 2 pi (m-1)/k < Im w < 2 pi (m+1)/k} equals L_(m-1) where Im w < 2 pi m/k and equals nu*L_m where Im w > 2 pi m/k. (III) For every family (L_m) of sheets and every family (nu_m), m in Z, of crossing elements for it: (a) nu_(m+k) = d*nu_m*d^-1 for all m. (b) The deck group has a free group basis, indexed by one symbol and the numbers 0, ..., k-1, that consists of d and nu_1, ..., nu_k. (c) For every w0 in S_0 with Re w0 < 0 there is a continuous l : R -> Y with p(l(phi)) = e^(w0)*e^(i phi) for all real phi, l(0) = L_0(w0) and l(2 pi) = nu_1*...*nu_k*d*L_0(w0). (d) For every m with 1 <= m <= k there is r0 > 0 such that for every w0 in S_(m-1) with Re w0 < 0 and |w0 - 2 pi i m/k| < r0 there is a continuous l : R -> Y with p(l(phi)) = z + (e^(w0) - z)*e^(i phi) for all real phi, where z = e^(2 pi i m/k), with l(0) = L_(m-1)(w0) and l(2 pi) = nu_m^-1*L_(m-1)(w0). (e) The element nu_1*...*nu_k*d belongs to 0, and for 1 <= m <= k the element nu_m^-1 belongs to e^(2 pi i m/k). Here a deck transformation e belongs to z if for some r > 0 that is less than |z' - z| for all z' in Sig with z' different from z there is a continuous l : R -> Y with p(l(phi)) = z + r*e^(i phi) for all real phi and l(2 pi) = e*l(0). Products of deck transformations are compositions, with the left action on Y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The free basis of the sectors

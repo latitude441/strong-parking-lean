@@ -2,7 +2,7 @@ version: "v0.4"
 
 project:
   name: "Parking functions and fixed points for real reflection groups"
-  description: "Lean 4 formalization of the paper of the same title. A finite irreducible real reflection group W with Coxeter number h acts on its k-noncrossing parking functions, and a cyclic group of order kh acts by a rotation. Armstrong, Reiner and Rhoades (for k = 1) and Rhoades (for every k) conjectured that the parking functions correspond, with both actions, to the fixed points of every homogeneous W-equivariant polynomial map of degree kh+1 that vanishes only at zero. The compared statements are: the correspondence for every such map whose fixed points are all simple, with the number of parking functions that a group element fixes; for every map of this kind, an equivariant surjection from the parking functions to the fixed points whose fibres have the multiplicities as sizes, and the exact list of ranks and k for which the conjecture is true for all maps; the reconstruction of a line in the orbit space from a factorization of the Coxeter element; and a map for the symmetric group on four letters with 77 fixed points, against 125 parking functions."
+  description: "Lean 4 formalization of the paper of the same title. A finite irreducible real reflection group W with Coxeter number h acts on its k-noncrossing parking functions, and a cyclic group of order kh acts by a rotation. Armstrong, Reiner and Rhoades (for k = 1) and Rhoades (for every k) conjectured that the parking functions correspond one to one, with both actions, to the fixed points of every homogeneous W-equivariant polynomial map of degree kh+1 that vanishes only at zero. Theorem 1.1 proves the correspondence for every such map whose fixed points are all simple, and such maps exist for every W and k; it also gives the number of parking functions that each element of the two groups fixes. Theorem 1.2 treats all maps of this kind. Those with simple fixed points are a non-empty Zariski open set. For every map there is an equivariant surjection from the parking functions to the fixed points, and the number of parking functions over a point is its multiplicity. The conjecture for all maps is true only in rank one, in rank two for k = 1, and in rank two for k = 2 and h odd; so it is false for every W of rank at least three. An example for the symmetric group on four letters has 77 fixed points, against 125 parking functions. Theorem 1.3, a form of a theorem of Bessis, shows that a line in the orbit space of W, in the direction of the last coordinate, is determined by its monodromy, a homomorphism to W, and says exactly which homomorphisms occur."
   authors:
     - "W. J. Cahill"
   license: "Apache-2.0"
@@ -33,14 +33,59 @@ sources:
       - "D. Armstrong"
       - "V. Reiner"
       - "B. Rhoades"
-    id: "arXiv:1204.1760"
+    id: "doi:10.1016/j.aim.2014.10.012"
     type: "paper"
+    location: "https://arxiv.org/abs/1204.1760"
     relationship: "background"
-    note: "States the conjecture for k = 1."
+    note: "Adv. Math. 269 (2015), 647-706. States the conjecture for k = 1 in several strengths and proves cases. No compared theorem uses it."
+    author_endorsement: "not-contacted"
+  - title: "Parking structures: Fuss analogs"
+    authors:
+      - "B. Rhoades"
+    id: "doi:10.1007/s10801-013-0494-1"
+    type: "paper"
+    location: "https://arxiv.org/abs/1205.4293"
+    relationship: "background"
+    note: "J. Algebraic Combin. 40 (2014), 417-473. Defines the k-noncrossing parking functions and states the conjectures for every k. No compared theorem uses it."
+    author_endorsement: "not-contacted"
+  - title: "Evidence for parking conjectures"
+    authors:
+      - "B. Rhoades"
+    id: "doi:10.1016/j.jcta.2016.09.007"
+    type: "paper"
+    location: "https://doi.org/10.1016/j.jcta.2016.09.007"
+    relationship: "background"
+    note: "J. Combin. Theory Ser. A 146 (2017), 201-238. States the generic form of the conjecture, which Theorem 1.1 (2) and Theorem 1.2 (1) prove, and proves the bijection for type A. No compared theorem uses it."
+    author_endorsement: "not-contacted"
+  - title: "Finite complex reflection arrangements are K(pi,1)"
+    authors:
+      - "D. Bessis"
+    id: "arXiv:math/0610777"
+    type: "paper"
+    location: "https://arxiv.org/abs/math/0610777"
+    relationship: "background"
+    note: "Ann. of Math. 181 (2015), 809-904. Theorem 1.3 is a form of the trivialization theorem there (Theorem 7.20), with another proof. No compared theorem uses it."
+    author_endorsement: "not-contacted"
+  - title: "The weak parking-space conjecture"
+    authors:
+      - "P. Graham"
+    id: "doi:10.5281/zenodo.24432630"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24432630"
+    relationship: "background"
+    note: "Preprint of 2026. It treats the count of Theorem 1.1 (3) for k = 1 in the types E7 and E8. No compared theorem uses it."
     author_endorsement: "not-contacted"
 
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+    note: "The 9 files of Library/ThirdParty/ are changed copies from this project, and 9 files of Library/CoxeterGroups/ and Library/RootSystem/ and Library/Noncrossing/InvariantTheory/Part1.lean are, or contain, changed copies, under the Apache License 2.0."
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+    note: "Library/Noncrossing/InvariantTheory.lean and Library/Noncrossing/InvariantTheory/Part1.lean contain changed copies from this library, under the Apache License 2.0."
+
 status:
-  scope: "Compared: Theorems 1.1, 1.2 and 1.3 of the paper, the existence of the objects of Theorem 1.3 for some choice of basic invariants, and the main numbers of Example 2.2. The other numbered statements of the paper have Lean proofs in this repository (README.md has the table) and are not part of the comparison. In Theorem 1.3 the group of the deck transformations of the universal covering stands in place of the fundamental group."
+  scope: "Compared: Theorems 1.1, 1.2 and 1.3 of the paper, the existence of the objects of Theorem 1.3, for each choice of the basic invariants, and the main numbers of Example 2.2. The other numbered statements of the paper have Lean proofs in this repository (README.md has the table) and are not part of the comparison. In Theorem 1.3 the group of the deck transformations of the universal covering stands in place of the fundamental group. The proofs use only the axioms propext, Quot.sound and Classical.choice."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -48,17 +93,17 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Claude (Anthropic)", "GPT models through Codex (OpenAI)"]
+      models: ["Claude 5 models (Anthropic)", "GPT-6 models through Codex (OpenAI)", "Gemini (Google)", "Grok (xAI)"]
       framework: "Claude Code and Codex"
-      tool_setup: "AI agents wrote the Lean statements and proofs; Lean 4 and Mathlib check the proofs"
-  notes: "AI systems wrote the formal statements, the formal proofs and the proofs in words, under the direction of the author. The author chose the questions and directed the work. No person has compared the formal statements with the printed text."
+      tool_setup: "AI agents wrote the Lean statements and proofs, chiefly Claude and GPT models, with some use of Gemini and Grok in the project. Lean 4 and Mathlib check the proofs."
+  notes: "Most of the mathematical work, in the paper and in this repository, was done by AI systems under the direction of the author: they searched the literature, found the proofs, wrote the formal statements and the formal proofs, and drafted the text. The author chose the questions, directed the work and takes full responsibility for it. No person has compared the formal statements with the printed text."
 
 fidelity:
-  divergences: "k is written m + 1 with a natural number m. Theorem 1.3 uses the deck group of a universal covering in place of the fundamental group with a base point far out. The statement on the objects of Theorem 1.3 is weaker than the text of the paper: it gives the vector v for some basic invariants, and the paper has it for each choice; StrongParking.ShortPaper.vector_exists proves this, outside the comparison. Example 2.2: the compared statement has the group, h = 4, the system, the numbers 77, 61 and 16 with the multiplicities, and 125; the other sentences of the example have separate theorems. Some formal proofs take another route than the paper."
+  divergences: "k is written m + 1 with a natural number m. Theorem 1.3 uses the deck group of a universal covering in place of the fundamental group with a base point far out. Example 2.2: the compared statement has the group, h = 4, the system, the numbers 77, 61 and 16 with the multiplicities, and 125; most of the other sentences of the example have separate theorems, which are not compared, and the remark that the line C v is an intersection of mirrors has no Lean statement. The compared statement on the objects of Theorem 1.3 does not say that the vector v is regular, as (3.2) of the paper does; this follows, and a theorem that is not compared states it. Some formal proofs take another route than the paper."
 
 review:
   status: "agent-reviewed"
-  notes: "No person has compared the formal statements with the printed text. On 31 December 2026 an AI reader, who had Challenge.lean without its comments and did not have the paper, wrote down in words what the five compared statements say, and a second AI agent compared these words with the print. It found no difference in content for Theorems 1.1, 1.2 and 1.3. The statement on the objects of Theorem 1.3 is weaker than the text: it is for some choice of basic invariants. The statement for Example 2.2 has the numbers of the example, and not each of its sentences. In the same way two AI agents read and compared StrongParking/ShortPaper/TwoExamples.lean, and found no statement that contradicts the print. AI readers compared other Lean forms of Theorems 1.1, 1.2 and 1.3 with the print before."
+  notes: "No person has compared the formal statements with the printed text. On 31 December 2026 an AI reader, who had Challenge.lean without its comments and did not have the paper, wrote down in words what the five compared statements say, and a second AI agent compared these words with the print. It found no difference in content for Theorems 1.1, 1.2 and 1.3. The statement on the objects of Theorem 1.3 was at that time for some choice of basic invariants and so weaker than the text; on 1 January 2027 it was changed to each choice. After this change another AI reader put the five statements into words in the same way, and another AI agent compared them with the print: Theorems 1.1, 1.2 and 1.3 say the same as the paper, with the deck group in Theorem 1.3; the statement on the objects says the same as the text before Theorem 1.3, without the clause of (3.2) that v is regular; the statement for Example 2.2 has the numbers of the example, and not each of its sentences. In the same way two AI agents read and compared StrongParking/ShortPaper/TwoExamples.lean, and found no statement that contradicts the print. AI readers compared other Lean forms of Theorems 1.1, 1.2 and 1.3 with the print before."
 
 alignment:
   namespace: "Palomar"
@@ -80,7 +125,7 @@ alignment:
       lean: "Palomar.theorem_1_3_objects"
       module: "Solution"
       status: "proved"
-      note: "The covering, the loops, and some basic invariants with a vector v exist. The paper has v for each choice of the basic invariants."
+      note: "The covering, the loops and basic invariants exist, and a vector v exists for each choice of the basic invariants."
     - source: "Example 2.2 and the text after Theorem 1.2"
       lean: "Palomar.example_2_2"
       module: "Solution"

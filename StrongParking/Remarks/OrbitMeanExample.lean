@@ -9,8 +9,6 @@ public import StrongParking.Remarks.CountsForAllRoots
 public import StrongParking.ExampleS4Subgroups
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Example 2.1 after Proposition 9.4: the stabilizer, the two orbits and the mean formula

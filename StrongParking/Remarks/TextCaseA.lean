@@ -7,8 +7,6 @@ module
 public import StrongParking.Remarks.TextA2
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -35,7 +33,6 @@ Fidelity. The reader saw the Lean statements without their comments and without 
 -/
 
 set_option autoImplicit false
-set_option linter.all false
 
 namespace StrongParking.TextClaims
 

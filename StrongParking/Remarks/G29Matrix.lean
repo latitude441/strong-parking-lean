@@ -7,8 +7,6 @@ module
 public import StrongParking.Remarks.GaussMirrors
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The group of the Gram matrix of G_29: degrees and the condition (D)

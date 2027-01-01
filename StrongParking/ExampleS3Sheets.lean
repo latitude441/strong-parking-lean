@@ -7,8 +7,6 @@ module
 public import StrongParking.ExampleS3Labels
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The three sheets and their limits

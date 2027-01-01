@@ -9,8 +9,6 @@ public import StrongParking.Remarks.TextRealGroups
 public import StrongParking.Remarks.TextSection45
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Section 5.3: the Frobenius structure on the orbit space of a real group
@@ -408,6 +406,3 @@ theorem real_frobenius {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] 
 
 end StrongParking.Frobenius
 
-#print axioms StrongParking.Frobenius.orbit_frobenius
-#print axioms StrongParking.Frobenius.theta_frobenius
-#print axioms StrongParking.Frobenius.real_frobenius

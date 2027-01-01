@@ -9,8 +9,6 @@ public import Library.ParkingSpace.LimitLabels
 public import Library.Bundle.Loops
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -29,19 +27,19 @@ lemma_type. By dinf_prod, c^(-1) = rho(d_infinity) is a product of conjugates of
 
 === STATEMENTS
 * sect : Let p: Y -> C - Z be a universal covering and y in Y. There are r > 0 and a map g from C to Y such that the open disc of radius r around p(y) avoids Z, g is a continuous lift of the identity on this disc, g(p(y)) = y, and g(p(y')) = y' for all y' near y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nrt_Q : For invariant data D of W whose representation is the given one (the matrix of w for D is w): t is not a root of s if and only if s + t e_last is in the set Q of D (the points of the orbit space with regular preimages).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * loop_fix : Let p: Y -> C - Z be a universal covering, D invariant data of W, s in C^n with s + t e_last in Q for all t not in Z, x a continuous function on Y with P(x(y)) = s + p(y) e_last for all y, z a complex number, d a loop element at z, and w in W with x(d y) = w x(y) for all y. Then there is a point y0 in C^n with P(y0) = s + z e_last and w y0 = y0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * xs_rho : Let W with f, d, theta, ds, last, h satisfy Setting, c in W and v with c v = e^(-2 pi i/h) v and P(v) = e_last, p a universal covering of C - Z, j an end at infinity, and Z contain all roots of s. There is a function x with the properties IsXs, it is the only one, it is locally a holomorphic function of p(y) at each y, and there is exactly one homomorphism rho from the deck group to W with x(d y) = rho(d) x(y) for all d and y; and rho(d) = c^(-1) for each deck element d of the loop at infinity for j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rank_conj : For g, t in W the matrices 1 - g t g^(-1) and 1 - t have the same rank.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rlen_conj : For g, t in W the reflection lengths of g t g^(-1) and t are equal (the length is infinite for an element that is not a product of reflections).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_type : Let W with f, d, theta, ds, last, h satisfy Setting, M0 and M1 be a pencil for f and theta (IsPencil), c in W and v with c v = e^(-2 pi i/h) v and P(v) = e_last, p a universal covering of C - Z, j an end at infinity, d_inf a deck element of the loop at infinity for j, dz(z) a loop element at z for each z in Z, Z contain all roots of s, and rho satisfy IsRho for s. Then for each z in Z the reflection length of rho(dz(z)) is the rank of 1 - rho(dz(z)), this rank is the multiplicity of z in the multiset Rm(s), and it is 0 if z is not a root of s; rho(d_inf) = c^(-1); and the sum over z in Z of the ranks of 1 - rho(dz(z)) is n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The type of a zero

@@ -7,8 +7,6 @@ module
 public import StrongParking.Remarks.S12_7_Converse
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Remark 12.8: the reflections that fix f_1 have the determinant -1
@@ -503,6 +501,3 @@ theorem remark_12_7_determinants :
 
 end StrongParking.Remark127
 
-#print axioms StrongParking.Remark127.remark_12_7_det_f24
-#print axioms StrongParking.Remark127.remark_12_7_det_f27
-#print axioms StrongParking.Remark127.remark_12_7_determinants

@@ -7,8 +7,6 @@ module
 public import Library.FlatStructure.Weights
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The product `u ⋆ v` that the mirrors define

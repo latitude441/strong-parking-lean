@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Strong.Intermediate
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -47,37 +45,37 @@ End for M = 1: a has degree 2, so a = r p_one with r not 0. End for M = 2 and h 
 
 === STATEMENTS
 * no_line : Let O be a field that contains C, let tau_a (a in a finite set I) be algebraically independent over C in O, and let Th_a (a in I) and S be n-tuples of homogeneous polynomials over C of one degree m. Let y in O^n be not 0 with sum over a of tau_a Th_a(y) = 0, and let S(y) = sum over a of t_a Th_a(y) with t_a in O. Then for no complex numbers c and t0_a does the map c S + sum over a of t0_a Th_a have only the zero 0 in C^n. (In Lean: such numbers give a contradiction.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pv : For the datum of (W, c) and each index i different from last: p_i(v) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * v_ne : For the datum of (W, c): the vector v is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dual : For the datum of (W, c) and each index i there is an index j with d_i + d_j = h + 2, where d_i are the degrees of the basic invariants.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * two_le_deg : For a finite group W of linear isometries of R^n, c in W and m >= 0: 2 <= (m+1) ord(c) + 1, where ord(c) is the order of c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * de_lin : For x, v, w in C^n, complex a, b and a polynomial f in n variables: the derivative of f at x in the direction a v + b w is a times the derivative in the direction v plus b times the derivative in the direction w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_root : Each polynomial q in two variables over C that is not a unit has a zero x in C^2 different from 0. The polynomial q does not have to be homogeneous, and q = 0 is allowed.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * factor : For a datum of rank 2, M >= 1, and a pair T of homogeneous polynomials of degree Mh+1 with T(w z) = w T(z) for all w in W and z in C^2: there is a W-invariant homogeneous polynomial a of degree (M-1)h+2 (it can be 0) with T_0 x_1 - T_1 x_0 = N a, where N = x_0 dp_last/dx_1 - x_1 dp_last/dx_0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * last_ne : For a datum of rank 2 with h odd: if x in C^2 is not 0 and is fixed by a reflection of W with a root a_0, then p_last(x) is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * range_simple : Let W be a finite irreducible real reflection group on R^n, c a Coxeter element, h its order and k = m+1 >= 1. Then the following are equivalent: for each system T of degree kh+1 and each fixed point x of T, det(d(T - id)(x)) is not 0; and: n = 1, or n = 2 and k = 1, or n = 2, k = 2 and h is odd.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D_poly : Let A be a commutative algebra over C and over the polynomial ring C[x_1,...,x_n], in a compatible way. For each polynomial f the universal derivation d of A over C satisfies d(f) = sum over j of (df/dx_j) d(x_j), where polynomials stand for their images in A.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lin_zero : Let A be a commutative ring, N an A-module, J an n x n matrix over A, and u in A with u det(J) = 1. If w_1,...,w_n in N satisfy sum over j of J_ij w_j = 0 for each i, then all w_k = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * reduced_of_simple : Let F_1,...,F_n be polynomials in n variables over C such that at each common zero x the determinant of the matrix (dF_i/dx_j)(x) is not 0. Then the quotient of the polynomial ring by the ideal of the F_i has no nilpotent element except 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * range : Let W be a finite irreducible real reflection group on R^n, c a Coxeter element, h its order and k = m+1 >= 1. Then the following are equivalent: for each system T of degree kh+1 the quotient of C[x_1,...,x_n] by the T_i - x_i is reduced; and: n = 1, or n = 2 and k = 1, or n = 2, k = 2 and h is odd.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * not_reduced_exists : With W, c, h, k as in range: if neither n = 1, nor n = 2 and k = 1, nor n = 2, k = 2 and h odd, then there is a system T of degree kh+1 for which the quotient of the polynomial ring by the T_i - x_i is not reduced.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * strong_only_if : With W, c, h, k as in range: if each system T of degree kh+1 satisfies the conclusion of the strong version of the conjecture (in the form of the library, where the simplicity of all fixed points is one of the conclusions), then n = 1, or n = 2 and k = 1, or n = 2, k = 2 and h is odd.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The range of the strong parking statement

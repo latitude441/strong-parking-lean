@@ -7,8 +7,6 @@ module
 public import StrongParking.ExampleS3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The lifts for the five points of Example 5.10

@@ -25,9 +25,9 @@ reverse_alternatingWord_two_mul. A word of even length 2(m + 1) can be cut at bo
 
 === STATEMENTS
 * prod_map_alternatingWord : For every monoid N, every map f from a set of letters to N, all letters i, i' (equal letters are allowed) and every natural number m: the product of f along the alternating word of length m in i, i' that ends with i' is e (f(i) f(i'))^(q), where q is the integer part of m/2, e = 1 if m is even, and e = f(i') if m is odd. No relation on the values of f is assumed.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * reverse_alternatingWord_two_mul : For all letters i, i' and every natural number m: the reversal of the alternating word of length 2m in i, i' that ends with i' is the alternating word of length 2m in i', i that ends with i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Alternating words

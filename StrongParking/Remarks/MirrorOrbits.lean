@@ -7,8 +7,6 @@ module
 public import Library.ComplexReflection.Groups
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Each mirror is a translate of the mirror of a generator

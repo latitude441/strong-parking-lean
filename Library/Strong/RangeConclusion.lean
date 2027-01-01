@@ -9,8 +9,6 @@ public import Library.Strong.Range
 public import Library.ComplexReflection.Groups
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,13 +29,13 @@ strong_iff. Let the strong form hold for (W, c, k). Then every choice has only s
 
 === STATEMENTS
 * VT_eq : For each n and each vector Theta of n complex polynomials in n variables: the set of the x in C^n at which all Theta_i - X_i have the value 0 is equal to the set of the x with Theta_i(x) = x_i for all i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * good_of : Let W be a group of linear isometries of R^n, c in W with the order h, m >= 0 a natural number, and let Theta be a choice for (W, c, m): the Theta_i are homogeneous of the degree (m+1)*h + 1, their only common zero in C^n is 0, the quotient of the polynomial ring by their ideal is finite over C, and Theta(w x) = w Theta(x) for all w in W. Let det(d(Theta_i - x_i)/dx_j) be not 0 at each x with Theta(x) = x. Then Theta is a good map of the degree (m+1)*h + 1 for the group of the complex matrices of W: homogeneous of this degree, with the only zero 0, equivariant, and with simple fixed points only.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * conclusion_of_simple : Let W be a finite irreducible real reflection group on R^n, c a Coxeter element of the order h, m >= 0 a natural number and k = m+1. Let Theta be a choice for (W, c, m) for which det(d(Theta_i - x_i)/dx_j) is not 0 at each fixed point. Then the fixed point set V^Theta has (k*h + 1)^n elements, all of them are simple, and there is a bijection from V^Theta onto the set of the noncrossing parking functions of (W, c, k) that commutes with W and carries the multiplication by exp(2*pi*i/(k*h)) to the map g of the noncrossing parking functions.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * strong_iff : Let W be a finite irreducible real reflection group on R^n, c a Coxeter element of the order h, m >= 0 a natural number and k = m+1. The conclusion (V^Theta has (k*h + 1)^n elements, all simple, with a bijection onto the noncrossing parking functions that commutes with W and carries the multiplication by exp(2*pi*i/(k*h)) to g) holds for every choice Theta for (W, c, m) if and only if n = 1, or n = 2 and k = 1, or n = 2, k = 2 and h is odd.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # From simple zeros to the strong statement

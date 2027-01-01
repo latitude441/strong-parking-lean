@@ -7,8 +7,6 @@ module
 public import StrongParking.Remarks.GramCheck
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The eigenvector of the product of the generators is on no mirror

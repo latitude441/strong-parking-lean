@@ -7,8 +7,6 @@ module
 public import StrongParking.ExampleS4
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Example 2.1: the parking functions over the 16 points
@@ -41,7 +39,7 @@ No published theorem is a hypothesis. There is no `sorry`, and the axioms are `p
 
 === STATEMENTS
 * example_points : the image of the parking functions for each of the 16 points, and S_3 as the group of the permutations.
-  Reader verdict: SAME as the printed sentences
+  AI reader verdict: SAME as the printed sentences
 The reader compared four theorems of `Statements.lean` with the printed sentences at the same time: `example_four`, `stab_S3` and `example_triple` are the SAME. `example_marks` alone is WEAKER: it has no
 count for the subgroup of order 1, and it has one subgroup of order 2, <s_1>. The count 4 for the order 1 is `example_four`. For each other transposition the number 2 follows by hand from `example_triple`:
 S_3 fixes one of the four and is transitive on the other three, so each transposition fixes one of these three.

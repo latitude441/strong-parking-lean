@@ -9,8 +9,6 @@ public import Library.ParkingSpace.Discriminant
 public import Library.Sieving.CyclicSieving
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -48,41 +46,41 @@ Step 3: put y = Lambda(s). By the chain rule the derivative of P_phi at y in the
 
 === STATEMENTS
 * rm_char : For each s in C^n: det(U(s) + X) = the characteristic polynomial of -U(s), as polynomials in X.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HasT.isRts : If -U(s) is diagonalizable with the eigenvalues t_1, ..., t_n (there is an invertible Q with U(s) Q = Q diag(-t_i)), then t_1, ..., t_n are the roots of s with multiplicity.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HasT.esv_eq : Let Lambda be polynomials such that Lambda_i(s) is the elementary symmetric function of degree i of the roots of s for all s and i = 1, ..., n. If t_1, ..., t_n are the roots of s with multiplicity, then (e_1(t), ..., e_n(t)) = Lambda(s).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hasT_ex : In the setting of the paper with its pencil: for each s in C^n there is t in C^n such that -U(s) is diagonalizable with the eigenvalues t_1, ..., t_n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HasT.shift : In the setting of the paper with its pencil: if -U(s) is diagonalizable with the eigenvalues t_i, then for each complex a the matrix -U(s + a e_n) is diagonalizable with the eigenvalues t_i - a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * HasT.scale : In the setting of the paper with its pencil: if -U(s) is diagonalizable with the eigenvalues t_i and l is a complex number that is not 0, then -U(l * s) is diagonalizable with the eigenvalues l^h t_i, where l * s = (l^{d_i} s_i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ll_exists : In the setting of the paper with its pencil there is exactly one family Lambda = (Lambda_1, ..., Lambda_n) of polynomials such that Lambda_i(s) is the elementary symmetric function of degree i of the roots of s, for all s and i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * wh_of_scale : Let d be natural numbers (d_1, ..., d_n), N a natural number and p a polynomial with p(l * s) = l^N p(s) for all complex l not 0 and all s, where l * s = (l^{d_i} s_i). Then p is weighted homogeneous of the weight N for the weights d_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * esymm_scale : For t in C^n, a complex number a and a natural number k: e_k(a t_1, ..., a t_n) = a^k e_k(t_1, ..., t_n).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * esv_zero_imp : If t in C^n and e_1(t) = ... = e_n(t) = 0, then t = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inv_facts : In the setting of the paper: the ring C[x_1, ..., x_n] is a finite module over C[f_1, ..., f_n]; for each s in C^n there is x with pi(x) = s; pi(0) = 0; and all degrees d_i are positive.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ll_finmap : In the setting of the paper with its pencil, let Lambda be the polynomials of ll_exists. Then C[s] is a finite module over the ring C[Lambda_1, ..., Lambda_n].
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ll_fin : In the setting of the paper with its pencil, let Lambda be the polynomials of ll_exists. Then Lambda(s) = 0 if and only if s = 0, and C[s] is a finite module over C[Lambda_1, ..., Lambda_n].
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_finite : In the setting of the paper with its pencil, let Lambda be the polynomials of ll_exists and F_i = Lambda_i(f_1, ..., f_n). Then Lambda and F are finite polynomial maps; Lambda_i is weighted homogeneous of the weight i h for the weights d_1, ..., d_n (i = 1, ..., n); Lambda(s) = 0 if and only if s = 0; and F(x) = 0 if and only if x = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Apsi_sum : For a polynomial psi = sum a_m X^m and s in C^n: A_psi(s) = sum a_m A_m(s), where A_psi(s) = -psi(-U(s)) e_n and A_m(s) = (-1)^(m+1) U(s)^m e_n. (No hypothesis on the matrices M_0, M_1 is needed.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Apsi_add : For polynomials phi, psi and s in C^n: A_(phi + psi)(s) = A_phi(s) + A_psi(s).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * deriv_curve : Let p be a polynomial on C^n and gamma : C -> C^n a map with the derivative gamma' at the point a. Then l -> p(gamma(l)) has at a the derivative of p at gamma(a) in the direction gamma'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_speed_two : In the setting of the paper with its pencil, let Lambda be the polynomials of ll_exists, m a natural number (0 is allowed), and B polynomials with B_i(e_1(t), ..., e_n(t)) = sum over j of t_j^m times the derivative of e_i with respect to t_j, for all t in C^n and i. Then for each s in C^n the Jacobian matrix of Lambda at s maps the vector A_m(s) = (-1)^(m+1) U(s)^m e_n to B(Lambda(s)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The speed of the roots along a line

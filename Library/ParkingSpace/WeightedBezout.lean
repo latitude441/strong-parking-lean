@@ -9,8 +9,6 @@ public import Library.Strong.EverySystem
 public import Library.Sieving.CyclicSieving
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,23 +34,23 @@ lemma_wbezout. The quotient A = R/(Q_1, ..., Q_r) is finite-dimensional, so it i
 
 === STATEMENTS
 * NZ.of_pow : Let I be an ideal of C[X_1, ..., X_n], x a polynomial and a >= 1. If x^a is regular modulo I (x^a*m in I implies m in I, for all m), then x is regular modulo I.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * NZ.pow : Let I be an ideal of C[X_1, ..., X_n] and x a polynomial that is regular modulo I. Then x^a is regular modulo I for every natural number a (also a = 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * NZ.root : Let I be an ideal of C[X_1, ..., X_n], x, y polynomials and a >= 1. If x is regular modulo I and y is regular modulo I + (x^a), then y is regular modulo I + (x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Fd.mono : Let I and I' be ideals of C[X_1, ..., X_n] with I contained in I'. If the quotient by I has finite dimension over C, then so has the quotient by I'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * wbezout_dim : Let b_1, ..., b_n >= 1 and D_1, ..., D_n >= 1 be integers, and Q_1, ..., Q_n in C[X_1, ..., X_n] such that each monomial of Q_l has the weight (sum of b_i*m_i) at most D_l. Suppose that the only common zero in C^n of the parts of Q_l of weight D_l is 0. Then the quotient of the polynomial ring by (Q_1, ..., Q_n) has finite dimension, and (product of the b_i) * (this dimension) = product of the D_l.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mlt_eq : For all Q_1, ..., Q_n in C[X_1, ..., X_n] and z in C^n: the multiplicity of z for the map T with T_i = Q_i + X_i (the dimension of the localization of the quotient by the ideal of the T_i - X_i at the classes of the polynomials that are not 0 at z) is equal to the multiplicity of z for Q (the same localization for the ideal of the Q_i). The point z need not be a zero.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_VT : For all Q_1, ..., Q_n and z in C^n: z is a fixed point of the map T with T_i = Q_i + X_i if and only if Q_l(z) = 0 for all l.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fd_pideal : If the quotient of C[X_1, ..., X_n] by (Q_1, ..., Q_n) has finite dimension over C, then so has the quotient by the ideal of the T_i - X_i with T_i = Q_i + X_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_wbezout : Let b_1, ..., b_r >= 1 and D_1, ..., D_r >= 1 be integers, and Q_1, ..., Q_r in C[z_1, ..., z_r] (as many polynomials as variables) such that each monomial of Q_l has weight at most D_l for the weights b_i of z_i. Suppose that 0 is the only common zero of the parts of weight D_l of the Q_l. Then the set of the common zeros of Q_1, ..., Q_r in C^r is finite, and the sum of the multiplicities of its points is (product of the D_l)/(product of the b_i), as rational numbers. The multiplicity of z is the complex dimension of the localization of C[z_1, ..., z_r]/(Q_1, ..., Q_r) at the classes of the polynomials that are not 0 at z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The weighted theorem of Bezout

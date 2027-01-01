@@ -7,8 +7,6 @@ module
 public import StrongParking.ExampleS3Sheets
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Examples 6.7 and 8.2: the labels of the five points of S_3 and the rotation
@@ -84,9 +82,9 @@ No published theorem is a hypothesis. There is no `sorry`, and the axioms are `p
 
 === STATEMENTS
 * example_labels : Example 6.7. The pencil M_0, M_1 of the hypothesis exists by `example_U`.
-  Reader verdict: SAME as the printed example
+  AI reader verdict: SAME as the printed example
 * example_rotation : Example 8.2. The point P of the rotated point exists by `example_labels`.
-  Reader verdict: SAME as the printed example
+  AI reader verdict: SAME as the printed example
 -/
 
 open MvPolynomial Module Matrix Topology Filter

@@ -31,8 +31,6 @@ public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Library.CoxeterGroups.GeometricRepresentation
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -50,7 +48,7 @@ So the relations hold and there is a representation of the Coxeter group in whic
 
 === STATEMENTS
 * isLiftable_geometricReflection : Let M be a Coxeter matrix on an arbitrary index set B, with the entry 0 read as infinity. Let V be the real vector space of the finitely supported functions on B, with the basis alpha_i. Let s_i(v) = v - 2*B(alpha_i,v)*alpha_i with the bilinear form B(alpha_i, alpha_j) = -cos(pi/M(i,j)), where pi/0 = 0. Then (s_i*s_j)^(M(i,j)) = 1 in the ring of linear endomorphisms of V for all i, j in B (for M(i,j) = 0 this is the empty statement on the power 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Roots, chambers and fundamental weights of a finite Coxeter group

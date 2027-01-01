@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Strong.RankTwoReduced
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,15 +34,15 @@ degrees_four_six. 4 does not divide 6, so the condition is k = 1 or k = 2.
 
 === STATEMENTS
 * last_ne : Let W be a finite subgroup of GL_2(C) with data D whose representation is the given one, and let o be the index that is not the last one; so the basic invariants are p_o of degree d < h and p_last of degree h. Suppose that d does not divide h. Then for each w in W that is not 1 and each vector y not 0 with wy = y, the value p_last(y) is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * core : Let W be a finite subgroup of GL_2(C) with data D as in last_ne, d = d_o, and let M >= 1. Let F and f be invariants of W, homogeneous of the degrees (M-1)h + d and Mh. Suppose that f(y) is not 0 for each y not 0 with F(y) = 0, that f(y) is not 0 for each y not 0 that is fixed by some w in W with w not 1, and that there is a vector y not 0 with F(y) = 0 at which all directional derivatives of F are 0. Then there is a system of degree Mh+1 for W that is not reduced: an equivariant homogeneous map of this degree with 0 as the only zero that has a fixed point at which 1 is an eigenvalue of the differential.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rank_two : Let W be a finite irreducible complex reflection group in GL_2(C), h a natural number such that d_i + d*_i = h holds for the degrees and codegrees of W (for some basic invariants and basic equivariant fields), (d_0, d_1) a list of the degrees of W in any order, and k >= 1. Then every system of degree kh+1 for W is reduced if and only if k = 1, or k = 2 and min(d_0, d_1) does not divide h.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Gm12 : Let m >= 2 and k >= 1. For the group of the monomial 2 by 2 matrices whose nonzero entries are m-th roots of unity, every system of degree k(2m)+1 is reduced if and only if k = 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * degrees_four_six : Let W be a finite irreducible complex reflection group in GL_2(C) with d_i + d*_i = 6 (for some basic invariants and basic equivariant fields) and with the degrees 4 and 6, and let k >= 1. Then every system of degree 6k+1 for W is reduced if and only if k <= 2. (The statement does not name a group; that the group G_4 has these degrees is not part of it.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Rank two: the exact range

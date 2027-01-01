@@ -8,8 +8,6 @@ public import StrongParking.Remarks.LoopGradientMilnor
 public import StrongParking.ExampleS3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

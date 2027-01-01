@@ -45,8 +45,6 @@ public import Library.CoxeterGroups.GeometricRepresentation
 public import Library.CoxeterGroups.ParabolicMembership
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -67,23 +65,23 @@ geometricRepresentation_conj_apply. With beta = sigma(w) alpha_i we have sigma(w
 
 === STATEMENTS
 * geometricForm_simpleRoot_simpleRoot : For every Coxeter matrix M on an index set B and all i, j in B: B(alpha_i, alpha_j) = -cos(pi / M(i, j)), where pi / 0 is read as 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_simple_apply : For every Coxeter system of a group W with the matrix M, every i in B and every vector v: sigma(s_i) v = v - 2 B(alpha_i, v) alpha_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricForm_geometricRepresentation : For every Coxeter system of W, every w in W and all vectors u, v: B(sigma(w) u, sigma(w) v) = B(u, v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_mul_apply : For every Coxeter system of W, all w, w' in W and every vector v: sigma(w w') v = sigma(w)(sigma(w') v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_one_apply : For every Coxeter system of W and every vector v: sigma(1) v = v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_inv_apply_apply : For every Coxeter system of W, every w in W and every vector v: sigma(w^(-1))(sigma(w) v) = v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_apply_inv_apply : For every Coxeter system of W, every w in W and every vector v: sigma(w)(sigma(w^(-1)) v) = v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_injective : For every Coxeter system of W (W can be infinite), the map w -> sigma(w) is injective.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_conj_apply : For every Coxeter system of W, every w in W, every i in B and every vector v, with beta = sigma(w) alpha_i: sigma(w s_i w^(-1)) v = v - 2 B(beta, v) beta.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The third copy of the definitions agrees with the first one

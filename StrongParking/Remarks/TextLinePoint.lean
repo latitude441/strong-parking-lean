@@ -7,8 +7,6 @@ module
 public import StrongParking.Remarks.ConstructedMaps
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # A fixed point on a line that is an intersection of mirrors
@@ -34,7 +32,7 @@ The print has mirrors, that is, R is a set of reflections; the theorem does not 
 
 === READER
 A separate AI reader read the Lean statements and their definitions, not the proofs, and compared them with the printed sentences. This is not a check by a person.
-Reader verdict, `line_point`: FAITHFUL, and more general: R is any set of elements of W, T need not be reduced, k is any number >= 1. "Over v" means Phi(a) = v. `line_point_real`: FAITHFUL, without the hypothesis (D).
+AI reader verdict, `line_point`: FAITHFUL, and more general: R is any set of elements of W, T need not be reduced, k is any number >= 1. "Over v" means Phi(a) = v. `line_point_real`: FAITHFUL, without the hypothesis (D).
 -/
 
 namespace StrongParking.TextLinePoint

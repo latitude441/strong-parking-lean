@@ -7,8 +7,6 @@ module
 public import StrongParking.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Reflection groups of type H_3 and H_4 exist

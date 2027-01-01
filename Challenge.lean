@@ -14,6 +14,11 @@ public import Mathlib
 This file imports only Mathlib. It defines every further notion here and states Theorems 1.1, 1.2 and 1.3 of the paper, the existence of the objects of Theorem 1.3, and the
 example with 77 fixed points (introduction and Example 2.2). Each proof is deliberately left as `sorry`; `Solution.lean` has the proofs.
 
+The question. Let `W` be a finite irreducible real reflection group of rank `n` with the Coxeter number `h`, and let `k ≥ 1`. Armstrong, Reiner and Rhoades (for `k = 1`) and Rhoades (for every `k`)
+conjectured that the `k`-noncrossing parking functions of `W` (`parkingFunctions`) correspond one to one to the fixed points of each homogeneous polynomial map `T : V → V` of degree `k h + 1` that commutes with
+`W` and vanishes only at `0` (`IsRealSystem`), so that the action of `W` and a rotation of order `k h` agree (`HasParkingBijection`). Theorem 1.1 proves this if all fixed points of `T` are simple. Theorem 1.2 says
+what remains true for every `T`, and that the conjecture for every `T` is false in rank three and more. Theorem 1.3 is the reconstruction of a line in the orbit space from its monodromy, on which the proof rests.
+
 Conventions. `k = m + 1` with a natural number `m`. The space `V` is `ℂ^n`, as `Fin n → ℂ`. A polynomial map `T : V → V` is the family of its `n` coordinates. A real reflection group
 `W` is a subgroup of the linear isometries of `ℝ^n`, and it acts on `V` by the same matrices. The Coxeter number `h` is the order of the Coxeter element `c`. The multiplicity of an
 eigenvalue is its multiplicity as a root of the characteristic polynomial; for a matrix of finite order this is the dimension of the eigenspace.
@@ -34,7 +39,7 @@ open scoped RealInnerProductSpace
 section pairs
 variable {G : Type} [Group G]
 
-/-- The rotation of tuples: `(v_0, .., v_k) ↦ (b v_0 b⁻¹, b, v_1, .., v_(k-1))` with `b = c v_k c⁻¹` and `k = m + 1`, as a permutation of all tuples. -/
+/-- The rotation of tuples, in any group `G` with a chosen element `c`: `(v_0, .., v_k) ↦ (b v_0 b⁻¹, b, v_1, .., v_(k-1))` with `b = c v_k c⁻¹` and `k = m + 1`, as a permutation of all tuples. -/
 def rotTuple (c : G) {m : ℕ} : Equiv.Perm (Fin (m + 2) → G) where
   toFun v := Fin.cons (c * v (Fin.last _) * c⁻¹ * v 0 * (c * v (Fin.last _) * c⁻¹)⁻¹)
     (Fin.cons (c * v (Fin.last _) * c⁻¹) (fun i : Fin m => v i.succ.castSucc))
@@ -105,7 +110,7 @@ end pairs
 section maps
 variable {n : ℕ}
 
-/-- The set `V^T` of the fixed points of `T`. -/
+/-- The set `V^T` of the fixed points of the polynomial map `T`, in `V = ℂ^n`. -/
 def Fixed (T : Fin n → MvPolynomial (Fin n) ℂ) : Set (Fin n → ℂ) := {x | ∀ i, eval x (T i) = x i}
 
 /-- `T` is reduced: each fixed point is simple, that is, `1` is not an eigenvalue of the differential of `T` at a fixed point. -/
@@ -126,14 +131,15 @@ noncomputable def denom (T : Fin n → MvPolynomial (Fin n) ℂ) (v : Fin n → 
         change eval v 1 ≠ 0
         rw [map_one]; exact one_ne_zero }
 
-/-- The multiplicity of the fixed point `v` of `T`: the dimension of the local ring at `v`. -/
+/-- The multiplicity of the fixed point `v` of `T`: the dimension over `ℂ` of the local ring of `V^T` at `v`. (`finrank` is `0` for an infinite dimension. This does not occur for the maps of the theorems: they have
+finitely many fixed points, so the dimension is finite, and it is at least `1`.) -/
 noncomputable def mult (T : Fin n → MvPolynomial (Fin n) ℂ) (v : Fin n → ℂ) : ℕ := finrank ℂ (Localization (denom T v))
 
 /-- The polynomial functions on a complex vector space: the algebra that the linear forms generate. -/
 noncomputable def PolyFun (E : Type*) [AddCommGroup E] [Module ℂ E] : Subalgebra ℂ (E → ℂ) :=
   Algebra.adjoin ℂ (Set.range fun φ : Module.Dual ℂ E => (φ : E → ℂ))
 
-/-- `U` is Zariski open: it is the set of the points at which some function of a set of polynomial functions is not `0`. -/
+/-- `U` is Zariski open: for some set `S` of polynomial functions, `U` is the set of the points at which at least one function of `S` is not `0`. -/
 def ZariskiOpen {E : Type*} [AddCommGroup E] [Module ℂ E] (U : Set E) : Prop :=
   ∃ S : Set (E → ℂ), (∀ f ∈ S, f ∈ PolyFun E) ∧ U = {v | ∃ f ∈ S, f v ≠ 0}
 
@@ -148,21 +154,22 @@ def IsReflectionIn {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] 
 
 variable {n : ℕ} (W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)))
 
-/-- `W` is a finite irreducible real reflection group of rank `n`, and `n ≥ 1`. -/
+/-- `W` is a finite irreducible real reflection group of rank `n`, and `n ≥ 1`: a finite group of linear isometries of `ℝ^n` that its reflections generate and that leaves no subspace invariant except `0` and `ℝ^n`. -/
 structure IsRealReflectionGroup : Prop where
   finite : Finite W
   generated : Subgroup.closure {g | g ∈ W ∧ ∃ a, IsReflectionIn a g} = W
   nontrivial : Nontrivial (EuclideanSpace ℝ (Fin n))
   irreducible : ∀ E : Submodule ℝ (EuclideanSpace ℝ (Fin n)), (∀ g ∈ W, ∀ x ∈ E, g x ∈ E) → E = ⊥ ∨ E = ⊤
 
-/-- `c` is a Coxeter element: the product, in some order, of the simple reflections of a simple system of `W`. -/
+/-- `c` is a Coxeter element: the product, in some order, of the simple reflections of a simple system of `W`. The simple system is given by a basis of unit vectors `α i` of `ℝ^n` (`finrank` is `n`) whose reflections `s i`
+generate `W` and whose angles are those of the Coxeter matrix: `⟪α i, α j⟫ = -cos (π / m)` with `m` the order of `s i * s j`. -/
 def IsCoxeterElement (c : W) : Prop :=
   ∃ (α : Basis (Fin (finrank ℝ (EuclideanSpace ℝ (Fin n)))) ℝ (EuclideanSpace ℝ (Fin n))) (s : Fin (finrank ℝ (EuclideanSpace ℝ (Fin n))) → W),
     (∀ i, ‖α i‖ = 1) ∧ (∀ i, IsReflectionIn (α i) (s i : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))) ∧
     (∀ i j, i ≠ j → ⟪α i, α j⟫ = -Real.cos (Real.pi / orderOf (s i * s j))) ∧
     Subgroup.closure (Set.range s) = ⊤ ∧ c = (List.ofFn s).prod
 
-/-- The reflection length. -/
+/-- The reflection length `ℓ(g)`: the least number of reflections of `W` with the product `g`. -/
 noncomputable def realLength (g : W) : ℕ :=
   sInf {k | ∃ l : List W, l.length = k ∧
     (∀ t ∈ l, ∃ a, IsReflectionIn a (t : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))) ∧ l.prod = g}
@@ -186,7 +193,7 @@ noncomputable def realMaps (D : ℕ) : Submodule ℂ (Fin n → MvPolynomial (Fi
       rw [Pi.smul_apply, smul_eq_C_mul]; simpa using (isHomogeneous_C (Fin n) a).mul (h.1 i), fun w x i => by
     simp only [Pi.smul_apply, smul_eval, h.2, Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by ring⟩
 
-/-- `T` is a system of degree `D`: a homogeneous map of degree `D` that commutes with `W` and has the only zero `0`. -/
+/-- `T` is a system of degree `D`: a homogeneous polynomial map `V → V` of degree `D` that commutes with `W` and vanishes only at `0`. The theorems use `D = k h + 1`. -/
 def IsRealSystem (D : ℕ) (T : Fin n → MvPolynomial (Fin n) ℂ) : Prop :=
   T ∈ realMaps W D ∧ ∀ x : Fin n → ℂ, (∀ i, eval x (T i) = 0) → x = 0
 
@@ -219,7 +226,8 @@ structure IsUniversalCovering (p : Y → {t : ℂ // t ∉ Z}) : Prop where
 /-- The logarithms `w` of the points far out: `|exp w| > |z|` for all `z` in `Z`. -/
 def farOut (Z : Finset ℂ) : Set ℂ := {w | ∀ z ∈ Z, ‖z‖ < Real.exp w.re}
 
-/-- `j` identifies the pairs `(R, φ)` far out with one component of the part of `Y` far out: it is continuous, and `j w` lies over `exp w`. -/
+/-- `j` is a choice of one component of the part of `Y` far out: it is continuous, and `j w` lies over `exp w`, where `w = log R + i φ`. If `p` is a universal covering and `Z` is not empty, then it follows that `j`
+identifies the pairs `(R, φ)` far out with the points of this component. -/
 def IsEnd (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y) : Prop :=
   ContinuousOn j (farOut Z) ∧ ∀ w ∈ farOut Z, (p (j w) : ℂ) = Complex.exp w
 
@@ -258,7 +266,7 @@ def HasParkingBijection (c : W) (m : ℕ) (T : Fin n → MvPolynomial (Fin n) �
     (∀ w : W, ∀ x ∈ Fixed T, realMat W w *ᵥ x ∈ Fixed T ∧ Φ (realMat W w *ᵥ x) = leftAct w (Φ x)) ∧
     ∀ x ∈ Fixed T, omega c m • x ∈ Fixed T ∧ Φ (omega c m • x) = rot c (Φ x)
 
-/-- `f` is a system of basic invariants of `W` on `V = ℂ^n`, of the degrees `d`. -/
+/-- `f` is a system of basic invariants of `W` on `V = ℂ^n`, of the degrees `d`: `n` homogeneous invariant polynomials that generate all invariant polynomials. (They are then algebraically independent, as `W` is finite.) -/
 structure IsRealBasicInvariants (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) : Prop where
   homogeneous : ∀ i, (f i).IsHomogeneous (d i)
   invariant : ∀ i (w : W) x, eval (realMat W w *ᵥ x) (f i) = eval x (f i)
@@ -297,8 +305,9 @@ namespace Palomar
 
 open MvPolynomial Module Matrix StrongParking.ShortPaper.Challenge
 
-/-- **Theorem 1.1**, for all `k = m + 1`; `h = orderOf c`. (1) There is a reduced system of degree `k h + 1`. (2) For every reduced system the bijection exists.
-(3) `w g^j` fixes exactly `(k h + 1)^e` parking functions, `e` the multiplicity of the eigenvalue `ω^j` of `w`. -/
+/-- **Theorem 1.1**, for all `k = m + 1`; `h = orderOf c` and `ω = exp(2 π i / (k h))`. (1) There is a reduced system of degree `k h + 1`. (2) For every reduced system `T` of this degree there is a
+bijection from the fixed points of `T` to the `k`-noncrossing parking functions that commutes with `W` and carries the multiplication by `ω` to the rotation `g`. (3) For `w` in `W` and each integer `j`, the
+element `w g^j` fixes exactly `(k h + 1)^e` parking functions, where `e` is the multiplicity of the eigenvalue `ω^j` of `w` on `V`; `e = 0` if `ω^j` is not an eigenvalue. -/
 theorem theorem_1_1 {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W}
     (hW : IsRealReflectionGroup W) (hc : IsCoxeterElement W c) (m : ℕ) :
     (∃ T, IsRealSystem W ((m + 1) * orderOf c + 1) T ∧ Reduced T) ∧
@@ -307,8 +316,11 @@ theorem theorem_1_1 {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗ�
       ((m + 1) * orderOf c + 1) ^ (realMat W w).charpoly.rootMultiplicity (omega c m ^ j) :=
   sorry
 
-/-- **Theorem 1.2**, for all `k = m + 1`. (1) The reduced systems are a non-empty Zariski open subset of the equivariant maps of degree `k h + 1`. (2) For every system
-there is a surjective map from the parking functions to the fixed points, and the number of elements over a point is its multiplicity. (3) The range of the two statements. -/
+/-- **Theorem 1.2**, for all `k = m + 1`; `h = orderOf c` and `ω = exp(2 π i / (k h))`. (1) The reduced systems are a non-empty Zariski open subset of the space of the homogeneous equivariant maps of degree
+`k h + 1`. (2) For every system `T` of this degree, reduced or not, there is a surjective map from the parking functions to the fixed points of `T` that commutes with `W` and carries the rotation `g` to the
+multiplication by `ω`. The number of parking functions over a fixed point is the multiplicity of the point. (3) The statement "for every system there is a bijection as in Theorem 1.1 (2)" is true if and only if
+`n = 1`, or `n = 2` and `k = 1`, or `n = 2`, `k = 2` and `h` is odd. The statement "every system is reduced" is true in the same cases and in no other case. So the conjecture for every system is false for each group
+of rank at least three. -/
 theorem theorem_1_2 {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W}
     (hW : IsRealReflectionGroup W) (hc : IsCoxeterElement W c) (m : ℕ) :
     (ZariskiOpen {T : realMaps W ((m + 1) * orderOf c + 1) | IsRealSystem W ((m + 1) * orderOf c + 1) T.1 ∧ Reduced T.1} ∧
@@ -340,21 +352,22 @@ theorem theorem_1_3 {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗ�
       Set.BijOn P (realPointsWithRootsIn W f last Z) {ρ | ρ δinf = c⁻¹ ∧ ∑ z ∈ Z, (1 - realMat W (ρ (δ z))).rank = n} :=
   sorry
 
-/-- **The objects of Theorem 1.3 exist.** For each finite non-empty `Z` there are a universal covering of `ℂ \ Z`, a component far out and the elements `δ_∞` and `δ_z`; and
-for each `W` and `c` there are basic invariants with degrees in increasing order, `d_n = h`, and a vector `v`. -/
+/-- **The objects of Theorem 1.3 exist**, so its hypotheses can be satisfied. For each finite non-empty `Z` there are a universal covering of `ℂ \ Z`, a component far out and the elements `δ_∞` and `δ_z`. For each
+`W` and `c` there are basic invariants with degrees in increasing order; and for each choice of them the last degree is `h` and there is a vector `v` with `c v = exp (-2 π i / h) v` and `π(v) = e_n`. -/
 theorem theorem_1_3_objects :
     (∀ Z : Finset ℂ, Z.Nonempty →
       ∃ (Y : Type) (_ : TopologicalSpace Y) (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y) (δinf : deck p) (δ : ℂ → deck p),
         IsUniversalCovering p ∧ IsEnd p j ∧ IsLargeCircle p j δinf ∧ ∀ z ∈ Z, IsSmallCircle p z (δ z)) ∧
     ∀ {n : ℕ} {W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))} {c : W}, IsRealReflectionGroup W → IsCoxeterElement W c →
-      ∃ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) (last : Fin n) (v : Fin n → ℂ),
-        IsRealBasicInvariants W f d ∧ Monotone d ∧ (∀ i, i ≤ last) ∧ d last = orderOf c ∧
-        realMat W c *ᵥ v = Complex.exp (-(2 * Real.pi * Complex.I / orderOf c)) • v ∧ quotientMap f v = lastVector last :=
+      (∃ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) (last : Fin n), IsRealBasicInvariants W f d ∧ Monotone d ∧ ∀ i, i ≤ last) ∧
+      ∀ (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) (last : Fin n), IsRealBasicInvariants W f d → Monotone d → (∀ i, i ≤ last) →
+        d last = orderOf c ∧
+        ∃ v : Fin n → ℂ, realMat W c *ᵥ v = Complex.exp (-(2 * Real.pi * Complex.I / orderOf c)) • v ∧ quotientMap f v = lastVector last :=
   sorry
 
 /-- **The numbers of Example 2.2** and of the example in the introduction, `k = 1`; the other sentences of Example 2.2 are not part of this statement.
 The group of the permutations and the even sign changes of three coordinates is a real reflection group, isomorphic to `S_4`, with `h = 4`. The map `T` is a system of degree `5`
-with `77` fixed points, `61` of multiplicity `1` and `16` of multiplicity `4`; there are `125` parking functions. -/
+with `77` fixed points, `61` of multiplicity `1` and `16` of multiplicity `4`; there are `125 = 61 + 16 · 4` parking functions, so no bijection exists for this `T`. -/
 theorem example_2_2 :
     IsRealReflectionGroup evenSignedPermutations ∧ Nonempty (evenSignedPermutations ≃* Equiv.Perm (Fin 4)) ∧
     (∃ c, IsCoxeterElement evenSignedPermutations c) ∧

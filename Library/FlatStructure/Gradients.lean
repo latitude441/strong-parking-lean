@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Noncrossing.InvariantTheory
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The Jacobian determinant and the primitive derivation

@@ -7,8 +7,6 @@ module
 public import Library.FlatStructure.MetricMatrix
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The flat coordinates are coordinates

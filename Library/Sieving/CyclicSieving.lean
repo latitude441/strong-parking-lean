@@ -10,8 +10,6 @@ public import Library.ComplexReflection.WellGenerated
 public import Library.Koszul.HilbertSeries
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -60,65 +58,65 @@ fam_ok: the group G(m,1,2) of the monomial 2 by 2 matrices with entries m-th roo
 
 === STATEMENTS
 * wt_add : For weights d_i in N and exponents a, b (finite variable set): wt_d(a + b) = wt_d(a) + wt_d(b), where wt_d(m) = sum of d_i m_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * wt_zero : The exponent 0 has weight 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * wt_eq : The library function "weight" for the weights d has the value wt_d(m) at each exponent m.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_Fl : Over a field K: a polynomial f is in Fl_d(n) if and only if each monomial with a non-zero coefficient in f has weight at most n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Fl_ex : For each polynomial f and weights d there is n with f in Fl_d(n).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hcomp_mul : If each monomial of T has weight e and e <= n, then the part of weight n of g T is (the part of weight n - e of g) times T.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_deg_bound : Let K be algebraically closed, T_t (t in a finite set) polynomials all of whose monomials have weight e_t, and x = 0 the only possible common zero of the T_t. There is N > 0 with e_t <= N for all t such that for each n >= N each polynomial f with all monomials of weight n is a sum of g_t T_t with all g_t in Fl_d(n - e_t). The weights d_i may be 0 here.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * filt : Let K be algebraically closed, all d_i > 0 and e_t > 0, T_t as in exists_deg_bound, L_t in Fl_d(e_t - 1). There is a finite family a_k of polynomials such that for each n each f in Fl_d(n) is a sum over k of c_k(T - L) a_k with polynomials c_k in Fl_e(n).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cmp : For natural numbers r, a, b, E: if a C(k + r, r) <= b C(k + E + r, r) for all natural k, then a <= b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * upper : Let K be algebraically closed, all d_i, e_t > 0, F_t in Fl_d(e_t), the F_t algebraically independent, the polynomial ring generated as a module over K[F] by a finite family a_k, and Z a finite set of common zeros of the F_t. There are natural numbers m, E with |Z| <= m and m cnt_e(k) <= cnt_d(k + E) for all k (cnt = number of the monomials of weight at most the argument).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lower : Let K be any field, all d_i, e_t > 0, the F_t algebraically independent, a_k a finite family such that each f in Fl_d(n) is a sum of c_k(F) a_k with c_k in Fl_e(n) (all n), and Z a finite set of points such that each polynomial that is 0 on Z is in the ideal of the F_t. There is E with cnt_d(k) <= |Z| cnt_e(k + E) for all k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * wbez : Let K be algebraically closed, with as many polynomials as variables, all d_i, e_t > 0, all monomials of T_t of weight e_t, all monomials of L_t of weight < e_t, 0 the only common zero of the T_t, and each common zero x of the T_t - L_t simple (the Jacobian matrix at x has no kernel). Then the set of the x with T_t(x) = L_t(x) for all t is finite, and its number of elements times the product of the d_i is the product of the e_t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eval_Gp : For the invariant data D, M in N and z: the vector of the values G_(M,i)(z) is B(z) U(z)^M e, with e the last unit vector.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Gp_nil : G_(0,i)(z) = d_i z_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Gp_fix : For M in N and x in C^n: G_(M,i)(P(x)) = G_(0,i)(P(x)) for all i if and only if Th_M(x) = x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eval_tz : For z and a polynomial phi in one variable: the value of tz(phi) at z is the trace of phi(U(z)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tz_field : The derivative at z of tz(phi) in the direction of the vector G_M(z) - G_0(z) is h times the value at z of tz(phi' (T^(M+1) - T)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sect : For the invariant data D and M in N let L_i be polynomials all of whose monomials have weight < Mh + d_i, lam not 0 with L_i(lam*z) = lam^(Mh + d_i) L_i(z) for all i, z (where (lam*z)_i = lam^(d_i) z_i), let each solution z of G_(M,i)(z) = L_i(z) (all i) be simple, and let a bijection between the sets {i : lam^(d_i) = 1} and {i : lam^(Mh + d_i) = 1} be given. Then the set of the solutions z with lam*z = z is finite, and its number of elements times the product of the d_i over the first set is the product of the Mh + d_i over the second set.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * facs : For lam not 0 and positive integers a_i (finite index set) let p be the number of the i with lam^(a_i) = 1. There is a complex polynomial R with prod(1 - q^(a_i)) = (q - lam)^p R(q), R(lam) not 0, and R(lam) = (-1/lam)^p (product of the a_i with lam^(a_i) = 1) (product of the 1 - lam^(a_i) over the other i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * val : Let lam be not 0, a_i, b_i positive integers over the same finite index set, and P a complex polynomial with P(q) prod(1 - q^(a_i)) = prod(1 - q^(b_i)). Let p, r be the numbers of the i with lam^(a_i) = 1 and with lam^(b_i) = 1. Then p <= r; if p < r then P(lam) = 0; and if p = r then P(lam) times (product of the a_i with lam^(a_i) = 1) times (product of the other 1 - lam^(a_i)) is (product of the b_i with lam^(b_i) = 1) times (product of the other 1 - lam^(b_i)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * poly : Let A be a linear subspace of the polynomials in n variables over C that contains 1, is closed under products and homogeneous parts and has an A-linear projection rho from all polynomials; let eps be n homogeneous elements of A of positive degrees w_i with the only common zero 0 such that each homogeneous element of A of positive degree is in the span of the products eps_i a, a in A; and let th be n homogeneous elements of A of positive degrees D_i with the only common zero 0. There is a polynomial P with natural coefficients such that P(q) prod(1 - q^(w_i)) = prod(1 - q^(D_i)) over the integers.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * good : For the invariant data D of a finite W in GL_n(C) whose representation is the given one, and M >= 1: the map Th_M is a good map of degree Mh + 1 (homogeneous coordinates of this degree, the only common zero 0, equivariant under W, and at each fixed point the Jacobian matrix of Th_M - x has a non-zero determinant).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ZZ_sc : For the invariant data D of a finite W, M in N, t not 0 with t^(Mh) = 1: if G_M(z) = G_0(z), then G_M(t*z) = G_0(t*z), with (t*z)_i = t^(d_i) z_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tuples : Let W be a finite irreducible non-trivial subgroup of GL_n(C), D invariant data whose representation is the given one, with the duality for h = h_D, m in N, omega a primitive root of unity of order (m+1)h, and c in W with an eigenvector of trivial stabilizer for the eigenvalue omega^(-(m+1)). There is a map Psi from C^n to the (m+2)-tuples of W that is a bijection from the set of the z with G_(m+1)(z) = G_0(z) onto NC^(m+1)(c), with Psi(omega*z) = rotG(Psi(z)) for these z, and the entry 0 of Psi(z) is 1 if and only if z is in the regular part Q.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_data : Let W be a finite irreducible non-trivial subgroup of GL_n(C) generated by its reflections, with the duality d_i + d*_i = h, and d a list of its degrees. There are invariant data D of W with h_D = h whose representation is the given one and whose degrees agree with the list d up to a permutation of the indices.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * csp_one : Let W be as in exists_data (h and the list of degrees d), and let c in W have an eigenvector that is fixed by no reflection of W, for an eigenvalue that is a primitive root of unity of order h. For each k >= 0 the set NC^(k) of the tuples (v_0, ..., v_k) in W with v_0 ... v_k = c and sum of the reflection lengths n has prod (kh + d_i)/d_i elements (as rational numbers).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * csp_two : Let W, h, d be as in exists_data. For each k >= 0 there is exactly one polynomial P with natural coefficients such that P(q) prod(1 - q^(d_i)) = prod(1 - q^(kh + d_i)) over the integers.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * csp_three : Let W, h, d, c be as in csp_one, m in N, k = m + 1, omega any primitive root of unity of order kh, P a polynomial with natural coefficients as in csp_two for k, and j an integer. The number of the elements of NC^(k) that the power j of the map (v_0, ..., v_k) -> (b v_0 b^(-1), b, v_1, ..., v_(k-1)), b = c v_k c^(-1), fixes is P(omega^j), and it is the product of the numbers (kh + d_i)/d_i over the i such that kh divides j d_i. The statement does not require that omega is related to the eigenvalue of c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * csp_four : Let W, h, d, c be as in csp_one, k >= 0, eta any primitive root of unity of order (k+1)h, P a polynomial with natural coefficients as in csp_two for k, and j an integer. The number of the elements of NC^(k) that the power j of the map (v_0, ..., v_k) -> (c v_k c^(-1), v_0, ..., v_(k-1)) fixes is P(eta^j).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fam_ok : For each m >= 2 the group G(m,1,2) in GL_2(C) is finite, irreducible, non-trivial and generated by its reflections, has the duality for h = 2m, has the degrees m and 2m, and contains an element c with an eigenvector that no reflection fixes for an eigenvalue that is a primitive root of unity of order 2m.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Cyclic sieving on parking functions and chains

@@ -10,8 +10,6 @@ public import StrongParking.Remarks.RegularFromField
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The checks of a Gram matrix over the Eisenstein integers, done with pairs of integers

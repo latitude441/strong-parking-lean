@@ -8,8 +8,6 @@ public import StrongParking.Remarks.TextEndNode
 public import Library.MilnorTools.ReflMemGroup
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Bundle.Glue
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -42,21 +40,21 @@ lemma_angles. Each element of the finite group Gamma is diagonalizable with angl
 
 === STATEMENTS
 * HolAt.inv0 : Let p : Y -> C \ Z be a map from a topological space to the complement of a finite set Z, let g : Y -> C be holomorphic at y (near y, g is F(p(y')) for a function F that is analytic at p(y)), and let g(y) be nonzero. Then the function y -> 1/g(y) is holomorphic at y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inv_zero : Let p : Y -> C \ Z be a universal covering (Z finite), and let j be a continuous lift of the exponential function on the region Out(R_Z). Let g : Y -> C be holomorphic at every point and invariant under all deck transformations. Suppose that for each z in Z there is a constant C such that, for all t in a punctured neighbourhood of z, |g(y)| <= C for all y over t. Suppose that g(j(w)) tends to 0 as Re w tends to +infinity (uniformly in Im w: the limit is along the filter of the sets Re w > a). Then g(y) = 0 for every y in Y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ydeg : Let p : Y -> C \ Z be a universal covering and j a lift of the exponential function on Out(R_Z). Let D be a representation of a finite group G on C^n and rho a homomorphism from the deck group to G. Let matrices Ce_z, Cc, real numbers te_{z,k}, b_k, integers e_k, functions F, phi, K, deck elements dz and a real number R1 satisfy GF (F is an equivariant invertible holomorphic frame on Y with the exponents te_z at each z in Z in a disc coordinate with the turn dz(z), and with the form Cc diag(exp(b_k w)) K(e^(-w)) diag(exp(e_k w)) at j(w) for Re w > R1). Suppose that for each z in Z the determinant of Ce_z is a unit, all te_{z,k} >= 0, and R(rho(dz(z))) Ce_z = Ce_z diag(exp(2 pi i te_{z,k})). Suppose that det Cc is a unit. Then sum_k b_k + sum_k e_k = sum over z in Z of sum_k te_{z,k}, as real numbers.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * GF.col : In the situation of GF (with p a universal covering and te_{z,k} >= 0 for all z in Z and all k), for every column index m the function y -> (F(y)_{i,m})_i has three properties: it is holomorphic at every point of Y and satisfies f(d y) = D(rho(d)) f(y) for every deck element d; it is bounded near each point of Z on all sheets; and its value is a nonzero vector at every y. (No hypothesis on det Ce_z or on the matrices D(rho(dz(z))) is used.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * yang_eq : Assume the splitting statement BGSplit for holomorphic matrix cocycles on the projective line. Let p : Y -> C \ Z be a universal covering, j a lift of the exponential function on Out(R_Z), and di the deck element with di j(w) = j(w + 2 pi i). For each z in Z let dz(z) be a deck element that belongs to z. Let D be a representation of a finite group G on C^n and rho a homomorphism from the deck group to G. For z in Z let det Ce_z be a unit, 0 <= te_{z,k} < 1, R(rho(dz(z))) Ce_z = Ce_z diag(exp(2 pi i te_{z,k})), and let the codimension of the fixed space of rho(dz(z)) be the number of the k with te_{z,k} nonzero. Let det Cc be a unit, 0 <= tc_k < 1, R(rho(di)) Cc = Cc diag(exp(2 pi i tc_k)), and tc_k nonzero for every k. Suppose that the codimensions of the fixed spaces of the rho(dz(z)), z in Z, have the sum n. Then the sum over z in Z and k of te_{z,k} is equal to sum_k tc_k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * alph_eq : Let A and C be complex n x n matrices, let det C be a unit, let t_k be real numbers with 0 <= t_k < 1 for all k, and let A C = C diag(exp(2 pi i t_k)). Then alph(A) = sum_k t_k. Here alph(A) is the sum, over the roots mu of the characteristic polynomial of A with multiplicity, of the fractional part of arg(mu)/(2 pi).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rpG_cod : Let Gamma be a finite subgroup of GL_n(C), regarded as a representation on C^n by its matrices, and let w be in Gamma. Then n minus the dimension of the space of the vectors fixed by w is equal to the rank of the matrix 1 - w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_angles : Let Z be a finite set of complex numbers, p : Y -> C \ Z a universal covering, j a continuous lift of the exponential function on Out(R_Z), and di the deck element with di j(w) = j(w + 2 pi i) for w in Out(R_Z). For each z in Z let dz(z) be a deck element that belongs to z. Let Gamma be a finite subgroup of GL_n(C) and rho a homomorphism from the deck group to Gamma. Suppose that the matrix rho(di) fixes no nonzero vector of C^n, and that the sum over z in Z of rk(1 - rho(dz(z))) is n. Then the sum over z in Z of alph(rho(dz(z))) is equal to alph(rho(di)), where alph(A) is the sum of the numbers a in [0,1) such that exp(2 pi i a) is an eigenvalue of A, with multiplicity. (Z can be empty, and Gamma need not be a reflection group.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Angles and degrees

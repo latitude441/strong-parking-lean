@@ -8,8 +8,6 @@ public import StrongParking.Statements
 public import Library.Strong.Definitions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Example 2.2 of the short parking paper (strong:ex:s4): the parking functions of `S_4` by block sizes

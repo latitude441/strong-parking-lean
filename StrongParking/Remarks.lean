@@ -125,8 +125,6 @@ public import StrongParking.Remarks.ThetaNotGradient
 public import StrongParking.Remarks.ZeroCountExample
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The remarks of the paper and the claims in the text

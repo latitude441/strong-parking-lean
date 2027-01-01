@@ -11,8 +11,6 @@ public import Library.Strong.Fibres
 public import Library.Strong.ExamplePlanes
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,29 +29,29 @@ For S = {s_1} the space is the plane x = y. For S = {s_1 s_2}, an element of ord
 
 === STATEMENTS
 * real_setup : Let W be a finite irreducible real reflection group on R^n, c a Coxeter element of W, h its order, and m >= 0. Then the group cx(W) of the complex matrices of W is finite, irreducible and not trivial; h >= 1; the degrees d_i and codegrees d*_i of cx(W), for some basic invariants and basic equivariant fields, satisfy d_i + d*_i = h for all i; omega = exp(2 pi i/((m+1)h)) is a primitive root of unity of order (m+1)h; and c has in C^n an eigenvector with trivial stabilizer for the eigenvalue (omega^(m+1))^(-1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * evT : For each x in C^3 the three coordinates of T have the values x_0^5 + 2 x_0 x_1^2 x_2^2, x_1^5 + 2 x_1 x_0^2 x_2^2 and x_2^5 + 2 x_2 x_0^2 x_1^2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mv3 : For a complex 3 by 3 matrix M, a vector y and i in {0,1,2}, the coordinate i of My is M_(i0) y_0 + M_(i1) y_1 + M_(i2) y_2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hd0 : The first entry (the head) of a vector x of C^3 is x_0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hd1 : The head of the tail of a vector x of C^3 is x_1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hd2 : The head of the tail of the tail of a vector x of C^3 is x_2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eqvT : For each w in W4 and each x in C^3, T(wx) = w T(x), where w acts by its matrix in the standard basis.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Tex_hom : Each of the three coordinates of T is a homogeneous polynomial of degree 5.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Tex_zero : If x in C^3 satisfies T(x) = 0, then x = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mat_eq : For each w in W4 the matrix of the element e(w) of the complex group cx(W4) is the matrix of w in the standard basis with entries in C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Tex_sys : T is a system of degree 5 for the group cx(W4): its coordinates are homogeneous of degree 5, T(wx) = w T(x) for all w and x, and 0 is its only zero. (Reducedness is not part of the word "system".)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * example_marks : Let c be a Coxeter element of W4 and s a complex number with 3 s^4 = 1. First, there are a good map T' of degree 5 (a system for cx(W4) with simple fixed points) and a deformation map Phi for c, k = 1, omega = exp(2 pi i/4), T and T'. Second, for each good map T' of degree 5 and each deformation map Phi for these data, among the parking functions a in LPark(c,1) with Phi(a) = (s,s,s): exactly 2 are fixed by the reflection s_1, exactly 1 is fixed by the element s_1 s_2, and exactly 1 is fixed by both s_1 and s_2. (The number 4 of all elements of this fibre is not part of this statement.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The example in rank three: the fibre over a fixed point

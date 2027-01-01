@@ -9,8 +9,6 @@ public import StrongParking.Remarks.TextAngles
 public import StrongParking.ShortPaper.RealGroups
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Lemma 7.1 of the short parking paper, with the printed exponents

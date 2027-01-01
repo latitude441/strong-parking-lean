@@ -7,8 +7,6 @@ module
 public import StrongParking.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,9 +24,9 @@ remark_9_3. For each k >= 1 there are a primitive root of unity of order kh and 
 
 === STATEMENTS
 * average : Let W be a finite irreducible complex reflection group with (D) for h, let k = m + 1, let omega be a primitive root of unity of order kh, and let c have a regular eigenvector for omega^(-k). Then the sum over w in W of (kh + 1)^(dim Fix(w)) is |W| times the number of the W-orbits in Park_c(k).
-  Reader verdict: SAME (compared with this clause of the remark only).
+  AI reader verdict: SAME (compared with this clause of the remark only).
 * remark_9_3 : Let W be a finite irreducible complex reflection group with (D) for h and degrees d_1, .., d_n. (1) For each k >= 1 the average over W of (kh + 1)^(dim Fix(w)) is the product of the (kh + d_i)/d_i. (2) In Q[q] the sum over W of q^(dim Fix(w)) is the product of the q + d_i - 1. (3) |W| = d_1 ... d_n. (4) For each k >= 1, each primitive root of unity omega of order kh and each c with a regular eigenvector for omega^(-k), the number of the W-orbits in Park_c(k) is the product of the (kh + d_i)/d_i.
-  Reader verdict: SAME.
+  AI reader verdict: SAME.
 
 Differences from the printed text. (1) The polynomial identity is an equality in Q[q]. (2) |W| = d_1 ... d_n is proved here again and not taken from Step 2 of the proof of Corollary 7.6. (3) The sentences on the literature (Shephard and Todd for all finite reflection groups, the proof of Solomon) are credits. They are not used and not stated.
 -/

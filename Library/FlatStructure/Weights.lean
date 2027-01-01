@@ -7,8 +7,6 @@ module
 public import Library.FlatStructure.Gradients
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Matrices of polynomials with weights, and the equation of the flat coordinates

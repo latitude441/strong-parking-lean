@@ -9,8 +9,6 @@ public import Library.Strong.Definitions
 public import Library.Strong.EigenSystems
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -159,163 +157,163 @@ thm8. Let W, c be given. The data D exist. If all degrees are even, use Part 3; 
 
 === STATEMENTS
 * der_aeval : Let Omega be a field that contains C, D a derivation of Omega over C, y in Omega^n and f a polynomial in n variables with complex coefficients. Then D(f(y)) = sum_k (d f / d x_k)(y) D(y_k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hom_aeval : Let f be a polynomial with complex coefficients that is homogeneous of degree k, let Omega be a field that contains C, c in Omega and y in Omega^n. Then f(c y) = c^k f(y).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * val_ne : Let (T_s) be a finite family of polynomials in n variables over C whose only common zero in C^n is 0 (or that has no common zero). Let V be a valuation ring of a field Omega that contains C, with C contained in V, and let z in Omega^n have all coordinates in V and some coordinate z_(j0) = 1. Then for some s the valuation of T_s(z) is not < 1. The T_s need not be homogeneous.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_max : Let V be a valuation ring of the field Omega and y in Omega^n not 0. Then there is an index j0 with y_(j0) not 0 and y_j / y_(j0) in V for all j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * der_zero : Let (T_s) be a finite family of polynomials over C, T_s homogeneous of degree k_s > 0, such that 0 is the only common zero in C^n. Let Omega be a field that contains C, D a derivation of Omega over C and y in Omega^n with D(T_s(y)) = 0 for all s. Then D(y_j) = 0 for each j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * generic_ne : Let I be a finite set, Omega a field that contains C, (tau_a), a in I, a family in Omega that is algebraically independent over C, Theta_(a,j) (a in I, j = 1..n) homogeneous polynomials of one degree m over C, f a homogeneous polynomial over C, and t in C^I such that each x in C^n with sum_a t_a Theta_(a,j)(x) = 0 for all j and f(x) = 0 is 0. Then each y in Omega^n with sum_a tau_a Theta_(a,j)(y) = 0 for all j and f(y) = 0 is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * generic_zero : Let I be a finite set and Theta_(a,j) (a in I, j = 1..n) polynomials in n variables over C such that for every t in C^I there is x in C^n, x not 0, with sum_a t_a Theta_(a,j)(x) = 0 for all j. Then over Om(I), the algebraic closure of the field of rational functions C(tau_a : a in I), there is y in Om(I)^n, y not 0, with sum_a tau_a Theta_(a,j)(y) = 0 for all j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_der : For each index set I and each a in I there is a derivation D of Om(I) over C with D(r) = d r / d tau_a for every polynomial r in C[tau_a : a in I].
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Inv.mul : Let p be a family of n polynomials in n variables over C. If f is in Inv(p, a) and g is in Inv(p, b), then f g is in Inv(p, a + b). Here Inv(p, m) is the space of the homogeneous polynomials of degree m that are polynomials in p_1, ..., p_n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Inv.pow : If f is in Inv(p, a) and k is a natural number, then f^k is in Inv(p, a k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * TH_sum : For a finite index set I, complex numbers t_a and families G_a = (G_(a,i)) of polynomials: TH(p, sum_a t_a G_a) = sum_a t_a TH(p, G_a) in each coordinate j, where TH(p, g)_j = sum_i g_i (d p_i / d x_j).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * TH_single : If g has the entry f at the place i and 0 at all other places, then TH(p, g)_j = f (d p_i / d x_j) for each j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * TH_sub : TH(p, g - g')_j = TH(p, g)_j - TH(p, g')_j for all families p, g, g' of n polynomials and each j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Core.gen : If p, d, one, h satisfy Core, then p_i is in Inv(p, d_i) for each i. Core says: each p_i is homogeneous of degree d_i; the partial derivatives of p_one are x_1, ..., x_n; d_one = 2; 2 <= d_i <= h and d_i is even for all i; h is even; and 0 is the only common zero of the p_i in C^n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rank_lemma : Let Omega be a field, J an n x n matrix, y in Omega^n, `one` and l row indices with J_one = y (row) and y . y not 0. Let E and P be n x I matrices (I finite) such that: E t = 0 for each t with P t = 0; for each i there are c in Omega and t with J_i - c J_l = E t (rows of J as vectors); for each t there is v with y . v = 0 and P t = J v. Then for each v with y . v = 0 there is t with P t = J v, and J_l is not equal to E t for any t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_dot : Let E be an n x I matrix over a field Omega (I finite), w in Omega^n not in the column space of E, and c in Omega. Then there is xi in Omega^n with w . xi = c and (E t) . xi = 0 for all t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tau_indep : For every index set I the elements tau_a, a in I, of Om(I) are algebraically independent over C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * single_mem : Let m_1, ..., m_n be natural numbers, l an index and f in Inv(p, m_l). Then the family with the entry f at the place l and 0 at the other places has its i-th entry in Inv(p, m_i) for each i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * euler_aeval : Let f be a polynomial over C that is homogeneous of degree m, Omega a field that contains C and y in Omega^n. Then sum_k (d f / d x_k)(y) y_k = m f(y).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * key : Let p, d, one, h satisfy Core. Let x, e in C^n with p_one(x) not 0 and e_one = 0, and let l be an index with e_l not 0. Let S be the space of the g with g_i in Inv(p, h + 2 - d_i) for all i and sum_i g_i(x) e_i = 0; let G_1, ..., G_N be elements of S that span S. Let y in Om^n, Om = Om({1..N}), satisfy p_one(y) = p_one(x) and sum_a tau_a TH(p, G_a)_j(y) = 0 for all j. Then there is xi in Om^n such that grad p_i(y) . xi = e_i for all i; y . xi = 0; f(y) = f(x) for all f in Inv(p, h + 2 - d_l); and for each v in Om^n with y . v = 0 there is a derivation D of Om over C with D(p_i(y)) = grad p_i(y) . v for all i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * core : Let p, d, one, h satisfy Core. Let g0 be a family with g0_i in Inv(p, h + 2 - d_i) such that 0 is the only common zero in C^n of the coordinates of TH(p, g0). Let x, e in C^n with p_one(x) not 0, e_one = 0 and e_(l0) not 0 for some l0 with d_(l0) < h. Then there is a family g with g_i in Inv(p, h + 2 - d_i) such that 0 is the only common zero of the coordinates of TH(p, g) and sum_i g_i(x) e_i = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inv_of_range : Let D be the data of a finite reflection group W with the basic invariants p_i. If f is a polynomial in the p_i, then f(w z) = f(z) for all w in W and z in C^n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_vert : Let x be a vertex for D (x . x is not 0, and each vector that the stabilizer of x fixes is a multiple of x), and let f be homogeneous of degree m with f(w z) = f(z) for all w and z. Then grad f(x) = (m f(x) / (x . x)) x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hs_ee : Let alpha be a root of a reflection s in W that fixes x (s x = x, alpha and alpha . alpha not 0, and s z = z - 2 (alpha . z)/(alpha . alpha) alpha for all z). Then for each i the Hessian matrix of p_i at x maps alpha to (ee(x, alpha, i) + d_i p_i(x)/(x . x)) alpha, where ee(x, alpha, i) = (alpha . H alpha)/(alpha . alpha) - d_i p_i(x)/(x . x) with this Hessian matrix H. (With x . x = 0 the quotient is read as 0.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * d_le : For the data D, d_i <= h for all i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * TH_act : Let g_i be in Inv(p, m_i) for some natural numbers m_i, where p are the basic invariants of D. Then for all w in W, z in C^n and i: TH(p, g)_i(w z) = sum_j w_ij TH(p, g)_j(z), where w_ij are the entries of the matrix of w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * om_inner : Let alpha be a basis of R^n and om_t the vectors of the dual basis for the scalar product. For each t and each v in R^n, (om_t, v) is the coordinate of v at alpha_t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * leaf : Let W be a finite irreducible real reflection group on R^n, n >= 3, with a simple system alpha, s (unit vectors that are a basis, reflections s_i in alpha_i that generate W, (alpha_i, alpha_j) = -cos(pi / order of s_i s_j) for i not j). Then there are indices a, t, b with a not t, b not t, b not a, such that (alpha_a, alpha_j) = 0 for all j that are not a and not t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_cmat : Let D be data for the group W of isometries of R^n whose matrices are the matrices of the elements of W in the standard basis. Then the action of w on C^n in D is the multiplication by this matrix.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hs_comb : Let x be a vertex for D, beta a root of a reflection in W that fixes x, and f a polynomial that is invariant under the stabilizer of x and whose gradient at 0 is 0. Then the Hessian matrix of f at 0 maps beta to (sum_i phi_i ee(x, beta, i)) beta, where phi_i is the i-th coefficient of the linear part of f at x (the derivatives at P(x) = (p_1(x), ..., p_n(x)) of a polynomial psi with psi(p(x + z)) equal to f(z) up to terms of high order).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pderiv_one : For the data D, d p_one / d x_k = x_k for each k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ee_one : If x is a vertex for D and beta is a root of a reflection in W that fixes x, then ee(x, beta, one) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * form_two : If x is a vertex for D and beta is a root of a reflection in W that fixes x, then there is a polynomial f that is invariant under the stabilizer of x, whose gradient at 0 is 0 and whose Hessian matrix at 0 maps beta to 2 beta.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gen' : If each p_i is homogeneous of degree d_i, then p_i is in Inv(p, d_i) for each i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * key2 : Let p, d, one, o, h satisfy Core2 (each p_i homogeneous of degree d_i; the partial derivatives of p_one are x_1, ..., x_n; d_one = 2; 2 <= d_i <= h; d_o is odd, and d_o <= d_i for all odd d_i; h + 2 - d_i >= d_o if h + 2 - d_i is odd; 0 is the only common zero of the p_i). Let x, e in C^n with p_one(x) not 0 and e_one = 0, l an index with e_l not 0, and let G_1, ..., G_N be families of polynomials such that each g with g_i in Inv(p, h + 2 - d_i) and sum_i g_i(x) e_i = 0 is a complex linear combination of them. Let u_i in Inv(p, h + 2 - d_i) with u_i(x) not 0 for all i. Let y in Om^n satisfy p_one(y) = p_one(x), u_i(y) not 0 for all i, and sum_a tau_a TH(p, G_a)_j(y) = 0 for all j. Then there is xi in Om^n with u_i(y) (grad p_i(y) . xi) = u_i(x) e_i for all i; y . xi = 0; u_i(x) f(y) = f(x) u_i(y) for each i with e_i not 0 and each f in Inv(p, h + 2 - d_i); and for each v with y . v = 0 there is a derivation D of Om over C with D(p_i(y)) = grad p_i(y) . v for all i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * czero : Let (T_s) be a finite family of polynomials in n variables over C, T_s homogeneous of degree k_s > 0. Let D be a derivation over C of Om = Om({1..N}), y in Om^n with D(T_s(y)) = 0 for all s, and f a polynomial over C with D(f(y)) not 0. Then there is z in C^n, z not 0, with T_s(z) = 0 for all s.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * det_hom : If each p_i is homogeneous of degree d_i, then the determinant of the n x n matrix of the partial derivatives d p_i / d x_j is homogeneous of degree sum_i (d_i - 1), where 0 - 1 is read as 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * vanish' : Let each p_i be homogeneous of degree d_i, f in Inv(p, m), y in C^n and r > 0 such that p_i(y) = 0 for all i with d_i not r, and r does not divide m. Then f(y) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * core2 : Let p, d, one, o, h satisfy Core2 (see key2). Let g0 be a family with g0_i in Inv(p, h + 2 - d_i) such that 0 is the only common zero of the coordinates of TH(p, g0). Let x, e in C^n with p_one(x) not 0, p_o(x) not 0, e_one = 0, e_o not 0, and let l0 be an index with e_(l0) not 0, d_(l0) even and d_(l0) < 2 d_o. Suppose that for each z in C^n, z not 0, with p_i(z) = 0 for all i with d_i not h, the determinant of the matrix (d p_i / d x_j)(z) is not 0. Then there is a family g with g_i in Inv(p, h + 2 - d_i) such that 0 is the only common zero of the coordinates of TH(p, g) and sum_i g_i(x) e_i = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * wh_rep : Let p_i be the basic invariants of D, of the degrees d_i, and f in Inv(p, m). Then there is a polynomial psi, weighted homogeneous of degree m for the weights d_i, with psi(p_1, ..., p_n) = f.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * odd_zero : Let f be in Inv(p, m) for the basic invariants p of D, with m odd and m < d_i for all i with d_i odd. Then f = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * reg_dat : Let z in C^n be not 0 with p_i(z) = 0 for all i with d_i not h, for the data D. Then the determinant of the matrix (d p_i / d x_j)(z) is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hs_HH : For each polynomial f and each z in C^n, the matrix of the second derivatives at 0 of the polynomial X -> f(X + z) is the matrix with the entries (d^2 f / d x_i d x_k)(z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lap_odd : Let d_o be odd and d_o <= d_i for all i with d_i odd, for the data D. Then the trace of the Hessian matrix of p_o at z is 0 for every z in C^n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * basis_sep : Let alpha be a basis of R^n and u, v in R^n with (u, alpha_i) = (v, alpha_i) for all i. Then u = v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_w0 : Let W be a finite group of isometries of R^n with a simple system alpha, s. Then there are u in W and an injective map tau of the index set to itself with u alpha_j = -alpha_(tau j) for all j and A_(tau i, tau j) = A_ij for all i, j, where A_ij = -2 (alpha_i, alpha_j) for i not j and A_ii = 0. (W is not assumed irreducible.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * neg_mem_of : Let W be a finite group of isometries of R^n with a simple system alpha, s, and let u in W with u alpha_j = -alpha_j for all j. Then -1 is in W.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * p_ne : For the data D of a finite group W of isometries of R^n, no basic invariant p_i is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * additive : Let F be a polynomial with F(w z) = F(z) for all w in W and z in C^n, homogeneous of the odd degree d, with d <= d_i for all i with d_i odd. Then for all v, y in C^n: sum over w in W of F(v + w y) = |W| (F(v) + F(y)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Arm.edge : If Arm A i m, then A_im = 1. (Arm A i m is defined by two rules for a real n x n matrix A: A_im = 1 and m is the only j with A_ij not 0; or Arm A k i, A_im = 1, k is not m, and each j with A_ij not 0 is k or m.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Arm.nbr : If Arm A i m and A_ij is not 0, then j = m, or j is not m and Arm A j i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Arm.val : Let A satisfy Gr, Arm A i m and A_ij not 0. Then A_ij = 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ce.nbr : Let A satisfy Gr, let Ce A i (there is no m with Arm A i m) and A_ik not 0. Then Ce A k or Arm A k i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Arm.uniq : Let A satisfy Gr, Arm A j i, Arm A j i' and Ce A i'. Then i = i'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * C2.nbr : Let A satisfy Gr, C2 A i, A_im not 0 and Ce A m. Then C2 A m. Here C2 A i says: Ce A i; there is m with A_im not 0 and Ce A m; and there is no m with Thin A i m and Thin A m i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * special_thin : Let A satisfy Gr and let A_im be not 0 and not 1. Then Thin A i m and Thin A m i. Gr says: A is symmetric with diagonal 0 and entries >= 0; each entry is 0, 1, sqrt(2) or >= 3/2; a non-empty set of indices that contains j whenever it contains i and A_ij is not 0 is the whole index set; and y = 0 is the only vector y >= 0 with 2 y_i <= (A y)_i for all i with y_i not 0. Thin A i m says: Ce A i, Ce A m, A_im is not 0, each j with A_ij not 0 and Ce A j is m, and k = k' for all k, k' with Arm A k i and Arm A k' i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Bel.core : If Bel A i j and Ce A j, then j = i. (Bel A i is the smallest set that contains i and contains y whenever it contains x and Arm A y x.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Bel.nbr : Let A satisfy Gr, Thin A i m, Bel A i j and A_jk not 0. Then Bel A i k, or j = i and k = m.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Bel.all : Let A satisfy Gr, Thin A i m and Thin A m i. Then for each j, Bel A i j or Bel A m j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sum_two : Let S be a finite set, f a function on S with complex values, c not 0, f(i) = 0 or f(i) = c for each i in S, and f(i0) = c for some i0 in S. Then the sum of f over S is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lt.refl : Let alpha, s be a simple system of W and kappa real numbers such that for all j, k there is an integer z with A_jk kappa_k = z kappa_j. If Lt alpha kappa v (for each j, 2 (alpha_j, v) is an integral multiple of kappa_j), then Lt alpha kappa (s_k v) for each k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lt.act : Under the hypotheses of Lt.refl on alpha, s and kappa: if Lt alpha kappa v, then Lt alpha kappa (w v) for each w in W.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lt.ww : For a basis alpha of R^n, all real numbers kappa_j and each r, Lt alpha kappa (ww_r), where ww_r = (kappa_r / 2) om_r and om is the dual basis.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lt.add : If Lt alpha kappa u and Lt alpha kappa v, then Lt alpha kappa (u + v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lt.sub : If Lt alpha kappa u and Lt alpha kappa v, then Lt alpha kappa (u - v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lt.sum : Let T be a finite set of vectors with Lt alpha kappa v for each v in T. Then Lt alpha kappa holds for the sum of the vectors of T.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lt.finite : Let alpha, s be a simple system of W, kappa_j > 0 for all j and R a real number. Then the set of the v in R^n with Lt alpha kappa v and |v| <= R is finite.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_min : Let W be finite with a simple system alpha, s, let kappa_j > 0 for all j and let A_jk kappa_k be an integral multiple of kappa_j for all j, k. Let phi : R^n -> C satisfy AddF (phi(w v) = phi(v) for w in W; sum over w of phi(v + w y) = |W| (phi(v) + phi(y)); phi(v) = 0 implies phi(k v) = 0 for all real k; phi(0) = 0), and let phi(v) be not 0 for some v with Lt alpha kappa v. Then there is r with phi(ww_r) not 0 such that phi(v) = 0 for all v with Lt alpha kappa v and |v| < |ww_r|.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ch.ext : Let alpha, s be a simple system of W, kappa_j > 0, A_jk kappa_k an integral multiple of kappa_j for all j, k. Let Ch W alpha kappa a i N mu, kappa_i = kappa_a, m not i, and suppose that for all j not i the number 2 (alpha_j, mu_N) + A_ji kappa_a is kappa_a if j = m and 0 if not. Then there is a sequence mu' with Ch W alpha kappa a m (N + 1) mu' and with 2 (alpha_j, mu'_(N+1)) equal to kappa_a for j = m, to -kappa_a for j = i and to 0 for all other j. Ch W alpha kappa a i N mu says: mu_0, ..., mu_N are in the W-orbit of ww_a; for l <= N and each nu in this orbit that is not one of mu_0, ..., mu_(l-1), all coordinates of mu_l - nu in the basis alpha are >= 0; the mu_l, l <= N, are different; 2 (alpha_i, mu_N) = kappa_a; 2 (alpha_j, mu_N) <= 0 for j not i; and 2 (alpha_j, mu_0 + ... + mu_N) is kappa_a for j = i and 0 for j not i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * arm_chain : Let W be finite with a simple system alpha, s, kappa_j > 0, A_jk kappa_k an integral multiple of kappa_j for all j, k, and kappa_k = kappa_i whenever Arm A k i. Let Arm A i m. Then there are a, t with a not t, (alpha_a, alpha_j) = 0 for all j not a and not t, and kappa_a = kappa_i, and there are N and a sequence mu with Ch W alpha kappa a m N mu and with 2 (alpha_j, mu_N) equal to kappa_a for j = m, to -kappa_a for j = i and to 0 for all other j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ch.bound : Let Ch W alpha kappa a i N mu, j <= N + 1, and let T be a set of j different vectors in the W-orbit of ww_a. Then all coordinates in the basis alpha of mu_0 + ... + mu_(j-1) minus the sum of the vectors of T are >= 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * leaf_lattice : Let W be finite with a simple system alpha, s whose matrix A satisfies Gr, n >= 2, kappa_j > 0, A_jk kappa_k an integral multiple of kappa_j for all j, k, and kappa_k = kappa_i whenever Arm A k i. Let phi satisfy AddF and let phi(v) be not 0 for some v with Lt alpha kappa v. Then there are a, t with a not t, (alpha_a, alpha_j) = 0 for all j not a and not t, and phi(ww_a) not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gr : Let W be a finite irreducible real reflection group on R^n with a simple system alpha, s. Then the matrix A with A_ij = -2 (alpha_i, alpha_j) for i not j and A_ii = 0 satisfies Gr (see special_thin).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * neg_of_big : Let W be a finite group of isometries of R^n, n >= 3, with a simple system alpha, s whose matrix A satisfies Gr. Let Thin A i m, Thin A m i and A_im >= 3/2. Then -1 is in W.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_kappa : Let W be a finite group of isometries of R^n, n >= 3, with a simple system alpha, s whose matrix A satisfies Gr, and let -1 be not in W. Then there are real numbers kappa_j > 0 such that A_jk kappa_k is an integral multiple of kappa_j for all j, k, and kappa_k = kappa_i whenever Arm A k i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cr_add : For u, v in R^n, the image of u + v in C^n is the sum of the images of u and v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cr_smul : For a real number k and v in R^n, the image of k v in C^n is k times the image of v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nonzero_lattice : Let alpha be a basis of R^n, kappa_j > 0 for all j, and F a polynomial in n variables over C that is not 0. Then there is v in R^n with Lt alpha kappa v and F(v) not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * thm8 : For every n >= 3, every finite irreducible real reflection group W on R^n and every Coxeter element c of W, of order h, there is a family theta of n polynomials in n variables over C such that: each theta_i is homogeneous of degree h + 1; 0 is the only common zero of the theta_i; the quotient of the polynomial ring by the ideal of the theta_i has finite dimension over C; theta commutes with W; the quotient of the polynomial ring by the ideal of the polynomials theta_i - x_i is not reduced; and there is a point p in C^n with theta(p) = p at which the determinant of the matrix of the partial derivatives of theta_i - x_i is 0. (Only the case k = 1.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Homogeneous systems of parameters for every choice

@@ -7,8 +7,6 @@ module
 public import Library.ComplexReflection.Groups
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,9 +31,9 @@ types. Put q = k*h + 1.
 
 === STATEMENTS
 * mirrors_finite : Let W be a finite group of complex n x n matrices and X a subspace of C^n. Then the set of the mirrors of W (fixed spaces of reflections of W) that do not contain X is finite.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * types : Let W be a finite irreducible complex reflection group on C^n with degrees d_i and codegrees d*_i (as lists in any order) such that d_i + d*_{s(i)} = h for all i for some permutation s. Let rho be a primitive root of unity of the order h, let c in W have an eigenvector for rho that lies on no mirror, let k = m+1 with a natural number m >= 0, and let omega be any primitive root of unity of the order k*h (no relation with rho). Then: (0) a tuple v in W^{k+1} is in NC^(k) if and only if g(v) is in NC^(k); (1) each tuple in NC^(k) has a type X for some flat X; (2) for each flat X and each integer j, the number of the tuples in NC^(k) of type X that g^j fixes is (1/|Gamma_X|) times the sum over nu in Gamma_X of chi_X(ker(nu - omega^{-j}), k*h + 1), where the kernel is taken in X; (3) for each flat X the number of the tuples in NC^(k) of type X is chi_X(X, k*h + 1)/|Gamma_X|. Here Gamma_X = {w : w X = X}/{w : w x = x for all x in X}, and chi_X(E, q) = sum of mu(E, Z)*q^{dim Z} over the intersections Z of E with mirrors that do not contain X, ordered by reverse inclusion, and 0 if E lies in a mirror that does not contain X.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The types of the orbits

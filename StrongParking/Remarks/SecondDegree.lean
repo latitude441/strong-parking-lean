@@ -8,8 +8,6 @@ public import StrongParking.Remarks.TextFacts
 public import StrongParking.ShortProofs.AppendixBNotReduced
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Lemma B.2 in one theorem
@@ -34,7 +32,7 @@ It says nothing for n <= 2 or for even h. The invariant has complex coefficients
 
 === READER
 A separate AI reader read the Lean statements and their definitions, not the proofs, and compared them with the printed sentences. This is not a check by a person.
-Reader verdict, `second_degree`: FAITHFUL. No hypothesis is added. `d_2` is the second entry of any increasing list of degrees of basic invariants.
+AI reader verdict, `second_degree`: FAITHFUL. No hypothesis is added. `d_2` is the second entry of any increasing list of degrees of basic invariants.
 -/
 
 namespace StrongParking.SecondDegree

@@ -40,23 +40,23 @@ simple_injective. If s_i = s_j with i different from j, then (s_i s_j)^1 = 1, so
 
 === STATEMENTS
 * geometricForm_single_single : For a Coxeter matrix M over any index type B, indices i, i' and real numbers a, b, the canonical form on the real vector space with the basis (e_i) has the value beta(a e_i, b e_i') = a b (-cos(pi/M(i,i'))). For M(i,i') = 0 the quotient pi/0 is 0, so the cosine is 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricForm_single_self : For every index i, beta(e_i, e_i) = 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricForm_comm : For all vectors u, v (finitely supported real functions on B), beta(u, v) = beta(v, u).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricReflection_apply : For every index i and vector v, sigma_i(v) = v - (2 beta(e_i, v)) e_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * isLiftable_geometricReflection : For every Coxeter matrix M the linear maps sigma_i satisfy the Coxeter relations: (sigma_i sigma_i')^M(i,i') = 1 for all i, i', where the exponent 0 (the entry infinity) gives the trivial relation.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_simple : Let cs be a Coxeter system of a group W with the matrix M. In the geometric representation of W on the real vector space with the basis (e_i), the simple reflection s_i acts as sigma_i, for every i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricForm_geometricRepresentation : Let cs be a Coxeter system of W with the matrix M. For every w in W and all vectors u, v, beta(w u, w v) = beta(u, v), where w acts by the geometric representation.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * orderOf_simple_mul_simple : Let cs be a Coxeter system of W with the matrix M. For all indices i, i' the order of s_i s_i' in W is M(i,i'). Here the order of an element of infinite order is 0, in agreement with the convention that M(i,i') = 0 means infinity. The case i = i' is included (order 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * simple_injective : Let cs be a Coxeter system of W with the matrix M over any index type B. Then the map i -> s_i from B to W is injective.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The geometric representation of a Coxeter system

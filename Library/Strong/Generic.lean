@@ -9,8 +9,6 @@ public import Library.Strong.EigenSystems
 public import Library.ComplexReflection.Groups
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -42,45 +40,45 @@ Let the G's have only the zero 0. A zero x different from 0 of T would give the 
 
 === STATEMENTS
 * CP.lin : For complex vector spaces E and a linear map L from E to polynomials over C (any set of variables), the family v -> L(v) is CP: each coefficient of L(v) is a polynomial function of v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * CP.const : For each polynomial p over C, the constant family v -> p on E is CP.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * CP.sub : If p and q are CP families on E, then v -> p(v) - q(v) is CP.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * CP.sum : For a finite set s and families p_i, i in s, that are CP: v -> sum over i in s of p_i(v) is CP.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * CP.mul : If p and q are CP families on E, then v -> p(v) q(v) is CP.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * CP.prod : For a finite set s and families p_i, i in s, that are CP: v -> product over i in s of p_i(v) is CP.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * CP.det : Let M_ij, i and j in a finite set, be CP families on E. Then v -> det(M_ij(v)) is CP.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PolyFun.det : Let M_ij, i and j in a finite set, be polynomial functions on E. Then v -> det(M_ij(v)) is a polynomial function on E.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * open_only_zero : Let E be a complex vector space, let the set of variables be finite and not empty, let I be a finite set, and for i in I let g_i(v), v in E, be a CP family with g_i(v) homogeneous of degree d_i for each v. Then the set of the v in E such that each common zero of the g_i(v), i in I, is 0 is Zariski open in E. (If some d_i is 0, the case that there is no common zero is included.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * D_poly : Let A be a commutative algebra over C and over the polynomial ring C[x_1,...,x_n], in a compatible way. For each polynomial f the universal derivation d of A over C satisfies d(f) = sum over j of (df/dx_j) d(x_j) in the module of differentials of A, where polynomials stand for their images in A.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lin_zero : Let A be a commutative ring, N an A-module, J an n x n matrix over A, and u in A with u det(J) = 1. If w_1,...,w_n in N satisfy sum over j of J_ij w_j = 0 for each i, then all w_k = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * reduced_of_simple : Let F_1,...,F_n be polynomials in n variables over C such that at each common zero x the determinant of the matrix (dF_i/dx_j)(x) is not 0. Then the quotient of the polynomial ring by the ideal of the F_i has no nilpotent element except 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * GG_hom : Let D >= 1 and let T_1,...,T_n be homogeneous of degree D in n variables over C. Then T_i(x) - t^(D-1) x_i is homogeneous of degree D in the n+1 variables x, t for each i, and det(dT_i/dx_j - t^(D-1) delta_ij) is homogeneous of degree n(D-1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * jac_eq : For each n-tuple T of polynomials in n variables over C and each x: the matrix of the first derivatives of T_i - x_i at x is the matrix of the first derivatives of T at x minus the unit matrix.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * good_iff : Let D >= 2 and let T_1,...,T_n be homogeneous of degree D. The n+1 forms T_i(x) - t^(D-1) x_i and det(dT(x) - t^(D-1)) have only the common zero 0 in C^(n+1) if and only if T has only the zero 0 and det(d(T - id)(x)) is not 0 at each fixed point x of T.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * reduced_iff : Let D >= 2 and let T_1,...,T_n be homogeneous of degree D with the only common zero 0. Then the quotient of the polynomial ring by the T_i - x_i is reduced if and only if det(d(T - id)(x)) is not 0 at each fixed point x of T.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * VT_eq : For each n-tuple T of polynomials in n variables, the set {x : T_i(x) - x_i = 0 for all i} is equal to the set {x : T_i(x) = x_i for all i}.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * good_of : Let W be a subgroup of the orthogonal group of R^n, and let T be a W-equivariant n-tuple of homogeneous polynomials of degree D with the only zero 0 such that det(d(T - id)(x)) is not 0 at each fixed point x. Then T is a good map for the group of the complex matrices of W: homogeneous of degree D, only the zero 0, equivariant, and with simple fixed points.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * unit_GSTRONG : Let W be a finite irreducible real reflection group on R^n, c a Coxeter element, h the order of c, k = m+1 with m >= 0, and D = kh+1. (1) For each T in R(D) there is a bijection from V^T onto the set of the parking functions (C; v_0,...,v_k) that commutes with W and carries the multiplication by e^(2 pi i/(kh)) to the generator g of the cyclic action. (2) There is a nonempty Zariski open subset of Hom_W(D) that is contained in R(D).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * unit_RR_open : With W, c, m, h and D as in unit_GSTRONG, the set R(D) itself is Zariski open in Hom_W(D), and it is not empty.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The strong statement for generic systems

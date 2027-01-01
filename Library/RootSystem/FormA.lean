@@ -29,8 +29,6 @@ public import Mathlib.Order.Lattice.Nat
 public import Library.CoxeterGroups.GeometricRepresentation
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -48,7 +46,7 @@ Thus the map s_i -> R_i extends to a homomorphism from the Coxeter group to the 
 
 === STATEMENTS
 * isLiftable_geometricReflection : Let M be a Coxeter matrix on an index set B (B can be infinite). For all i, j in B, the linear maps R_i(v) = v - 2 B(al_i, v) al_i on the real vector space with the basis (al_i) satisfy (R_i R_j)^M(i,j) = 1, where B(al_i, al_j) = -cos(pi/M(i,j)). For M(i,j) = 0 (infinity) this is the empty condition (R_i R_j)^0 = 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The geometric form, second copy of the definitions

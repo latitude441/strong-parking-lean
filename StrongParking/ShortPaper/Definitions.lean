@@ -24,7 +24,7 @@ open scoped RealInnerProductSpace
 section pairs
 variable {G : Type} [Group G]
 
-/-- The rotation of tuples: `(v_0, .., v_k) ↦ (b v_0 b⁻¹, b, v_1, .., v_(k-1))` with `b = c v_k c⁻¹` and `k = m + 1`, as a permutation of all tuples. -/
+/-- The rotation of tuples, in any group `G` with a chosen element `c`: `(v_0, .., v_k) ↦ (b v_0 b⁻¹, b, v_1, .., v_(k-1))` with `b = c v_k c⁻¹` and `k = m + 1`, as a permutation of all tuples. -/
 def rotTuple (c : G) {m : ℕ} : Equiv.Perm (Fin (m + 2) → G) where
   toFun v := Fin.cons (c * v (Fin.last _) * c⁻¹ * v 0 * (c * v (Fin.last _) * c⁻¹)⁻¹)
     (Fin.cons (c * v (Fin.last _) * c⁻¹) (fun i : Fin m => v i.succ.castSucc))
@@ -95,7 +95,7 @@ end pairs
 section maps
 variable {n : ℕ}
 
-/-- The set `V^T` of the fixed points of `T`. -/
+/-- The set `V^T` of the fixed points of the polynomial map `T`, in `V = ℂ^n`. -/
 def Fixed (T : Fin n → MvPolynomial (Fin n) ℂ) : Set (Fin n → ℂ) := {x | ∀ i, eval x (T i) = x i}
 
 /-- `T` is reduced: each fixed point is simple, that is, `1` is not an eigenvalue of the differential of `T` at a fixed point. -/
@@ -116,14 +116,15 @@ noncomputable def denom (T : Fin n → MvPolynomial (Fin n) ℂ) (v : Fin n → 
         change eval v 1 ≠ 0
         rw [map_one]; exact one_ne_zero }
 
-/-- The multiplicity of the fixed point `v` of `T`: the dimension of the local ring at `v`. -/
+/-- The multiplicity of the fixed point `v` of `T`: the dimension over `ℂ` of the local ring of `V^T` at `v`. (`finrank` is `0` for an infinite dimension. This does not occur for the maps of the theorems: they have
+finitely many fixed points, so the dimension is finite, and it is at least `1`.) -/
 noncomputable def mult (T : Fin n → MvPolynomial (Fin n) ℂ) (v : Fin n → ℂ) : ℕ := finrank ℂ (Localization (denom T v))
 
 /-- The polynomial functions on a complex vector space: the algebra that the linear forms generate. -/
 noncomputable def PolyFun (E : Type*) [AddCommGroup E] [Module ℂ E] : Subalgebra ℂ (E → ℂ) :=
   Algebra.adjoin ℂ (Set.range fun φ : Module.Dual ℂ E => (φ : E → ℂ))
 
-/-- `U` is Zariski open: it is the set of the points at which some function of a set of polynomial functions is not `0`. -/
+/-- `U` is Zariski open: for some set `S` of polynomial functions, `U` is the set of the points at which at least one function of `S` is not `0`. -/
 def ZariskiOpen {E : Type*} [AddCommGroup E] [Module ℂ E] (U : Set E) : Prop :=
   ∃ S : Set (E → ℂ), (∀ f ∈ S, f ∈ PolyFun E) ∧ U = {v | ∃ f ∈ S, f v ≠ 0}
 
@@ -138,21 +139,22 @@ def IsReflectionIn {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] 
 
 variable {n : ℕ} (W : Subgroup (EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)))
 
-/-- `W` is a finite irreducible real reflection group of rank `n`, and `n ≥ 1`. -/
+/-- `W` is a finite irreducible real reflection group of rank `n`, and `n ≥ 1`: a finite group of linear isometries of `ℝ^n` that its reflections generate and that leaves no subspace invariant except `0` and `ℝ^n`. -/
 structure IsRealReflectionGroup : Prop where
   finite : Finite W
   generated : Subgroup.closure {g | g ∈ W ∧ ∃ a, IsReflectionIn a g} = W
   nontrivial : Nontrivial (EuclideanSpace ℝ (Fin n))
   irreducible : ∀ E : Submodule ℝ (EuclideanSpace ℝ (Fin n)), (∀ g ∈ W, ∀ x ∈ E, g x ∈ E) → E = ⊥ ∨ E = ⊤
 
-/-- `c` is a Coxeter element: the product, in some order, of the simple reflections of a simple system of `W`. -/
+/-- `c` is a Coxeter element: the product, in some order, of the simple reflections of a simple system of `W`. The simple system is given by a basis of unit vectors `α i` of `ℝ^n` (`finrank` is `n`) whose reflections `s i`
+generate `W` and whose angles are those of the Coxeter matrix: `⟪α i, α j⟫ = -cos (π / m)` with `m` the order of `s i * s j`. -/
 def IsCoxeterElement (c : W) : Prop :=
   ∃ (α : Basis (Fin (finrank ℝ (EuclideanSpace ℝ (Fin n)))) ℝ (EuclideanSpace ℝ (Fin n))) (s : Fin (finrank ℝ (EuclideanSpace ℝ (Fin n))) → W),
     (∀ i, ‖α i‖ = 1) ∧ (∀ i, IsReflectionIn (α i) (s i : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))) ∧
     (∀ i j, i ≠ j → ⟪α i, α j⟫ = -Real.cos (Real.pi / orderOf (s i * s j))) ∧
     Subgroup.closure (Set.range s) = ⊤ ∧ c = (List.ofFn s).prod
 
-/-- The reflection length. -/
+/-- The reflection length `ℓ(g)`: the least number of reflections of `W` with the product `g`. -/
 noncomputable def realLength (g : W) : ℕ :=
   sInf {k | ∃ l : List W, l.length = k ∧
     (∀ t ∈ l, ∃ a, IsReflectionIn a (t : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))) ∧ l.prod = g}
@@ -176,7 +178,7 @@ noncomputable def realMaps (D : ℕ) : Submodule ℂ (Fin n → MvPolynomial (Fi
       rw [Pi.smul_apply, smul_eq_C_mul]; simpa using (isHomogeneous_C (Fin n) a).mul (h.1 i), fun w x i => by
     simp only [Pi.smul_apply, smul_eval, h.2, Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by ring⟩
 
-/-- `T` is a system of degree `D`: a homogeneous map of degree `D` that commutes with `W` and has the only zero `0`. -/
+/-- `T` is a system of degree `D`: a homogeneous polynomial map `V → V` of degree `D` that commutes with `W` and vanishes only at `0`. The theorems use `D = k h + 1`. -/
 def IsRealSystem (D : ℕ) (T : Fin n → MvPolynomial (Fin n) ℂ) : Prop :=
   T ∈ realMaps W D ∧ ∀ x : Fin n → ℂ, (∀ i, eval x (T i) = 0) → x = 0
 
@@ -209,7 +211,8 @@ structure IsUniversalCovering (p : Y → {t : ℂ // t ∉ Z}) : Prop where
 /-- The logarithms `w` of the points far out: `|exp w| > |z|` for all `z` in `Z`. -/
 def farOut (Z : Finset ℂ) : Set ℂ := {w | ∀ z ∈ Z, ‖z‖ < Real.exp w.re}
 
-/-- `j` identifies the pairs `(R, φ)` far out with one component of the part of `Y` far out: it is continuous, and `j w` lies over `exp w`. -/
+/-- `j` is a choice of one component of the part of `Y` far out: it is continuous, and `j w` lies over `exp w`, where `w = log R + i φ`. If `p` is a universal covering and `Z` is not empty, then it follows that `j`
+identifies the pairs `(R, φ)` far out with the points of this component. -/
 def IsEnd (p : Y → {t : ℂ // t ∉ Z}) (j : ℂ → Y) : Prop :=
   ContinuousOn j (farOut Z) ∧ ∀ w ∈ farOut Z, (p (j w) : ℂ) = Complex.exp w
 
@@ -248,7 +251,7 @@ def HasParkingBijection (c : W) (m : ℕ) (T : Fin n → MvPolynomial (Fin n) �
     (∀ w : W, ∀ x ∈ Fixed T, realMat W w *ᵥ x ∈ Fixed T ∧ Φ (realMat W w *ᵥ x) = leftAct w (Φ x)) ∧
     ∀ x ∈ Fixed T, omega c m • x ∈ Fixed T ∧ Φ (omega c m • x) = rot c (Φ x)
 
-/-- `f` is a system of basic invariants of `W` on `V = ℂ^n`, of the degrees `d`. -/
+/-- `f` is a system of basic invariants of `W` on `V = ℂ^n`, of the degrees `d`: `n` homogeneous invariant polynomials that generate all invariant polynomials. (They are then algebraically independent, as `W` is finite.) -/
 structure IsRealBasicInvariants (f : Fin n → MvPolynomial (Fin n) ℂ) (d : Fin n → ℕ) : Prop where
   homogeneous : ∀ i, (f i).IsHomogeneous (d i)
   invariant : ∀ i (w : W) x, eval (realMat W w *ᵥ x) (f i) = eval x (f i)

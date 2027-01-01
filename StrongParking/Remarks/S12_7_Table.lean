@@ -7,8 +7,6 @@ module
 public import StrongParking.Remarks.S12_7
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,19 +34,19 @@ rank_three_of_table, remark_12_7_table. Let W be not real with (D). If W is conj
 Printed text (Remark 12.8, start and end): "Let $n = 3$, and let $W$ be not real. For $k \ge 2$ Proposition 12.5 gives a system that is not reduced. For $k = 1$ there is one also. By the classification [Shephard and Todd 1954] and [Bessis 2015, Theorem 2.4] these groups are $G(d,1,3)$ and $G(d,d,3)$ with $d \ge 3$, for which we have Example 12.7, and $G_{24}$, $G_{25}$, $G_{26}$ and $G_{27}$. [...] So for $n = 3$ there is a nonreduced system for every $W$ with (D) that is not real and every $k \ge 1$."
 
 * duality_Gmp3 : Let W be a finite irreducible subgroup of GL_3(C) with (D) for h, conjugate to G(m,p,3) with m >= 2, p a divisor of m, q = m/p. Then q = m (p = 1) and h = 3m, or q = 1 (p = m) and h = 2m.
-  Reader verdict: STRONGER than the direction of the list that it is for: it needs no reflections and no classification, m = 2 is allowed, and it gives h. The converse is in S12_7_Converse.
+  AI reader verdict: STRONGER than the direction of the list that it is for: it needs no reflections and no classification, m = 2 is allowed, and it gives h. The converse is in S12_7_Converse.
 * mon_finIrr : Let q >= 2 be a divisor of m. Then G(m,m/q,3) is finite, irreducible and not trivial.
-  Reader verdict: the print has no such statement; it is a tool.
+  AI reader verdict: the print has no such statement; it is a tool.
 * Gmp3_not_duality : Let m = pq with 1 < p < m. Then G(m,p,3) does not satisfy (D) for any natural number h.
-  Reader verdict: SAME: the exclusion of 1 < p < m that the printed list implies.
+  AI reader verdict: SAME: the exclusion of 1 < p < m that the printed list implies.
 * h_is_max : Let W be a finite irreducible complex reflection group on C^3 with (D) for h and with the degrees d_1, d_2, d_3. Then h is one of the degrees, and no degree is larger.
-  Reader verdict: SAME for n = 3: h is the largest degree.
+  AI reader verdict: SAME for n = 3: h is the largest degree.
 * root23_gram : The three roots that define G_23 have the length 1 and the inner products -cos(pi/5), -cos(pi/3) and 0.
-  Reader verdict: the print has no such statement; G_23 is not named in the remark.
+  AI reader verdict: the print has no such statement; G_23 is not named in the remark.
 * rank_three_of_table : The table below implies the longer list ShephardTodd1954_rank_three, which is the hypothesis of remark_12_7.
-  Reader verdict: WEAKER. Missing: the converse, that each listed group has (D) and is not real (it is remark_12_7_converse in S12_7_Converse); and the table is a hypothesis.
+  AI reader verdict: WEAKER. Missing: the converse, that each listed group has (D) and is not real (it is remark_12_7_converse in S12_7_Converse); and the table is a hypothesis.
 * remark_12_7_table : Suppose the table below. Let W be a finite irreducible complex reflection group on C^3 with (D) for h that is not real, and let k >= 1. Then there is a system for W of degree kh + 1 that is not reduced.
-  Reader verdict: WEAKER. The conclusion is the printed one. Missing: it has the table as a hypothesis for every k; the paper cites the classification for k = 1 only. For k >= 2 the theorem remark_12_7_higher in S12_7 has no hypothesis from the literature.
+  AI reader verdict: WEAKER. The conclusion is the printed one. Missing: it has the table as a hypothesis for every k; the paper cites the classification for k = 1 only. For k >= 2 the theorem remark_12_7_higher in S12_7 has no hypothesis from the literature.
 
 Published theorem that enters as a hypothesis, for k = 1.
 * ShephardTodd1954_table_VII_rank_three : G. C. Shephard, J. A. Todd, Finite unitary reflection groups, Canad. J. Math. 6 (1954), 274-304, DOI 10.4153/CJM-1954-028-3: section 2 (the irreducible imprimitive groups are the groups G(m,p,n)), section 3 (n = 3) and Table VII (the list with the degrees). Each finite irreducible complex reflection group on C^3 is conjugate in GL_3(C) to G(m,p,3) with m >= 2 and p a divisor of m, or to one of G_23, G_24, G_25, G_26, G_27; the degrees of the last four are 4, 6, 14; 6, 9, 12; 6, 12, 18; 6, 12, 30.

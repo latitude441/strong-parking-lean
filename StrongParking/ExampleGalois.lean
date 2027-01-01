@@ -8,8 +8,6 @@ public import StrongParking.ExampleH3H4
 public import StrongParking.ExampleExponents
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Example 10.8: the condition on the root of unity for I_2(m), H_3, H_4 and G(3,1,2)
@@ -68,13 +66,13 @@ No published theorem is a hypothesis. There is no `sorry`, and the axioms are `p
 
 === STATEMENTS
 * example_I2 : the sentences of Example 10.8 on I_2(m).
-  Reader verdict: SAME as the printed sentences
+  AI reader verdict: SAME as the printed sentences
 * example_H3 : the sentences on H_3.
-  Reader verdict: SAME as the printed sentences
+  AI reader verdict: SAME as the printed sentences
 * example_H4 : the sentences on H_4.
-  Reader verdict: SAME as the printed sentences
+  AI reader verdict: SAME as the printed sentences
 * example_G312 : the sentences on G(3,1,2).
-  Reader verdict: SAME as the printed sentences
+  AI reader verdict: SAME as the printed sentences
 -/
 
 open Module Matrix MvPolynomial

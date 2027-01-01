@@ -7,8 +7,6 @@ module
 public import Library.Main.Introduction
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # A constant factor in the system
@@ -32,7 +30,7 @@ It does not say for which systems an explicit bijection is known; the words "for
 
 === READER
 A separate AI reader read the Lean statements and their definitions, not the proofs, and compared them with the printed sentences. This is not a check by a person.
-Reader verdict, `constant_factor`: FAITHFUL ON A SMALLER SCOPE than the printed text. The last printed sentence is there in full, for real groups. Of the first sentence the theorem has only that a bijection for T gives one for aT; "explicit for one system only" is not stated. Complex groups with (D) are not covered.
+AI reader verdict, `constant_factor`: FAITHFUL ON A SMALLER SCOPE than the printed text. The last printed sentence is there in full, for real groups. Of the first sentence the theorem has only that a bijection for T gives one for aT; "explicit for one system only" is not stated. Complex groups with (D) are not covered.
 -/
 
 namespace StrongParking.TextConstantFactor

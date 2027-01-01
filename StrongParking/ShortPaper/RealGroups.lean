@@ -10,8 +10,6 @@ public import StrongParking.Remarks.TextRecord
 public import StrongParking.Remarks.CountsForAllRoots
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The statements of the short parking paper for a real reflection group

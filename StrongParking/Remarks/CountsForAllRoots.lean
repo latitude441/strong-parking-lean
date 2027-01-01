@@ -8,8 +8,6 @@ public import StrongParking.Remarks.HilbertSeriesCounts
 public import StrongParking.Remarks.S8_5
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

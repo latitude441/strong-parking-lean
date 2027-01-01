@@ -9,8 +9,6 @@ public import Library.ParkingSpace.RootSpeed
 public import Library.Strong.HigherLevels
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,11 +24,11 @@ printed_system. Put N = k h and T = (-1)^k F. First, the printed formula: by sum
 
 === STATEMENTS
 * sum_roots : For every point s, the sum of the roots of s (the multiset Rm of the two matrices M0 and M1 at s) is minus the trace of the matrix U made from M0 and M1 at s.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * de_smul : For a polynomial g in n variables that is homogeneous of degree N + 1, a complex number l and vectors x and v, the derivative of g at l x in the direction v equals l^N times the derivative of g at x in the direction v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * printed_system : Let the standing data of the paper be given (the group W, basic invariants f, basic fields theta, degrees d and ds, the last index, the number h) and let M0, M1 be the matrices of the pencil. Let k >= 2, 2 <= m <= n, and let k not divide m. Then there is a polynomial map T such that for every point x the value T(x) equals k times the sum of the roots of the basic invariants of x, times Theta_(k-1)(x), minus m (k-1) times Theta_k(x); T is a system of degree k h + 1; and T is not reduced.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The printed formula of a system that is not reduced

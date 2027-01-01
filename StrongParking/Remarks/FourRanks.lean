@@ -8,8 +8,6 @@ public import StrongParking.Remarks.S12_7b
 public import Library.Koszul.Deformation
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,7 +30,7 @@ four_ranks. For the four printed maps 0 is the only zero (remark_12_7_printed_ma
 
 Differences from the print. (1) The ranks are over the complex numbers. The paper says that the matrix has this rank already modulo the prime number 107; that sentence is NOT proved here. (2) In the paper the ranks show that 0 is the only zero. Here the ranks follow from this fact, and rank_iff has both directions. (3) For G_24 the number alpha is the zero of X^2 + X + 2 that the definition T24 of S12_7.lean takes.
 
-No published theorem is a hypothesis. There is no `sorry`, and the axioms are `propext`, `Classical.choice` and `Quot.sound`. Reader verdict: MATCH for rank_iff, four_ranks (`READERS.md`, Section 6).
+No published theorem is a hypothesis. There is no `sorry`, and the axioms are `propext`, `Classical.choice` and `Quot.sound`. AI reader verdict: MATCH for rank_iff, four_ranks (`READERS.md`, Section 6).
 -/
 
 set_option autoImplicit false

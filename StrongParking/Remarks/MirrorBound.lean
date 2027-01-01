@@ -10,8 +10,6 @@ public import StrongParking.Remarks.RegularFromField
 public import StrongParking.Remarks.MirrorOrbits
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # A bound for the number of the mirrors from the root lattice modulo the prime over three

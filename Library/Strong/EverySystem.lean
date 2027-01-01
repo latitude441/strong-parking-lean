@@ -10,8 +10,6 @@ public import Library.ComplexReflection.Groups
 public import Library.Strong.Generic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -60,55 +58,55 @@ real_every. The same limit argument (limit_family) with the parking theorem for 
 
 === STATEMENTS
 * det_iff : For every polynomial map T: C^n -> C^n and every x in C^n: (dT(x)u = u implies u = 0, for all u in C^n) if and only if the determinant of the matrix of the derivatives of the T_i - x_i at x is not 0. The point x need not be fixed.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_redSys : For every subgroup W of GL_n(C), every D and every T in A(D): T is a reduced system if and only if T is a good map of degree D, that is, homogeneous of degree D, W-equivariant, with the only zero 0, and with the determinant of the derivatives of the T_i - x_i not 0 at each fixed point.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * redSys_open : For every subgroup W of GL_n(C) and every D >= 2, the set of the reduced systems of degree D is a Zariski open subset of A(D). (It may be empty in this statement.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * line_open : Let E be a complex vector space, U a Zariski open subset of E, and v, w in E with v + w in U. Then v + t*w is in U for all complex t in some neighbourhood of 0 with t not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inv_poly : Let O be a commutative ring, X a finite set and u: X -> O a function whose values are units. Then there is one polynomial Q over O with Q(u(a))*u(a) = 1 for all a in X.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mult_eq : For every polynomial map T: C^n -> C^n and every fixed point v of T: mult_T(v) is the complex dimension of the localization of R/I_T at the maximal ideal of v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mx_inj : For every polynomial map T and fixed points v, v' of T: if the maximal ideals of v and v' in R/I_T are equal, then v = v'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sum_loc_eq : For every commutative C-algebra A of finite dimension: the sum over all maximal ideals m of A of the dimension of the localization of A at m is the dimension of A.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sum_mult_le : For every polynomial map T such that R/I_T has finite dimension and every finite set Z of fixed points of T: the sum of mult_T(v) over v in Z is at most the dimension of R/I_T.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * quot_finrank : Let D >= 2 and let T_1, ..., T_n be homogeneous polynomials of degree D in n variables over C with the only common zero 0. Then R/I_T has finite dimension, and this dimension is D^n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bounded : Let D >= 2, let T_i and T'_i (i = 1, ..., n) be homogeneous of degree D, and let 0 be the only common zero of the T_i. Then there is a real number r such that for all complex t in some neighbourhood of 0, every x with T_i(x) + t*(T'_i(x) - T_i(x)) = x_i for all i has norm at most r (the maximum norm).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fibre_le : Let T, T' be polynomial maps C^n -> C^n, v in C^n, and let R/I_T have finite dimension. Let Y be a finite set, U an ultrafilter on C that converges to 0, and f_a(t) in C^n for a in Y, t in C, such that for U-almost all t the points f_a(t) are pairwise different and are fixed points of T + t*(T' - T), and such that f_a(t) tends to v along U for each a. Then |Y| <= mult_T(v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mult_pos : For every polynomial map T such that R/I_T has finite dimension and every fixed point v of T: mult_T(v) > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inv_equivariant : Let Phi be a bijection from a set A in a non-empty type to a set B, and for each k in an index set let M_k and op_k be operations such that for x in A, M_k(x) is in A and Phi(M_k(x)) = op_k(Phi(x)). Then the inverse Psi of Phi on B is a bijection from B to A, and for all k and all b in B, op_k(b) is in B and Psi(op_k(b)) = M_k(Psi(b)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * deg_two : For all natural numbers h >= 1 and m: 2 <= (m+1)*h + 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * generic : Let W be a finite irreducible non-trivial subgroup of GL_n(C) with basic invariants of degrees d_i and a basis of the equivariant fields of codegrees d*_i, d_i + d*_i = h for all i, h >= 1, and let m be a natural number. Then the reduced systems of degree (m+1)*h + 1 form a Zariski open subset of A((m+1)*h + 1), and this subset is not empty.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * one_ne : For every polynomial map T and every fixed point v of T: 1 is not 0 in the localization of R/I_T at the classes of the polynomials that are not 0 at v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * taylor : For every polynomial map T, every v in C^n and every p in R: in the localization of R/I_T at the classes of the polynomials that are not 0 at v, the element cl(p) - p(v)*1 - sum over j of (dp/dx_j)(v)*cl(x_j - v_j) is in m*m, where m is the ideal generated by the cl(x_j - v_j). (The point v need not be fixed.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mult_eq_one_iff : For every polynomial map T such that R/I_T has finite dimension and every fixed point v of T: mult_T(v) = 1 if and only if dT(v)u = u has only the solution u = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mx_surj : For every polynomial map T: C^n -> C^n, every maximal ideal of R/I_T is the maximal ideal of some fixed point v of T.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * VT_finite : Let D >= 2 and let T_1, ..., T_n be homogeneous of degree D in n variables over C with the only common zero 0. Then the set of the fixed points of T is finite.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sum_mult : Under the same hypotheses (D >= 2, T_1, ..., T_n homogeneous of degree D in n variables with the only common zero 0), the sum of mult_T(v) over all fixed points v of T is D^n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * theorem_generic : Let W be a finite irreducible subgroup of GL_n(C), not trivial, generated by complex reflections. Let d be a list of its degrees and d* a list of its codegrees, h > 0, and let sigma be a permutation with d_i + d*_(sigma(i)) = h for all i. For every natural number m, with k = m+1: the reduced systems of degree k*h + 1 form a non-empty Zariski open subset of the space of the W-equivariant maps with coordinates homogeneous of degree k*h + 1 (or 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * theorem_every : Let W, d, d*, sigma and h be as in theorem_generic, m a natural number, k = m+1, and let w0 be a primitive root of unity of order k*h. Let c in W have an eigenvector for the eigenvalue w0^(-k) that lies on the mirror of no reflection of W. Let T be a system of degree k*h + 1. Then there is a map Phi that maps the parking functions of c onto the set V^T of the fixed points of T, with Phi(w a) = w Phi(a) for all w in W and Phi(g a) = w0*Phi(a) for the cyclic generator g, for all parking functions a; and for every v in V^T the number of the parking functions a with Phi(a) = v is mult_T(v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * real_every : Let W be a finite irreducible group of linear isometries of R^n (n >= 1) that is generated by reflections, c a Coxeter element of W (the product, in some order, of the simple reflections of a simple system), h the order of c, m a natural number and k = m+1. Let T be a W-equivariant polynomial map C^n -> C^n with coordinates homogeneous of degree k*h + 1 (or 0) and with the only zero 0. Then there is a map Phi that maps the k-parking functions of c onto the fixed points of T, commutes with every w in W, carries the cyclic generator to the multiplication by exp(2 pi i/(k*h)), and has exactly mult_T(v) elements in the fibre over each fixed point v. Here a k-parking function is a pair (u*W_X; v_0, ..., v_k) with v_0*...*v_k = c, reflection lengths of the v_i that add up to the reflection length of c, and X the fixed space of v_0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Generic systems and every system

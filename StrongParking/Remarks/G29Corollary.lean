@@ -8,8 +8,6 @@ public import StrongParking.Remarks.G29Matrix
 public import StrongParking.OpenCase
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Corollary 12.10 for the group of the Gram matrix of G_29, with no premise

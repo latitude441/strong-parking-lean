@@ -9,8 +9,6 @@ public import Library.Strong.EverySystem
 public import Library.Strong.Fibres
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,15 +31,15 @@ Here are 17 different fixed points: (0,0); (0, i^k) and (i^k, 0) for k = 0,1,2,3
 
 === STATEMENTS
 * coord2 : The matrices B (rows (1,0), (1,0), (0,1)) and A (rows (1,0,0), (0,0,1)) are linear coordinates of the plane {x in C^3 : x_0 = x_1}: A B = 1, and x is in the plane if and only if x = B y for some y in C^2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * coord1 : The matrices B (three rows (1)) and A (the row (1,0,0)) are linear coordinates of the line {x in C^3 : x_0 = x_1 and x_1 = x_2}: A B = 1, and x is on the line if and only if x = B y for some y in C^1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * I4 : For each natural number k, (i^k)^4 = 1, where i is the imaginary unit.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * test_C2 : For each complex s with 3 s^4 = 1: the restriction of T = (x^5 + 2xy^2z^2, y^5 + 2yx^2z^2, z^5 + 2zx^2y^2) to the plane x = y, in the coordinates of coord2, has the multiplicity 2 at the point A(s,s,s) = (s,s), as a solution of the fixed-point equation. The multiplicity is the dimension of the local ring.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * test_C3 : For each complex s with 3 s^4 = 1: the restriction of the same T to the line x = y = z, in the coordinates of coord1, has the multiplicity 1 at the point A(s,s,s) = (s).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The example in rank three: multiplicities on a plane and on a line

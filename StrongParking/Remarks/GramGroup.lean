@@ -7,8 +7,6 @@ module
 public import Library.ComplexReflection.Groups
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # A finite irreducible reflection group from a positive definite Gram matrix over a discrete ring

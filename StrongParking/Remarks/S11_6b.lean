@@ -7,8 +7,6 @@ module
 public import StrongParking.Remarks.S11_6
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -24,7 +22,7 @@ good_point. There is a point x in X whose stabilizer in W is W_X, and this stabi
 
 (2), flat_eq_iInf. X is contained in the mirror of each reflection of W_X. In the other direction X is an intersection of mirrors, and the reflection of each of these mirrors fixes X pointwise, so it is in W_X.
 
-(3) This is ext_fix_refl of the module on Remark 11.8. 
+(3) This is ext_fix_refl of the module on Remark 11.8.
 
 (4), iInf_ext. As X is contained in H, wedge^i X is contained in wedge^i H. In the other direction let x be in all spaces wedge^i H. By (3) each reflection of W_X fixes x. By (2) X is the space of the vectors that all these reflections fix. So x is in wedge^i X by mem_range_of_inv of the module on Remark 11.8: choose a basis of V whose first part is a basis of X; a coordinate of x that belongs to a basis vector outside of X is the value of a product of functionals of which one vanishes on X; such a functional is a sum of multiples of the functionals alpha_r with r = 1 - alpha_r(.) a_r, and for these the value is multiplied by 1 - alpha_r(a_r) != 1 under r, so it is 0.
 
@@ -34,9 +32,9 @@ remark_11_6_steps. For (v_0, .., v_k) in NC^(k) the space Fix(v_0) is a flat (pa
 
 === STATEMENTS
 * remark_11_6_flats : Let W be a finite irreducible complex reflection group with (D) for h, let X be a flat of W, and let W_X be the subgroup of the elements that fix X pointwise. (1) The reflections in W_X generate W_X. (2) X is the intersection of the spaces H = Fix(r), r a reflection in W_X. (3) For each i and each reflection r in W_X with the mirror H the vectors of wedge^i V that r fixes are those of the image of wedge^i H. (4) The intersection of the images of the spaces wedge^i H is the image of wedge^i X. (5) The space of the vectors of wedge^i V that W_X fixes is the image of wedge^i X.
-  Reader verdict: WEAKER than the whole remark, STRONGER than its own steps (each flat X, and the fixed vectors too). Missing: the formula for Nar_i, the permutation module and the two displayed equations. These parts are in S11_6.
+  AI reader verdict: WEAKER than the whole remark, STRONGER than its own steps (each flat X, and the fixed vectors too). Missing: the formula for Nar_i, the permutation module and the two displayed equations. These parts are in S11_6.
 * remark_11_6_steps : Let W be as before, let c be a regular element for a primitive root of unity of order h, let k = m + 1, let (v_0, .., v_k) be in NC^(k)(c), and let X = Fix(v_0). Then (1), (2) and (4) hold for X.
-  Reader verdict: WEAKER than the whole remark, SAME on its own steps for X = Fix(v_0). Missing: the parts named above.
+  AI reader verdict: WEAKER than the whole remark, SAME on its own steps for X = Fix(v_0). Missing: the parts named above.
 
 No published theorem enters as a hypothesis.
 

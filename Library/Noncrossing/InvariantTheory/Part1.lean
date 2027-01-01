@@ -350,883 +350,883 @@ Simple systems. Sys.apply, Sys.sq, Sys.ne: section 20. Sys.A_self, Sys.A_ne, Sys
 
 === STATEMENTS
 * cut : For each continuous real-linear functional l from C to R and all real numbers a < b there are a function chi from C to R and a real number Md such that chi is twice continuously differentiable (over R), 0 <= chi(z) <= 1 for all z, Md >= 0, the norm of the real derivative of chi is at most Md at each z, chi(z) = 1 whenever l(z) <= a, and chi(z) = 0 whenever b <= l(z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * half : For each complex e with |e| = 1 and all real numbers t, s, B with t < s (B of any sign) there are a complex c and real numbers r < R such that each z with |z| <= B and s <= Re(z e) lies in the closed disc with centre c and radius r, and the open disc with centre c and radius R lies in the half plane {z : t < Re(z e)}.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * finrank_rtd : For a field K, a finite type sigma and each natural number n, the K-vector space of the polynomials in the variables indexed by sigma of total degree at most n has dimension binom(n + |sigma|, |sigma|).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * le_of_growth : For natural numbers d, a, b, c, e: if a (m + 1)^d <= b (c m + e)^d for all natural numbers m, then a <= b c^d.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * choose_lower : For all natural numbers n and d, (n + 1)^d <= d! binom(n + d, d).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * growth : For natural numbers d, a, b, c, c', e: if a binom(c' m + d, d) <= b binom(c m + e + d, d) for all natural numbers m, then a (c' m + 1)^d <= b (c m + (e + d))^d for all natural numbers m.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hcomp_mul : Over a field K with finitely many variables: if T is homogeneous of degree D and D <= n, then for each polynomial g the homogeneous component of degree n of g T is the homogeneous component of degree n - D of g, times T.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_deg_bound : Let K be an algebraically closed field, sigma and tau finite types, and T_t (t in tau) polynomials in the variables indexed by sigma, each homogeneous of degree D, such that 0 is the only common zero in K^sigma. Then there is N >= D such that for each n >= N each homogeneous polynomial f of degree n is sum_t g_t T_t with g_t homogeneous of degree n - D.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * filt : Let K be algebraically closed, sigma and tau finite, e a map from tau to sigma, D >= 2, and T_t (t in tau) homogeneous of degree D with 0 as the only common zero. Then there are a finite index type kappa and polynomials a_k (k in kappa) such that for each natural number n and each polynomial f of total degree at most n there are polynomials c_k in variables indexed by tau with D deg(c_k) <= n for all k and f = sum_k c_k(F) a_k, where F_t = T_t - X_{e(t)}.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * interp : For a field K, a finite set Z of points of K^sigma and z in Z there is a polynomial f with f(z) = 1 and f(y) = 0 for each y in Z different from z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * interp' : For a field K, a finite set Z of points of K^sigma and each function v from K^sigma to K there is a polynomial f with f(y) = v(y) for all y in Z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * finite_of_filt : Let phi be a K-algebra homomorphism from the polynomials in variables indexed by tau to those in variables indexed by sigma, and a_k a finite family of the latter such that each f is sum_k phi(c_k) a_k for some c_k. Then the target is a finite module over the source, with the module structure given by phi.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inj_of_filt : Let F_t (t in tau) be polynomials over a field K in variables indexed by sigma, with |tau| = |sigma|, and a_k a finite family such that each polynomial f is sum_k c_k(F) a_k for some polynomials c_k. Then the substitution homomorphism c -> c(F) is injective (the F_t are algebraically independent).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * upper : Let K be algebraically closed, F_t (t in tau) polynomials of total degree at most D in variables indexed by sigma, |tau| = |sigma|, and a_k a finite family such that each f is sum_k c_k(F) a_k. Let Z be a finite set of common zeros of the F_t, and assume that for each k the spaces of polynomials of total degree at most k in the variables sigma, and in the variables tau, both have dimension binom(k + |sigma|, |sigma|). Then there are natural numbers m and e with |Z| <= m and m binom(k + |sigma|, |sigma|) <= binom(D k + e + |sigma|, |sigma|) for all k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rad_of_simple : Let K be algebraically closed and F_i (i in sigma) polynomials in the variables indexed by the same finite type sigma, such that at each common zero x the matrix with entries (dF_i/dX_j)(x) has nonzero determinant. Then each polynomial f that vanishes at all common zeros of the F_i lies in the ideal generated by the F_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lower : Let F_t (t in tau) be polynomials over a field K in variables indexed by sigma, D > 0, and a_k a finite family such that each f of total degree at most n is sum_k c_k(F) a_k with D deg(c_k) <= n (for each n). Let Z be a finite nonempty set that is exactly the set of common zeros of the F_t. Assume: each polynomial that is 0 on Z lies in the ideal of the F_t; each f is sum_k c_k(F) a_k; the polynomial ring in sigma is a finite module over that in tau by substitution of F; interpolation polynomials exist for the points of Z (value 1 at one point, 0 at the others); and the spaces of polynomials of total degree at most k in sigma and in tau have dimension binom(k + |sigma|, |sigma|) for each k. Then there is e with binom(D k + |sigma|, |sigma|) <= |Z| binom(k + e + |sigma|, |sigma|) for all k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bez : Let K be algebraically closed, sigma finite, D >= 2, and T_t (t in sigma) homogeneous of degree D with 0 as the only common zero in K^sigma. Assume that at each x with T(x) = x the matrix with entries (d(T_i - X_i)/dX_j)(x) has nonzero determinant. Then the number of x in K^sigma with T(x) = x is D^|sigma|. (The count is the natural-number cardinality that is 0 for an infinite set; the value D^|sigma| is not 0.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pderiv_aeval : Chain rule over a field K: for polynomials P_t (t in sigma) in variables indexed by tau, a polynomial f in variables indexed by sigma, and i in tau, d/dX_i of f(P) is sum_t (df/dX_t)(P) dP_t/dX_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lin_sum : In the namespace NCBez: for a K-linear map f from K^iota (iota finite) to a K-vector space M and each x, f(x) = sum_i x_i f(e_i), with e_i the standard basis vectors.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bez_sub : Let K be algebraically closed, sigma finite, D >= 2, T_t (t in sigma) homogeneous of degree D with 0 as the only common zero. Assume that for each x with T(x) = x the only x' with sum_j (dT_t/dX_j)(x) x'_j = x'_t for all t is x' = 0. Let E be a linear subspace of K^sigma with T(x) in E for each x in E. Then the number of x in E with T(x) = x is D^(dim E).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eval_sub : For a complex square matrix A, a complex polynomial f and a point x, the value of sub A f at x is f(A x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eval_tr : For y in C^sigma, a complex polynomial f and a point x, the value of tr y f at x is f(x + y).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eval_aeval : For polynomials P_j (j in tau) in variables indexed by sigma, a polynomial phi in variables indexed by tau (tau any type) and x in C^sigma, the value of phi(P) at x is phi evaluated at the vector (P_j(x))_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pext : Two complex polynomials in finitely many variables that have the same value at each point of C^sigma are equal.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sub_mul' : For a complex matrix A and polynomials f, g: sub A (f g) = (sub A f)(sub A g).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tr_mul : For y in C^sigma and polynomials f, g: tr y (f g) = (tr y f)(tr y g).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pderiv_tr : For y in C^sigma, a polynomial f and an index s, the partial derivative with respect to X_s of tr y f is tr y of the partial derivative of f.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_O_one : A complex polynomial f lies in the ideal generated by the variables if and only if f(0) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pow_mem_O : If f(0) = 0, then f^M lies in O(M), for each natural number M.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pderiv_mem_O : If f lies in O(M + 1), then each partial derivative of f lies in O(M).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * unit_mod_O : If u(0) is not 0 and Delta u lies in O(N), then Delta lies in O(N).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * not_mem_O_of_ne_zero : For each nonzero complex polynomial Delta there is a natural number N such that Delta does not lie in O(N).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R_mul : For a datum D (structure Dat) and w, u in W: R(w u) = R(w) R(u).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R_one : For a datum D (structure Dat): R(1) is the identity matrix.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R_orth : For a datum D (structure Dat) and w in W: the transpose of R(w), times R(w), is the identity matrix.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_apply : For a datum D (structure Dat), w in W and x in C^sigma: act w x is the matrix-vector product R(w) x (by definition).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_mul : For a datum D (structure Dat), w, u in W and x in C^sigma: act (w u) x = act w (act u x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_one : For a datum D (structure Dat) and x in C^sigma: act 1 x = x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_inv_act : For a datum D, w in W and x in C^sigma: act w^(-1) (act w x) = x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_act_inv : For a datum D (structure Dat), w in W and x in C^sigma: act w (act w^(-1) x) = x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dot_act : For a datum D (structure Dat), w in W and x, y in C^sigma: (act w x).(act w y) = x.y, for the bilinear product.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_injective : For a datum D and w in W the map act w on C^sigma is injective.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * P_act : For a datum D, w in W and x in C^sigma: P(act w x) = P(x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_sub : In the namespace NCL.Dat (no datum is used): for a complex matrix A, a polynomial f and a point x, the gradient of sub A f at x is A* (grad f)(A x), with A* the transpose.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_inv : For a datum D (structure Dat), a polynomial f and an element w of W with f(act w x) = f(x) for all x (invariance is needed for this one w only): grad f(act w x) = act w (grad f(x)) for all x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_comp : For a datum D (structure Dat), a polynomial phi in variables indexed by sigma and a point x: the gradient at x of phi(p) is J(x)* (grad phi)(P(x)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * loc1 : For a datum D (structure Dat), y in C^sigma, a natural number M and a polynomial f with f(act w x) = f(x) for all x and all w in W with act w y = y: there is a polynomial phi in the variables indexed by sigma such that the polynomial phi(p(x + y)) - f(x) lies in O(M).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_span : For a datum D (structure Dat) and y, u in C^sigma such that act w u = u for each w in W with act w y = y: there is a vector a with J(y)* a = u, that is, u is a linear combination of the gradients at y of the p_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * det_J_ne_zero : For a datum D (structure Dat) and y in C^sigma such that only w = 1 satisfies act w y = y: the determinant of J(y) is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_tr : In the namespace NCL.Dat (no datum is used): for y in C^sigma, a polynomial f and a point x, the gradient of tr y f at x is the gradient of f at x + y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * loc2 : For a datum D and y in C^sigma there is a natural number N such that for each M >= N and each polynomial phi in the variables indexed by sigma: if the polynomial phi(p(x + y)) in x lies in O(M), then the gradient of phi at P(y) is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * integral : For a datum D each polynomial x over C in the variables indexed by sigma is integral over the ring of polynomials for the substitution homomorphism phi -> phi(p) (it is a root of a monic polynomial whose coefficients are polynomials in the p_j).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * aeval_inj : For a datum D the substitution homomorphism phi -> phi(p) is injective: the p_j are algebraically independent over C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * P_surj : For a datum D the map P from C^sigma to C^sigma is surjective.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * orbit : For a datum D: if P(x) = P(x'), then act w x = x' for some w in W.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_Bp : For a datum D there are polynomials Bp_ij (i, j in sigma) with sum_s (dp_i/dX_s)(dp_j/dX_s) = Bp_ij(p) for all i, j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * B_P : For a datum D and x in C^sigma: B(P(x)) = J(x) J(x)*, where B(z) is the matrix of the values Bp_ij(z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hom_eval : In the namespace NCL.Dat (no datum is used): if f is a homogeneous complex polynomial of degree n, then f(t x) = t^n f(x) for each complex t and each x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * P_smul : For a datum D, complex t and x in C^sigma: P(t x) = sc t (P(x)), that is, P(t x)_j = t^(d_j) P(x)_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * J_smul : For a datum D (structure Dat), complex t, x in C^sigma and indices j, s: J(t x)_js = t^(d_j - 1) J(x)_js.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * B_sc : For a datum D, complex t (0 is allowed), z in C^sigma and indices i, j: B(sc t z)_ij = t^(d_i + d_j - 2) B(z)_ij, where sc t z has the entries t^(d_k) z_k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * last_deg : For a datum D and indices i, j: each monomial that occurs in the chosen polynomial Bp_ij has exponent at most 1 in the variable of the index last.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * affine : For a datum D, let f be a polynomial each of whose monomials has exponent at most 1 in the variable of the index last, and e the basis vector of that index. Then f(z + s e) = f(z) + s (f(z + e) - f(z)) for all z and all complex s.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * B_line : For a datum D, z in C^sigma and complex s: B(z + s e) = B(z) + s eta(z), where e is the basis vector of the index last and eta(z) = B(z + e) - B(z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eta_line : For a datum D, z in C^sigma and complex s: eta(z + s e) = eta(z), with e the basis vector of the index last.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sc_line : For a datum D, complex t and s, and z in C^sigma: sc t (z + s e) = sc t z + (t^h s) e.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eta_sc : For a datum D, complex t and z in C^sigma: t^(h + 2) eta(sc t z) = T eta(z) T, where T is the diagonal matrix with entries t^(d_k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * h_ge : For a datum D: 2 <= h.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * continuous_B : For a datum D the matrix function z -> B(z) is continuous on C^sigma.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * continuous_eta : For a datum D the matrix function z -> eta(z) is continuous on C^sigma.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * det_eta : For a datum D and each z in C^sigma: det eta(z) = det eta(0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * B_zero : For a datum D: B(0) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * zeta_pow_ne : For a datum D and a natural number m with 0 < m < h: exp(2 pi i/h)^m is not 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * P_v : For a datum D: P(v) = P(v)_last e, that is, all coordinates of P(v) except the one of the index last are 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * det_eta_ne : For a datum D: det eta(0) is not 0, and the coordinate of P(v) with the index last is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * det_eta_unit : For a datum D and each z in C^sigma: det eta(z) is a unit (not 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_v1 : For a datum D there is v1 in C^sigma with P(v1) = -e, act c v1 = exp(2 pi i/h) v1, trivial stabilizer (act w v1 = v1 only for w = 1), v1 not 0, and such that each x with act c x = exp(2 pi i/h) x is a complex multiple of v1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eta_U : For a datum D and z in C^sigma: eta(z) U(z) = B(z), where U(z) = eta(z)^(-1) B(z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eta_U_sub : For a datum D, z in C^sigma and complex s: eta(z)(U(z) - s 1) = B(z - s e).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eta_inj : For a datum D and z in C^sigma: if eta(z) a = 0, then a = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eigen_iff : For a datum D, z and a in C^sigma and complex s: U(z) a = s a if and only if B(z - s e) a = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ker_B : For a datum D and y, a in C^sigma: B(P(y)) a = 0 if and only if J(y)* a = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hasStrictFDerivAt_eval : For a complex polynomial f in finitely many variables and x in C^sigma: the function x -> f(x) has at x the strict complex derivative v -> sum_s (grad f(x))_s v_s.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hasStrictFDerivAt_P : For a datum D and x in C^sigma: P has at x the strict complex derivative v -> J(x) v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * continuous_P : For a datum D the map P is continuous.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_eq_all : For a datum D: if act w x = x for all x in C^sigma, then w = 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_Q : For a datum D and x in C^sigma: P(x) lies in Q (that is, det B(P(x)) is not 0) if and only if act w x = x holds only for w = 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * P_zero : For a datum D: P(0) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * P_eq_zero : For a datum D: if P(x) = 0, then x = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * P_bound : For a datum D there is a real delta > 0 with delta |x| <= |P(x)| for all x in C^sigma with |x| >= 1 (maximum norms).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * isProperMap_P : For a datum D the map P from C^sigma to C^sigma is proper.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fiber_finite : For a datum D and z in C^sigma the set of x with P(x) = z is finite.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hasStrict' : For a datum D and x with P(x) in Q: P has at x a strict complex derivative that is the invertible linear map v -> J(x) v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * covering : For a datum D the map P is a covering map over the set Q.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_lift : For a datum D, let Omega be a convex open subset of C, q a map from C to C^sigma that is continuous on Omega with q(u) in Q for all u in Omega, u0 in Omega, and x0 with P(x0) = q(u0). Then there is a lift f of q on Omega (continuous on Omega, P(f(u)) = q(u) for u in Omega) with f(u0) = x0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lift_unique : For a datum D, let Omega be a preconnected nonempty subset of C, q(u) in Q for all u in Omega, and f, g lifts of q on Omega. Then there is one w in W with g(u) = act w (f(u)) for all u in Omega.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_unique : For a datum D: if q(u) lies in Q, P(x) = q(u) and act w x = act w' x, then w = w'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lift_differentiable : For a datum D, let Omega be an open subset of C, q(u) in Q for all u in Omega, q complex differentiable on Omega and f a lift of q on Omega. Then f is complex differentiable on Omega.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tube : For a datum D, z in C^sigma and an open set V that contains the fibre of P over z, there is a neighbourhood N of z whose preimage under P lies in V.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lift_limit : For a datum D, let Omega be a convex subset of C, q continuous at u0, u0 in the closure of Omega, and f a lift of q on Omega. Then there is y with P(y) = q(u0) such that f(u) tends to y as u tends to u0 within Omega. (q(u0) need not lie in Q.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * h_pos : For a datum D: 0 < h.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ze_pow : For a datum D: ze^h = 1, where ze = exp(2 pi i/h).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ze_ne : For a datum D: ze = exp(2 pi i/h) is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ze_norm : For a datum D: |ze| = 1, where ze = exp(2 pi i/h).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sc_mul : For a datum D, complex a, b and z in C^sigma: sc (a b) z = sc a (sc b z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sc_add : For a datum D, complex a and z, z' in C^sigma: sc a (z + z') = sc a z + sc a z'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sc_e : For a datum D and complex a: sc a (-e) = (-(a^h)) e.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * infty : For a datum D and z in C^sigma there are v1 in C^sigma, a real R and a map F from C to C^sigma with: R > 0; v1 not 0; P(v1) = -e; act c v1 = ze v1; each x with act c x = ze x is a multiple of v1; F is continuous on the set |t| > R; for |t| > R, P(F(t)) = z + (-(t^h)) e and F(ze t) = act c (F(t)); and F(t)/t tends to v1 as |t| tends to infinity.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * strip_convex : For real a, b the set strip a b = {u in C : a < Im u < b} is convex.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * strip_open : For real a, b the set strip a b = {u in C : a < Im u < b} is open.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * left_convex : For real r the set {u in C : Re u < r} is convex.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * right_convex : For real r the set {u in C : r < Re u} is convex.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * left_open : For real r the set {u in C : Re u < r} is open.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * right_open : For real r the set {u in C : r < Re u} is open.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * IsLift.mono : For a datum D: a lift f of q on Omega is a lift of q on each subset of Omega.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * IsLift.act : For a datum D: if f is a lift of q on Omega and w is in W, then u -> act w (f(u)) is a lift of q on Omega.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ends.Q_left : For an Ends package (q, la, mu, R, S) of a datum: q(u) lies in Q whenever Re u < -R.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ends.Q_right : For an Ends package (q, la, mu, R, S) of a datum: q(u) lies in Q whenever R < Re u.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ends.ex : For an Ends package (q, la, mu, R, S) and real a < b such that no u in S has a < Im u < b: there is w in W with Ml(a, b, w), that is, there is a lift f of q on strip a b with f(u) = la(u) for Re u < -R and f(u) = act w (mu(u)) for Re u > R (u in the strip).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ends.uniq : For an Ends package and real a < b such that no u in S has a < Im u < b: if Ml(a, b, w) and Ml(a, b, w'), then w = w'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ml.mono : For a datum D and any q, la, mu, R (no Ends package is needed): if Ml(a, b, w), a <= a' and b' <= b, then Ml(a', b', w).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ends.jump : For an Ends package (q, la, mu, R, S), u0 in S and real a < Im u0 < b such that no u in S has a < Im u < Im u0 or Im u0 < Im u < b: if Ml(a, Im u0, w) and Ml(Im u0, b, w'), then there is y with P(y) = q(u0) and act (w' w^(-1)) y = y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_fixS : For a datum D, w in W and x in C^sigma: x lies in the subspace fixS w if and only if act w x = x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ends.count : For an Ends package (q, la, mu, R, S) and c0 in W with Ml(-R - 1, -R, c0): for all natural numbers n, real a, b with -R - 1 <= a < b and w in W, if no u in S has a < Im u < b, exactly n elements of S have Im u <= a, and Ml(a, b, w), then |sigma| <= dim fixS(w c0^(-1)) + sum over u in S with Im u <= a of dim ker B(q(u)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_ends : For a datum D, z in C^sigma, complex kappa and a finite set S in C such that z + (exp(kappa) u) e lies in Q exactly for u not in S, and such that different elements of S have different imaginary parts: with q(u) = z + (exp(kappa) u) e there are la, mu, R that form an Ends package with q and S and satisfy Ml(R, R + 1, 1) and Ml(-R - 1, -R, c).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_K : For a datum D: a lies in K(z, s) if and only if U(z) a = s a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * K_eq : For a datum D, z in C^sigma and complex s: K(z, s) is the kernel of B(z - s e).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * K_indep : For a datum D and z in C^sigma the subspaces K(z, s), s in C, are linearly independent.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_Q_iff_K : For a datum D, z in C^sigma and complex s: z - s e lies in Q if and only if K(z, s) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * generic : In the namespace NCL.Dat (the statement does not depend on the datum): for a finite set T of complex numbers there is a complex kappa such that for s, s' in T, if -s exp(-kappa) and -s' exp(-kappa) have the same imaginary part, then s = s'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * diagonalizable : For a datum D and each z in C^sigma the eigenspaces K(z, s) of U(z), s in C, together span C^sigma (U(z) is diagonalizable).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * O_mono : If M <= N and f lies in O(N), then f lies in O(M).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * O_mul : If f lies in O(M) and g lies in O(N), then f g lies in O(M + N).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_O1 : A complex polynomial f lies in O(1) if and only if f(0) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_O2 : A complex polynomial f lies in O(2) if and only if f(0) = 0 and grad f(0) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_sub' : For complex polynomials f, g and a point x: grad(f - g)(x) = grad f(x) - grad g(x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_add : For complex polynomials f, g and a point x: grad(f + g)(x) = grad f(x) + grad g(x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_mul : For complex polynomials f, g and a point x: grad(f g)(x) = f(x) grad g(x) + g(x) grad f(x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_C : For a complex constant a and a point x: the gradient of the constant polynomial a at x is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tr_sub : For y in C^sigma and polynomials f, g: tr y (f - g) = tr y f - tr y g.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tr_add : For y in C^sigma and polynomials f, g: tr y (f + g) = tr y f + tr y g.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Inv.sub : For a datum D and y in C^sigma: if f and g satisfy Inv y (f(act w x) = f(x) for all x and all w with act w y = y), then so does f - g.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Inv.mul : For a datum D and y in C^sigma: if f and g satisfy Inv y, then so does f g.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Inv.C : For a datum D, y in C^sigma and a complex number a: the constant polynomial a satisfies Inv y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Inv.sum : For a datum D and y in C^sigma: if f_i satisfies Inv y for each i in a finite set s, then so does the sum of the f_i over s.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Inv.dg : For a datum D and y in C^sigma: if f and g satisfy Inv y, then so does dg(f, g) = sum_s (df/dX_s)(dg/dX_s).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Inv.tr : For a datum D, y in C^sigma and each polynomial phi: the polynomial phi(p(x + y)) in x satisfies Inv y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lin_tr : For a datum D, y in C^sigma and each polynomial phi: lin_y of the polynomial phi(p(x + y)) in x is grad phi(P(y)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lin_mul : For a datum D and y: if f and g satisfy Inv y, then lin_y(f g) = f(0) lin_y(g) + g(0) lin_y(f).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lin_smul : For a datum D, y and a complex number a: if f satisfies Inv y, then lin_y(a f) = a lin_y(f).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lin_sub : For a datum D and y: if f and g satisfy Inv y, then lin_y(f - g) = lin_y(f) - lin_y(g).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lin_sum : In the namespace NCL.Dat: for a datum D and y, if f_i satisfies Inv y for each i in a finite set s, then lin_y of the sum of the f_i over s is the sum of the vectors lin_y(f_i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lin_grad : For a datum D and y: if f satisfies Inv y, then J(y)* lin_y(f) = grad f(0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * stab' : For a datum D, y in C^sigma and g in W with act g y = y: g lies in the subgroup generated by the elements s for which there is a complex vector alpha with Rt y s alpha, that is, act s y = y, alpha not 0, alpha.alpha not 0, and act s x = x - (2 (alpha.x)/(alpha.alpha)) alpha for all x in C^sigma.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Spl.part : For a datum D, y, a splitting projection q at y (q q = q, q* = q, q commutes with R(g) for each g that fixes y, and q alpha is alpha or 0 for each alpha with Rt y s alpha), and f with Inv y f: for each g with act g y = y and all x, x', f(q (act g x) + (1 - q) x') = f(q x + (1 - q) x').
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Spl.lin_split : For a datum D, y, a splitting projection q at y and f with Inv y f: lin_y(f) = lin_y(f(q x)) + lin_y(f((1 - q) x)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hs_sub' : For complex polynomials f, g: hs(f - g) = hs(f) - hs(g), where hs(f) is the matrix of the second partial derivatives of f at 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pderiv_comm' : For indices s, t and a complex polynomial f: the partial derivatives with respect to X_s and X_t commute on f.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hs_symm : For a complex polynomial f the matrix hs(f) is symmetric.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * taylor : If f lies in O(2), then for each index s the polynomial df/dX_s - sum_t hs(f)_st X_t lies in O(2).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sub_sub : For complex matrices A, B and a polynomial f: sub A (sub B f) = sub (B A) f.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Rt.neg : For a datum D: if Rt y s alpha, then act s alpha = -alpha.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Rt.perp : For a datum D: if Rt y s alpha and u is fixed by each g with act g y = y, then alpha.u = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hs_comm : For a datum D and y: if f satisfies Inv y and act g y = y, then hs(f) R(g) = R(g) hs(f).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hs_root : For a datum D and y: if f satisfies Inv y and Rt y s alpha, then hs(f) alpha = l alpha for some complex l.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * core : For a datum D and y in C^sigma, let F satisfy Inv y F and F in O(2), let q be a splitting projection at y with hs(F) q = l q (l complex), let m >= 2, and let f satisfy Inv y f, f in O(m) and f(q x) = f(x). Then there is a polynomial r with Inv y r, r in O(m + 1) and r(q x) = r(x), such that for each index k: sum_ij lin_y(F)_i lin_y(f)_j (dBp_ij/dz_k)(P(y)) = l m lin_y(f)_k + lin_y(r)_k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hs_lin_zero : For a datum D and y: if f satisfies Inv y, lin_y(f) = 0 and J(y) u = 0, then hs(f) u = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * C1 : For a datum D and y, write BB(a, b)_k = sum_ij a_i b_j (dBp_ij/dz_k)(P(y)). Let F satisfy Inv y F and F in O(2), and c be a nonzero complex number. Assume: BB(lin_y F, b)_last = c b_last for each b with J(y)* b = 0; and each a with J(y)* a = 0 and BB(b, a)_last = 0 for all b with J(y)* b = 0 is 0. Then hs(F) alpha is not 0 for each s, alpha with Rt y s alpha.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * C2 : For a datum D and y, let F satisfy Inv y F and F in O(2), with hs(F) alpha not 0 for all s, alpha with Rt y s alpha, and let p' in C^sigma satisfy sum_k BB(lin_y F, b)_k p'_k = 0 for each b with J(y)* b = 0, where BB(a, b)_k = sum_ij a_i b_j (dBp_ij/dz_k)(P(y)). Then b.p' = 0 for each b with J(y)* b = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * C3 : For a datum D and y, let F satisfy Inv y F, with hs(F) alpha not 0 for all s, alpha with Rt y s alpha. If J(y) x = 0 and hs(F) x = 0, then x = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hom_of_eval : If a complex polynomial f satisfies f(2 x) = 2^n f(x) for all x in C^sigma, then f is homogeneous of degree n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * de_add : For x, x' in C^sigma and polynomials f, g: de(f + g) = de(f) + de(g), where de(f) = sum_k (df/dX_k)(x) x'_k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * de_mul : For x, x' in C^sigma and polynomials f, g: de(f g) = de(f) g(x) + f(x) de(g), where de is the derivative at x in the direction x'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * de_C : For x, x' in C^sigma and a complex number a: the derivative at x in the direction x' of the constant polynomial a is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * de_sum : For x, x' in C^sigma, a finite set s and polynomials f_i: the derivative at x in the direction x' of the sum of the f_i over s is the sum of their derivatives.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * de_X : For x, x' in C^sigma and an index i: the derivative at x in the direction x' of the variable X_i is x'_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ev_mul : For x in C^sigma and square matrices A, B of polynomials: the value at x of A B is the product of the values at x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dv_mul : For x, x' in C^sigma and square matrices A, B of polynomials: dv(A B) = dv(A) B(x) + A(x) dv(B), where dv is the entrywise derivative at x in the direction x'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ev_pow : For x in C^sigma, a square matrix A of polynomials and a natural number k: the value at x of A^k is the k-th power of the value at x of A.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dv_pow : For x, x' in C^sigma, a square matrix A of polynomials and a natural number k: dv(A^k) = dpow(A(x), dv(A), k), where dpow(U, A, 0) = 0 and dpow(U, A, k + 1) = dpow(U, A, k) U + U^k A.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dv_sub : For x, x' in C^sigma and square matrices A, B of polynomials: dv(A - B) = dv(A) - dv(B).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_one : For a datum D and x in C^sigma: the gradient of p_one at x is x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * d_one : For a datum D: the degree d_one is 2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * euler_eval : Euler's identity: if the complex polynomial f is homogeneous of degree n, then x.(grad f(x)) = n f(x) for all x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ev_etap : For a datum D and z in C^sigma: the value at z of the polynomial matrix etap is eta(z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ev_Up : For a datum D and z in C^sigma: the value at z of the polynomial matrix Up is U(z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ev_cp : For a datum D, x in C^sigma and a square matrix A of polynomials: the value at x of the matrix A(p) (each entry composed with the p_j) is the value of A at P(x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Th_eq : For a datum D, a natural number M and x in C^sigma: Theta_M(x) = J(x)* U(P(x))^M e1, where e1 is the basis vector of the index one. (Theta_M is defined by the values of the polynomials Tp M s.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Th_act : For a datum D, a natural number M, w in W and x in C^sigma: Theta_M(act w x) = act w (Theta_M(x)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * U_sc : For a datum D, z in C^sigma and complex t not 0: T U(sc t z) = t^h U(z) T, where T is the diagonal matrix with entries t^(d_k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Th_smul : For a datum D, a natural number M, x in C^sigma and complex t not 0: Theta_M(t x) = t^(M h + 1) Theta_M(x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Tp_hom : For a datum D, a natural number M and an index s: the polynomial Tp M s (the coordinate s of Theta_M) is homogeneous of degree M h + 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_kap : For a datum D and z in C^sigma there are a finite set T of complex numbers and vectors kappa_s with kappa_s in K(z, s) for s in T, such that T contains each s with K(z, s) not 0, and sum_{s in T} kappa_s = e1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_last : For a datum D, z in C^sigma and indices i, j: the partial derivative of Bp_ij in the variable of the index last, at z, is eta(z)_ij.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * K_ker : For a datum D, z, y in C^sigma and complex s with P(y) = z - s e: a lies in K(z, s) if and only if J(y)* a = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * kap_ne : For a datum D, z in C^sigma, a finite set T and vectors kappa_s in K(z, s) (s in T) with sum_{s in T} kappa_s = e1: if s is in T and K(z, s) is not 0, then kappa_s is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * K_pow : For a datum D: if a lies in K(z, s), then U(z)^k a = s^k a for each natural number k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * K_sum_zero : For a datum D and z: if v_s lies in K(z, s) for s in a finite set T and sum_{s in T} v_s = 0, then v_s = 0 for each s in T.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Bx : For a datum D and x, a in C^sigma: if J(x)* a = 0, then U(P(x)) a = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Th_fix : For a datum D, a natural number M and x in C^sigma: Theta_M(x) = x if and only if each complex s with K(P(x), s) not 0 satisfies s (s^M - 1) = 0. (For M = 0 the condition is empty.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Th_zero : For a datum D, a natural number M and x in C^sigma: if Theta_M(x) = 0, then x = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * de_cp : For a datum D, x, x' in C^sigma and a polynomial f: the derivative at x in the direction x' of f(p) is (grad f(P(x))).(J(x) x').
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Th_simple : For a datum D, M >= 1 and x with Theta_M(x) = x: if x' satisfies sum_j (dTp_{M,t}/dX_j)(x) x'_j = x'_t for each index t, then x' = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Th_count : For a datum D, M >= 1 and a linear subspace E of C^sigma with Theta_M(x) in E for each x in E: the number of x in E with Theta_M(x) = x is (M h + 1)^(dim E).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * P_v1 : For a datum D and its chosen vector v1: P(v1) = -e, where e is the basis vector of the index last.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * c_v1 : For a datum D: act c v1 = ze v1, with ze = exp(2 pi i/h).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * v1_reg : For a datum D: act w v1 = v1 only for w = 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * v1_ne : For a datum D: v1 is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * v1_mult : For a datum D: each x in C^sigma with act c x = ze x is a complex multiple of v1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * infty' : For a datum D and z in C^sigma there are a real R > 0 and a map F from C to C^sigma, continuous on |t| > R, with P(F(t)) = z + (-(t^h)) e and F(ze t) = act c (F(t)) for |t| > R, and with F(t) - t v1 tending to 0 as |t| tends to infinity.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lift_eq : For a datum D, let Omega be a preconnected subset of C, q(u) in Q for u in Omega, and f, g lifts of q on Omega with f(u0) = g(u0) for some u0 in Omega. Then f = g on Omega.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lift_extend : For a datum D, let Omega be convex and open in C, Omega0 convex, q continuous on C with q(u) in Q for u in Omega, f0 a lift of q on Omega0, and the intersection of Omega and Omega0 nonempty. Then there is a lift f of q on Omega that equals f0 on the intersection.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lift_analytic : For a datum D, let Omega be open in C, q entire (complex differentiable on C) with q(u) in Q for u in Omega, and f a lift of q on Omega. Then f is analytic at each point of Omega.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * st_lt : For M >= 1 and integers i < j: st(M, i) < st(M, j), where st(M, j) = 2 pi j/M.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * st_add : For M >= 1 and each integer j: st(M, j + M) = st(M, j) + 2 pi.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fl_iff : For M >= 1, real x and an integer j: fl(M, x) = j if and only if st(M, j) <= x < st(M, j + 1), where fl(M, x) is the floor of M x/(2 pi).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * qe_Q : For a datum D, M >= 1, p with Rts M p (u (u^M - 1) = 0 for each complex u with p - u e not in Q), and w with Re w not 0 or Im w different from st(M, j) for all integers j: qe_p(w) = p - exp(w) e lies in Q.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * qe_diff : For a datum D and p in C^sigma: the map w -> p - exp(w) e is complex differentiable on C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * qe_per : For a datum D, p in C^sigma and w in C: qe_p(w + 2 pi i) = qe_p(w).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * IsLift.shift : For a datum D: if f is a lift of qe_p on Omega' and w + 2 pi i lies in Omega' for each w in Omega, then w -> f(w + 2 pi i) is a lift of qe_p on Omega.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * im_shift : For w in C: Im(w + 2 pi i) = Im w + 2 pi and Re(w + 2 pi i) = Re w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sh_pos : If Re w > 0, then w + 2 pi i lies in the set {u in C : 0 < Re u}.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sh_neg : If Re w < 0, then w + 2 pi i lies in the set {u in C : Re u < 0}.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_WL : For a datum D, M >= 1 and p with Rts M p there are a family a of elements of W indexed by the integers and a function f from C to C^sigma that is a WL for M, a, p, with a_(j + M) = c a_j c^(-1) for all integers j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lift_limit' : For a datum D, let l be a filter on C with a basis of sets B(r), r < 0, where each B(r) (r any real) is preconnected and nonempty; let q tend to q0 along l, and let f be a lift of q on B(r) for each r < 0. Then there is y with P(y) = q0 such that f tends to y along l.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * le_basis : For real a, b the filter le a b (Re u tends to minus infinity, within strip a b) has as basis the sets {u : a < Im u < b, Re u < r}, r < 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * le_ne : For real a < b and each real r the set {u : a < Im u < b, Re u < r} is nonempty.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * le_neBot : For real a < b the filter le a b is proper (does not contain the empty set).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * le_mono : If a' <= a and b <= b', then le a b <= le a' b' as filters.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * qe_lim : For a datum D, p in C^sigma and real a, b: qe_p(w) = p - exp(w) e tends to p along the filter le a b.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * strip_ne : For M >= 1, an integer j and w with st(M, j) < Im w < st(M, j + 1): Im w is different from st(M, i) for each integer i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * WL.onA : For a datum D, M >= 1, a WL f for M, a, p, and an integer j: f is a lift of qe_p on the strip st(M, j) < Im u < st(M, j + 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * WL.onH : For a datum D and a WL f for M, a, p: f is a lift of qe_p on the half plane Re u > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Web.glu_an : For a datum D, M >= 1, a Web f for M, a, an integer j and w with st(M, j - 1) < Im w < st(M, j + 1) and Re w < 0: the function that is f(u) for Im u < st(M, j) and act (a_j) (f(u)) otherwise is analytic at w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * WL.onB : For a datum D, M >= 1, a WL f for M, a, p, and an integer j: the function that is f(u) for Im u < st(M, j) and act (a_j) (f(u)) otherwise is a lift of qe_p on the set st(M, j - 1) < Im u < st(M, j + 1), Re u < 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * WL.left : For a datum D, M >= 1 and a WL f for M, a, p there are vectors Y_j (j an integer) with P(Y_j) = p, f tending to Y_j as Re u tends to minus infinity within the strip st(M, j) < Im u < st(M, j + 1), Y_(j - 1) = act (a_j) Y_j and Y_(j + M) = act c Y_j, for all integers j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * WL.sing : For a datum D, M >= 1, a WL f for M, a, p, and an integer j there is y with P(y) = qe_p(i st(M, j)) and act (a_j) y = y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * WL.uniq : For a datum D, M >= 1 and p with Rts M p: if f is a WL for M, a, p and f' is a WL for M, a', p, then a = a', and f(w) = f'(w) for each integer j and each w with st(M, j) < Im w < st(M, j + 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fix_le : For a datum D and w in W: dim fixS(w) <= |sigma|.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cod_mul : For a datum D and g, h in W: cod(g h) <= cod(g) + cod(h), where cod(w) = |sigma| - dim fixS(w).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fixS_inv : For a datum D and g in W: fixS(g^(-1)) = fixS(g).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cod_inv : For a datum D and g in W: cod(g^(-1)) = cod(g).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cod_one : For a datum D: cod(1) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cod_c : For a datum D: cod(c) = |sigma|.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cod_pr : For a datum D, a family a of elements of W indexed by the integers and a natural number k: cod(a_1 a_2 ... a_k) <= sum_{i = 1..k} cod(a_i). (The empty product is 1.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * K_sum_le : For a datum D, z in C^sigma and a finite set T of complex numbers: sum_{s in T} dim K(z, s) <= |sigma|.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * K_finrank : For a datum D and z, y, s with P(y) = z - s e: dim K(z, s) = |sigma| - dim Fx(y), where Fx(y) is the space of vectors fixed by the stabilizer of y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * WL.len : For a datum D, M >= 1, a WL f for M, a, p, and vectors Y_j with P(Y_j) = p, Y_(j - 1) = act (a_j) Y_j and Y_(j + M) = act c Y_j for all integers j: with g = a_1 a_2 ... a_M c, act g Y_0 = Y_0, fixS(g) = Fx(Y_0), and cod(g) + sum_{i = 1..M} cod(a_i) = |sigma|.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * st_exp : For M >= 1 and an integer j: exp(i st(M, j))^M = 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ns_iff : For M >= 1 and w in C: (Re w is not 0, or Im w is different from st(M, j) for all integers j) if and only if exp(w)^M is not 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * per_int : If a function G on C with values in any type satisfies G(w + 2 pi i) = G(w) for all w, then G(w + k 2 pi i) = G(w) for each integer k and each w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * per_exp : If a function G on C satisfies G(w + 2 pi i) = G(w) for all w, and exp(w) = exp(w'), then G(w) = G(w').
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ll_self : For complex z0 not 0: ll(z0, z0) = log z0, where ll(z0, z) = log(z/z0) + log z0 with principal logarithms.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ll_exp : For complex z0 and z not 0: exp(ll(z0, z)) = z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ll_an : For complex z0 not 0 the function z -> ll(z0, z) is analytic at z0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * desc : Let M >= 1 and G from C to C be complex differentiable at each w with exp(w)^M not 1, with G(w + 2 pi i) = G(w) for all w, and such that for each z0 with z0 = 0 or z0^M = 1 there is C with |G(w)| <= C for all w with exp(w) = z, for all z not z0 near z0. Then there is an entire function Phi with Phi(exp(w)) = G(w) for each w with exp(w)^M not 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * log_tendsto : The principal logarithm log z tends to infinity in the sense Re(log z) -> infinity as |z| tends to infinity.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * desc_lim : Let M >= 1 and Phi(exp(w)) = G(w) for each w with exp(w)^M not 1. If G(w) tends to a filter l as Re w tends to infinity, then Phi(z) tends to l as |z| tends to infinity.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * entire_zero : An entire function that tends to 0 as |z| tends to infinity is 0 at each point.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * entire_affine : If Phi is entire and Phi(z)/z tends to gamma as |z| tends to infinity, then Phi(z) = Phi(0) + gamma z for all z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Web.inv_diff : For a datum D, M >= 1, a Web f for M, a, a polynomial q with q(act w x) = q(x) for all w in W and all x, and w with exp(w)^M not 1: the function u -> q(f(u)) is complex differentiable at w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inv_p : For a datum D, an index j, w in W and x: p_j(act w x) = p_j(x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * WL.bdd : For a datum D, M >= 1, a WL f for M, a, p, and real R there is C with |f(w)| <= C for all w with exp(w)^M not 1 and |exp(w)| <= R.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * WL.inj : For a datum D and M >= 1: if f is a WL for M, a, p and f' is a WL for M, a, p' with the same family a, then p = p'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * WL.rot : For a datum D and M >= 1, let theta = exp(2 pi i/(M h)): if f is a WL for M, a, p, then w -> theta^(-1) f(w + 2 pi i/M) is a WL for M, the family j -> a_(j + 1), and the point sc(theta^(-1)) p.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * tau_exp : For real s: tau(exp(2 pi i s)) is the fractional part of s, where tau(z) is the fractional part of arg(z)/(2 pi).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exp_tau : For complex z with |z| = 1: exp(2 pi i tau(z)) = z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * spec : For a datum D and g in W there are a complex matrix C with invertible determinant and real numbers t_k with 0 <= t_k < 1 (k in sigma) such that R(g) C = C diag(exp(2 pi i t_k)) and 2 sum_k t_k = cod(g).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * AnM.mul : If all entries of the matrix functions F and G are analytic at w, then so are those of u -> F(u) G(u).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * AnM.const : The entries of a constant matrix function are analytic at each w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * AnM.congr : If all entries of F are analytic at w and F = G near w, then all entries of G are analytic at w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * AnM.comp : If all entries of F are analytic at g(w) and g is analytic at w, then all entries of u -> F(g(u)) are analytic at w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * AnM.det : If all entries of F are analytic at w, then u -> det F(u) is analytic at w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * AnM.adjugate : If all entries of F are analytic at w, then so are those of the adjugate matrix of F(u).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * AnM.inv : If all entries of F are analytic at w and det F(w) is not 0, then all entries of u -> F(u)^(-1) are analytic at w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * AnM.diag : If g_k is analytic at w for each index k, then all entries of the diagonal matrix with entries g_k(u) are analytic at w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * an_el : For complex t, s, w1, w0 with w0 - w1 in the slit plane (not a real number <= 0): u -> exp(t (log(u - w1) - s)) is analytic at w0 (principal logarithm).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * an_eln : For complex t, s, w1, w0 with -(w0 - w1) in the slit plane: u -> exp(t (log(-(u - w1)) - s)) is analytic at w0 (principal logarithm).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R_det : For a datum D and g in W: det R(g) is a unit (not 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R_R : For a datum D, x, y in W and a complex matrix A: R(x)(R(y) A) = R(x y) A.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lf_one : For M, a family a of elements of W and w0 in C: if Im w0 is not equal to st(M, fl(M, Im w0)), or 0 <= Re w0, then lf M a w0 u = 1 for all u. (lf M a w0 u is a_j if w0 lies on the half line Im w0 = st(M, j), Re w0 < 0 and Im u >= st(M, j), with j = fl(M, Im w0), and 1 otherwise.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fl_addM : For M >= 1, real x and an integer n: fl(M, x + 2 pi n) = fl(M, x) + n M.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * st_addM : For M >= 1 and integers j, n: st(M, j + n M) = st(M, j) + 2 pi n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * a_addM : For a datum D and a family a of elements of W with a_(j + M) = c a_j c^(-1) for all integers j: a_(j + n M) = c^n a_j c^(-n) for all integers j and n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lf_shift : For a datum D, M >= 1, a family a with a_(j + M) = c a_j c^(-1) for all j, complex w, u and an integer n: lf M a (w + 2 pi i n)(u + 2 pi i n) = c^n (lf M a w u) c^(-n).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ex_fl : For real alpha, beta with beta <= alpha + 2 pi, w with alpha < Im w < beta and an integer n: the floor of (Im(w + 2 pi i n) - alpha)/(2 pi) is n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ex_eq : For a datum D, beta <= alpha + 2 pi, a matrix function Phi on C, w with alpha < Im w < beta and an integer n: ex D alpha Phi (w + 2 pi i n) = R(c^n) Phi(w).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ex_eq0 : For a datum D, beta <= alpha + 2 pi, a matrix function Phi on C and w with alpha < Im w < beta: ex D alpha Phi (w) = Phi(w).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ex_ok : For a datum D, M >= 1, a family a with a_(j + M) = c a_j c^(-1) for all j, beta <= alpha + 2 pi, and a matrix function Phi such that u -> R(lf M a w0 u) Phi(u) has analytic entries at each w0 with alpha < Im w0 < beta and exp(w0)^M not 1, and det Phi(w) is not 0 for all w: ex D alpha Phi satisfies FrOK for M, a over the image of the strip alpha < Im w < beta under exp.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * expdiag_det : For a complex matrix C with invertible determinant and any function g from sigma to C: the determinant of C diag(exp(g_k)) is invertible.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PhE_an : For a datum D, M >= 1, an integer j, a complex matrix C and real t_k with R(a_j^(-1)) C = C diag(exp(2 pi i t_k)): for each w0 with |Im w0 - st(M, j)| < pi/M and exp(w0)^M not 1, the matrix function u -> R(lf M a w0 u) C diag(exp(t_k log(u - i st(M, j)))) has analytic entries at w0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * PhI_ok : For a datum D, M, a family a, a complex matrix C with invertible determinant and real b_k with R(c) C = C diag(exp(2 pi i b_k)): the matrix function u -> C diag(exp(b_k u)) satisfies FrOK for M, a over the set |z| > 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lam_succ : For a family a of elements of W and an integer j: lam a (j + 1) = (lam a j) a_(j + 1). (lam a k = a_1 ... a_k for k >= 0; lam a (-k) = (a_0)^(-1) (a_(-1))^(-1) ... (a_(-k + 1))^(-1) for k >= 1.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lam_addM : For a datum D, a natural number M and a family a with a_(j + M) = c a_j c^(-1) for all j: lam a (j + M) = (a_1 ... a_M) c (lam a j) c^(-1) for each integer j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ph0_ok : For a datum D, M >= 1, a family a with a_(j + M) = c a_j c^(-1) for all j, a complex matrix C with invertible determinant and real t_k with R(a_1 ... a_M c) C = C diag(exp(2 pi i t_k)): the matrix function u -> R(lam a (fl(M, Im u))^(-1)) C diag(exp(t_k u)) satisfies FrOK for M, a over the open unit disc.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * st1 : For M >= 1 and an integer j: st(M, j + 1) = st(M, j) + 2 pi/M.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * piM : For M >= 1: 0 < pi/M and pi/M <= pi.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Frr_ok : For a datum D, M >= 1, a family a with a_(j + M) = c a_j c^(-1) for all j, invertible matrices C0, Ce_j (j a natural number), Cc and real numbers t0_k, te_(j,k), b_k with R(a_1 ... a_M c) C0 = C0 diag(exp(2 pi i t0_k)), R(a_j^(-1)) Ce_j = Ce_j diag(exp(2 pi i te_(j,k))) and R(c) Cc = Cc diag(exp(2 pi i b_k)): for each chart index i the local frame Frr of the chart i satisfies FrOK for M, a over the chart UU M i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * UU_open : For each natural number M and each chart index i the set UU M i is open in C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * UU_cover : For M >= 1 each z in C lies in UU M i for some chart index i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * root_ov : For M >= 1, z in C with z^M = 1 and a chart index i with z in UU M i: there is j with 0 <= j < M such that i is the index E j and z = exp(i st(M, j)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * glue : For a datum D, assume the splitting statement BGSplit, M >= 1, a family a with a_(j + M) = c a_j c^(-1) for all j, invertible matrices C0, Ce_j (j a natural number), Cc and real t0_k, te_(j,k), b_k with R(a_1 ... a_M c) C0 = C0 diag(exp(2 pi i t0_k)), R(a_j^(-1)) Ce_j = Ce_j diag(exp(2 pi i te_(j,k))) for all j, and R(c) Cc = Cc diag(exp(2 pi i b_k)). Then there are integers e_k and matrix functions phi0, phi_j (j a natural number), H, Y on C with: Y(w + 2 pi i) = R(c) Y(w) and det Y(w) not 0 for all w; u -> R(lf M a w0 u) Y(u) has analytic entries at w0 whenever exp(w0)^M is not 1; phi0 has analytic entries at 0, det phi0(0) is not 0, and Y(w) = Ph0(w) phi0(e^w) for |e^w| < 1; for each j < M, phi_j has analytic entries at exp(i st(M, j)), its determinant is not 0 there, and Y(w) = PhE_j(w) phi_j(e^w) for |Im w - st(M, j)| < pi/M; H has analytic entries at 0, det H(0) is not 0, and Y(w) = PhI(w) H(e^(-w)) diag(exp(e_k w)) for Re w > 0. (Ph0, PhE_j = Ce_j diag(exp(te_(j,k) log(w - i st(M, j)))), PhI = Cc diag(exp(b_k w)) are the local frames.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Fra.mono : For a cover family U_i and transition matrices g_ij of size m: if there is a holomorphic frame on O (Fra U g O) and O' is a subset of O, then there is one on O'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Fr.mono : If there is a holomorphic frame near the closed rectangle [a,b] x [c,d] (Fr U g a b c d: a frame on the open rectangle enlarged by some eta > 0 on all sides), and a <= a', b' <= b, c <= c', d' <= d, then there is one near [a',b'] x [c',d'].
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Fr.re : Let the sets U_i be open and cover C, and let g_ij(z) be invertible for z in U_i and U_j. If a <= e <= b, c <= d, and there are holomorphic frames near [a,e] x [c,d] and near [e,b] x [c,d], then there is one near [a,b] x [c,d].
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Fr.im : Let the sets U_i be open and cover C, and let g_ij(z) be invertible for z in U_i and U_j. If c <= e <= d, a <= b, and there are holomorphic frames near [a,b] x [c,e] and near [a,b] x [e,d], then there is one near [a,b] x [c,d].
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R_mul : For a Pre datum D (structure Pre) and w, u in W: R(w u) = R(w) R(u).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R_one : For a Pre datum D (structure Pre): R(1) is the identity matrix.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R_orth : For a Pre datum D (structure Pre) and w in W: the transpose of R(w), times R(w), is the identity matrix.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_apply : For a Pre datum D (structure Pre), w in W and x in C^sigma: act w x is the matrix-vector product R(w) x (by definition).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_mul : For a Pre datum D (structure Pre), w, u in W and x in C^sigma: act (w u) x = act w (act u x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_one : For a Pre datum D (structure Pre) and x in C^sigma: act 1 x = x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_act_inv : For a Pre datum D (structure Pre), w in W and x in C^sigma: act w (act w^(-1) x) = x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dot_act : For a Pre datum D (structure Pre), w in W and x, y in C^sigma: (act w x).(act w y) = x.y, for the bilinear product.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_sub : In the namespace NCL.Pre (no datum is used): for a complex matrix A, a polynomial f and a point x, the gradient of sub A f at x is A* (grad f)(A x), with A* the transpose.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_inv : For a Pre datum D (structure Pre), a polynomial f and an element w of W with f(act w x) = f(x) for all x: grad f(act w x) = act w (grad f(x)) for all x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_comp : For a Pre datum D (structure Pre), a polynomial phi in variables indexed by sigma and a point x: the gradient at x of phi(p) is J(x)* (grad phi)(P(x)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * loc1 : For a Pre datum D (structure Pre), y in C^sigma, a natural number M and a polynomial f with f(act w x) = f(x) for all x and all w in W with act w y = y: there is a polynomial phi such that the polynomial phi(p(x + y)) - f(x) lies in O(M).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * grad_span : For a Pre datum D (structure Pre) and y, u in C^sigma such that act w u = u for each w in W with act w y = y: there is a vector a with J(y)* a = u.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * det_J_ne_zero : For a Pre datum D (structure Pre) and y in C^sigma such that only w = 1 satisfies act w y = y: the determinant of J(y) is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * J_smul : For a Pre datum D (structure Pre), complex t, x in C^sigma and indices j, s: J(t x)_js = t^(d_j - 1) J(x)_js. (The exponent is truncated subtraction, so it is 0 for d_j = 0.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * count : For a Pre datum D, let R be a finite set of vectors in C^sigma with b.b = 1 and -b in R for each b in R, and a a vector with b.a not 0 for each b in R. Assume: if act w y = y and b.y is not 0 for each b in R, then w = 1; and if b is in R, act w y = y, b.y = 0, and each b' in R with b'.y = 0 is b or -b, then act w is the identity on C^sigma or act w x = x - (2 (b.x)) b for all x. Then 2 sum_j (d_j - 1) <= |R| (truncated subtraction).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * el : For real c < 0: exp(c w) tends to 0 as Re w tends to +infinity (w complex, uniformly in Im w).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eln : exp(-w) tends to 0 as Re w tends to +infinity (w complex, uniformly in Im w).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bnd : If a complex-valued function on a topological space is continuous at z, then it is bounded in norm by a constant on a neighbourhood of z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * expd : For a complex matrix C, real t_k and complex x: det(C diag(exp(t_k x))) = det(C) exp((sum_k t_k) x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bd_root : Let G : C -> C satisfy G(w + 2 pi i) = G(w) for all w, and let |G(u)| <= C for all u near w1, u not w1. Then there is a constant C' such that for all z near exp(w1), z not exp(w1), and all w with exp(w) = z: |G(w)| <= C'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * root_cases : For M >= 1 and z with z^M = 1 there is a natural number j < M with z = exp(i st(M, j)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * deg : For a datum D, M >= 1, a family a, integers e_k, natural numbers l0 and l_j with l0 + sum_(j < M) l_j = n (the number of elements of sigma), invertible matrices C0, Ce_j, Cc, real t0_k, te_(j,k), b_k with 2 sum_k t0_k = l0, 2 sum_k te_(j,k) = l_j for all j and 2 sum_k b_k = 2 - n, and matrix functions phi0, phi_j, H, Y with the properties in the conclusion of glue (period and invertibility of Y, analyticity after the jump correction, the local forms at 0, at the marked points and at infinity with the exponents e_k): sum_k e_k <= n - 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pbd : For a polynomial q, a complex matrix C and a real B there is K with |q(C x)| <= K for all x in C^sigma with maximum norm at most B.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * colbd : If all entries of phi are analytic at z, then for each index m there are B and a neighbourhood of z such that for all u in it and all c with |c_k| <= 1 for all k, the vector with entries c_k phi(u)_(k,m) has maximum norm at most B.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * colmul : For matrices C, phi, a vector g and an index m: column m of C diag(g) phi is C applied to the vector with entries g_k phi_(k,m).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fixS_conj : For a datum D, g, x in W and y in C^sigma: y lies in the fixed space of g x g^(-1) if and only if g^(-1) y lies in the fixed space of x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cod_conj : For a datum D and g, x in W: cod(g x g^(-1)) = cod(x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sum_shift : For a datum D and a family a with a_(j + M) = c a_j c^(-1) for all integers j: sum_(0 <= i < M) cod(a_(i+1)) = sum_(0 <= i < M) cod(a_i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * specInf : For a datum D there are a complex matrix C, real b_k, an index k0 and a complex number beta such that det C is not 0, R(c) C = C diag(exp(2 pi i b_k)), 2 sum_k b_k = 2 - n, b_(k0) = 1/h, b_k < 0 for k not k0, and column k0 of C is beta v1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Web.smul : For a datum D: if f satisfies Web for M, a, then so does w -> s f(w), for each complex s (s = 0 is allowed).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Web.of : For a datum D, M >= 1, a matrix function Y with Y(w + 2 pi i) = R(c) Y(w) for all w and with u -> R(lf M a w0 u) Y(u) entrywise analytic at w0 whenever exp(w0)^M is not 1: each column m of Y satisfies Web for M, a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * WL.rts : For a datum D and M >= 1: if f satisfies WL for M, a, p, then each root u of the pencil (each u with p - u e not in Q) satisfies u (u^M - 1) = 0 (Rts M p).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eLL : For a datum D: the coordinate of e at the index last is 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eLN : For a datum D and an index j different from last: the coordinate of e at j is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sur : For a datum D, assume BGSplit, M >= 1, a_(j + M) = c a_j c^(-1) for all j, and cod(a_1 ... a_M c) + sum_(0 <= i < M) cod(a_(i+1)) = n. Then there are p and f that satisfy WL for M, a, p and Rts M p.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * xt_nat : For a datum D, M >= 1, y in W^M and an index i with 0 <= i < M: xt(y)(i) = y_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * xt_per : For a datum D, M >= 1, y in W^M and an integer j: xt(y)(j + M) = c xt(y)(j) c^(-1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * xt_uniq : For a datum D and M >= 1: if g is a function from the integers to W with g(j + M) = c g(j) c^(-1) for all j and g(i) = y_i for 0 <= i < M, then g = xt(y).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lab_per : For a datum D, M >= 1, y in W^M and an integer j: lab(y)(j + M) = c lab(y)(j) c^(-1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lab_succ : For a datum D, M >= 1, y in W^M and 0 <= i < M: lab(y)(i + 1) = y_i^(-1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pr_eq : For a family a and a natural number k: a_1 a_2 ... a_k = (rp(a_1^(-1), ..., a_k^(-1)))^(-1), where rp(y_0, ..., y_(k-1)) = y_(k-1) ... y_1 y_0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pr_lab : For a datum D, M >= 1 and y in W^M: lab(y)(1) lab(y)(2) ... lab(y)(M) = rp(y)^(-1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lab_of : For a datum D and M >= 1: if a_(j + M) = c a_j c^(-1) for all integers j, then a = lab(y) for y_i = a_(i+1)^(-1), 0 <= i < M.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lab_inj : For a datum D and M >= 1: lab(y) = lab(y') implies y = y'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sum_lab : For a datum D, M >= 1 and y in W^M: sum_(0 <= i < M) cod(lab(y)(i + 1)) = sum_i cod(y_i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * B_exists : For a datum D, assume BGSplit and M >= 1. For each y in W^M with cod(rp(y)^(-1) c) + sum_i cod(y_i) = n (Len y) there is z with IsB(y, z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lims : For a datum D, M >= 1, f that satisfies WL for M, a, p, and z such that f(w) tends to z as Re w tends to -infinity in the strip st(M,0) < Im w < st(M,1): there are vectors Y_j (j an integer) with Y_0 = z, P(Y_j) = p, f(w) tends to Y_j as Re w tends to -infinity in the strip st(M,j) < Im w < st(M,j+1), Y_(j-1) = act a_j Y_j and Y_(j+M) = act c Y_j, for all j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * IsB_P : For a datum D and M >= 1: if IsB(y, z), IsB(y', z') and P(z) = P(z'), then y = y' and z = z'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * B_uniq : For a datum D and M >= 1: if IsB(y, z) and IsB(y, z'), then z = z'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Th_of_Rts : For a datum D and a natural number M (0 is allowed): if Rts M p and P(z) = p, then Theta_M(z) = z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Rts_of_Th : For a datum D and a natural number M (0 is allowed): if Theta_M(z) = z, then Rts M (P(z)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * B_fix : For a datum D and M >= 1: if IsB(y, z), then z is fixed by g = rp(y)^(-1) c; the fixed space of g is equal to Fx(z), the space of the vectors fixed by every element of W that fixes z; Theta_M(z) = z; and Len y, that is, cod(g) + sum_i cod(y_i) = n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * B_surj : For a datum D and M >= 1: if Theta_M(z) = z, then there are y in W^M, z' and w in W with IsB(y, z') and act w z' = z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * st0 : For each natural number M: st(M, 0) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * B_rot : For a datum D and M = m + 1 with m a natural number: if IsB(y, z), then IsB(y', th_M^(-1) act y_0 z), where y' = (y_1, ..., y_m, c y_0 c^(-1)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R1 : For a datum D, assume BGSplit and M >= 1: for each a = (A, y) in PkD(M) there is v with Rel(a, v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R2 : For a datum D, M >= 1 and a in PkD(M): Rel(a, v) and Rel(a, v') imply v = v'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R3 : For a datum D, M >= 1, a pair a = (A, y) (not necessarily in PkD(M)), v and w in W: Rel((A, y), v) implies Rel((w A, y), act w v), where w A is the set of the products w t with t in A.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R4 : For a datum D, M = m + 1 with m a natural number, and a pair a = (A, y): Rel((A, y), v) implies Rel((A y_0^(-1), (y_1, ..., y_m, c y_0 c^(-1))), th_M^(-1) v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R5 : For a datum D, M >= 1 and a, a' in PkD(M): Rel(a, v) and Rel(a', v) imply a = a'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R6 : For a datum D, M >= 1 and a pair a: Rel(a, v) implies Theta_M(v) = v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * R7 : For a datum D and M >= 1: if Theta_M(v) = v, then there is a in PkD(M) with Rel(a, v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * re_im : For z in C^sigma: z = cr(re'(z)) + i cr(im'(z)), where re'(z), im'(z) are the real vectors of the real and imaginary parts and cr is the inclusion of R^sigma in C^sigma.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cod_list : For a datum D and a list l of elements of W, each of which acts as a reflection x -> x - (2 (alpha.x)/(alpha.alpha)) alpha on R^sigma for some nonzero real alpha: cod(product of l) <= length of l.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * step : For a datum D and g in W, g not 1: there are s in W and a nonzero real vector alpha such that s acts as the reflection with root alpha and cod(s g) < cod(g).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mat_mulVec : For a linear isometry g of the Euclidean space R^n and x in R^n: the product of the matrix mat g (g in the standard basis) with x is g(x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mat_ofLp : For a linear isometry g of the Euclidean space R^n and a vector x of it: mat g times the coordinate vector of x is the coordinate vector of g(x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mext : Two real n x n matrices A and B with A x = B x for all x in R^n are equal.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inner_dot : For x, y in the Euclidean space R^n: the inner product <x, y> is the sum of the products of the coordinates.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cox_fix : For a subgroup W of the linear isometries of R^n, a Coxeter element c of W (IsCoxeterElt: c is the product, in some order, of the reflections s_i of a simple system of W) and x with c(x) = x: x = 0. (W is not assumed to be finite.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cmat_cr : For a linear isometry g of R^n and x in R^n: cmat g (mat g as a complex matrix) applied to x as a complex vector is mat g x as a complex vector.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cmat_ri : For a linear isometry g of R^n and z in C^n: cmat g z = z if and only if mat g fixes the real part and the imaginary part of z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cox_fixC : For a subgroup W of the linear isometries of R^n, a Coxeter element c of W and z in C^n with cmat c z = z: z = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * quad : For x in C^n: the value at x of the polynomial sum_i (1/2) X_i X_i is (x.x)/2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_dat : Assume the two statements ChevalleyThm and CoxeterThm. Let W be a finite subgroup of the linear isometries of R^n, c in W, such that for each y in C^n each g in W with cmat g y = y is in the subgroup generated by the reflections s in W with cmat s y = y; let W be a finite irreducible reflection group (IsFinIrrRefl) and c a Coxeter element of W. Then there is a datum D (structure Dat, index set {0, ..., n-1}, group W) with Coxeter element c and with rho(g) = mat g for all g in W.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.apply : For a simple system (Sys W alpha s: a basis alpha_i of unit vectors of R^n, reflections s_i in W with root alpha_i, <alpha_i, alpha_j> = -cos(pi/order(s_i s_j)) for i not j, and the s_i generate W): s_i(x) = x - 2 <alpha_i, x> alpha_i for all i and x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.sq : For a simple system: s_i s_i = 1 for all i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.ne : For a simple system and i not j: s_i s_j is not 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.form : For a simple system and finitely supported real u, v on the index set: the geometric form of the Coxeter matrix (order(s_i s_j)) at (u, v) is <sum_i u_i alpha_i, sum_i v_i alpha_i>. (The geometric form is the bilinear form with the values -cos(pi/M(i,j)) on the unit vectors.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.exists_cs : For a simple system (W not assumed finite) there is a Coxeter system on W with the Coxeter matrix (order(s_i s_j)) whose simple reflections are the s_i, and for all w in W and all v the vector sum_i (w.v)_i alpha_i is w(sum_i v_i alpha_i), where w.v is the geometric representation.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.pos_or_neg : For a simple system and a root beta (beta = w(alpha_i) for some w in W and some i): all coordinates of beta in the basis alpha are >= 0, or all are <= 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.fixer : For a simple system, W finite, a finite set X of vectors and g in W with g(x) = x for all x in X: g is in the subgroup generated by the elements t of W that fix every x in X and are the reflection in some root.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cox_sys : For a subgroup W of the linear isometries of R^n and a Coxeter element c of W: there are a basis alpha indexed by 0, ..., n-1 and elements s_i of W that form a simple system, with c = s_0 s_1 ... s_(n-1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.stein : For a simple system, W finite, y in C^n and g in W with cmat g y = y: g is in the subgroup generated by the elements t of W with cmat t y = y that are the reflection in some root.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pf : Let n > 0 and let M be a symmetric real n x n matrix with entries >= 0 that is irreducible (a nonempty set S of indices such that i in S and M(i,j) not 0 imply j in S is the set of all indices). Then there are a vector u with all entries > 0 and a real mu with M u = mu u, and every w with M w = mu w is a real multiple of u.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.A_ne : For a simple system and i not j: A(i,j) = -2 <alpha_i, alpha_j>.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.A_self : For a simple system: A(i,i) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.gA : For a simple system and all i, j: 2 <alpha_i, alpha_j> is 2 - A(i,j) for i = j and -A(i,j) for i not j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.A_symm : For a simple system the matrix A is symmetric.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.A_ge : For a simple system, W finite, and all i, j: A(i,j) = 0 or A(i,j) >= 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.A_nonneg : For a simple system, W finite, and all i, j: A(i,j) >= 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.quad : For a simple system and x in R^n: 2 |sum_i x_i alpha_i|^2 = 2 (x.x) - x.(A x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.A_irr : For a simple system of a finite irreducible reflection group W (IsFinIrrRefl): the matrix A is irreducible in the sense of pf.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.pot : For a simple system, W finite, and a finite set S of indices: there is an integer-valued function f on the indices with f(i) = f(j) + 1 for all i, j in S with i < j and A(i,j) not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pre_all : For s_0, ..., s_(n-1) in W: the product of the first n of them, pre s n, is s_0 s_1 ... s_(n-1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cr_dot : For x, y in R^n: the bilinear product of x and y as complex vectors is the real number x.y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ac_dot : For a basis alpha of R^n and all i, j: the bilinear product of the complex vectors ac_i and ac_j of alpha_i and alpha_j is <alpha_i, alpha_j>.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cmat_mul : For g, h in W: cmat(g h) = cmat(g) cmat(h).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cmat_one : For the neutral element of W: cmat(1) is the identity matrix.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cmat_real : For g in W and x in R^n: cmat g applied to x as a complex vector is g(x) as a complex vector.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.capply : For a simple system, i and z in C^n: cmat(s_i) z = z - 2 (ac_i.z) ac_i, with the bilinear product.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.chain : For a simple system and vectors Z_0, Z_1, ... in C^n with Z_(i+1) = cmat(s_i) Z_i for 0 <= i < n: cmat(s_0 ... s_(k-1)) Z_k = Z_0 for each k <= n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ac_li : For a basis alpha of R^n: complex x_i with sum_i x_i ac_i = 0 are all 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ang.key : Let (f, u, mu, kappa) satisfy Ang for a simple system: f(i) = f(j) + 1 for i < j with A(i,j) not 0; u_i > 0; A u = mu u; every w with A w = mu w is a multiple of u; kappa + 1/kappa = mu; kappa not 0; kappa^2 not 1. Then for complex w_j and each i: 2 (ac_i.psum(x, i)) = 2 kappa^(f(i)) w_i - kappa^(f(i) - 1) sum_j A(i,j) w_j, where x_j = kappa^(f(j)) w_j and psum(x, k) = sum_j x_j ac_j - (1 - kappa^(-2)) sum_(j<k) x_j ac_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ang.dot : Under Ang, with x_j = kappa^(f(j)) u_j, for each i: 2 (ac_i.psum(x, i)) = (1 - kappa^(-2)) x_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ang.chain : Under Ang, with x_j = kappa^(f(j)) u_j, for each i: psum(x, i+1) = cmat(s_i) psum(x, i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ang.k2 : Under Ang: 1 - kappa^(-2) is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ang.mult : Under Ang: each z in C^n with cmat(s_0 ... s_(n-1)) z = kappa^2 z is a complex multiple of ve = sum_j kappa^(f(j)) u_j ac_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.Rt_mul : For a simple system, g in W and a root beta: g(beta) is a root.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.Rt_ne : For a simple system: a root is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.Rt_neg : For a simple system: if beta is a root, then so is -beta.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pow_apply : For g in W, a natural number k and x in R^n: g^(k+1)(x) = g(g^k(x)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.orbit : For a simple system, W finite, c = s_0 ... s_(n-1) and a root beta: there are i with 0 <= i < n and a natural number k smaller than the order of c such that c^k(beta) = s_0 ... s_(i-1)(alpha_i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * crefl : For a linear isometry g of R^n that is the reflection with root beta, |beta| = 1, and z in C^n: cmat g z = z - 2 (beta.z) beta, with the bilinear product.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ang.pow : Under Ang, for each natural number k: cmat(c^k) ve = (kappa^2)^k ve, where c = s_0 ... s_(n-1) and ve = sum_j kappa^(f(j)) u_j ac_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ang.reg : Under Ang, W finite: beta.ve is not 0 for each root beta.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ang.free : Under Ang, W finite: if g in W satisfies cmat g ve = ve, then g = 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ang.prim : Under Ang, W finite and n > 0: kappa^2 is a primitive root of unity whose order is the order of c = s_0 ... s_(n-1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ang.angle : Under Ang, W finite and n > 0: if f(i) is 0 or 1 for each i and kappa = exp(i phi) with 0 < phi <= pi/2, then phi = pi/(order of c), c = s_0 ... s_(n-1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Sys.zeta : For a simple system of a finite irreducible reflection group W (IsFinIrrRefl), c = s_0 ... s_(n-1), h the order of c and zeta = exp(2 pi i/h): there is v in C^n, not 0, with cmat c v = zeta v; each g in W with cmat g v = v is 1; and each x with cmat c x = zeta x is a multiple of v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * coxeterThm : For each n, each subgroup W of the linear isometries of R^n, c in W, and polynomials p_j and natural numbers d_j (0 <= j < n) such that W is a finite irreducible reflection group (IsFinIrrRefl), c is a Coxeter element of W and p, d are basic invariants of W over the complex numbers (BasicInv: p_j homogeneous of degree d_j > 0, invariant and algebraically independent, and each invariant polynomial is a polynomial in the p_j), with h the order of c: there is an index last with d_last = h and d_j < h for all other j; 2 sum_j d_j = n (h + 2); and there is v in C^n with cmat c v = exp(2 pi i/h) v, such that each g in W with cmat g v = v is 1 and each x with cmat c x = exp(2 pi i/h) x is a multiple of v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * hc_mul : For a polynomial r in n variables over C, q homogeneous of degree d and a natural number m: the homogeneous component of degree m of r q is (component of degree m - d of r) q if d <= m, and 0 otherwise.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dvd_refl : For an action A (structure RAct) of a finite group, s in the group and a polynomial l such that l divides s X_i - X_i for each variable X_i: l divides s f - f for each polynomial f.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rel : For an action A (structure RAct) of a finite group, let H_i (0 <= i < r) be invariant and homogeneous of degree e_i, let M be a set of indices, k in M, and let H_k not be a sum of a_i H_i over i in M, i not k, with invariant a_i. Then for each natural number N and polynomials g_i (0 <= i < r) with the total degree of g_k at most N and sum_(i in M) g_i H_i = 0: g_k lies in the ideal I generated by the homogeneous invariants of positive degree.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chain : For polynomials p_j in n variables over C (0 <= j < r), a polynomial q in r variables and a variable k: the partial derivative of q(p) in X_k is sum_j (dq/dX_j)(p) (dp_j/dX_k).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * indep : For an action A (structure RAct) of a finite group, let p_i (0 <= i < r) be invariant and homogeneous of degree d_i > 0, let them generate the ideal I of the homogeneous invariants of positive degree, and let no p_i be in the ideal generated by the other p_j. Then the p_i are algebraically independent over C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * count : For an action A (structure RAct) of a finite group on the polynomials in n variables: if p_i (0 <= i < r) are algebraically independent over C and each invariant polynomial is a polynomial in the p_i, then r = n. (That the p_i are invariant is not assumed.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chevalleyThm : For each n and each finite irreducible reflection group W in the linear isometries of R^n (IsFinIrrRefl) there are polynomials p_j in n variables over C and natural numbers d_j (0 <= j < n) that satisfy BasicInv: p_j is homogeneous of degree d_j > 0 and invariant under W, the p_j are algebraically independent, and each W-invariant polynomial is a polynomial in the p_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * steinbergW : For a finite irreducible reflection group W in the linear isometries of R^n, a Coxeter element c of W, y in C^n and g in W with cmat g y = y: g is in the subgroup generated by the reflections s in W with cmat s y = y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * refLen_cod : For a finite subgroup W of the linear isometries of R^n, a datum D for W (index set {0, ..., n-1}) with rho(g) = mat g for all g in W, and g in W: the reflection length of g (the least number of reflections in W with product g) is cod(g), that is, n minus the dimension of the fixed space of g in C^n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * park_iff : For a finite subgroup W of the linear isometries of R^n, a datum D for W with rho(g) = mat g for all g in W and with Coxeter element c, and a natural number M: the set Park W c M is equal to PkD(M). Both are sets of pairs (A, y) with A a subset of W and y in W^M; with x = (y_(M-1) ... y_0)^(-1) c, the condition of Park is that A = {u t : t in W fixes every vector of R^n that x fixes} for some u in W, and l(x) + sum_i l(y_i) = n with l the reflection length.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * bgSplit : The splitting statement BGSplit holds: for each finite index set sigma, each index set, open sets U_i that cover C, one of them U_(i0) = {|z| > R} with R > 0, and matrix functions g_ij, entrywise analytic at each point of U_i and U_j, with g_ii = 1 on U_i and g_ij g_jk = g_ik on U_i, U_j, U_k: there are integers e_k (k in sigma) and matrix functions phi_i, H, such that phi_i has analytic entries and a determinant that is not 0 at each point of U_i; g_ij phi_j = phi_i on U_i and U_j; H has analytic entries at 0 and det H(0) is not 0; and phi_(i0)(z) = H(1/z) diag(z^(e_k)) for |z| > R.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Polynomials, homogeneous systems of parameters and the discriminant of a finite real reflection group

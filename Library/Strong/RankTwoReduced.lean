@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Strong.MonomialGroups
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -41,27 +39,27 @@ red_half. Let M = 1, or M = 2 and d_o does not divide h. Put (r, s) = (1, M - 1)
 
 === STATEMENTS
 * de_euler : For natural numbers n, D, a complex polynomial f in n variables that is homogeneous of degree D, and x in C^n: the sum over k of x_k (d_k f)(x) is D f(x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * de_lin : For x, u, u' in C^n, a complex number s and a complex polynomial f in n variables: the derivative of f at x in the direction u + s u' is the derivative in the direction u plus s times the derivative in the direction u'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * binary_zero : For N > 0 and a complex polynomial f in two variables that is homogeneous of degree N there is x in C^2 with x /= 0 and f(x) = 0. (f = 0 is allowed.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * prop_of_cross : For y, z in C^2 with z /= 0 and y_0 z_1 - y_1 z_0 = 0 there is a complex number c with y = c z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fin2 : For o, l, x in the set {0, 1} with o /= l, it is not possible that x /= o and x /= l.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * red_line : Let W be a subgroup of GL_n(C), N > 0 and T a reduced system for W of degree N + 1 (equivariant, homogeneous of degree N + 1, only zero 0, and dT(x) u = u implies u = 0 at every fixed point x). Let v, u be in C^n and l /= 0 a complex number with T(v) = l v and dT(v) u = l u. Then u = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * two_sum : Let W be a finite subgroup of GL_2(C), D a datum for W whose representation is the given one, and o an index in {0, 1} with o /= D.last. For every function F from {0, 1} to an additive commutative monoid, F(0) + F(1) = F(o) + F(D.last). (The hypothesis on the representation is not needed for the proof.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inv_aeval : Let W be a finite subgroup of GL_2(C) and D a datum for W whose representation is the given one, with basic invariants p_0, p_1. For every complex polynomial A in two variables the polynomial A(p_0, p_1) is W-invariant: its value at w x is its value at x for all w in W and x in C^2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * normal : Let W, D, o be as in two_sum, with h = D.h, d_o the degree of the index o and q_o the basic field of the index o. Let M >= 1 and let T be an equivariant map of C^2 with coordinates that are homogeneous of degree M h + 1. Then there are W-invariant polynomials g and f, homogeneous of the degrees (M - 1) h + d_o and M h, with T_s = q_(o,s) g + X_s f for both coordinates s.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * one_mono : Let W, D, o be as in two_sum. Let N, r, s be natural numbers such that d_o i + h j = N implies i = r and j = s for all natural numbers i, j. Then every W-invariant polynomial g that is homogeneous of degree N is a complex multiple of p_o^r p_last^s. (It is not assumed that (r, s) is a solution.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * red_half : Let W, D, o be as in two_sum. Let M = 1, or M = 2 and d_o does not divide h. Then every system T for W of degree M h + 1 (equivariant, homogeneous, only zero 0) is reduced: dT(x) u = u implies u = 0 at every point x with T(x) = x. (W is a finite subgroup of GL_2(C) that has a datum D of the library; M is the k of the print.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Rank two: the cases in which every system is reduced

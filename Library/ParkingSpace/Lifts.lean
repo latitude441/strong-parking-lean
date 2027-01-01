@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.ParkingSpace.ParkingMap
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,17 +31,17 @@ The case s = 0. pi(e^{w/h} v) = e^w e, because the coordinate i is e^{d_i w/h} e
 
 === STATEMENTS
 * out_eq : For real R0 > 0: Out(R0) = {w in C : log R0 < Re w}, where Out(R0) = {w : R0 < exp(Re w)}.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * out_convex : For each real R0 the set Out(R0) = {w in C : R0 < exp(Re w)} is convex.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * out_open : For each real R0 the set Out(R0) is open.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * out_ev : For each real R0, w is in Out(R0) for all w with a sufficiently large real part.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * out_ne : For each real number B there is a complex number with real part at least B; that is, the filter "Re w -> infinity" on C is not trivial. (The real number R0 is an argument without a role in the statement.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_lift : Let (W, f, d, theta, ds, last, h) be the setting of the paper (W a finite irreducible complex reflection group, not trivial, f basic invariants of the degrees d_1 <= ... <= d_n = h, theta basic equivariant fields with the codegrees ds, d_i + ds_i = h). Let c in W and v in C^n with c v = exp(2 pi i/h)^-1 v and pi(v) = e_n. Let s in C^n and R0 real with |t| <= R0 for each root t of s. Then there is a map x from C to C^n with these properties. x is continuous on Out(R0), pi(x(w)) = s + e^w e_n on Out(R0), and e^{-w/h} x(w) -> v as Re w -> infinity (this is called a lift on Out(R0)). x is analytic at each point of Out(R0). x(w + 2 pi i) = c^{-1} x(w) for w in Out(R0). For each R' >= R0, each lift x' on Out(R') is equal to x on Out(R'). If s = 0, then x(w) = e^{w/h} v on Out(R0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Lifts of outer paths

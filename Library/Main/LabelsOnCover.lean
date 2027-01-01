@@ -10,8 +10,6 @@ public import Library.Bundle.Trivial
 public import Library.ComplexReflection.WellGenerated
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -37,15 +35,15 @@ OBJECTS. W is a finite irreducible group of complex n x n matrices that is gener
 
 === STATEMENTS
 * lift_eq : Let W, f, d, the fields and h be as in the setting (finite irreducible nontrivial reflection group with (D)). Let s be in C^n, let Omega be a preconnected subset of C such that no e^w, w in Omega, is a root of s, and let X and X' be functions that are continuous on Omega with pi(X(w)) = pi(X'(w)) = s + e^w e_n for w in Omega. If X' = X at one point of Omega, then X' = X at all points of Omega.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_limit_cov : In the setting, let J(x)(xi_1(x)|...|xi_n(x)) = M_0(pi(x)) + f_n(x) M_1(pi(x)) with matrices M_0, M_1 that do not depend on the last variable. Let c v = e^(-2 pi i/h) v, pi(v) = e_n, k = m+1 >= 1, and let p, j, L_i, nu_i, N_0 be a universal covering of C minus Sigma with its marked lifts, elements and component. Let all roots of s be in Sigma, let x be the function x_s and rho a homomorphism from the deck group to W with x(delta y) = rho(delta) x(y). Let (v_0; v_1,...,v_k) be the label of rho. Then: (1) for each i in 0,...,k the reflection length of v_i is rk(1-v_i), and this is the multiplicity of sigma_i as a root of s, where the multiplicity is that of a zero of the monic polynomial det(U(s)+t) of t, sigma_0 = 0, sigma_i = e^(2 pi i i/k); if sigma_i is not a root of s, the length is 0; the sum of the lengths is n. (2) There is a point P with x(y) -> P for y in N_0, t(y) -> 0, P is the only such point, pi(P) = s, and for each w in W: w P = P if and only if w fixes each vector that v_0 fixes.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proposition_surj_cov : In the setting (without the matrices M_0, M_1), with c, v, k = m+1 >= 1 and the marked covering as before, let v_0,...,v_k be elements of W with v_0 v_1 ... v_k = c and with sum of rk(1-v_i) equal to n. Then there is exactly one s in C^n with all roots in Sigma for which there is a homomorphism rho = rho_s with the label (v_0; v_1,...,v_k); and the reflection length of v_i is rk(1-v_i) for each i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proposition_Psi_cov : In the setting with the matrices M_0 and M_1, with c, v, k = m+1 >= 1 and the marked covering as before, there is a map Psi from the pairs (subset of W, (k+1)-tuple in W) to C^n such that: each parking function a, that is, a pair (uW_Fix(v_0); v_0,...,v_k) with v_0...v_k = c and sum of the reflection lengths n, has its tuple as the label of some s with a limit point P; if s has the label V and the limit point P, then for each u in W the pair (uW_Fix(V_0), V) is a parking function and Psi of it is uP; Psi is a bijection from the set of the parking functions onto the set of the fixed points of Theta(x) = (-1)^k h E(x) U(pi(x))^k e_n; Psi(w a) = w Psi(a) for w in W; and Psi(g a) = e^(2 pi i/(kh)) Psi(a) for the generator g of the cyclic group, g(C; v_0,...,v_k) = (C v_0...v_(k-1) c^(-1); b v_0 b^(-1), b, v_1,...,v_(k-1)), b = c v_k c^(-1). The values of Psi outside the parking functions have no meaning.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * corollary_factor : In the setting, let z be a primitive h-th root of unity, and let c in W have a regular vector v (on no mirror) with c v = z v. Then the number of n-tuples of reflections of W with product c is n! h^n / |W| (an equation of rational numbers), and any two such tuples are equivalent under the equivalence relation that the moves (..., a, b, ...) -> (..., b, b^(-1) a b, ...) on neighbouring entries generate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Labels on the universal cover

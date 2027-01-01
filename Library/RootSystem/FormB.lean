@@ -37,8 +37,6 @@ public import Mathlib.SetTheory.Cardinal.Order
 public import Library.CoxeterGroups.GeometricRepresentation
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -53,7 +51,7 @@ isLiftable_geometricReflection. The definitions of this copy are the same terms 
 
 === STATEMENTS
 * isLiftable_geometricReflection : Let M be a Coxeter matrix over an arbitrary index set B (entries are natural numbers, and 0 stands for infinity). For all i, j in B the linear maps r_i(v) = v - 2*<a_i, v>*a_i of the real vector space with the basis (a_i), with the bilinear form <a_i, a_j> = -cos(pi/M(i,j)) (and -1 if M(i,j) = 0), satisfy (r_i r_j)^M(i,j) = 1. For M(i,j) = 0 this is the empty relation (r_i r_j)^0 = 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The geometric form, third copy of the definitions

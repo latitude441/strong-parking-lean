@@ -7,8 +7,6 @@ module
 public import Library.FlatStructure.Associativity
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Flat invariants give a Frobenius structure

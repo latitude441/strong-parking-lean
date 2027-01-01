@@ -8,8 +8,6 @@ public import Library.Main.Trace
 public import Library.Strong.Range
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # An invariant of degree three

@@ -10,8 +10,6 @@ public import Library.ThirdParty.UniversalCover.Covering
 public import Library.ThirdParty.SemilocallySimplyConnected.Basic
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -44,51 +42,51 @@ loop_exists: take r from loop_rad. By disc_nmem the circle phi -> z + r e^(i phi
 
 === STATEMENTS
 * bs_open : For every finite set Z of complex numbers, the set of the complex numbers t that are not in Z is open in C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ucov_exists : For every finite set Z of complex numbers there are a type Y (in the lowest universe), a topology on Y and a map p : Y -> C \ Z such that Y is simply connected and p is a covering map.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * IsUCov.lpc : If Y is simply connected and p : Y -> C \ Z is a covering map (Z finite), then Y is locally path connected.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * IsUCov.surj : If Y is simply connected and p : Y -> C \ Z is a covering map (Z finite), then p is surjective.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * IsUCov.trans : If Y is simply connected, p : Y -> C \ Z is a covering map (Z finite), and y, y' in Y have p(y) = p(y'), then there is a deck transformation delta of p with delta . y = y'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * IsUCov.free : If Y is simply connected, p : Y -> C \ Z is a covering map (Z finite), and delta, delta' are deck transformations of p with delta . y = delta' . y for one point y of Y, then delta = delta'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * smul_cont : For every map p : Y -> C \ Z from a topological space Y and every deck transformation delta of p, the map y -> delta . y from Y to Y is continuous.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lft.smul : If g is a lift of q on Omega (g is continuous on Omega and p(g(u)) = q(u) for all u in Omega) and delta is a deck transformation of p, then u -> delta . g(u) is a lift of q on Omega. Here A is any topological space, Omega a subset of A, q : A -> C, g : A -> Y, and p : Y -> C \ Z any map.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lft.mono : If g is a lift of q on Omega and Omega' is a subset of Omega, then g is a lift of q on Omega'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lft.eq : Let Y be simply connected and p : Y -> C \ Z a covering map. If g and g' are lifts of q on a preconnected set Omega and g(u0) = g'(u0) for one u0 in Omega, then g(u) = g'(u) for all u in Omega.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lft.deck : Let Y be simply connected and p : Y -> C \ Z a covering map. If g and g' are lifts of q on a preconnected set Omega that is not empty, then there is a deck transformation delta with g'(u) = delta . g(u) for all u in Omega.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lft.exists : Let Y be simply connected and p : Y -> C \ Z a covering map. Let E be a real normed space, Omega a convex open subset of E, q : E -> C continuous on Omega with q(u) not in Z for all u in Omega, u0 in Omega, and y0 in Y with p(y0) = q(u0). Then there is a function g : E -> Y that is a lift of q on Omega and has g(u0) = y0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Lft.exists' : Let Y be simply connected and p : Y -> C \ Z a covering map. Let E be a real normed space, Omega a convex open subset of E that is not empty, and q : E -> C continuous on Omega with q(u) not in Z for all u in Omega. Then there is a function g : E -> Y that is a lift of q on Omega.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * le_RZ : If z is in the finite set Z, then |z| <= R_Z, where R_Z is the maximum of the absolute values of the elements of Z, and 0 if Z is empty.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * out_nmem : If w is in Out(R_Z), that is, R_Z < e^(Re w), then e^w is not in Z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * end_exists : Let Y be simply connected and p : Y -> C \ Z a covering map. Then there is a function j : C -> Y that is a lift of w -> e^w on Out(R_Z) = { w : R_Z < e^(Re w) }: j is continuous on this set and p(j(w)) = e^w there.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * out_shift : For every real R0, if w is in Out R0 = { w : R0 < e^(Re w) }, then w + 2 pi i is in Out R0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dinf_exists : Let Y be simply connected, p : Y -> C \ Z a covering map, and j a lift of w -> e^w on Out(R_Z). Then there is exactly one deck transformation delta of p with delta . j(w) = j(w + 2 pi i) for all w in Out(R_Z).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lam_eq : If Re w <= 0, then lam(w) = w, where lam(w) = min(Re w, 0) + i Im w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * disc_nmem : Let Z be finite, z in C, r > 0 real with r < |z' - z| for all z' in Z different from z. If t is a complex number with t not 0 and |t| <= 1, then z + r t is not in Z. (z need not be in Z.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * loop_disc : Let Y be simply connected and p : Y -> C \ Z a covering map. Let z in C, r > 0 with r < |z' - z| for all z' in Z different from z, delta a deck transformation, and l : R -> Y continuous with p(l(phi)) = z + r e^(i phi) for all real phi and l(2 pi) = delta . l(0). Then there is g : C -> Y that is a lift of w -> z + r e^(lam(w)) on all of C, lam(w) = min(Re w, 0) + i Im w, with g(w + 2 pi i) = delta . g(w) for all w in C and g(i phi) = l(phi) for all real phi.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * loop_rad : For every finite set Z of complex numbers and every z in C there is a real r > 0 with r < |z' - z| for all z' in Z different from z.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * loop_exists : Let Y be simply connected and p : Y -> C \ Z a covering map. For every complex number z (in Z or not) there is a deck transformation delta that belongs to z: there are r > 0 with r < |z' - z| for all z' in Z different from z, and a continuous l : R -> Y with p(l(phi)) = z + r e^(i phi) for all real phi and l(2 pi) = delta . l(0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The universal cover and its paths

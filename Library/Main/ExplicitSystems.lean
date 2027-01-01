@@ -9,8 +9,6 @@ public import Library.ParkingSpace.RootSpeed
 public import Library.ParkingSpace.ParkingMap
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -38,33 +36,33 @@ The proof in the paper uses the speed of the roots of the point s; this proof is
 
 === STATEMENTS
 * vec_zero : Let U be a complex n x n matrix, q_1, ..., q_n polynomials in t, and c_1, ..., c_n complex numbers with t*q_i + sum_j U_ij*q_j = c_i for all i. Then q_i = 0 for all i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * line_poly : For each complex polynomial p in n variables and all s, e in C^n there is a polynomial P in one variable with P(t) = p(s + t*e) for all complex t.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dv_mul : Let kappa and eps be natural numbers, lc a complex number not 0, and p a complex polynomial in z. Let dv(p) = (1/lc)*(z^eps*p' - kappa*p). Then lc*dv(p) = z^eps*p' - kappa*p.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * expand : Let F be the data of one of the three families (Fam8). At a good point s, for each polynomial p in z, the remainder of p modulo the monic divisor of s is the sum over j of L(p)_j*mu_j*z^{sigma(j)}, where mu_j = a_j*b_j*s_j^{b_j - 1} and L(p)_j is the coefficient of z^{sigma(j)} in this remainder divided by mu_j.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * core : Let W be in the setting of the paper with the pencil M_0 + s_n*M_1, let F be data of one family (Fam8) with the numbers c, lc, eps, kappa and the zeros Y_i, and let k >= 1. Suppose that for each polynomial q in z with coefficients that are polynomials in x (with sum_i q(Y_i) = 0 at each x if eps = 0) there is a polynomial field whose derivative of Y_i is c*Y_i^eps*q(Y_i) for all i. Let G be a polynomial field whose derivative of Y_i at each x is c*Y_i^eps*(1/lc)*q(Y_i), where q is the quotient of chi*u^k by the monic divisor dv, with u = chi if kappa = 0 and u = chi' if kappa = 1. Then for all x the system Theta of the degree k*h+1 is Theta(x) = (-1)^k*(h/c)*G(x).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chi_sum : For complex numbers y_1, ..., y_N the polynomial chi(z) = prod_i (z - y_i) is z^N plus the sum over m = 0, ..., N-1 of (the coefficient of z^m in chi)*z^m.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * de_pow : For x, v in C^n, i in {1, ..., n} and a natural number e: the derivative of x_i^e at x in the direction v is e*x_i^{e-1}*v_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Acts.mul : Let phi: C^n -> C^N be linear, and let the invertible matrices g, g' act in the coordinates phi by (tau, z) and (tau', z'), that is, phi(g x)_i = z_i*phi(x)_{tau^{-1}(i)} for all x and i, and the same for g'. Then g*g' acts by (tau*tau', (z_i*z'_{tau^{-1}(i)})_i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Acts.one : For each linear map phi: C^n -> C^N the identity matrix acts by the identity permutation and the factors 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Acts.inv : If the invertible matrix g acts in the coordinates phi by (tau, z), then g^{-1} acts by (tau^{-1}, (1/z_{tau(i)})_i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Acts.uniq : Let phi: C^n -> C^N be linear and injective. If two invertible matrices g, g' act in the coordinates phi by the same permutation and the same factors, then g = g'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proposition_explicit_A : Let n >= 1, and let phi: C^n -> C^{n+1} be linear and injective with the image {y : y_1 + ... + y_{n+1} = 0}. Let W be the group of all matrices that act on phi(x) by permutations of the coordinates, and let chi_x(z) = prod_i (z - phi(x)_i). (1) There are basic invariants, basic fields and a pencil in the setting of the paper for W with h = n+1, such that the invariants are the coefficients of z^0, ..., z^{n-1} in chi_x, in some order, with the last one equal to chi_x(0). (2) For each choice of such data (with any h in the setting), each k >= 1, each x in C^n and all complex polynomials q, r with chi_x^{k+1} = q*chi_x' + r and deg r < n: h = n+1, and phi(Theta(x))_i = (-1)^k*(n+1)*q(phi(x)_i) for all i, where Theta is the system of the degree k*h+1 for these data.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proposition_explicit_B : Let n >= 1 and e >= 2 (e is the number d of the paper). Let W be the group of the n x n monomial matrices whose non-zero entries are e-th roots of 1, and let chi_x(z) = prod_i (z - x_i^e). (1) There are basic invariants, basic fields and a pencil in the setting of the paper for W with h = e*n, such that the invariants are the coefficients of z^0, ..., z^{n-1} in chi_x, in some order, with the last one equal to chi_x(0). (2) For each choice of such data (with any h in the setting), each k >= 1, each x in C^n and all complex polynomials q, r with chi_x^{k+1} = q*z*chi_x' + r and deg r < n: h = e*n, and Theta(x)_i = (-1)^k*n*x_i*q(x_i^e) for all i, where Theta is the system of the degree k*h+1 for these data.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proposition_explicit_C : Let n >= 2 and e >= 2 with (e, n) not equal to (2, 2) (e is the number d of the paper). Let W be the group of the n x n monomial matrices whose non-zero entries are e-th roots of 1 with the product 1, and let chi_x(z) = prod_i (z - x_i^e). (1) There are basic invariants, basic fields and a pencil in the setting of the paper for W with h = e*(n-1), such that the invariants are, in some order, x_1*...*x_n and the coefficients of z^1, ..., z^{n-1} in chi_x, with the last one equal to the coefficient of z. (2) For each choice of such data (with any h in the setting), each k >= 1, each x in C^n and all complex polynomials q, r with chi_x*(chi_x')^k = q*(z*chi_x' - chi_x) + r and deg r < n: h = e*(n-1), and Theta(x)_i = (-1)^k*(n-1)*x_i*q(x_i^e) for all i, where Theta is the system of the degree k*h+1 for these data.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Explicit systems for the types A, B, C

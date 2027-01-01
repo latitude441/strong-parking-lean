@@ -8,8 +8,6 @@ public import StrongParking.Remarks.TextOnlyMap
 public import StrongParking.Remarks.TextSection45
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement

@@ -9,8 +9,6 @@ public import Library.ParkingSpace.Dihedral
 public import Library.ParkingSpace.RootSpeed
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -47,37 +45,37 @@ table_numbers. The tuples of row 2 are given by j; those of row 3 by j and l mod
 
 === STATEMENTS
 * ze_ne : For each natural number m, zeta = exp(2 pi i/m) is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ze_pow : For each natural number m, zeta^m = 1. (For m = 0 the number zeta is 1 by the convention x/0 = 0.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ss : For each m and each integer l: s_l s_(l-1) = c in I_2(m). (The statement has no condition m >= 3.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * cs : For each m and each integer l: c s_l c^(-1) = s_(l+2) in I_2(m). (The statement has no condition m >= 3.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rank_one : For the identity of I_2(m), the rank of 1 - g with g = 1 is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * prod_single : Let v = (v_1, ..., v_k) be a finite family in a group and i an index such that v_x = 1 for all x != i. Then the product v_1 v_2 ... v_k is v_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Row.fixed : Let m >= 3, k != 0, and let M_0, M_1 be a pencil for the invariants (zw, -(z^m + w^m)) and the basic fields of I_2(m). If the tuple v and the point p are in one row of the table, then Theta(p) = p.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Row.inj : Let m >= 3 and k != 0. Let v, p be in one row of the table and v', p' in one row (maybe another one). If zw has the same value at p and p', and z^m + w^m has the same value at p and p', then v = v'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Row.stab : Let m >= 3 and k != 0, and let v, p be in one row of the table. For each g in I_2(m): g p = p if and only if g y = y for all y in C^2 with v_0 y = y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Row.uniq : Let m >= 3. Let v, p be in one row of the table and v', p' in one row. If v = v', then p = p'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Row.gen : Let k = K + 1 with K >= 0, and let v, p be in one row of the table for m and k. Put b = c v_k c^(-1). Then there is a point p' such that the tuple (b v_0 b^(-1), b, v_1, ..., v_(k-1)) and p' are in one row of the table, and b^(-1) p' = omega_0 p, with omega_0 = exp(2 pi i/(km)). (The statement has no condition m >= 3.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_park : Let m >= 3 and let k be a natural number (0 is allowed). A pair (C, v) of a subset C of I_2(m) and a tuple v = (v_0, ..., v_k) is in Park_c(k) if and only if C = u W_(Fix v_0) for some u in I_2(m) and v is in some row of the table (with some point p).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * proposition_points : Let m >= 3, k = K + 1 with K >= 0, and let M_0, M_1 be a pencil for the invariants (zw, -(z^m + w^m)) and the basic fields of I_2(m). Then: (a) for each tuple v there is a set C with (C, v) in Park_c(k) if and only if v is in some row of the table; (b) if v is in rows with the points p and p', then p = p'; (c) the set of the fixed points of Theta is the set of the points u p with u in I_2(m) and p a point of the table; (d) there is a map Phi with Phi(u W_(Fix v_0), v) = u p for each u and each row v, p of the table, which is a bijection from Park_c(k) to the set of the fixed points of Theta; and for each a in Park_c(k): w a is in Park_c(k) with Phi(w a) = w Phi(a) for each w in I_2(m), and g a is in Park_c(k) with Phi(g a) = omega_0 Phi(a), where omega_0 = exp(2 pi i/(km)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * table_roots : Let m >= 3 and k != 0, and let v, p be in one row of the table. Then there are t_1, t_2 that are the listed roots of a row with the tuple v (0, 0 in row 1; eps_j, eps_j in row 2; 0, eps_j in row 3; eps_i, eps_j in row 4, with eps_x = exp(2 pi i x/k)), and a number t is a root at p (pi(p) + t e_2 is in the image of the mirrors) if and only if t = t_1 or t = t_2.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * table_sizes : Let m >= 3 and k != 0, and let v, p be in one row of the table. The orbit of p under I_2(m) has 1 element if v_0 = c, 2m elements if v_0 = 1, and m elements in the other case.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * table_numbers : Let m >= 3 and let k be a natural number (0 is allowed). The number of the tuples with v_j = c for one j with 1 <= j <= k and all other entries 1 is k. The number of the tuples with v_0 = s_l and v_j = s_(l-1) for some j with 1 <= j <= k and some integer l, all other entries 1, is k m. The number of the tuples with v_i = s_l and v_j = s_(l-1) for some 1 <= i < j <= k and some integer l, all other entries 1, is (k choose 2) m.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The points of the dihedral examples

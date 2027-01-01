@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Bundle.Rays
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -39,15 +37,15 @@ Objects. Let k >= 1, let Sigma be the finite set of 0 and the k-th roots of unit
 
 === STATEMENTS
 * sct_shiftm : For a natural number k >= 1, integers i and m, and a complex number w: w + m (2 pi I) lies in the open strip number i + m k if and only if w lies in the open strip number i. The strip number i is {w : 2 pi i/k < Im w < 2 pi (i+1)/k}.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sct_uniq : For k >= 1, integers i and i', and a complex number w: if w lies in the open strips number i and number i', then i = i'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * coset : Let k >= 1, let p : Y -> C \ Sigma be a universal covering (Sigma = {0} and the k-th roots of unity) with an end map j : C -> Y, let d be the deck transformation at infinity for p and j, and for each integer i let L_i be the lift on the strip number i that agrees with j where Re w > 0. Let w lie in the strip i and w' in the strip i', and let alpha and beta be deck transformations with alpha L_i(w) = beta L_i'(w'). Then there is an integer m with alpha = beta d^m.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gen_top : Let k >= 1, let p : Y -> C \ Sigma be a universal covering, let j satisfy the end condition at infinity (IsEnd), let d be the deck transformation at infinity, let L_i (all integers i) be the sector lifts and nu_i (all integers i) deck transformations with the crossing property IsNu for the ray i. If a subgroup S of the deck group contains d and nu_i for every integer i, then S is the whole deck group.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gen_closure : Under the same hypotheses as gen_top on k, p, j, d, L_i and nu_i: if a subgroup S of the deck group contains d and nu_1, ..., nu_k, then S is the whole deck group. (The statement is about every such subgroup S; it does not say that the generators are free.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Generators of the fundamental group of a finite complement in the plane

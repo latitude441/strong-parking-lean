@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.ParkingSpace.ParkingMap
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,9 +31,9 @@ theorem_main. The library theorem parkingSpaces_of_duality gives for the same da
 
 === STATEMENTS
 * good_iff : Let W be a subgroup of GL(C^n), N a natural number and T a family of n polynomials in n variables. Then T is good (T commutes with W, the coordinates are homogeneous of degree N, the only common zero is 0, and at each fixed point x of T the matrix of the partial derivatives of T_i - x_i has determinant != 0) if and only if T is a system of degree N (the first three conditions) and T is reduced (at no fixed point x is 1 an eigenvalue of dT(x)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * theorem_main : Let W be a subgroup of GL(C^n) that is an irreducible complex reflection group in the sense of IsCRG, and assume the duality d_i + d*_i = h (IsDuality W h). Let m >= 0 be a natural number, k = m + 1, omega a primitive root of unity of order kh, and c in W with an eigenvector of eigenvalue omega^(-k) that is on no mirror. Then: (a) the reflection length of c is n and the rank of 1 - c is n. (b) There is a reduced system of degree kh + 1. (c) For each reduced system T of degree kh + 1, the set V^T is finite with exactly (kh+1)^n elements, and there is a bijection Phi from V^T to Park_c(k) such that for x in V^T and w in W the point w x is in V^T and Phi(w x) = w Phi(x), and omega x is in V^T and Phi(omega x) = g Phi(x). (d) g maps Park_c(k) to itself, g^(kh) is the identity on Park_c(k), W maps Park_c(k) to itself, and g commutes with W there. (e) For each subgroup L of W x Z/(kh), the number of the elements a of Park_c(k) with w g^j a = a for all (w, j) in L (j taken as the representative from 0 to kh - 1) is (kh+1)^(dim V^L), where V^L is the space of the x with omega^j w x = x for all (w, j) in L. (f) For each w in W and each integer j, the number of the a in Park_c(k) with w g^(j mod kh) a = a is (kh+1)^(dim ker(w - omega^(-j))).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The main theorem on zeros and pairs

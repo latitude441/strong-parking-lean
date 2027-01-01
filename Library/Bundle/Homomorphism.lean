@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Bundle.Generators
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -35,7 +33,7 @@ Step 8. The homomorphism delta -> x^(-1) phi(delta) x maps delta_infinity to a a
 
 === STATEMENTS
 * hom_exists : Let k >= 1, let p : Y -> C \ Sigma be a universal covering (Y simply connected, p a covering map), where Sigma is the set of 0 and the k-th roots of unity. Let j be a continuous lift of the exponential function on the set of the w with e^(Re w) greater than the largest absolute value of a point of Sigma. Let delta_infinity be a deck transformation with delta_infinity j(w) = j(w + 2 pi i) on this set. For every integer i let L_i be a continuous lift of the exponential function on the strip 2 pi i/k < Im w < 2 pi (i+1)/k that agrees with j where Re w > 0, and let nu_i be a deck transformation for which there is a continuous lift g of the exponential function on the set {Re w < 0, 2 pi (i-1)/k < Im w < 2 pi (i+1)/k} with g = L_(i-1) below the line Im w = 2 pi i/k and g = nu_i L_i above it. Then for every group G (in the lowest universe of types), every a in G and every b : {0, ..., k-1} -> G there is a group homomorphism phi from the deck group of p to G with phi(delta_infinity) = a and phi(nu_(m+1)) = b_m for every m in {0, ..., k-1}. The uniqueness of phi is not part of the statement.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The homomorphism of the fundamental group

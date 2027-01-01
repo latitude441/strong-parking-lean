@@ -7,8 +7,6 @@ module
 public import Library.FlatStructure.DunklEquation
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The matrix `C` of the product with the unit field is `η`

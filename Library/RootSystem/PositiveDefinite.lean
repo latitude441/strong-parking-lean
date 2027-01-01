@@ -13,8 +13,6 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 public import Mathlib.Topology.MetricSpace.ProperSpace
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,7 +30,7 @@ geometricForm_pos'. Let W be finite. Then I is finite (finite_index), because th
 
 === STATEMENTS
 * geometricForm_pos' : Let M be a Coxeter matrix over an index set I (entry 0 read as infinity), W a finite group and cs a Coxeter system for W with the matrix M. For every finitely supported real vector v on I with v /= 0, B(v, v) > 0, where B is the bilinear form with B(alpha_k, alpha_l) = -cos(pi/M_kl) (and -1 for M_kl = 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The form of a finite Coxeter group is positive definite

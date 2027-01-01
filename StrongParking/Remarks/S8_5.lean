@@ -7,8 +7,6 @@ module
 public import StrongParking.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -28,11 +26,11 @@ enough. Let P be a statement that contains only the degrees, the set of the tupl
 
 === STATEMENTS
 * remark_8_5 : Let W be a finite irreducible complex reflection group with (D) for the number h, let k = m + 1, let omega be a primitive root of unity of order kh, and let c in W have a regular eigenvector for omega^(-k). There is a field automorphism tau of C with tau(omega) = omega_0 = exp(2 pi i/(kh)). For each such tau there are a matrix group W' and an isomorphism e : W -> W' that applies tau to the entries, such that W' is a finite irreducible complex reflection group with (D) for the same h, each list of degrees of W is one of W' and each list of codegrees of W is one of W', e(c) has a regular eigenvector for omega_0^(-k), omega_0^k = exp(2 pi i/h), and e preserves the reflection length. For each number k' the map e gives a bijection from the tuples (v_0, .., v_k') of c to those of e(c), which commutes with g-hat and with every map whose places are words in c, v_0, .., v_k' and their inverses.
-  Reader verdict: STRONGER. It holds for each field automorphism that sends omega to omega_0, and it also carries irreducibility, (D), the degrees and the codegrees.
+  AI reader verdict: STRONGER. It holds for each field automorphism that sends omega to omega_0, and it also carries irreducibility, (D), the degrees and the codegrees.
 * rotG_iso : The isomorphism e also commutes with the map g on tuples with at least two places.
-  Reader verdict: SAME (compared with this clause of the remark only).
+  AI reader verdict: SAME (compared with this clause of the remark only).
 * enough : Let P be a statement on a list of degrees, a set, a subset of it and an operation for each rule, and let P be invariant under bijections. If P holds for each group W' with (D) for h, its degrees and each c' with a regular eigenvector for omega_0^(-k), then P holds for each W with (D) for h, each primitive root of unity omega of order kh and each c with a regular eigenvector for omega^(-k). (k = m + 1.)
-  Reader verdict: SAME (compared with this clause of the remark only). The case omega_0 is a hypothesis, as the sentence intends.
+  AI reader verdict: SAME (compared with this clause of the remark only). The case omega_0 is a hypothesis, as the sentence intends.
 
 Differences from the printed text. (1) The remark takes omega, c, sigma, W' and c' from Step 2 of the proof of Theorem 3.1. Here they are made again in the statement, and e is the inverse of the printed sigma. (2) The phrase "every other map that is defined by the products in the group" is made exact: each place of the image is a word in c, v_0, .., v_k and their inverses, one word for each place, the same word for all tuples. (3) The last sentence of the remark is about statements. It is made exact in `enough`: a statement is a predicate that is invariant under bijections which commute with the maps. The theorem covers rules on k + 1 places. (4) In `enough` the element c' runs through all elements of W' with a regular eigenvector for omega_0^(-k); the paper takes the element of its equation (4.6).
 -/

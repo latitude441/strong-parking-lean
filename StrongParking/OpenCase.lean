@@ -10,8 +10,6 @@ public import Library.ParkingSpace.Monodromy
 public import Library.ParkingSpace.RootSpeed
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Two unitary degrees and a system of degree h + 1 that is not reduced
@@ -1008,7 +1006,7 @@ theorem affine_bound {D0 : ℕ} (hD : D0 < 2 * D.h) {f : Poly n}
     exact sub_eq_zero.mp ((h2 h0).resolve_left h0)
   have h4 : wt m = D0 := Nat.pow_right_injective (le_refl 2) (by exact_mod_cast h3)
   have h5 : D.d D.last * m D.last ≤ wt m := Finset.single_le_sum (f := fun k => D.d k * m k) (fun _ _ => Nat.zero_le _) (Finset.mem_univ _)
-  
+
   rw [D.d_last] at h5
   by_contra hc
   have : D.h * 2 ≤ D.h * m D.last := Nat.mul_le_mul_left _ (by omega)

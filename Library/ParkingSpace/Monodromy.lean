@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.ParkingSpace.ZerosOfSystem
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,11 +28,11 @@ lemma_monodromy_four. By `lemma_springer`, 1 - c has the rank n for a regular el
 
 === STATEMENTS
 * line_poly : Let g be a polynomial on C^n and x, v in C^n. Then there is a polynomial p in one variable with p(l) = g(x + l v) for all complex l.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_monodromy_three : Let (W, f, d, theta, ds, last, h) be the setting of the paper and M_0, M_1 the matrices of its pencil. Let U_reg be the set of the points s in C^n for which the polynomial det(U(s) + X) in X has no multiple root. Then there is a polynomial g, not 0, with U_reg = {s : g(s) not 0}; U_reg is open, dense and connected (in the usual topology, and not empty); and for all s in U_reg and all complex a the point s + a e_n is in U_reg.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_monodromy_four : Let (W, f, d, theta, ds, last, h) be the setting of the paper and c in W an element with an eigenvector for the eigenvalue exp(2 pi i/h)^-1 that no reflection of W fixes. Then the reflection length of c is n and the rank of 1 - c is n.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Monodromy on a line in general position

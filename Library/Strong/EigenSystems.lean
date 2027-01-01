@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Strong.Definitions
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -31,15 +29,15 @@ thm8_of_eigen, eigen_of_par, thm8_of_par. The hypothesis EigenHsop gives for eac
 
 === STATEMENTS
 * jac_sub : Let theta_1, ..., theta_n be polynomials in n variables over C and p a point of C^n. The matrix with the entries (d(theta_i - X_i)/dX_j)(p) is the matrix with the entries (d theta_i/dX_j)(p) minus the identity matrix.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fixed_singular : Let D >= 2, let theta_1, ..., theta_n be homogeneous polynomials of degree D in n variables over C whose only common zero is 0, and let x, u be nonzero vectors of C^n and a a complex number with theta(x) = a x and J(x) u = a u, where J(x) is the matrix of the partial derivatives (d theta_i/dX_j)(x). Then there is a complex number s, not 0, such that theta(sx) = sx and the determinant of the matrix of the partial derivatives of the theta_i - X_i at sx is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fix_finite : Let D >= 2, let S be a finite set of indices and let T_t (t in S) be homogeneous polynomials of degree D in the variables X_t (t in S) over C whose only common zero is 0. Then the set of the points x with T_t(x) = x_t for all t is finite.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * not_reduced_of_singular : Let theta_1, ..., theta_n be polynomials in n variables over C such that the set of the points x with theta(x) = x is finite, and let p be such a point at which the matrix of the partial derivatives of the theta_i - X_i has the determinant 0. Then the quotient of the polynomial ring by the ideal of the theta_i - X_i is not reduced. (The theta_i need not be homogeneous.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * thm8_of_par : This is an implication from the hypothesis ParHsop. Suppose that for all n >= 3, all finite irreducible real reflection groups W on R^n and all Coxeter elements c of W there are a choice theta of degree h+1 (h the order of c; homogeneous, 0 the only common zero, finite quotient, W-equivariant), vectors x and u of C^n that are not 0 and a complex number a such that each vector y that is fixed by all w in W with wx = x is a multiple of x, theta(x) = a x, and J(x) u = a u. Then for all such n, W, c there is a choice theta of degree h+1 such that the quotient of the polynomial ring by the ideal of the theta_i - X_i is not reduced, and there is a point p with theta(p) = p at which the determinant of the matrix of the partial derivatives of the theta_i - X_i is 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Systems of parameters on eigenspaces

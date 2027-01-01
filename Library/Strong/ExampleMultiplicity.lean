@@ -10,8 +10,6 @@ public import Library.ComplexReflection.ParkingOrbit
 public import Library.Strong.ExampleMarks
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -37,19 +35,19 @@ example_four. The fibre over v has mult(v) = 4 elements.
 
 === STATEMENTS
 * Ract_comp : Let W be a subgroup of GL_n(C), w and w' in W, and a = (C, v) a pair of a subset C of W and a k-tuple v of elements of W. Then Ract w (Ract w' a) = Ract (w w') a, where Ract w (C, v) = (w C, v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * Ract_one : Let W be a subgroup of GL_n(C) and a = (C, v) a pair of a subset C of W and a k-tuple of elements of W. Then Ract 1 a = a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * a0 : For all complex a, b, c: the matrix of s_0 maps (a, b, c) to (a, -c, -b).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * a1 : For all complex a, b, c: the matrix of s_1 maps (a, b, c) to (b, a, c).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * a2 : For all complex a, b, c: the matrix of s_2 maps (a, b, c) to (a, c, b).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mult_four : Let s be a complex number with 3 s^4 = 1. Then the multiplicity of the fixed point (s, s, s) of T = (x^5 + 2 x y^2 z^2, y^5 + 2 y x^2 z^2, z^5 + 2 z x^2 y^2) is 4, that is, the localization of C[x, y, z] / (T(x) - x) at the classes of the polynomials that are not 0 at (s, s, s) has the dimension 4 over C.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * example_four : Let c be a Coxeter element of W = S_4 (acting on C^3 as above), let s be a complex number with 3 s^4 = 1, let T' be a homogeneous map of degree 5 that commutes with W, has the only zero 0 and has only simple fixed points, and let Phi be a deformation map for c, k = 1, omega = exp(2 pi i / 4), T and T'. Then exactly 4 pairs a in Park (cosets with factorizations c = v_0 v_1 whose reflection lengths have the sum 3) satisfy Phi(a) = (s, s, s).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The example in rank three: the multiplicity four

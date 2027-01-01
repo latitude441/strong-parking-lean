@@ -7,8 +7,6 @@ module
 public import Mathlib
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -30,13 +28,13 @@ act_mem. The tuple is not changed, and w u W_X is the coset of wu.
 
 === STATEMENTS
 * isRefl_conj : Let V be a real inner product space of finite dimension, g a linear isometry of V that is a reflection (g x = x - 2 (<a, x>/<a, a>) a for all x, with some a different from 0), and h any linear isometry of V. Then h g h^(-1) is a reflection in the same sense.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rho_x : Let c be in W and let a = (C, y) be a pair of a subset C of W and a tuple y = (y_0, .., y_m) in W. Let R(y) = y_m ... y_1 y_0, and let z = (y_1, .., y_m, c y_0 c^(-1)) be the tuple of rho_c(a). Then R(z)^(-1) c = y_0 (R(y)^(-1) c) y_0^(-1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * rho_mem : Let c be in W, m >= 0, and let (C, y) be a parking function of c with the m + 1 free factors y_0, .., y_m: with v_0 = R(y)^(-1) c, C = {u t : t in W fixes each vector fixed by v_0} for some u in W, and l(v_0) + l(y_0) + ... + l(y_m) = dim V, where l is the least number of reflections of W in a factorization (and 0 for an element that is no product of reflections of W). Then (C y_0^(-1); y_1, .., y_m, c y_0 c^(-1)) is a parking function of c with m + 1 free factors.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * act_mem : Let c and w be in W, M >= 0, and let (C, y) be a parking function of c with M free factors (as in rho_mem, with M in place of m + 1). Then (wC, y) is a parking function of c with M free factors.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Reflection length and the reflection representation

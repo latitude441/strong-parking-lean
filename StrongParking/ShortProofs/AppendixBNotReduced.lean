@@ -9,8 +9,6 @@ public import StrongParking.ShortProofs.AppendixBLinearSpaces
 public import StrongParking.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # A system that is not reduced
@@ -55,10 +53,10 @@ The proof has no case split on the type of W and uses no classification and no c
   Reader: SAME (the reader saw the Lean statement without its comment and without the paper)
 * not_reduced_exists : Proposition B.1 in the form of the theorem `StrongParking.not_reduced_exists` of `Statements.lean`. The two theorems have exactly the same type; the last line of this file checks it. So the
   reader's verdict for that theorem holds here, and this theorem had no reading of its own.
-  Reader verdict: FAITHFUL (the verdict for `StrongParking.not_reduced_exists`)
+  AI reader verdict: FAITHFUL (the verdict for `StrongParking.not_reduced_exists`)
 * not_reduced_three : the case n >= 3, which is the printed proposition. `not_reduced_exists` uses it for n >= 3. The case n = 2 of `not_reduced_exists` is not a part of the appendix; it uses the library theorem
   `PARKRANGE.fuss`.
-  Reader verdict: SAME as the printed Proposition B.1
+  AI reader verdict: SAME as the printed Proposition B.1
 -/
 
 noncomputable section
@@ -137,7 +135,7 @@ theorem de_flat (Y : Submodule ℂ (Fin n → ℂ)) {f : Pol n} (hf : ∀ z ∈ 
     induction f using MvPolynomial.induction_on with
     | C a => simp [l]
     | add p q hp hq => simp only [map_add, Polynomial.eval_add, hp, hq]
-    | mul_X p i hp => 
+    | mul_X p i hp =>
       rw [map_mul, Polynomial.eval_mul, hp, map_mul]
       simp only [l, aeval_X, Polynomial.eval_add, Polynomial.eval_C, Polynomial.eval_mul, Polynomial.eval_X, eval_X, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   have h2 : ∀ f, Polynomial.eval 0 (Polynomial.derivative (l f)) = de z v f := fun f => by

@@ -7,8 +7,6 @@ module
 public import StrongParking.Remarks.S12_7b
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The four values of lambda in the table of Section B.7
@@ -33,7 +31,7 @@ These are four explicit maps, so a computation is the proof that the paper gives
 
 === READER
 A separate AI reader read the Lean statements and their definitions, not the proofs, and compared them with the printed sentences. This is not a check by a person.
-Reader verdict, `line_values`: FAITHFUL ON A SMALLER SCOPE than the table: the column lambda only. The ranks of the table are not in the theorem. The reader computed the four values again from the Lean definitions in exact arithmetic. The reader did not compare the maps and the vectors with the print; for the maps this comparison is in `S12_7b.lean` (`remark_12_7_printed_maps`).
+AI reader verdict, `line_values`: FAITHFUL ON A SMALLER SCOPE than the table: the column lambda only. The ranks of the table are not in the theorem. The reader computed the four values again from the Lean definitions in exact arithmetic. The reader did not compare the maps and the vectors with the print; for the maps this comparison is in `S12_7b.lean` (`remark_12_7_printed_maps`).
 -/
 
 namespace StrongParking.TextLineValues

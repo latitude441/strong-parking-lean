@@ -9,8 +9,6 @@ public import Library.ParkingSpace.Monodromy
 public import Library.ParkingSpace.WeightedBezout
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -36,11 +34,11 @@ theorem_orbit_two. (a) T_X(x) = 0 if and only if U(pi(x)) X(pi(x)) = 0, as in (d
 
 === STATEMENTS
 * theorem_orbit_one : Assume the Setting for W, f, theta, h (an irreducible complex reflection group with basic invariants, basic equivariant fields and the duality of degrees and codegrees), let M_0, M_1 be the pencil, and let k >= 1. There is a linear bijection Phi from X_k to the space of the W-equivariant polynomial maps whose coordinates are 0 or homogeneous of degree kh + 1, with Phi(X)(x) = h E(x) X(pi(x)) for all X and x. For each X in X_k: for each x, Phi(X)(x) = x if and only if G_X(pi(x)) = 0; the image under pi of the set of the fixed points of Phi(X) is the set of the zeros of G_X; and for two fixed points x, x' of Phi(X), pi(x) = pi(x') if and only if x' = w x for some w in W.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * theorem_orbit_three : Assume the Setting and the pencil, let k >= 1, let X be a family of polynomials with X(s) = (-1)^k U(s)^k e_n for all s, and let G be a family of polynomials with the values G_X(s) = U(s) X(s) - U(s) e_n. Then X is in X_k; T_X(x) = Theta_k(x) for all x; at each zero s of G the differential of G is invertible; G(s) = 0 if and only if each root t of s (that is, each t for which s + t e_n is in the discriminant) satisfies t = 0 or t^k = 1; the set of the zeros of G is finite; and its number of elements, as a rational number, is the product over i of (kh + d_i)/d_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * theorem_orbit_two : Assume the Setting and the pencil, let k >= 1, let X be in X_k, let T be a family of polynomials with the values T_X(x) = h E(x) X(pi(x)), and let G be a family of polynomials with the values G_X(s). Then T is a system of degree kh + 1 if and only if for each s: U(s) X(s) = 0 if and only if s = 0. If T is a system of degree kh + 1, then: the set of the zeros of G is finite; the sum of the multiplicities of the zeros of G, as a rational number, is N_k = the product over i of (kh + d_i)/d_i; T is reduced if and only if each zero of G has the multiplicity 1; and T is reduced if and only if the number of the zeros of G is N_k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The orbits of the zeros

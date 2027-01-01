@@ -7,8 +7,6 @@ module
 public import Library.FlatStructure.FrobeniusStructure
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Flat invariants exist

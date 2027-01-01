@@ -7,8 +7,6 @@ module
 public import StrongParking.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Examples 4.7, 4.10 and 5.10: the group S_3, its discriminant and the map Θ
@@ -92,11 +90,11 @@ No published theorem is a hypothesis. There is no `sorry`, and the axioms are `p
 
 === STATEMENTS
 * example_U : Example 4.7.
-  Reader verdict: SAME as the printed example
+  AI reader verdict: SAME as the printed example
 * example_roots : Example 4.10. The pencil M_0, M_1 of the hypothesis exists by `example_U`, and a pair (c, v) exists by `example_labels`.
-  Reader verdict: SAME as the printed example
+  AI reader verdict: SAME as the printed example
 * example_Theta : Example 5.10, and the three real points of the figure.
-  Reader verdict: SAME as the printed example
+  AI reader verdict: SAME as the printed example
 -/
 
 open MvPolynomial Module Matrix

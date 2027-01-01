@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Bundle.Infinity
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -33,63 +31,63 @@ circ_zero. Let w0 be in Sct(0) with Re w0 < 0 and put l(phi) = g(w0 + i phi). It
 
 === STATEMENTS
 * kpos : For a natural number k >= 1, the real number k is positive.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * wpos : For k >= 1, 0 < 2 pi / k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sa_eq : For every natural k and integer i, sa(i) = i * (2 pi / k) (for k = 0 the quotient is 0 by the convention x/0 = 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sa_add : For every natural k and integers i, m: sa(i + m) = sa(i) + sa(m).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sa_one : For every natural k: sa(1) = 2 pi / k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sa_zero : For every natural k: sa(0) = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sa_lt : For k >= 1 and integers i, m: sa(i) < sa(m) if and only if i < m.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sa_le : For k >= 1 and integers i, m: sa(i) <= sa(m) if and only if i <= m.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sct_convex : For every natural k and integer i, the strip Sct(i) = {w : sa(i) < Im w < sa(i+1)} is a convex subset of C over R.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sct_open : For every natural k and integer i, the strip Sct(i) is open.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inn_open : For every natural k and integer i, the set Inn(i) = {w : Re w < 0, sa(i-1) < Im w < sa(i+1)} is open.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sig_mem : Let k >= 1. If e^w is in Sig = {0} union {e^{2 pi i j / k}}, then Re w = 0 and there is an integer i with Im w = sa(i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_sig : Let k >= 1. For each integer i the number e^{i sa(i)} (imaginary unit times the real number sa(i)) is in Sig.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * out_iff : Let k >= 1. A complex w is in the end region of Sig (e^{Re w} greater than the maximum of |z| over z in Sig) if and only if 0 < Re w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sct_nmem : Let k >= 1 and w in Sct(i) for an integer i. Then e^w is not in Sig.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * neg_nmem : Let k >= 1 and Re w < 0. Then e^w is not in Sig.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * im_shift' : For every complex w: Im(w + 2 pi i) = Im w + 2 pi, and Re(w + 2 pi i) = Re w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inn_low : For every natural k: if w is in Inn(i) and Im w < sa(i), then w is in Sct(i - 1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * inn_up : For every natural k: if w is in Inn(i) and sa(i) < Im w, then w is in Sct(i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sa_mid : For k >= 1 and an integer i: sa(i) < sa(i) + pi/k and sa(i) + pi/k < sa(i+1).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * jl : Let k >= 1 and let j be an end of p : Y -> C minus Sig (a continuous lift of e^w over the end region). Then j is a lift of e^w on {w : Re w > 0}.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * del_exists : Let k >= 1, p : Y -> C minus Sig the universal covering, j an end of p, and i an integer. Then there is a map L : C -> Y that is a lift of e^w on Sct(i) and equals j at the points of Sct(i) with Re w > 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nu_exists : Let k >= 1, p the universal covering of C minus Sig, and let L(i), for all integers i, be maps with IsDel p j i L(i) for one map j. (It is not a hypothesis that j is an end.) Then for each integer i there is exactly one deck transformation nu for which some lift g of e^w on Inn(i) equals L(i-1) where Im w < sa(i) and equals nu L(i) where Im w > sa(i).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * sct_shift : Let k >= 1 and i an integer. Then w + 2 pi i is in Sct(i + k) if and only if w is in Sct(i) (in the first expression i is the imaginary unit).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exp_shift : For every complex w: exp(w + 2 pi i) = exp(w).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * del_shift : Let k >= 1, p the universal covering, delta_inf the deck transformation with delta_inf j(w) = j(w + 2 pi i) on the end region, and IsDel p j i L(i) for all integers i. Then for each integer i and each w in Sct(i): L(i+k)(w + 2 pi i) = delta_inf L(i)(w).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * nu_shift : Under the hypotheses of del_shift, let nu_i satisfy IsNu p L i nu_i for all integers i. Then nu_{i+k} = delta_inf nu_i delta_inf^{-1} for each integer i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * disc_zero : Let k >= 1, p the universal covering, IsDel p j i L(i) and IsNu p L i nu_i for all integers i. Then there is a lift g of e^w on {Re w < 0} such that for every natural number m (not only m <= k) and every w in Sct(m) with Re w < 0: g(w) = nu_1 nu_2 ... nu_m L(m)(w).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * circ_zero : Under the hypotheses of nu_shift, let w0 be in Sct(0) with Re w0 < 0. Then there is a continuous map l from R to Y with p(l(phi)) = e^{w0} e^{i phi} for all real phi, l(0) = L(0)(w0), and l(2 pi) = (nu_1 nu_2 ... nu_k delta_inf) L(0)(w0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Sectors and shifts

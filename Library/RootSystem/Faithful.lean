@@ -9,8 +9,6 @@ public import Library.RootSystem.Bridge
 public import Library.CoxeterGroups.ParabolicMembership
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,13 +24,13 @@ injective, geometricRepresentation_injective'. Let sigma(w) = 1 and suppose w !=
 
 === STATEMENTS
 * conj_apply : Let cs be a Coxeter system for W with the matrix M on the index set B, sigma its geometric representation on the real vector space with the basis al_i. For all w in W, i in B and v: sigma(w s_i w^-1) v = v - 2 B(sigma(w) al_i, v) sigma(w) al_i, where B(.,.) is the canonical form with B(al_i, al_j) = -cos(pi/M(i,j)) (and pi/0 = 0, so the value is -1 for the entry 0). No hypothesis on the signs of roots is used.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * injective : Let cs be a Coxeter system for W for which TitsFacts holds (sigma(w) al_i has only coordinates >= 0 if l(w) < l(w s_i), only coordinates <= 0 if l(w s_i) < l(w), and each root has exactly one of the two signs). Then the geometric representation sigma is injective.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_injective' : The same statement as "injective": if TitsFacts holds for the Coxeter system cs, then the geometric representation of cs is injective. TitsFacts is a hypothesis of the statement.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_conj_apply' : The same statement as "conj_apply": for all w in W, i in B and v, sigma(w s_i w^-1) v = v - 2 B(sigma(w) al_i, v) sigma(w) al_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The geometric representation is faithful

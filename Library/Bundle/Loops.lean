@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Bundle.Cover
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -28,19 +26,19 @@ dinf_prod. Choose u with |u| = 1 such that the coordinates Re(zu) of the points 
 
 === STATEMENTS
 * quad : Let p: Y -> C - Z be a universal covering, z, u complex, r real, l a lift of th -> z + r u e^(i th) on all of R, d a deck element with l(th + 2 pi) = d l(th) for all th. Let gR, gT, gL, gB be lifts of the identity on sets R, T, L, B that contain the arcs [-pi/4, pi/4], [pi/4, 3pi/4], [3pi/4, 5pi/4], [5pi/4, 7pi/4] of this circle, and let gR = GR gT at the point of pi/4, gL = Gl gT at 3pi/4, gL = gB at 5pi/4 and gR = gB at 7pi/4, with deck elements GR, Gl. Then d = a (GR Gl^(-1)) a^(-1) for some deck element a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * pt : For |u| = 1 and real x, y: the number t = (x + i y) u^(-1) has Re(t u) = x and Im(t u) = y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * agree : Let |u| = 1, p a universal covering of C - Z, g and g' lifts of the identity on sets X and X', and let the open box a < Re(tu) < b, c < Im(tu) < d lie in X and in X'. If g and g' agree at one point of the box, they agree at all its points.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * jump : Let |u| = 1, |z'| < K for all z' in Z, p a universal covering of C - Z, gm and gp lifts of the identity on Im(tu) < -K and Im(tu) > K, z in Z, d a loop element at z, a < Re(zu) < c, and z the only point of Z with coordinate between a and c. If the strip (a, Re(zu)) has a strip lift with the element Gl and the strip (Re(zu), c) one with the element Gr, then Gr = e d e^(-1) Gl for some deck element e.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * gap : For a finite set Z of complex numbers, a complex u and a real y there is eta > 0 with |Re(zu) - y| >= eta for all z in Z with Re(zu) not equal to y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * chain : Let |u| = 1, |z| < K on Z, p a universal covering, gm, gp as in jump, z -> Re(zu) injective on Z, dz(z) a loop element at z for each z in Z, and let the strip (a,b) have a strip lift with the element G; let a < x < b with x not a coordinate of a point of Z. For each N, each x' > x that is not a coordinate of a point of Z and has exactly N points of Z with x < Re(zu) < x', and each strip (a',b') containing x' with a strip lift with the element G': there is a finite list of pairs (z_i, e_i) of a complex number and a deck element, with different first entries, which are exactly the points of Z with x < Re(zu) < x', such that G' = (product of e_i dz(z_i) e_i^(-1) in the order of the list) G.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * dinf_prod : Let p: Y -> C - Z be a universal covering, j an end at infinity, d a deck element of the loop at infinity for j, and dz(z) a loop element at z for each z in Z. Then there is a finite list of pairs (z_i, e_i) with different first entries, which are exactly the points of Z, such that d is the product of the e_i dz(z_i) e_i^(-1) in the order of the list.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Products of loops

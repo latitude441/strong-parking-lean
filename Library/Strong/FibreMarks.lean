@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Strong.EverySystem
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -27,19 +25,19 @@ marks_general. Let S be a set of operations, E the common fixed space of M_k for
 
 === STATEMENTS
 * IsCoord.AB : Let E be a subspace of C^n and B (n x d), A (d x n) complex matrices with IsCoord E B A, that is A B = 1 and E = {B y : y in C^d}. Then A (B y) = y for all y in C^d.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * IsCoord.mem : Under IsCoord E B A, B y is in E for every y in C^d.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * IsCoord.dim : Under IsCoord E B A, the dimension of E over C is d.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_coord : For every complex subspace E of C^n there are a natural number d and matrices B (n x d) and A (d x n) with IsCoord E B A.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eval_line : For tuples T, T' of n polynomials in n variables over C, t in C, x in C^n and an index i: the value at x of the i-th component of T + t (T' - T) is T_i(x) + t (T'_i(x) - T_i(x)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * limit_basic : Let op_k map P into P for each k, and let IsLimitMap P op M T T' Phi hold. Then Phi maps P into the set of fixed points of T, and Phi(op_k a) = M_k Phi(a) for every k and every a in P. (No condition on the degrees of T and T' is made.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * marks_general : Let D >= 2; let all components of T and of T' be homogeneous of degree D; let 0 be the only common zero of T; let op_k map P into P for each k; assume that for all t not 0 near 0 the map T_t = T + t (T' - T) has only the zero 0, and det of the derivative of T_t(x) - x is not 0 at each fixed point of T_t; let IsLimitMap P op M T T' Phi hold. Let S be a set of indices k, and E the subspace of the x with M_k x = x for all k in S; assume that T(x) and T'(x) are in E for all x in E. Let IsCoord E B A with B of size n x d, and let v be a fixed point of T that is in E. Then the number of the a in P with Phi(a) = v and op_k a = a for all k in S (the cardinality as a natural number, 0 for an infinite set) is the multiplicity at A v of the fixed point scheme of the restricted map y -> A T(B y): the dimension over C of the localization at A v of C[y_1..y_d] modulo the polynomials (A T(B y))_i - y_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Fixed points of subgroups on the fibres of a limit map

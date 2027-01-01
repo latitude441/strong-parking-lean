@@ -7,8 +7,6 @@ module
 public import StrongParking.ExampleS3
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Example 2.1 of the short parking paper (spine:ex:Theta): the bijection for `S_3`

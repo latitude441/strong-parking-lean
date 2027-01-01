@@ -7,8 +7,6 @@ module
 public import StrongParking.Remarks.NonReducedComponent
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The dimensions in the text after Proposition B.3

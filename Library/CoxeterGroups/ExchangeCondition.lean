@@ -41,13 +41,13 @@ exists_isReduced_sublist. Induction on the number of letters. If w is reduced, t
 
 === STATEMENTS
 * IsReduced.isChain_ne : For a Coxeter system over any index set B with group W: if a word (a list of elements of B) is reduced, then any two consecutive letters of it are different.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exchangeCondition : Let w be a reduced word of a Coxeter system and i in B such that the simple reflection s_i is a left descent of the product P(w), that is l(s_i*P(w)) < l(P(w)). Then there is a position j, 0 <= j < number of letters of w, such that s_i*P(w) = P(w') and w' is reduced, where w' is w with the letter at the position j deleted. (Positions start at 0. W and B can be infinite.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exchangeCondition_right : Let w be a reduced word of a Coxeter system and i in B such that s_i is a right descent of P(w), that is l(P(w)*s_i) < l(P(w)). Then there is a position j, 0 <= j < number of letters of w, such that P(w)*s_i = P(w') and w' is reduced, where w' is w with the letter at the position j deleted.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_isReduced_sublist : For every word w of a Coxeter system there is a word v that is obtained from w by deleting letters (possibly none, the order is kept), is reduced, and has the same product P(v) = P(w).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # The strong exchange condition

@@ -7,8 +7,6 @@ module
 public import StrongParking.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -26,7 +24,7 @@ No bijection. Suppose that an injective map Phi from Park_c(k) to V^T commutes w
 
 === STATEMENTS
 * remark_10_4 : Let W be a finite irreducible complex reflection group with (D), with its basic invariants, basic fields, degrees and the number h, let c have a regular eigenvector for zeta^(-1), and let k = m + 1. (1) Exactly kh + 1 elements a of Park_c(k) have c g^k(a) = a. (2) Let omega be a primitive root of unity of order kh such that omega^(-k) is not an eigenvalue of c. For every system T of degree kh + 1 the only x in V^T with omega^k c x = x is 0, and there is no injective map from Park_c(k) to V^T that commutes with c and carries g to the multiplication by omega.
-  Reader verdict: STRONGER. It also says that no injective map that commutes with c and carries g to omega exists.
+  AI reader verdict: STRONGER. It also says that no injective map that commutes with c and carries g to omega exists.
 
 Differences from the printed text. (1) The printed condition "if (6) fails" is the statement (6) of Theorem 10.1 for u: omega_0^u is the root omega, and (6) says that omega^(-k) is an eigenvalue of c. Here the condition is written for omega directly. (2) The sentence "one element shows it" is made exact by the last clause: the count for the element c g^k alone excludes a bijection. The clause is stronger than the printed one, because the map is only injective and commutes with c only.
 -/

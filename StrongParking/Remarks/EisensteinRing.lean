@@ -7,8 +7,6 @@ module
 public import StrongParking.Remarks.GramGroup
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # The ring of the Eisenstein integers and its reduction modulo the prime over three

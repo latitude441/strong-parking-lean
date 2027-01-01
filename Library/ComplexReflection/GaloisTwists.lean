@@ -9,8 +9,6 @@ public import Library.ComplexReflection.Groups
 public import Library.ComplexReflection.WellGenerated
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -63,69 +61,69 @@ all_roots (Corollary 10.5, first part). c^u is regular for ze^(-u) = (om^u)^(-k)
 
 === STATEMENTS
 * reg_of_eig : Let W be a finite irreducible group of complex n x n matrices, not trivial, with IsDuality(W, h). Let rho be a primitive h-th root of unity that is an eigenvalue of w in W. Then w has an eigenvector with the eigenvalue rho whose stabilizer in W is trivial. (The statement that the eigenspace is a line is not a part of it.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * diag_form : Let W be a finite group of complex n x n matrices with basic invariants of degrees d_i and basic equivariant fields. Let z be a complex number, not 0, and let c in W have an eigenvector with the eigenvalue z^(-1) and a trivial stabilizer. Then there is an invertible matrix J with c = J^(-1) diag(z^(d_i - 1)) J (d_i - 1 is a subtraction of natural numbers).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * charpoly_diag : Let c be in W and c = J^(-1) diag(mu_1, ..., mu_n) J with an invertible matrix J. Then the characteristic polynomial of c is the product of the X - mu_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * prod_single : Let x be an element of a group, and j < N natural numbers. The product of the list of N elements that has x at the place j (counted from 0) and 1 at all other places is x.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * free : Let W be a group of complex n x n matrices, c in W with the reflection length n, m >= 0, k = m + 1, and omega a complex number, not 0. Let F be a map from the pairs of a subset of W and a list of k + 1 elements of W to C^n that is injective on Park_c(k), with F(w p) = w F(p) and F(g p) = omega F(p) for all w in W and p in Park_c(k). Then c has an eigenvector with the eigenvalue omega^(-k) whose stabilizer in W is trivial. Neither the finiteness of W nor that F has values in the fixed points of a system is assumed.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * ze_prim : For h > 0, exp(2 pi i/h) is a primitive root of unity of order h.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * om_prim : For h > 0 and m >= 0, exp(2 pi i/((m + 1)h)) is a primitive root of unity of order (m + 1)h.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * om_pow_eq : For h > 0 and m >= 0, the (m + 1)-th power of exp(2 pi i/((m + 1)h)) is exp(2 pi i/h).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mat_pow : For w in W and a natural number k, the matrix of w^k is the k-th power of the matrix of w.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * finrank_Efix : Let w be in W, v a natural number and omega a complex number, not 0. The dimension of the space of the x in C^n with omega^v w x = x is the dimension of the eigenspace of w for the eigenvalue omega^(-v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * mem_of_fixed : Let omega be a primitive root of unity of order N > 0, F a subfield of C with F contained in Q(omega), and x in Q(omega). Suppose that each automorphism tau of the field C that fixes each element of F also fixes x. Then x is in F.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * trace_mem : For w in W, the trace of w is in QW, the subfield of C that the traces of the elements of W generate.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * QW_le : Let W be a finite irreducible group of complex matrices, not trivial, with IsDuality(W, h), and let c in W have an eigenvector with the eigenvalue exp(-2 pi i/h) and a trivial stabilizer. Then QW is contained in Q(exp(2 pi i/h)).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * eig_of_reg : Let W be a finite irreducible group of complex matrices, not trivial, and let c in W have an eigenvector with the eigenvalue rho whose stabilizer in W is trivial. Then rho is an eigenvalue of c (with an eigenvector that is not 0).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * fix_iff : Let W, h and c be as in QW_le, ze = exp(2 pi i/h), and let tau be an automorphism of the field C. Then tau fixes each element of QW if and only if tau(ze)^(-1) is an eigenvalue of c.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * reg_pow : Let c in W have an eigenvector with the eigenvalue rho and a trivial stabilizer, and let k be a natural number. Then c^k has such an eigenvector with the eigenvalue rho^k.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * reg_zpow : Let c in W have an eigenvector with the eigenvalue rho and a trivial stabilizer, let rho be not 0 and u an integer. Then c^u has such an eigenvector with the eigenvalue rho^u.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * reg_conj : Let c in W have an eigenvector with the eigenvalue rho and a trivial stabilizer, and let c' be conjugate to c in W. Then c' has such an eigenvector with the eigenvalue rho.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * isEig_iff_deg : Let W be a finite irreducible group of complex matrices, not trivial, with basic invariants of degrees d_i and basic equivariant fields, let h > 0, and let c in W have an eigenvector with the eigenvalue exp(-2 pi i/h) and a trivial stabilizer. Then a complex number mu is an eigenvalue of c if and only if mu = exp(2 pi i/h)^(d_i - 1) for some i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * roots_free : Let W be a finite irreducible complex reflection group (IsCRG) with IsDuality(W, h). Let c' in W be of order h with an eigenvector that no reflection fixes. Let m >= 0, k = m + 1, let omega be a primitive root of unity of order kh, let T be a system of degree kh + 1 (homogeneous, commutes with W, 0 is its only zero), and let F be a map that carries Park_c'(k) injectively into the fixed points of T, with F(w p) = w F(p) and F(g p) = omega F(p) for all w in W and p in Park_c'(k). Then c' has an eigenvector with the eigenvalue omega^(-k) that no reflection fixes.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * roots_field : Let W be IsCRG with IsDuality(W, h), ze = exp(2 pi i/h), and let c in W have an eigenvector with the eigenvalue ze^(-1) that no reflection fixes. Let s be an integer that is prime to h such that ze^(-s) is an eigenvalue of c. Then QW is contained in Q(ze), and each automorphism sigma of Q(ze) with sigma(ze) = ze^s fixes each element of QW.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * roots_main : Let W be IsCRG with IsDuality(W, h) and with codegrees ds_i, ze = exp(2 pi i/h), and let c in W have an eigenvector with the eigenvalue ze^(-1) that no reflection fixes. Let m >= 0, k = m + 1, let u be an integer that is prime to kh, and omega = exp(2 pi i/(kh))^u. The following are equivalent. (1) For every reduced system T of degree kh + 1 there is a bijection from the fixed points of T to Park_c(k) that commutes with W and carries the multiplication by omega to g. (2) For some system T of degree kh + 1 there is a map from Park_c(k) to the fixed points of T that is injective, commutes with W and carries g to the multiplication by omega. (3) omega^(-k) is an eigenvalue of c. (4) c^u and c are conjugate in W. (5) QW is contained in Q(ze), and each automorphism sigma of Q(ze) with sigma(ze) = ze^u fixes each element of QW. (6) For some i, u is congruent to ds_i + 1 modulo h.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * reg_exists : Let W be a finite irreducible group of complex matrices, not trivial, with IsDuality(W, h). Then some c in W has an eigenvector with the eigenvalue exp(-2 pi i/h) whose stabilizer in W is trivial.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * galois_one : Let W be IsCRG with IsDuality(W, h) and with codegrees ds_i, ze = exp(2 pi i/h). There is a subgroup H of the units modulo h such that a unit u is in H if and only if u = ds_i + 1 modulo h for some i; QW is contained in Q(ze); and there is an isomorphism e of H onto the group of the automorphisms of Q(ze) that fix each element of QW, with e(u)(ze) = ze^u for all u in H.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * galois_two : Let W be IsCRG with IsDuality(W, h), and let c in W have an eigenvector with the eigenvalue exp(-2 pi i/h) that no reflection fixes. The subfield of C that the coefficients of the characteristic polynomial of c generate is QW.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * reg_prim : Let W be a finite irreducible group of complex matrices, not trivial, and let a in W have an eigenvector with the eigenvalue xi whose stabilizer in W is trivial. Then xi is a primitive root of unity whose order is the order of a.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * exists_root : Let h > 0, m >= 0, and let xi be a primitive root of unity of order h. Then there is a primitive root of unity omega of order (m + 1)h with omega^(-(m + 1)) = xi.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * iso_iff : Let W be a finite irreducible group of complex matrices, not trivial, with IsDuality(W, h), m >= 0 and k = m + 1. Let a, b in W be of order h, each with an eigenvector (for some eigenvalue) whose stabilizer in W is trivial. Then a and b are conjugate in W if and only if there is a bijection from Park_a(k) to Park_b(k) that commutes with W and with the cyclic generators.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * galois_three : Let W be IsCRG with IsDuality(W, h) and with codegrees ds_i. Then (a) [QW : Q] times the number of the units u modulo h with u = ds_i + 1 for some i is phi(h) (Euler's function); (b) the number of the conjugacy classes of W that contain a regular element of order h (an element of order h with an eigenvector that no reflection fixes) is [QW : Q]; (c) for each m >= 0 and k = m + 1, the relation 'there is a bijection from Park_a(k) to Park_b(k) that commutes with W and with the cyclic generators' on the regular elements a, b of order h is an equivalence relation with [QW : Q] classes.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * all_roots : Let W be IsCRG with IsDuality(W, h), let c in W have an eigenvector with the eigenvalue exp(-2 pi i/h) that no reflection fixes, m >= 0, k = m + 1, and u an integer that is prime to kh. Then for every reduced system T of degree kh + 1 there is a bijection from the fixed points of T to the parking functions of c^u with the parameter k that commutes with W and carries the multiplication by exp(2 pi i/(kh))^u to the cyclic generator.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * real_exponents : Let W be IsCRG with IsDuality(W, h), with degrees d_i and codegrees ds_i, and suppose that in some basis of C^n all matrices of W are real. Let u be an integer. Then u is congruent to ds_i + 1 modulo h for some i if and only if u is congruent to d_i - 1 modulo h for some i. The integer u need not be prime to h.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * galois_four : Let W be IsCRG with IsDuality(W, h), let c in W have an eigenvector with the eigenvalue exp(-2 pi i/h) that no reflection fixes, m >= 0 and k = m + 1. The number of the primitive roots of unity omega of order kh that satisfy condition (1) of roots_main (for every reduced system of degree kh + 1 a bijection as described, for c and omega), multiplied by [QW : Q], is phi(kh).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Regular elements, primitive roots of unity and Galois twists

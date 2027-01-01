@@ -8,8 +8,6 @@ public import Mathlib
 public import Library.Bundle.Degrees
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -25,11 +23,11 @@ lemma_bundle. As Gamma is finite, each matrix rho(d) has finite order and is dia
 
 === STATEMENTS
 * HolM.mulVec : If the matrix function Phi on Y is, near y, a holomorphic function of p(y), and the vector function g is so near y, then y -> Phi(y) g(y) is so near y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * split_deg : Let p: Y -> C - Z be a universal covering and Sec any assignment of a set of functions Y -> C^n to each subset of P^1. If the integers N and N' are both degrees of Sec (each is the sum of the exponents of some splitting of Sec into line bundles O(m_k)), then N = N'.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * lemma_bundle : Let p: Y -> C - Z be a universal covering, j an end at infinity, d_inf a deck element of the loop at infinity for j, dz(z) a loop element at z for each z in Z, Gamma a finite subgroup of GL_n(C), rho a homomorphism from the deck group to Gamma, x = 0 the only vector with rho(d_inf) x = x (a hypothesis that is not used), Cc an invertible matrix and beta_k real numbers with rho(d_inf) Cc = Cc diag(e^(2 pi i beta_k)). Then the sheaf of the sections with the growth exponents beta (IsSec) is a vector bundle of rank n on P^1 (local bases); there is an integer N that is a degree of it with N = sum beta_k - sum over z in Z of alph(rho(dz(z))), where alph is the sum of the tau in [0,1) with e^(2 pi i tau) an eigenvalue, with multiplicity; and if all beta_k < 0, each section over the whole P^1 is 0 at all points of Y.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Vector bundles on the projective line split

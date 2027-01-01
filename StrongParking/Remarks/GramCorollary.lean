@@ -8,8 +8,6 @@ public import StrongParking.Remarks.GramDuality
 public import StrongParking.OpenCase
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Corollary 12.10 for three groups that are given by one matrix each

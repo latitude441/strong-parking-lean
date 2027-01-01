@@ -9,8 +9,6 @@ public import Library.CoxeterGroups.GeometricRepresentation
 public import Library.CoxeterGroups.ParabolicMembership
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Hand proof and fidelity statement
@@ -32,51 +30,51 @@ Parabolic subgroups. simple_mem_parabolic and parabolic_le_iff are the definitio
 
 === STATEMENTS
 * geometricForm_single_single : For a Coxeter matrix M on B, i, j in B and real a, b: the form of a a_i and b a_j is a b (-cos(pi / m_ij)). (m_ij is a natural number, 0 stands for infinity, and pi / 0 = 0, so the value for m_ij = 0 is -a b.)
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricForm_comm : For all finitely supported u, v : B -> R: B(u, v) = B(v, u).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricForm_simpleRoot_simpleRoot : For i, j in B: B(a_i, a_j) = -cos(pi / m_ij), with pi / 0 = 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricForm_simpleRoot_self : For i in B: B(a_i, a_i) = 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricReflection_apply : For i in B and v in V: the reflection of i maps v to v - 2 B(a_i, v) a_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_simple : For a Coxeter system cs of type M on W and i in B: sigma(s_i) is the reflection of i (equality of linear maps).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_simple_apply : For i in B and v in V: sigma(s_i) v = v - 2 B(a_i, v) a_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_simple_simpleRoot : For i in B: sigma(s_i) a_i = -a_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricForm_geometricRepresentation : For w in W and u, v in V: B(sigma(w) u, sigma(w) v) = B(u, v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_mul_apply : For w, w' in W and v in V: sigma(w w') v = sigma(w)(sigma(w') v).
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_one_apply : For v in V: sigma(1) v = v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_inv_apply_apply : For w in W and v in V: sigma(w^-1)(sigma(w) v) = v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_apply_inv_apply : For w in W and v in V: sigma(w)(sigma(w^-1) v) = v.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * geometricRepresentation_mul_simple_simpleRoot : For w in W and i in B: sigma(w s_i) a_i = -sigma(w) a_i.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * simpleRoot_apply_self : For i in B: the coordinate i of the simple root a_i is 1.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * simpleRoot_ne_zero : For i in B: a_i is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * root_ne_zero : If b is a root (b = sigma(w) a_i for some w in W and i in B), then b is not 0.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * simple_injective : The map i -> s_i from B to W is injective.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * orderOf_simple_mul_simple : For i, j in B: the order of s_i s_j in W is m_ij, where the order 0 means that the element has infinite order.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * finite_index : If W is finite, then the index set B is finite.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * simple_mem_parabolic : For a subset J of B and i in J: s_i is in W_J.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * simple_mem_parabolic_iff : For a subset J of B and i in B: s_i is in W_J if and only if i is in J.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 * parabolic_le_iff : For a subset J of B and a subgroup H of W: W_J is contained in H if and only if s_i is in H for each i in J.
-  Reader verdict: FAITHFUL
+  AI reader verdict: FAITHFUL
 -/
 
 /-! # Elementary facts on simple reflections and standard parabolic subgroups

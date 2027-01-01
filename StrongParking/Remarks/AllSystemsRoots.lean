@@ -7,8 +7,6 @@ module
 public import StrongParking.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # For which roots of unity every system has the bijection
@@ -581,7 +579,3 @@ end dihedral
 
 end StrongParking.Remarks
 
-#print axioms StrongParking.Remarks.some_or_all
-#print axioms StrongParking.Remarks.bijection_for_all_systems
-#print axioms StrongParking.Remarks.dihedral_ten
-#print axioms StrongParking.Remarks.dihedral_ten_matrices

@@ -7,8 +7,6 @@ module
 public import StrongParking.Statements
 
 @[expose] public section
-set_option backward.privateInPublic true
-set_option backward.privateInPublic.warn false
 
 /-!
 # Twelve groups of rank two: generators, degrees and the condition (D)
@@ -1043,5 +1041,3 @@ end Groups
 
 end StrongParking.RankTwoGroups
 
-#print axioms StrongParking.RankTwoGroups.rank_two_table
-#print axioms StrongParking.RankTwoGroups.duality_exact
