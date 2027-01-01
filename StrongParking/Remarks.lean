@@ -8,9 +8,12 @@ public import StrongParking.Remarks.AllSystemsRoots
 public import StrongParking.Remarks.AllSystemsS4
 public import StrongParking.Remarks.BundleSplitting
 public import StrongParking.Remarks.CherednikNotMultiple
+public import StrongParking.Remarks.CherednikSystem
+public import StrongParking.Remarks.CherednikZeros
 public import StrongParking.Remarks.ConstructedMaps
 public import StrongParking.Remarks.CountsForAllRoots
 public import StrongParking.Remarks.DeckGroup
+public import StrongParking.Remarks.DunklSystemExists
 public import StrongParking.Remarks.EisensteinRing
 public import StrongParking.Remarks.EndNodeHyperplane
 public import StrongParking.Remarks.EndNodeLines
@@ -47,6 +50,7 @@ public import StrongParking.Remarks.MirrorBound
 public import StrongParking.Remarks.MirrorCount
 public import StrongParking.Remarks.MirrorOrbits
 public import StrongParking.Remarks.MultiplicityBound
+public import StrongParking.Remarks.NamedGroups
 public import StrongParking.Remarks.NoContinuousChoice
 public import StrongParking.Remarks.NonReducedComponent
 public import StrongParking.Remarks.NonReducedDimension
@@ -169,4 +173,7 @@ Sixteen modules belong to Corollary 12.10. They prove the degrees and (D) for fo
 `G29Matrix` and `GramDuality` have the matrices, the degrees and (D). Steps for every rank: `GramGroup` (a finite irreducible reflection group from a positive definite matrix), `RegularFromField` (an eigenvector on no mirror), `MirrorCount` (the degrees from a bound on the number of the reflections),
 `MirrorOrbits` and `MirrorBound` (a bound on the number of the mirrors), `FormValues` (the number of the values of a form over the field with three elements), `GramCriterion` and `EisensteinRing` (the criterion over the ring that a third root of unity generates) and `GaussMirrors` (the criterion over the Gaussian integers).
 The checks on the matrices of size 4, 5 and 6: `GramCheck`, `GramDegree` and `GramGroups`. That the four groups have the numbers 29, 32, 33 and 34 in the list of Shephard and Todd is not a Lean statement.
+
+Four modules are new in the release `strong-parking-v1.13`: `DunklSystemExists` (the map `ϑ` before Lemma 9.6 exists), `CherednikZeros` (0 is the only zero of `T_ϑ`), `CherednikSystem` (the image of `ϑ` generates an ideal of finite codimension; Lemma 9.6, Corollary 9.7 and
+Proposition 9.8 without a cited theorem) and `NamedGroups` (Corollary 12.10 for the four groups with their names, and Remark 12.8). `StrongParking/StatementCheck.lean` has one theorem for each of these printed statements.
 -/

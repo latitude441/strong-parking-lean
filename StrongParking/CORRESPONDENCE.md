@@ -6,16 +6,16 @@ For each numbered statement: the printed text, the Lean statement, and every dif
 (the numbered statements), the files `Example*.lean` (Examples 2.1, 4.7, 4.10, 5.10, 6.7, 8.2, 10.8, 11.5 and 12.7), the folder `Remarks/` (the remarks and claims in the text without a number), `OpenCase.lean` (Theorem 12.9, two facts used in its proof and Corollary 12.10; the second form of the corollary is in `Remarks/`) and `Challenge.lean` (Theorems 1.1 to 1.7 and 12.9, the two facts and Corollary 12.10, stated from Mathlib definitions only). `CLAIMS.tsv` is the same list as a table.
 "Proved" means that the theorem compiles without `sorry` and uses the axioms `propext`, `Classical.choice` and `Quot.sound` only; see `AXIOMS.txt`.
 
-All theorems, propositions, lemmas, corollaries and examples of the paper have a Lean proof, and so have all remarks with a mathematical claim. `CLAIMS.tsv` gives the four entries that use one of the published theorems below the status "proved relative to a cited hypothesis".
+All theorems, propositions, lemmas, corollaries and examples of the paper have a Lean proof, and so have all remarks with a mathematical claim. `CLAIMS.tsv` gives the one entry that uses the published theorem below the status "proved relative to a cited hypothesis".
 The last part of this file, "Claims in the text without a number", has the passages for which this folder has a theorem, in the order of the paper; the notes of an entry name the sentences that no theorem states. The status is a statement about the sentences that the entry prints.
-These published theorems are hypotheses; no other statement uses them:
+This published theorem is a hypothesis; no other statement uses it:
 
-- the existence of the map `ϑ` in Lemma 9.6, Corollary 9.7 and Proposition 9.8 (2) and (3) (Gordon 2003; Gordon and Griffeth 2012, Theorem 2.11); it is a hypothesis of the printed text too;
-- in Remark 12.8, for the sentence that there are no other groups and for the last conclusion: the list of the groups of rank 3 in Shephard and Todd 1954.
+- in Remark 12.8, for the sentence that there are no other groups and for the last conclusion with `k = 1`: the list of the groups of rank 3 in Shephard and Todd 1954.
 
-So two published results are hypotheses. The list of Shephard and Todd has one more use, which is not a hypothesis of a Lean theorem: it gives the names of the groups. Lean proves [Corollary 12.10](#four-groups) for the groups of four explicit matrices, and the statements on the four systems of Section B.7 for the groups with the printed generators. That these are the groups with the names $G_{29}$, $G_{32}$, $G_{33}$, $G_{34}$ and $G_{24}$ to $G_{27}$ is not proved in Lean.
+So one published result is a hypothesis. Until `strong-parking-v1.12` the existence of the map `ϑ` in Lemma 9.6, Corollary 9.7 and Proposition 9.8 (2) and (3) (Gordon 2003; Gordon and Griffeth 2012, Theorem 2.11) was a second one, with the finite codimension of its ideal. Since `strong-parking-v1.13` Lean proves both ([Section 9.2](#cherednik-system)). The list of Shephard and Todd has one more use, which is not a hypothesis of a Lean theorem: it gives the names of the groups. Lean proves [Corollary 12.10](#four-groups) for the groups of four explicit matrices and for their conjugates, and the statements on the four systems of Section B.7 for the groups with the printed generators. That these are the groups with the names $G_{29}$, $G_{32}$, $G_{33}$, $G_{34}$ and $G_{24}$ to $G_{27}$ is not proved in Lean.
 
 The three entries for [Theorem 12.9](#unitary-pair), its [two local facts](#four-local) and [Corollary 12.10](#four-groups) follow the subsection “Two unitary degrees, and the groups G₂₉, G₃₂, G₃₃ and G₃₄” of the paper for `strong-parking-v1.4`. The entry for Theorem 12.9 was new in that release. The other two are from `strong-parking-v1.3`, where the four group statements had the number 12.9. The second form of Corollary 12.10, for four explicit matrix groups, is new in `strong-parking-v1.8`; Section 7 of [`READERS.md`](READERS.md) has the reading of it. The reader comparisons of 29 December 2026 concerned the two local facts and the four group statements under their earlier numbering. On the same day an AI reader compared Theorem 12.9 with the printed theorem, definitions included: the Lean statement is neither weaker nor stronger than the print, because its hypotheses, ranges and conclusion are the printed ones and its number `h`, which (D) determines there, is the largest degree as in the paper. The earlier reader comparisons below do not cover these entries.
+The theorems of `StatementCheck.lean` (names `StrongParking.Statement.…`) are new in `strong-parking-v1.13`. They are in the entries on Section 9.2 (the text before Lemma 9.6), Lemma 9.6, Corollary 9.7, Proposition 9.8, Remark 12.8 and Corollary 12.10. The notes "Reader" in these entries are on the other theorems there, not on the new ones. `README.md` says who has read the new ones.
 
 Two readers of two model families compared Theorems 1.1 to 1.7 with the print on the same day, without the names, the comments and the proofs. [`READERS.md`](READERS.md) has their reports. The notes "Two readers" below refer to it. The statements of Theorems 1.6 and 1.7 in `Challenge.lean` are new in `strong-parking-v1.5`. One more reader compared the 15 theorems that are new or have a new form in `strong-parking-v1.5` and `strong-parking-v1.6`, and the definition of a Frobenius structure, with the print, or with a description in words where the paper prints no statement; Section 6 of `READERS.md` has the result. The words "a separate reader ... MATCH" below refer to it.
 
@@ -2464,15 +2464,57 @@ Differences and notes:
 - `|W| = ∏ d_i` is the third clause. It is proved here again.
 - The sentences on Shephard and Todd and on Solomon are credits and are not stated.
 
+<a id="cherednik-system"></a>
+## Section 9.2: the text before Lemma 9.6
+
+Printed text:
+
+> The work of Gordon on rational Cherednik algebras [Gordon 2003; Gordon and Griffeth 2012] gives an injective linear map $\vartheta$ from $V^*$ to the space of the homogeneous polynomials of degree $p$ in $\mathbb C[V]$. The map $\vartheta$ commutes with $W$, and all operators $D_a$ vanish on its image. The image of $\vartheta$ generates an ideal of finite codimension in $\mathbb C[V]$ [Armstrong, Reiner and Rhoades 2015, Appendix A]. Let $T_\vartheta : V \to V$ be the polynomial map with $a(T_\vartheta(x)) = \vartheta(a)(x)$. It commutes with $W$, and $0$ is its only zero, because the ideal has finite codimension. So $T_\vartheta$ is a system of degree $kh+1$.
+
+Status: proved. Lean: `StrongParking.Statement.text_before_9_6`, `StrongParking.Statement.data_exist` (file `StatementCheck.lean`; the proofs are in `Remarks/DunklSystemExists.lean`, `Remarks/CherednikZeros.lean` and `Remarks/CherednikSystem.lean`).
+
+Formal text, in `StatementCheck.lean`:
+
+```lean
+variable {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {h : ℕ}
+theorem text_before_9_6 [Fintype W] {α : W → Fin n → ℂ} (hR : RealW W) (hD : IsDuality W h) (hα : IsRoots α) (k : ℕ) :
+    (∃ vt : (Fin n → ℂ) →ₗ[ℂ] MvPolynomial (Fin n) ℂ, IsVt α (((k : ℂ) * h + 1) / h) (k * h + 1) vt) ∧
+    ∀ vt : (Fin n → ℂ) →ₗ[ℂ] MvPolynomial (Fin n) ℂ, IsVt α (((k : ℂ) * h + 1) / h) (k * h + 1) vt →
+      FiniteDimensional ℂ (MvPolynomial (Fin n) ℂ ⧸ Ideal.span (Set.range vt)) ∧ IsSys W (k * h + 1) (Tv vt)
+
+theorem data_exist (hR : RealW W) : (∃ α : W → Fin n → ℂ, IsRoots α) ∧ ∃ h, 1 ≤ h ∧ IsDuality W h ∧ ∃ f d θ ds last M0 M1, Setting W f d θ ds last h ∧ IsPencil f θ last M0 M1
+```
+
+Differences and notes:
+
+- In `StatementCheck.lean`, `RealW W` says that `W` is a nontrivial finite irreducible group of real orthogonal matrices, generated by its reflections. `IsDuality W h` is (D). `IsRoots α`: `α_r` is orthogonal to the mirror of `r`, and `(α_r, α_r) = 2`. `IsVt α κ N ϑ`: `ϑ` is linear and injective, its values are homogeneous of degree `N`, it commutes with `W`, and the Dunkl operators with the parameter `κ` kill its values. `Tv ϑ` is `T_ϑ`. `IsSys W N T` says that `T` is a system of degree `N`.
+- The paper cites the existence of `ϑ` and the finite codimension. Lean proves both, for each such `W` and each `k ≥ 0`, by one argument for all groups and without the theory of Cherednik algebras.
+- The order of the proof is the reverse of the print: first 0 is the only zero of `T_ϑ`, and from this the codimension is finite, by the theorem of Hilbert on zeros.
+- `data_exist` is not printed as a statement. It says that the hypotheses of these theorems can be met: each such `W` has root vectors, satisfies (D) for some `h ≥ 1`, and has the basic invariants, the basic fields and the matrices of (4.2).
+
 ## Lemma 9.6
 
 Printed text:
 
 > The map $\vartheta$ is unique up to a factor in $\mathbb C^*$. If $\mu \in \mathbb C^*$ and $\vartheta_1 = \mu^{kh}\vartheta$, then $V^{T_\vartheta} = \mu V^{T_{\vartheta_1}}$. So the set $V^{T_\vartheta}$ with the actions of $W$ and of multiplication by $\omega$ does not depend on the choice of $\vartheta$, up to isomorphism.
 
-Status: proved relative to a cited hypothesis. Lean: `StrongParking.lemma_dunkl`. Assumption: The existence of the map ϑ (Gordon 2003; Gordon and Griffeth 2012, Theorem 2.11) is a hypothesis: the statement is about every map ϑ with the properties that the paper lists.
+Status: proved. Lean: `StrongParking.Statement.lemma_9_6` (file `StatementCheck.lean`), and `StrongParking.lemma_dunkl` for given maps `ϑ` and `ϑ'`.
 
-Formal text:
+Formal text, in `StatementCheck.lean`:
+
+```lean
+variable {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {h : ℕ}
+theorem lemma_9_6 [Fintype W] {α : W → Fin n → ℂ} (hR : RealW W) (hD : IsDuality W h) (hα : IsRoots α) {k : ℕ} (hk : 1 ≤ k) :
+    (∃ vt : (Fin n → ℂ) →ₗ[ℂ] MvPolynomial (Fin n) ℂ, IsVt α ((k * h + 1 : ℂ) / h) (k * h + 1) vt ∧
+      ∀ vt', IsVt α ((k * h + 1 : ℂ) / h) (k * h + 1) vt' ↔ ∃ μ : ℂ, μ ≠ 0 ∧ vt' = μ • vt) ∧
+    (∀ vt vt1 : (Fin n → ℂ) →ₗ[ℂ] MvPolynomial (Fin n) ℂ, IsVt α ((k * h + 1 : ℂ) / h) (k * h + 1) vt → ∀ μ : ℂ, μ ≠ 0 → vt1 = μ ^ (k * h) • vt →
+      FixT (Tv vt) = (fun x => μ • x) '' FixT (Tv vt1)) ∧
+    ∀ vt vt' : (Fin n → ℂ) →ₗ[ℂ] MvPolynomial (Fin n) ℂ, IsVt α ((k * h + 1 : ℂ) / h) (k * h + 1) vt → IsVt α ((k * h + 1 : ℂ) / h) (k * h + 1) vt' →
+      ∃ F : FixT (Tv vt') ≃ FixT (Tv vt), (∀ (w : W) (x y : FixT (Tv vt')), y.1 = mat w *ᵥ x.1 → (F y).1 = mat w *ᵥ (F x).1) ∧
+        ∀ (ω : ℂ) (x y : FixT (Tv vt')), y.1 = ω • x.1 → (F y).1 = ω • (F x).1
+```
+
+Formal text, for given maps, in `Statements.lean`:
 
 ```lean
 variable {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)}
@@ -2486,8 +2528,9 @@ theorem lemma_dunkl [Fintype W] (S : Setting W f d θ ds last h) (hW : RealW W) 
 
 Differences and notes:
 
-- Reader, statement against the print: STRONGER: it does not ask for the finite codimension that the text lists, and the third clause has every scalar in place of `ω`. It does not assert that the map `ϑ` exists; the printed lemma does not assert it either, the text before it takes the map from the literature.
-- The two maps `ϑ` and `ϑ'` of the lemma are any maps with the properties that the paper lists before the lemma. The paper cites their existence.
+- `lemma_9_6`: the first part says also that `ϑ` exists and that each multiple `μϑ`, `μ ≠ 0`, has its properties. In the third part `F` is the bijection of the two sets of fixed points; it commutes with each `w` and with the multiplication by each number `ω`.
+- Reader of `lemma_dunkl`, statement against the print: STRONGER: it does not ask for the finite codimension that the text lists, and the third clause has every scalar in place of `ω`. It does not assert that the map `ϑ` exists; the printed lemma does not assert it either, the text before it takes the map from the literature.
+- The two maps `ϑ` and `ϑ'` of the lemma are any maps with the properties that the paper lists before the lemma.
 
 ## Corollary 9.7
 
@@ -2495,9 +2538,25 @@ Printed text:
 
 > The system $T_\vartheta$ is reduced. Let $c$ and $\omega$ be as in Theorem 3.1, for example a Coxeter element and $\omega = e^{2\pi i/(kh)}$. Then there is a bijection $V^{T_\vartheta} \to \mathrm{Park}_c(k)$ that commutes with $W$ and carries multiplication by $\omega$ to $g$.
 
-Status: proved relative to a cited hypothesis. Lean: `StrongParking.corollary_cherednik`, `StrongParking.example_coxeter`, `StrongParking.corollary_cherednik_coxeter`. Assumption: The existence of the map ϑ (Gordon 2003; Gordon and Griffeth 2012, Theorem 2.11) is a hypothesis: the statement is about every map ϑ with the properties that the paper lists.
+Status: proved. Lean: `StrongParking.Statement.corollary_9_7` (file `StatementCheck.lean`); for a given map `ϑ` whose image generates an ideal of finite codimension, `StrongParking.corollary_cherednik`, `StrongParking.example_coxeter`, `StrongParking.corollary_cherednik_coxeter`.
 
-Formal text:
+Formal text, in `StatementCheck.lean`:
+
+```lean
+variable {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {h : ℕ}
+theorem corollary_9_7 [Fintype W] {α : W → Fin n → ℂ} (hR : RealW W) (hD : IsDuality W h) (hα : IsRoots α) (m : ℕ) :
+    (∃ vt, IsVt α ((((m + 1 : ℕ) : ℂ) * h + 1) / h) ((m + 1) * h + 1) vt) ∧
+    ∀ vt, IsVt α ((((m + 1 : ℕ) : ℂ) * h + 1) / h) ((m + 1) * h + 1) vt →
+      IsSys W ((m + 1) * h + 1) (Tv vt) ∧ IsRed (Tv vt) ∧
+      (∀ ω : ℂ, IsPrimitiveRoot ω ((m + 1) * h) → ∀ c : W, HasReg W (ω ^ (m + 1))⁻¹ c →
+        ∃ Φ : (Fin n → ℂ) → Set W × (Fin (m + 2) → W), Set.BijOn Φ (FixT (Tv vt)) (LPark c (m + 1)) ∧
+          (∀ w : W, ∀ x ∈ FixT (Tv vt), mat w *ᵥ x ∈ FixT (Tv vt) ∧ Φ (mat w *ᵥ x) = Ract w (Φ x)) ∧
+          (∀ x ∈ FixT (Tv vt), ω • x ∈ FixT (Tv vt) ∧ Φ (ω • x) = Rgen c (Φ x))) ∧
+      ∀ c : W, ShortProofs.S9_5.IsCoxEl W c → ∀ ω : ℂ, ω = Complex.exp (2 * Real.pi * Complex.I / (((m + 1 : ℕ) : ℂ) * h)) →
+        IsPrimitiveRoot ω ((m + 1) * h) ∧ HasReg W (ω ^ (m + 1))⁻¹ c
+```
+
+Formal text, for a given map, in `Statements.lean`:
 
 ```lean
 variable {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)}
@@ -2538,7 +2597,8 @@ theorem corollary_cherednik_coxeter [Fintype W] {α : W → Fin n → ℂ} {vt :
 Differences and notes:
 
 - `W` is given in orthonormal coordinates of its real form (`RealW`).
-- `IsVt` and `hfin` are the properties of `ϑ` that the paper lists before Lemma 9.6.
+- `corollary_9_7` has no hypothesis on the codimension and says that `ϑ` exists. `k` is `m + 1`. `HasReg W (ω ^ (m + 1))⁻¹ c` says that `c` has an eigenvector on no mirror for `ω^(-k)`; this and the order `kh` of `ω` are the conditions of Theorem 3.1. The last clause says that a Coxeter element and `ω = e^(2πi/(kh))` satisfy them.
+- In the other theorems `IsVt` and `hfin` are the properties of `ϑ` that the paper lists before Lemma 9.6.
 - The printed example, a Coxeter element `c` with `ω = e^(2πi/(kh))`, is `example_coxeter`, and `corollary_cherednik_coxeter` is the corollary for it. The two theorems are in `Separate.lean`.
 - Second proof: `ShortProofs.S9_5.corollary_cherednik_short`, `ShortProofs.S9_5.example_coxeter_short`, `ShortProofs.S9_5.corollary_cherednik_coxeter_short` in `ShortProofs/S9_5.lean`, with the same statements. They follow the printed proof. The statements of the last two are those of `Separate.lean`; that file cannot be imported together with this one, so the file has no line that compares them.
 
@@ -2552,9 +2612,25 @@ Printed text:
 >
 > **(3)** Let $W$ be real and $n \ge 2$. Then $T_\vartheta$ is not a multiple of $\Theta$.
 
-Status: proved relative to a cited hypothesis. Lean: `StrongParking.NewFields.theta_special`, `StrongParking.NewFields.dunkl_regular`, `StrongParking.NewCompare.not_multiple` (files `Remarks/FieldBracketsAndSpectra.lean`, `Remarks/CherednikNotMultiple.lean`).
+Status: proved. Lean: `StrongParking.Statement.proposition_9_8` (file `StatementCheck.lean`); for a given map `ϑ`, `StrongParking.NewFields.theta_special`, `StrongParking.NewFields.dunkl_regular`, `StrongParking.NewCompare.not_multiple` (files `Remarks/FieldBracketsAndSpectra.lean`, `Remarks/CherednikNotMultiple.lean`).
 
-Formal text:
+Formal text, in `StatementCheck.lean`:
+
+```lean
+variable {n : ℕ} {W : Subgroup (GL (Fin n) ℂ)} {h : ℕ}
+theorem proposition_9_8 [Fintype W] {α : W → Fin n → ℂ} {f : Fin n → MvPolynomial (Fin n) ℂ} {d : Fin n → ℕ} {θ : Fin n → Fin n → MvPolynomial (Fin n) ℂ} {ds : Fin n → ℕ} {last : Fin n}
+    (S : Setting W f d θ ds last h) {M0 M1 : Matrix (Fin n) (Fin n) (MvPolynomial (Fin n) ℂ)} (hM : IsPencil f θ last M0 M1) (m : ℕ) :
+    ∃ T : Fin n → MvPolynomial (Fin n) ℂ, (∀ x, Pm T x = Theta f θ last h M0 M1 (m + 1) x) ∧ IsSys W ((m + 1) * h + 1) T ∧
+      (∀ a : ℂ, a ^ (m + 1) = 1 → ∀ x, Pm f x = (-a) • en last →
+        x ∈ FixT T ∧ Regular W x ∧ (dT T x).charpoly = ∏ i, (Polynomial.X - Polynomial.C (1 + ((m + 1 : ℕ) : ℂ) * d i))) ∧
+      (RealW W → IsRoots α →
+        (∃ vt, IsVt α ((((m + 1 : ℕ) : ℂ) * h + 1) / h) ((m + 1) * h + 1) vt) ∧
+        ∀ vt, IsVt α ((((m + 1 : ℕ) : ℂ) * h + 1) / h) ((m + 1) * h + 1) vt →
+          (∀ x ∈ FixT (Tv vt), Regular W x → dT (Tv vt) x = (((m + 1 : ℕ) : ℂ) * h + 1) • (1 : Matrix (Fin n) (Fin n) ℂ)) ∧
+          (2 ≤ n → ∀ μ : ℂ, Tv vt ≠ fun i => C μ * T i))
+```
+
+Formal text, for a given map:
 
 ```lean
 variable {n : ℕ}
@@ -2583,7 +2659,8 @@ theorem not_multiple [Fintype W] {α : W → Fin n → ℂ} {vt : (Fin n → ℂ
 Differences and notes:
 
 - Reader: `theta_special` SAME, for part (1). "Regular" is stated as det J(x) not 0; this is the same, because J(x)w = J(x) if w fixes x. `dunkl_regular` SAME, for part (2). The map vartheta is given in both. `not_multiple` SAME, for part (3). The map vartheta is given in both.
-- The existence of the map `ϑ` is a hypothesis (`IsVt`), as in Lemma 9.6 and Corollary 9.7: the statements (2) and (3) are about every `ϑ` with the properties that the paper lists. `Tv vt` is `T_ϑ`.
+- `proposition_9_8` has the three parts in one theorem, with the existence of `ϑ`. `T` is the list of the coordinates of `Θ` as polynomials. `Setting` is (D) with a choice of the basic invariants and the basic fields, and `IsPencil` defines the matrices of (4.2). The theorem takes these matrices as given. They exist for each `Setting`: this is `pencil_exists` in `Library/ParkingSpace/ParkingMap.lean`. `data_exist` gives all the data for each real `W`. "The eigenvalues are" is a statement on the characteristic polynomial.
+- In `dunkl_regular` and `not_multiple` the map `ϑ` is given (`IsVt`): the statements (2) and (3) are about every `ϑ` with the properties that the paper lists. `Tv vt` is `T_ϑ`.
 - `k` is `m + 1` in (2) and (3).
 
 ## Theorem 10.1
@@ -3778,7 +3855,7 @@ Printed text of Section B.7, on the four systems:
 >
 > The eigenvalue in each item, and the equivariance for the first two groups, follow by substitution. The computation shows that $0$ is the only zero. For this let $D = h+1$ be the degree of $T$. If the products of $T_1$, $T_2$, $T_3$ with the monomials of degree $2D-2$ span all forms of degree $3D-2$, then $T$ has no nonzero zero. In the computation we first multiply $T$ by $36$ for $G_{24}$ and by $3$ for $G_{27}$. These numbers are common denominators of the coefficients, and the multiplication does not change the zeros of $T$. The matrix of the products then has full rank, that is, its rank is the number of monomials of degree $3D-2$. It has this rank already modulo the prime number $107$, so also in characteristic $0$. For $G_{24}$ this holds for both prime ideals of $\mathbb Z[\alpha]$ that contain $107$, that is, if we replace $\alpha$ by $48$ or by $58$, the two zeros of $X^2+X+2$ modulo $107$. The last column of the table gives the number $\lambda$ with $T(v) = \lambda v$ at the stated vector $v$, for $T$ as printed above, before this multiplication. \begin{center} \small \begin{tabular}{@{}lrrrr@{}} \toprule $W$ & $D$ & $3D-2$ & rank & $\lambda$ \\ \midrule $G_{25}$ & $13$ & $37$ & $741$ & $12$ \\ $G_{26}$ & $19$ & $55$ & $1596$ & $-763$ \\ $G_{24}$ & $15$ & $43$ & $990$ & $361 + 180\alpha$ \\ $G_{27}$ & $31$ & $91$ & $4278$ & $3907685673$ \\ \bottomrule \end{tabular} \end{center}
 
-Status: proved relative to a cited hypothesis. Lean: `StrongParking.Remark127.remark_12_7_table`, `StrongParking.Remark127.remark_12_7_converse`, `StrongParking.Remark127.remark_12_7_systems`, `StrongParking.Remark127.rank_three_of_table`, `StrongParking.Remark127.remark_12_7_higher`, `StrongParking.Remark127.remark_12_7_printed_maps`, `StrongParking.Remark127.remark_12_7_covariants`, `StrongParking.Remark127.duality_Gmp3`, `StrongParking.Remark127.Gmp3_not_duality`, `StrongParking.Remark127.remark_12_7_determinants` (files `Remarks/S12_7.lean`, `S12_7b.lean`, `S12_7_Table.lean`, `S12_7_Converse.lean` and `S12_7_Determinants.lean`). Assumption: The list of the irreducible reflection groups of rank 3 with the degrees of G_24 to G_27 is the named hypothesis ShephardTodd1954_table_VII_rank_three: Shephard and Todd, Canad. J. Math. 6 (1954), Sections 2 and 3 and Table VII.
+Status: proved relative to a cited hypothesis. Lean: `StrongParking.Statement.remark_12_8` (file `StatementCheck.lean`), `StrongParking.Remark127.remark_12_7_table`, `StrongParking.Remark127.remark_12_7_converse`, `StrongParking.Remark127.remark_12_7_systems`, `StrongParking.Remark127.rank_three_of_table`, `StrongParking.Remark127.remark_12_7_higher`, `StrongParking.Remark127.remark_12_7_printed_maps`, `StrongParking.Remark127.remark_12_7_covariants`, `StrongParking.Remark127.duality_Gmp3`, `StrongParking.Remark127.Gmp3_not_duality`, `StrongParking.Remark127.remark_12_7_determinants` (files `Remarks/S12_7.lean`, `S12_7b.lean`, `S12_7_Table.lean`, `S12_7_Converse.lean` and `S12_7_Determinants.lean`). Assumption: The list of the irreducible reflection groups of rank 3 with the degrees of G_24 to G_27 is the named hypothesis ShephardTodd1954_table_VII_rank_three: Shephard and Todd, Canad. J. Math. 6 (1954), Sections 2 and 3 and Table VII.
 
 Formal text:
 
@@ -3889,8 +3966,25 @@ theorem remark_12_7_determinants :
     ((∀ g, IsReflFixing f27 g → (g : Matrix (Fin 3) (Fin 3) ℂ).det = -1) ∧ Subgroup.closure {g | IsReflFixing f27 g} = G27 ∧ ∀ w : G27, IsRefl w → (mat w).det = -1)
 ```
 
+Formal text, in `StatementCheck.lean`:
+
+```lean
+theorem remark_12_8 {k : ℕ} (hk : 1 ≤ k) :
+    (∀ (W : Subgroup (GL (Fin 3) ℂ)) (h : ℕ), IsCRG W → IsDuality W h → 2 ≤ k → HasNonreduced W (k * h + 1)) ∧
+    ((∀ (d : ℕ) [NeZero d], 3 ≤ d → (∀ W, ConjTo W (NONREAL.Mon d d 3) → HasNonreduced W (k * (3 * d) + 1)) ∧ ∀ W, ConjTo W (NONREAL.Mon d 1 3) → HasNonreduced W (k * (2 * d) + 1)) ∧
+      (∀ W, ConjTo W G24 → HasNonreduced W (k * 14 + 1)) ∧ (∀ W, ConjTo W G25 → HasNonreduced W (k * 12 + 1)) ∧
+      (∀ W, ConjTo W G26 → HasNonreduced W (k * 18 + 1)) ∧ ∀ W, ConjTo W G27 → HasNonreduced W (k * 30 + 1)) ∧
+    (Remark127.ShephardTodd1954_table_VII_rank_three →
+      ∀ (W : Subgroup (GL (Fin 3) ℂ)) (h : ℕ), IsCRG W → IsDuality W h → ¬ IsRealGp W → HasNonreduced W (k * h + 1)) ∧
+    (∀ (d : ℕ) [NeZero d], 3 ≤ d → (IsCRG (NONREAL.Mon d d 3) ∧ IsDuality (NONREAL.Mon d d 3) (3 * d) ∧ ¬ IsRealGp (NONREAL.Mon d d 3)) ∧
+      (IsCRG (NONREAL.Mon d 1 3) ∧ IsDuality (NONREAL.Mon d 1 3) (2 * d) ∧ ¬ IsRealGp (NONREAL.Mon d 1 3))) ∧
+    (IsCRG G24 ∧ IsDuality G24 14 ∧ ¬ IsRealGp G24) ∧ (IsCRG G25 ∧ IsDuality G25 12 ∧ ¬ IsRealGp G25) ∧
+    (IsCRG G26 ∧ IsDuality G26 18 ∧ ¬ IsRealGp G26) ∧ (IsCRG G27 ∧ IsDuality G27 30 ∧ ¬ IsRealGp G27)
+```
+
 Differences and notes:
 
+- `remark_12_8` has the whole remark in one theorem. First clause: `k ≥ 2` and every `W` with (D), without the table. Second clause: each group of the printed list, up to conjugation, and each `k ≥ 1`, without the table. Third clause: every `W` with (D) that is not real; here the table is a hypothesis, and the proof uses it for `k = 1` only. Fourth clause: each group of the list is an irreducible reflection group with (D) and is not real. `HasNonreduced W N` says that there is a system of degree `N` that is not reduced. So the theorem is weaker than the print in one point, the table.
 - `remark_12_7_determinants`: every reflection (of finite order) that fixes the printed `f_1` of `G_24` or `G_27` has the determinant `-1`; these reflections generate the group `G24` (`G27`), which is defined by the reflections of order 2 that fix `f_1`; and every reflection of the group has the determinant `-1`. Reader: STRONGER than the printed clause. It has no hypothesis. The reader made the comparison with an earlier wording of the clause, "because the reflections have the determinant $-1$", and of the two items, "the reflections that fix"; the print now says "the reflections of order $2$ that fix", which is the definition of `G24` and `G27` in Lean.
 - The last conclusion (every `W` with (D) that is not real, every `k ≥ 1`) is `remark_12_7_table`. Reader: the conclusion is the printed one; WEAKER, because the table is a hypothesis. For `k ≥ 2` the theorem `remark_12_7_higher` has no such hypothesis; reader: STRONGER.
 - The list of the groups: `remark_12_7_converse` says that each listed group is a finite irreducible reflection group, has (D) with the given `h` and is not real; it has no hypothesis. `rank_three_of_table` says that there are no others; it has the table of 1954 as its hypothesis. Reader: WEAKER for each of the two, because each has one direction only.
@@ -3938,9 +4032,9 @@ Printed text (`strong:nr:four`):
 
 > Let $W$ be $G_{29}$, $G_{32}$, $G_{33}$ or $G_{34}$. Then there is a system of degree $h+1$ that is not reduced.
 
-Status: proved. Lean: `StrongParking.G29`, `StrongParking.G32`, `StrongParking.G33`, `StrongParking.G34` in `Statements.lean`, from the theorems of the same names in `StrongParking.OpenCase` (`OpenCase.lean`). Second form, for the groups of four explicit matrices and without the conditions on the degrees and (D): `StrongParking.G29Corollary.corollary` (`Remarks/G29Corollary.lean`), `StrongParking.GramCorollary.corollary32`, `StrongParking.GramCorollary.corollary33`, `StrongParking.GramCorollary.corollary34` (`Remarks/GramCorollary.lean`), with `StrongParking.G29Matrix.main` (`Remarks/G29Matrix.lean`) and `StrongParking.GramDuality.duality32`, `StrongParking.GramDuality.duality33`, `StrongParking.GramDuality.duality34` (`Remarks/GramDuality.lean`).
+Status: proved. Lean: `StrongParking.Statement.corollary_12_10`, `StrongParking.Statement.named_groups_exist` (file `StatementCheck.lean`), for four groups that are defined by generating reflections, up to conjugation. First form, for each group with the printed degrees and (D): `StrongParking.G29`, `StrongParking.G32`, `StrongParking.G33`, `StrongParking.G34` in `Statements.lean`, from the theorems of the same names in `StrongParking.OpenCase` (`OpenCase.lean`). Second form, for the groups of four explicit matrices and without the conditions on the degrees and (D): `StrongParking.G29Corollary.corollary` (`Remarks/G29Corollary.lean`), `StrongParking.GramCorollary.corollary32`, `StrongParking.GramCorollary.corollary33`, `StrongParking.GramCorollary.corollary34` (`Remarks/GramCorollary.lean`), with `StrongParking.G29Matrix.main` (`Remarks/G29Matrix.lean`) and `StrongParking.GramDuality.duality32`, `StrongParking.GramDuality.duality33`, `StrongParking.GramDuality.duality34` (`Remarks/GramDuality.lean`).
 
-The step from the matrix groups to the names $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$ is not proved in Lean. It uses the list of Shephard and Todd (Canad. J. Math. 6 (1954), Table VII).
+The step from the matrix groups to the names $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$ of the published list is not proved in Lean. It uses the list of Shephard and Todd (Canad. J. Math. 6 (1954), Table VII).
 
 | Proof in `OpenCase.lean` | Proposition in `StrongParking.Challenge` | Theorem in `StrongParking.Solution` |
 |---|---|---|
@@ -4023,11 +4117,34 @@ theorem corollary33 {ω : ℂ} (hω : IsPrimitiveRoot ω 3) : ∃ F, PARKDEGEN.I
 theorem corollary34 {ω : ℂ} (hω : IsPrimitiveRoot ω 3) : ∃ F, PARKDEGEN.IsSystem (grp (M34 ω)) 43 F ∧ ¬ PaperP.Reduced F
 ```
 
+The third form, with definitions of the four names (`Remarks/NamedGroups.lean`):
+
+```lean
+def Conj (W G : Subgroup (GL (Fin n) ℂ)) : Prop := ∃ g : GL (Fin n) ℂ, W.map (MulAut.conj g).toMonoidHom = G
+def IsG29 (W : Subgroup (GL (Fin 4) ℂ)) : Prop := Conj W W29
+def IsG32 (W : Subgroup (GL (Fin 4) ℂ)) : Prop := ∃ ω : ℂ, IsPrimitiveRoot ω 3 ∧ Conj W (grp (M32 ω))
+def IsG33 (W : Subgroup (GL (Fin 5) ℂ)) : Prop := ∃ ω : ℂ, IsPrimitiveRoot ω 3 ∧ Conj W (grp (M33 ω))
+def IsG34 (W : Subgroup (GL (Fin 6) ℂ)) : Prop := ∃ ω : ℂ, IsPrimitiveRoot ω 3 ∧ Conj W (grp (M34 ω))
+```
+
+Formal text, in `StatementCheck.lean`:
+
+```lean
+theorem corollary_12_10 :
+    (∀ W : Subgroup (GL (Fin 4) ℂ), IsG29 W → (IsCRG W ∧ IsDuality W 20 ∧ IsDegrees W ![4, 8, 12, 20]) ∧ HasNonreduced W (20 + 1)) ∧
+    (∀ W : Subgroup (GL (Fin 4) ℂ), IsG32 W → (IsCRG W ∧ IsDuality W 30 ∧ IsDegrees W ![12, 18, 24, 30]) ∧ HasNonreduced W (30 + 1)) ∧
+    (∀ W : Subgroup (GL (Fin 5) ℂ), IsG33 W → (IsCRG W ∧ IsDuality W 18 ∧ IsDegrees W ![4, 6, 10, 12, 18]) ∧ HasNonreduced W (18 + 1)) ∧
+    ∀ W : Subgroup (GL (Fin 6) ℂ), IsG34 W → (IsCRG W ∧ IsDuality W 42 ∧ IsDegrees W ![6, 12, 18, 24, 30, 42]) ∧ HasNonreduced W (42 + 1)
+
+theorem named_groups_exist : IsG29 G29Matrix.W29 ∧ ∃ ω : ℂ, IsPrimitiveRoot ω 3 ∧ IsG32 (GramGroup.grp (GramDuality.M32 ω)) ∧ IsG33 (GramGroup.grp (GramDuality.M33 ω)) ∧ IsG34 (GramGroup.grp (GramDuality.M34 ω))
+```
+
 Differences and notes:
 
+- Third form: `corollary_12_10` is the printed statement for these definitions, and it has no hypothesis. It says also that each of the groups is an irreducible reflection group with (D) and with the printed degrees. `named_groups_exist`: each definition has a member. The third form is not in `Challenge.lean`, for the reason that the last note gives for the second form.
 - First form (`G29`, `G32`, `G33`, `G34`): the four statements quantify over every nontrivial finite irreducible complex reflection group with the indicated degrees and (D). The group names refer to the table in the proof of the corollary. The paper takes its degrees from Shephard and Todd (1954), Table VII, and uses well-generation for (D). Lean takes the degree list and (D) as conditions on `W`.
 - Second form: `grp A` is the group that the matrices of the maps $x \mapsto x - (A_i x)\,e_i$ generate, where $A_i$ is the row $i$ of $A$. For the matrices `H29`, `M32 ω`, `M33 ω` and `M34 ω`, with each primitive third root of unity `ω`, Lean proves that this group is a nontrivial finite irreducible reflection group with the printed degrees and with (D). The proof uses finite checks on the one matrix of size 4, 5 or 6 that defines the group, and no list of the elements, no group order and no published theorem.
-- The names. No Lean theorem says that the four matrix groups are $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$. For this step we use the classification of Shephard and Todd, which Lean does not prove: in their list the group of rank 4 with the degrees 4, 8, 12, 20 is $G_{29}$, the group of rank 4 with the degrees 12, 18, 24, 30 is $G_{32}$, the group of rank 5 with the degrees 4, 6, 10, 12, 18 is $G_{33}$, the group of rank 6 with the degrees 6, 12, 18, 24, 30, 42 is $G_{34}$, and no other group in the list has one of these four sets of degrees.
+- The names. In the third form they are definitions. No Lean theorem says that the four matrix groups are $G_{29}$, $G_{32}$, $G_{33}$ and $G_{34}$. For this step we use the classification of Shephard and Todd, which Lean does not prove: in their list the group of rank 4 with the degrees 4, 8, 12, 20 is $G_{29}$, the group of rank 4 with the degrees 12, 18, 24, 30 is $G_{32}$, the group of rank 5 with the degrees 4, 6, 10, 12, 18 is $G_{33}$, the group of rank 6 with the degrees 6, 12, 18, 24, 30, 42 is $G_{34}$, and no other group in the list has one of these four sets of degrees.
 - Reader of the second form, given the Lean statements with their definitions first and the printed text after that: SAME for each of the four. It notes that the print gives a name and Lean the group of explicit matrices, and that the step between them is outside of Lean; that the theorems on the degrees and (D) say more than the corollary; and that Lean covers both primitive third roots of unity ([`READERS.md`](READERS.md), Section 7).
 - Reader of the first form, given only the Lean statements: it named the groups G29, G32, G33 and G34 from the hypotheses and reported no hypothesis that weakens a statement. Reader, given the earlier printed theorem and the Lean statements: DIFFERENT for each of the four, because the text in front of it did not show that the degree list and (D) single out the named group, or that the named group has (D). These two facts are classical (Shephard and Todd 1954; Bessis 2015) and are not proved in Lean for the names. For the four matrix groups the second form has a proof of (D).
 - `PARKDEGEN.IsSystem` requires equivariance, homogeneity and no zero other than the origin. The negation of `PaperP.Reduced` says that at some fixed point the derivative fixes a nonzero vector.

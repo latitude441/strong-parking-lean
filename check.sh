@@ -3,7 +3,7 @@
 #   bash check.sh            all four steps
 #   bash check.sh files      file hashes and the form of the files; needs no Lean
 #   bash check.sh build      lake build
-#   bash check.sh axioms     the axioms of 64 theorems and definitions, among them all that the table of README.md names
+#   bash check.sh axioms     the axioms of 72 theorems and definitions, among them all that the two tables of README.md name
 #   bash check.sh compare    lake comparator: Challenge.lean against Solution.lean
 #   bash check.sh StrongParking    a longer list: build that folder, and compare the axioms of the theorems in its CLAIMS.tsv with its AXIOMS.txt
 # The script cannot show that a statement says what the paper says. Read Challenge.lean for that.
@@ -78,7 +78,8 @@ axioms() {
   axioms_of check-axioms-1 "
     Solution StrongParking.ShortPaper.Bundle StrongParking.ShortPaper.SFourTypes StrongParking.ShortPaper.SThreeBijection
     StrongParking.ShortPaper.LocalRing StrongParking.ShortPaper.TwoExamples StrongParking.ExampleS3 StrongParking.ExampleS3Rotation
-    StrongParking.ExampleS3Labels StrongParking.ExampleS4Points StrongParking.Remarks.DeckGroup StrongParking.ShortProofs.AppendixBNotReduced" "
+    StrongParking.ExampleS3Labels StrongParking.ExampleS4Points StrongParking.Remarks.DeckGroup StrongParking.ShortProofs.AppendixBNotReduced
+    StrongParking.StatementCheck" "
     Palomar.theorem_1_1 StrongParking.intro_main Palomar.theorem_1_2 StrongParking.intro_all Palomar.theorem_1_3 Palomar.theorem_1_3_objects
     StrongParking.ShortPaper.reconstruction_real StrongParking.proposition_triv StrongParking.DeckGroup.deck_fundamental
     StrongParking.DeckGroup.reconstruction_fundamental StrongParking.ShortPaper.SThree.example_bijection StrongParking.ExampleS3.example_Theta
@@ -96,7 +97,9 @@ axioms() {
     StrongParking.ShortPaper.theorem_1_3 StrongParking.ShortPaper.theorem_1_3_objects StrongParking.ShortPaper.example_2_2
     StrongParking.ShortPaper.TwoExamples.plane_example StrongParking.ShortPaper.TwoExamples.plane_system
     StrongParking.ShortPaper.TwoExamples.four_and_one StrongParking.ShortPaper.TwoExamples.branch_exists
-    StrongParking.ShortPaper.TwoExamples.branch_count StrongParking.ShortPaper.vector_exists StrongParking.ExampleS3.example_U"
+    StrongParking.ShortPaper.TwoExamples.branch_count StrongParking.ShortPaper.vector_exists StrongParking.ExampleS3.example_U
+    StrongParking.Statement.text_before_9_6 StrongParking.Statement.lemma_9_6 StrongParking.Statement.corollary_9_7 StrongParking.Statement.proposition_9_8
+    StrongParking.Statement.data_exist StrongParking.Statement.remark_12_8 StrongParking.Statement.corollary_12_10 StrongParking.Statement.named_groups_exist"
 }
 
 compare() {

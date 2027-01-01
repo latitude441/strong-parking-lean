@@ -90,8 +90,13 @@ StrongParking.ConstructedMaps.orbit_multiplicity: Classical.choice, Quot.sound, 
 StrongParking.LocalMultiplicity.local_multiplicity: Classical.choice, Quot.sound, propext
 StrongParking.Remark93.remark_9_3: Classical.choice, Quot.sound, propext
 StrongParking.Remark93.average: Classical.choice, Quot.sound, propext
+StrongParking.Statement.text_before_9_6: Classical.choice, Quot.sound, propext
+StrongParking.Statement.data_exist: Classical.choice, Quot.sound, propext
+StrongParking.Statement.lemma_9_6: Classical.choice, Quot.sound, propext
 StrongParking.lemma_dunkl: Classical.choice, Quot.sound, propext
+StrongParking.Statement.corollary_9_7: Classical.choice, Quot.sound, propext
 StrongParking.corollary_cherednik: Classical.choice, Quot.sound, propext
+StrongParking.Statement.proposition_9_8: Classical.choice, Quot.sound, propext
 StrongParking.NewFields.theta_special: Classical.choice, Quot.sound, propext
 StrongParking.NewFields.dunkl_regular: Classical.choice, Quot.sound, propext
 StrongParking.NewCompare.not_multiple: Classical.choice, Quot.sound, propext
@@ -160,6 +165,7 @@ StrongParking.ExampleMonomial.example_monomial: Classical.choice, Quot.sound, pr
 StrongParking.ExampleMonomialPoint.exists_s: Classical.choice, Quot.sound, propext
 StrongParking.ExampleMonomialPoint.explicit_point: Classical.choice, Quot.sound, propext
 StrongParking.ExampleMonomialPoint.types_B_D: Classical.choice, Quot.sound, propext
+StrongParking.Statement.remark_12_8: Classical.choice, Quot.sound, propext
 StrongParking.Remark127.remark_12_7_table: Classical.choice, Quot.sound, propext
 StrongParking.Remark127.remark_12_7_converse: Classical.choice, Quot.sound, propext
 StrongParking.Remark127.remark_12_7_systems: Classical.choice, Quot.sound, propext
@@ -171,6 +177,8 @@ StrongParking.Remark127.duality_Gmp3: Classical.choice, Quot.sound, propext
 StrongParking.Remark127.Gmp3_not_duality: Classical.choice, Quot.sound, propext
 StrongParking.Remark127.remark_12_7_determinants: Classical.choice, Quot.sound, propext
 StrongParking.unitary_pair_general: Classical.choice, Quot.sound, propext
+StrongParking.Statement.corollary_12_10: Classical.choice, Quot.sound, propext
+StrongParking.Statement.named_groups_exist: Classical.choice, Quot.sound, propext
 StrongParking.G29: Classical.choice, Quot.sound, propext
 StrongParking.G32: Classical.choice, Quot.sound, propext
 StrongParking.G33: Classical.choice, Quot.sound, propext
