@@ -1,6 +1,6 @@
 # How to check this release
 
-Lean proofs for the paper *Parking functions and fixed points for real reflection groups* by W. J. Cahill (January 2027), release `strong-parking-v1.16`.
+Lean proofs for the paper *Parking functions and fixed points for real reflection groups* by W. J. Cahill (January 2027), release `strong-parking-v1.17`.
 
 ## 1. What is proved, and what is compared
 
@@ -71,7 +71,7 @@ If a step fails, the script prints a line that starts with `FAIL:` and stops wit
 
 The machine was a rented Linux server. AI agents started the commands and wrote this page. `lake comparator` ran there through a small wrapper that changes some options of the sandbox program `bwrap`, because the server was itself a container. For the build from an empty folder only the compiled files of Mathlib and its packages were there, as `lake exe cache get` fetches them, and the build had 10 threads. The steps of `check.sh` started from the compiled files of that build. After these runs only texts changed: this page, `README.md`, `CITATION.cff` and `formalization.yaml` (the date of the paper, and the texts that the next paragraph names). Then `bash check.sh files` was run again. So "these files" in the table means the Lean files, the settings and `check.sh`.
 
-This release differs from `strong-parking-v1.15` only in `README.md`, `CITATION.cff`, `formalization.yaml` and this page. They now name the published statements that Theorem 1.2 and Example 2.2 contradict, the two forms of the definition of the parking functions, and the source of the formal proofs. The Lean files, the settings and `check.sh` are those of `strong-parking-v1.15`, byte for byte.
+This release differs from `strong-parking-v1.16` only in the release name, in `README.md` and `CITATION.cff`, in the sentences on who compared the formal statements with the printed text (the author compared those of the main theorems), in `README.md` and `formalization.yaml`, and in this page. The release `strong-parking-v1.16` differs from `strong-parking-v1.15` only in `README.md`, `CITATION.cff`, `formalization.yaml` and this page. Since then they name the published statements that Theorem 1.2 and Example 2.2 contradict, the two forms of the definition of the parking functions, and the source of the formal proofs. The Lean files, the settings and `check.sh` of this release are those of `strong-parking-v1.16` and of `strong-parking-v1.15`, byte for byte.
 
 The Lean files, the settings and `check.sh` of `strong-parking-v1.15` are those of `strong-parking-v1.14`, byte for byte. In `strong-parking-v1.15` only texts changed: the licence of the comments inside the `.lean` files (now the Apache License 2.0, as for the code) in `StrongParking/LICENSE-TEXT.md` and `README.md`, the release name, the date of the paper (January 2027), `CITATION.cff`, `formalization.yaml` and this page. The release `strong-parking-v1.13` has the same five compared statements with the same proofs. New since then are the 13 modules of `StrongParking/RankThree/`. In `StrongParking/Remarks/NamedGroups.lean` and `StrongParking/StatementCheck.lean` the theorem `remark_12_8` lost its hypothesis, `StrongParking/Remarks.lean` imports the new modules, and in `StrongParking/Remarks/S12_7_Table.lean` a comment changed. The text pages changed with them. No other Lean file changed.
 
@@ -87,11 +87,11 @@ The list has every file and folder of the release except this page.
 
 ```text
 e057ff56bb7e4cb54ccb234ff1c3da9827f8e5f826a8007aaa101c6353fc3fd0  .gitignore
-ca2042b0a013d09b158d85bc7b5f9936c0f4bd63845598dbdea658d9a17e696d  CITATION.cff
+2a180e80a5a8458134e0bdc889d82f5477a702406d57eda18889c34e60739be2  CITATION.cff
 e64143a29cee71d5e724ddb5fe9db95a3806dd226792aa7b3a45b48ca5898de5  Challenge.lean
 dc149098545d3c9aa61ff6662ea27f39f9d66f7dfc7f14ddf04a61829db38c00  LICENSE
 05eff959e3c643ca37848064ce0c78a6a12bdc181272cf59874cf9a2f8c2929b  Library/
-83e75fd12b90889e15b4edd4f176d0ae5ef7f3634c307fd7d5a2a01ae914bff8  README.md
+04404fc8b8763b3923864203baaf3ceac1d8316af3ad0e1d3d634ebf6943d8ee  README.md
 11f3f13e0c8b70267408a96ebb7f4ce1241dd3f88c655e75b2a23c33ae3c95d0  Solution.lean
 6bb2ca7477d25466a1b21105591117fe6a85fb7d7b60ceaa1f15bdb43da3e8e1  StrongParking/
 3eeaa5f20fa930b41399ce487283a66a0c4343b2d48c420f7a2480b63d249b27  check.sh

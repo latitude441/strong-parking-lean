@@ -1,6 +1,6 @@
 # Lean proofs for "Parking functions and fixed points for real reflection groups"
 
-Lean 4 proofs of the theorems of the paper *Parking functions and fixed points for real reflection groups* by W. J. Cahill (January 2027). This is the release `strong-parking-v1.16`.
+Lean 4 proofs of the theorems of the paper *Parking functions and fixed points for real reflection groups* by W. J. Cahill (January 2027). This is the release `strong-parking-v1.17` of 1 January 2027. It differs from `strong-parking-v1.16` only in texts: they now say that the author compared the formal statements of the main theorems with the printed ones.
 
 **Start with [`Challenge.lean`](Challenge.lean).** It uses Mathlib definitions only. It defines each further notion and states the main theorems. The proofs are left out there on purpose: each theorem has `sorry` in the place of its proof. [`Solution.lean`](Solution.lean) proves the same statements under the same names.
 

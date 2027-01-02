@@ -3,7 +3,7 @@ message: "If you use these Lean proofs, please cite the paper and this release."
 type: software
 title: "Lean proofs for \"Parking functions and fixed points for real reflection groups\""
 license: Apache-2.0
-version: "strong-parking-v1.16"
+version: "strong-parking-v1.17"
 date-released: "2027-01-01"
 repository-code: "https://github.com/latitude441/strong-parking-lean"
 authors:
